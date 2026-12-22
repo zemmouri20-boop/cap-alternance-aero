@@ -2470,6 +2470,18 @@ textarea.fld{resize:vertical}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
+.sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0, 0, 0, 0);
+  white-space:nowrap;
+  border-width:0;
+}
+
 .m-0{
   margin:0px;
 }
@@ -2530,6 +2542,10 @@ textarea.fld{resize:vertical}
   gap:0.5rem;
 }
 
+.gap-2\.5{
+  gap:0.625rem;
+}
+
 .gap-3{
   gap:0.75rem;
 }
@@ -2542,12 +2558,20 @@ textarea.fld{resize:vertical}
   gap:1rem;
 }
 
+.pl-5{
+  padding-left:1.25rem;
+}
+
 .text-\[13\.5px\]{
   font-size:13.5px;
 }
 
 .text-\[14px\]{
   font-size:14px;
+}
+
+.text-\[15px\]{
+  font-size:15px;
 }
 
 .text-\[color\:var\(--fg\)\]{
@@ -4314,6 +4338,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <p class="msg m-0" id="liYoung">Moins de 16 ans&nbsp;: ne crée pas de compte, même avec une autre date de naissance. Utilise La bonne alternance, l'onglet Entreprises et ton formateur&nbsp;: tu as tout pour candidater sans LinkedIn.</p>
         <div class="links" id="liAlt"><a href="https://labonnealternance.apprentissage.beta.gouv.fr/" target="_blank" rel="noopener">Ouvrir La bonne alternance</a><a href="#entreprises">Voir les entreprises</a></div>
       </div>
+      <p class="sr-only" id="liAlerte" role="status"></p>
       <div class="grid gap-3.5" id="liTools" hidden>
         <div class="li-grid">
           <div class="card">
@@ -4337,27 +4362,73 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
           </div>
           <div class="card">
             <h2 class="sub">Mon titre de profil</h2>
+            <p class="msg m-0" id="liCvN"></p>
             <div class="two">
               <label class="f" for="liDip">Diplôme préparé<select class="fld" id="liDip"></select></label>
               <label class="f" for="liSpe">Spécialité<select class="fld" id="liSpe"></select></label>
             </div>
             <label class="f" for="liStart">Début de l'alternance<input class="fld" id="liStart" maxlength="30" autocomplete="off" placeholder="septembre 2027"></label>
+            <p class="msg m-0" id="liStartN"></p>
             <pre class="sendmsg" id="liTitle"></pre>
-            <button class="btn" id="liTitleCopy" type="button" data-li-copy="liTitle">Copier le titre</button>
+            <div class="flex flex-wrap gap-2"><button class="btn" id="liTitleCopy" type="button" data-li-copy="liTitle">Copier le titre</button><button class="btn" id="liCvBack" type="button" hidden>Reprendre mon CV guidé</button></div>
             <p class="msg m-0">N'annonce que le diplôme et la spécialité que tu prépares vraiment.</p>
           </div>
           <div class="card">
             <h2 class="sub">Mes messages</h2>
             <label class="f" for="liKind">Moment<select class="fld" id="liKind"></select></label>
+            <div class="grid gap-2.5" id="liPhZ">
+              <p class="msg m-0" id="liPhVide">Choisis d'abord un établissement dans «&nbsp;Viser une entreprise&nbsp;» : tu écriras ensuite une phrase pour lui.</p>
+              <div class="grid gap-2.5" id="liPhC" hidden>
+                <div class="lm-facts" id="liFactsZ" hidden>
+                  <p class="msg m-0" id="liFactsT"></p>
+                  <ul class="m-0 grid gap-1 pl-5 text-[14px]" id="liFacts"></ul>
+                  <div><button class="btn" type="button" id="liFiche">Voir la fiche</button></div>
+                </div>
+                <label class="f" for="liPh">Ta phrase pour cette entreprise
+                  <textarea class="fld" id="liPh" rows="3" maxlength="300" aria-describedby="liPhAide"></textarea>
+                </label>
+                <p class="msg m-0" id="liPhAide">Relie une chose que tu as faite (une pièce, un appareil, une tâche) à ce que fait cette entreprise. Une seule phrase, que tu saurais redire de vive voix.</p>
+                <p class="msg m-0" id="liPhSave"></p>
+                <ul class="rev" id="liPhRev"></ul>
+              </div>
+            </div>
             <pre class="sendmsg" id="liMsg"></pre>
-            <p class="msg m-0" id="liCount" role="status"></p>
+            <p class="msg m-0" id="liCount"></p>
             <button class="btn" id="liMsgCopy" type="button" data-li-copy="liMsg">Copier le message</button>
-            <p class="msg m-0">Le message reprend l'établissement et le profil choisis ici. Relis-le, ajoute ton prénom et une phrase à toi avant de l'envoyer.</p>
+            <p class="msg m-0" id="liQuota">Compte gratuit&nbsp;: LinkedIn limite les demandes de contact avec message, de 3 à 5 par mois selon ses pages d'aide. Garde-les pour tes trois meilleures cibles. Pour les autres, envoie la demande sans message et écris après l'acceptation.</p>
+            <p class="msg m-0">Relis le message et signe avec ton prénom avant de l'envoyer.</p>
           </div>
         </div>
+        <div class="card" id="liApCarte">
+          <h2 class="sub">Mon «&nbsp;À propos&nbsp;»</h2>
+          <p class="msg m-0">Quatre questions, tes réponses, mises bout à bout. La page n'écrit rien à ta place. Fais des phrases complètes&nbsp;: elles seront lues à la suite, sans les questions.</p>
+          <div class="li-grid">
+            <div class="grid gap-3">
+              <label class="f" for="liA1">Qu'est-ce que tu prépares, et où&nbsp;?<textarea class="fld" id="liA1" data-li-ap="a1" rows="2" maxlength="400" aria-describedby="liA1N"></textarea></label>
+              <p class="msg m-0" id="liA1N"></p>
+              <label class="f" for="liA2">Qu'as-tu déjà fait, en atelier, en stage ou ailleurs&nbsp;?<textarea class="fld" id="liA2" data-li-ap="a2" rows="4" maxlength="400" aria-describedby="liA2N"></textarea></label>
+              <p class="msg m-0" id="liA2N"></p>
+              <label class="f" for="liA3">Que cherches-tu, et à partir de quand&nbsp;?<textarea class="fld" id="liA3" data-li-ap="a3" rows="2" maxlength="400" aria-describedby="liA3N"></textarea></label>
+              <p class="msg m-0" id="liA3N"></p>
+              <label class="f" for="liA4">Où peux-tu travailler, et qu'est-ce qui t'intéresse dans ce métier&nbsp;?<textarea class="fld" id="liA4" data-li-ap="a4" rows="3" maxlength="400" aria-describedby="liA4N"></textarea></label>
+              <p class="msg m-0" id="liA4N"></p>
+              <p class="msg m-0" id="liSave" role="status"></p>
+            </div>
+            <div class="grid gap-3">
+              <h3 class="m-0 text-[15px]">Ton texte</h3>
+              <pre class="sendmsg" id="liAp"></pre>
+              <p class="msg m-0" id="liApN"></p>
+              <ul class="rev" id="liApRev"></ul>
+              <div class="flex flex-wrap gap-2"><button class="btn primary" id="liApCopy" type="button" data-li-copy="liAp" disabled>Copier mon texte</button></div>
+              <p class="msg m-0">Ton profil peut être lu par des inconnus&nbsp;: ni téléphone, ni e-mail, ni adresse dans ce texte.</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2" id="liEffZ"><button class="btn danger" type="button" id="liEff">Effacer mes textes LinkedIn</button></div>
+          <p class="msg m-0" id="liEffN">Efface «&nbsp;À propos&nbsp;», tes phrases par entreprise et tes choix de profil. Ton CV et ton suivi restent.</p>
+        </div>
         <div class="steps li-steps">
-          <div class="card"><h2 class="sub">Profil au niveau</h2><ul><li>Photo nette, visage visible, tenue simple</li><li>Titre avec diplôme, spécialité et date de début</li><li>«&nbsp;À propos&nbsp;» en quatre lignes&nbsp;: ce que tu prépares, ce que tu as fait, ce que tu cherches, où</li><li>Formation, stages, projets et habilitations réels, avec leurs dates</li><li>Statut «&nbsp;Ouvert aux opportunités&nbsp;» réglé sur l'alternance</li></ul></div>
-          <div class="card"><h2 class="sub">Routine de 15 minutes</h2><ul><li>Suis les pages de tes dix entreprises cibles</li><li>Crée une alerte sur chaque recherche d'offres utile</li><li>Deux contacts choisis par semaine, jamais un envoi en masse</li><li>Pas de réponse après 10 jours&nbsp;: une seule relance</li><li>Note chaque démarche dans «&nbsp;Mes candidatures&nbsp;», canal LinkedIn</li></ul></div>
+          <div class="card"><h2 class="sub">Profil au niveau</h2><ul><li>Photo nette, visage visible, tenue simple</li><li>Titre avec diplôme, spécialité et date de début</li><li>«&nbsp;À propos&nbsp;» écrit avec tes mots, à partir des quatre questions de cette page</li><li>Formation, stages, projets et habilitations réels, avec leurs dates</li><li>Statut «&nbsp;Ouvert aux opportunités&nbsp;» réglé sur l'alternance</li></ul></div>
+          <div class="card"><h2 class="sub">Routine de 15 minutes</h2><ul><li>Suis les pages de tes dix entreprises cibles</li><li>Crée une alerte sur chaque recherche d'offres utile</li><li>Deux contacts choisis par semaine au plus, jamais un envoi en masse</li><li>Une demande avec message pour tes trois meilleures cibles du mois, sans message pour les autres</li><li>Pas de réponse à ton message après 10 jours&nbsp;: une seule relance</li><li>Demande de contact pas acceptée&nbsp;: n'insiste pas, passe par «&nbsp;Pour candidater&nbsp;» dans la fiche de l'entreprise</li><li>Note chaque démarche dans «&nbsp;Mes candidatures&nbsp;», canal LinkedIn</li></ul></div>
           <div class="card"><h2 class="sub">Rester en sécurité</h2><ul><li>Ne paie jamais pour obtenir un poste ou un entretien</li><li>N'envoie ni pièce d'identité, ni RIB, ni numéro de sécurité sociale avant une embauche confirmée avec ton formateur</li><li>Aucun rendez-vous privé, aucun passage sur une messagerie personnelle</li><li>Aucun robot ni extension d'envoi automatique&nbsp;: LinkedIn les interdit</li><li>Ne publie ni badge d'accès, ni photo d'atelier sans accord, ni information de site de défense</li></ul></div>
         </div>
       </div>
@@ -4374,11 +4445,8 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
       <button class="btn start-again" type="button" id="startShow">Revoir «&nbsp;Par où commencer&nbsp;»</button>
       <div class="card">
         <h2 class="sub">Quand chercher&nbsp;?</h2>
-        <div class="cal" aria-label="Calendrier indicatif des recrutements, de septembre à août">
-          <div class="mid" title="septembre">Sept.</div><div class="mid" title="octobre">Oct.</div><div class="mid" title="novembre">Nov.</div><div class="mid" title="décembre">Déc.</div><div class="hi" title="janvier">Janv.</div><div class="hi" title="février">Févr.</div><div class="hi" title="mars">Mars</div><div class="hi" title="avril">Avr.</div><div class="hi" title="mai">Mai</div><div class="mid" title="juin">Juin</div><div class="mid" title="juillet">Juil.</div><div class="go" title="août">Août</div>
-        </div>
-        <div class="legend"><span><i style="background:var(--accent)"></i>Janvier à mai&nbsp;: souvent plus d'offres pour la rentrée suivante, mais certaines entreprises ouvrent plus tôt</span><span><i style="background:var(--accent-soft)"></i>Septembre à décembre, juin et juillet&nbsp;: candidatures spontanées et relances</span><span><i style="background:var(--good-soft)"></i>Août&nbsp;: signature et démarrage</span></div>
-        <p class="metiers">Les grands groupes ouvrent souvent leurs campagnes en début d'année civile. Les PME et ateliers recrutent toute l'année, souvent par candidature spontanée.</p>
+        <p class="m-0">Dès maintenant, même si ta rentrée est loin. Chaque entreprise a son calendrier, et nous n'avons pas de source sûre pour te donner les meilleurs mois.</p>
+        <ul><li>Regarde les offres chaque semaine</li><li>N'attends pas une annonce&nbsp;: envoie aussi des candidatures spontanées</li><li>Relance une seule fois, 10 jours après ton envoi</li></ul>
       </div>
       <div class="steps">
         <div class="card"><h2 class="sub">Te faire connaître</h2><ul><li>Dis à ton formateur que tu es prêt&nbsp;: la page ne lui envoie rien, c'est toi qui lui parles</li><li>Montre-lui ton CV, ta lettre ou ton suivi quand tu veux un avis&nbsp;: ils restent sur ton appareil</li><li>Un mot inconnu dans une fiche&nbsp;? Cherche-le dans le <a class="lien" href="#lexique">Lexique</a></li></ul></div>
@@ -4408,8 +4476,8 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
       </div>
       <div class="legal">
         <div class="card" id="donInfo"><h2 class="sub">En trois lignes</h2><ul><li><b>Où elles sont</b>&nbsp;: dans ce navigateur, sur cet appareil, et nulle part ailleurs.</li><li><b>Qui les voit</b>&nbsp;: toi seul. Ni ton formateur, ni les autres apprenants, ni personne d'autre.</li><li><b>Garde ton fichier</b>&nbsp;: si tu changes d'appareil ou de navigateur, ou si ses données sont effacées, c'est ta seule copie.</li></ul></div>
-        <div class="card" id="donTelCarte"><h2 class="sub">Télécharger mes données</h2><p class="msg m-0" id="donTelNote">Un seul fichier, avec ton CV guidé, ta lettre, ton fichier CV, ton suivi, tes notes d'entretien, ta demande de stage et ta commune.</p><div class="flex flex-wrap gap-2"><button class="btn primary" type="button" id="donTel">Télécharger mes données</button></div></div>
-        <div class="card" id="donRecCarte"><h2 class="sub">Recharger mes données</h2><p class="msg m-0">Sur un autre appareil, choisis le fichier que tu as téléchargé. Un CV ou une lettre déjà remplis ici ne sont jamais remplacés&nbsp;: la page te le dit.</p><div class="flex flex-wrap gap-2"><button class="btn" type="button" id="importBtn">Recharger mes données</button><input type="file" id="importFile" accept="application/json,.json" hidden></div><p class="msg m-0">Pas de fichier&nbsp;? «&nbsp;Copier ma sauvegarde&nbsp;» et «&nbsp;Coller une sauvegarde&nbsp;» sont dans <a href="#candidatures">Mon suivi</a>.</p></div>
+        <div class="card" id="donTelCarte"><h2 class="sub">Télécharger mes données</h2><p class="msg m-0" id="donTelNote">Un seul fichier, avec ton CV guidé, ta lettre, ton fichier CV, ton suivi, tes notes d'entretien, tes textes LinkedIn, ta demande de stage et ta commune.</p><div class="flex flex-wrap gap-2"><button class="btn primary" type="button" id="donTel">Télécharger mes données</button></div></div>
+        <div class="card" id="donRecCarte"><h2 class="sub">Recharger mes données</h2><p class="msg m-0">Sur un autre appareil, choisis le fichier que tu as téléchargé. Un CV, une lettre ou des textes LinkedIn déjà remplis ici ne sont jamais remplacés&nbsp;: la page te le dit.</p><div class="flex flex-wrap gap-2"><button class="btn" type="button" id="importBtn">Recharger mes données</button><input type="file" id="importFile" accept="application/json,.json" hidden></div><p class="msg m-0">Pas de fichier&nbsp;? «&nbsp;Copier ma sauvegarde&nbsp;» et «&nbsp;Coller une sauvegarde&nbsp;» sont dans <a href="#candidatures">Mon suivi</a>.</p></div>
         <div class="card" id="effCarte"><h2 class="sub">Effacer</h2><p class="msg m-0">Sur un ordinateur du centre ou d'un ami, efface tout avant de partir&nbsp;: sinon la personne suivante voit ton dossier. Télécharge d'abord ton fichier, l'effacement ne se rattrape pas.</p><div class="flex flex-wrap gap-2"><button class="btn" type="button" id="effCopie">Copier ma sauvegarde d'abord</button><span class="flex flex-wrap gap-2" id="effZone"><button class="btn danger" type="button" id="eff1">Tout effacer sur cet appareil</button></span></div><p class="msg" id="effMsg" role="status" tabindex="-1"></p><textarea class="fld" id="effTxt" rows="5" readonly hidden aria-label="Sauvegarde à copier"></textarea></div>
       </div>
       <p class="msg" id="donMsg" role="status" tabindex="-1"></p>
@@ -4427,12 +4495,12 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
       <div class="legal">
         <div class="card"><h2 class="sub">Qui s'en occupe</h2><ul><li>Ton formateur, pour ton centre de formation. C'est ton premier contact.</li><li>Ce site est hébergé par GitHub (GitHub Pages), qui reçoit comme tout hébergeur l'adresse IP de ta connexion internet. Aucun compte n'est demandé.</li><li>Cette page est un service pédagogique indépendant des entreprises citées.</li></ul></div>
         <div class="card" id="mentions"><h2 class="sub" id="mentionsT" tabindex="-1">Mentions légales</h2><ul><li>Éditeur de la page (nom, adresse, téléphone)&nbsp;: à compléter par le centre.</li><li>Directeur de la publication&nbsp;: à compléter par le centre.</li><li>Contact&nbsp;: à compléter par le centre. En attendant, passe par ton formateur.</li><li>Hébergeur de ce site&nbsp;: GitHub (GitHub Pages). GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis. En Europe&nbsp;: GitHub B.V., Prins Bernhardplein 200, Amsterdam 1097JB, Pays-Bas. Adresses lues le 20/12/2026 dans sa <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">déclaration de confidentialité</a>. Téléphone&nbsp;: à compléter.</li></ul></div>
-        <div class="card"><h2 class="sub">Ce que la page enregistre</h2><ul><li>Rien de ce que tu écris n'est enregistré en ligne. Ton CV, ta lettre, ta check-list et ton suivi restent dans le navigateur de cet appareil, et personne d'autre ne les voit, ton formateur compris.</li><li>La page n'a ni tableau public, ni liste d'apprenants, ni suivi lu par ton formateur.</li><li>Pour retrouver ton travail sur un autre appareil, télécharge ton fichier dans <a href="#donnees">Mes données</a>.</li></ul></div>
-        <div class="card" id="appCarte"><h2 class="sub">Sur cet appareil</h2><ul><li>Ce navigateur garde ta commune, tes cartes d'entretien, ta liste, ta demande de stage, ton CV guidé, ta lettre, ton fichier CV et ton suivi.</li><li>Ta commune, pour «&nbsp;Près de chez moi&nbsp;» (cap.commune).</li><li>Tes cartes d'entretien&nbsp;: avancement, notes et liste de la veille (cap.entretien).</li><li>Ta liste «&nbsp;Avant d'envoyer&nbsp;» et ta demande de stage (cap.stage).</li><li>Des réglages d'affichage&nbsp;: encart «&nbsp;Par où commencer&nbsp;» fermé, notes déjà lues, étape en cours du CV guidé (cap.debut, cap.mode, cap.cvEtape).</li><li>Ton CV guidé, ta lettre, ton fichier CV et ton suivi sont dans la base du navigateur (IndexedDB «&nbsp;cap-alternance-aero&nbsp;»).</li><li>Une copie du répertoire public et des coordonnées des communes, pour afficher la liste sans attendre et sans réseau (cap.rep, cap.lieux). Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Un signal qui prévient tes autres onglets quand tu effaces tout (cap.efface.t, cap.efface).</li><li>Ce site garde une copie de la page, du répertoire et de l'outil PDF dans le cache du navigateur, pour marcher sans réseau. Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Sur un ordinateur du centre ou d'un ami, efface tout avant de partir&nbsp;: sinon la personne suivante les voit.</li><li>Pour télécharger tes données, les recharger ou tout effacer&nbsp;: <a href="#donnees">Mes données</a>.</li></ul></div>
-        <div class="card"><h2 class="sub">Qui voit quoi</h2><ul><li>Ton CV, ta lettre et ton suivi&nbsp;: toi seul, sur ton appareil.</li><li>Ton formateur ne voit rien de ce que tu écris ici&nbsp;: c'est toi qui lui montres ce que tu veux.</li><li>Les autres apprenants ne voient rien de toi&nbsp;: la page n'affiche ni nom, ni classement.</li></ul></div>
+        <div class="card"><h2 class="sub">Ce que la page enregistre</h2><ul><li>Rien de ce que tu écris n'est enregistré en ligne. Ton CV, ta lettre, tes textes LinkedIn, ta check-list et ton suivi restent dans le navigateur de cet appareil, et personne d'autre ne les voit, ton formateur compris.</li><li>La page n'a ni tableau public, ni liste d'apprenants, ni suivi lu par ton formateur.</li><li>Pour retrouver ton travail sur un autre appareil, télécharge ton fichier dans <a href="#donnees">Mes données</a>.</li></ul></div>
+        <div class="card" id="appCarte"><h2 class="sub">Sur cet appareil</h2><ul><li>Ce navigateur garde ta commune, tes cartes d'entretien, tes textes LinkedIn, ta liste, ta demande de stage, ton CV guidé, ta lettre, ton fichier CV et ton suivi.</li><li>Ta commune, pour «&nbsp;Près de chez moi&nbsp;» (cap.commune).</li><li>Tes cartes d'entretien&nbsp;: avancement, notes et liste de la veille (cap.entretien).</li><li>Tes textes LinkedIn&nbsp;: «&nbsp;À propos&nbsp;», phrases par entreprise, diplôme, spécialité et date choisis (cap.linkedin).</li><li>Ta liste «&nbsp;Avant d'envoyer&nbsp;» et ta demande de stage (cap.stage).</li><li>Des réglages d'affichage&nbsp;: encart «&nbsp;Par où commencer&nbsp;» fermé, notes déjà lues, étape en cours du CV guidé (cap.debut, cap.mode, cap.cvEtape).</li><li>Ton CV guidé, ta lettre, ton fichier CV et ton suivi sont dans la base du navigateur (IndexedDB «&nbsp;cap-alternance-aero&nbsp;»).</li><li>Une copie du répertoire public et des coordonnées des communes, pour afficher la liste sans attendre et sans réseau (cap.rep, cap.lieux). Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Un signal qui prévient tes autres onglets quand tu effaces tout (cap.efface.t, cap.efface).</li><li>Ce site garde une copie de la page, du répertoire et de l'outil PDF dans le cache du navigateur, pour marcher sans réseau. Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Sur un ordinateur du centre ou d'un ami, efface tout avant de partir&nbsp;: sinon la personne suivante les voit.</li><li>Pour télécharger tes données, les recharger ou tout effacer&nbsp;: <a href="#donnees">Mes données</a>.</li></ul></div>
+        <div class="card"><h2 class="sub">Qui voit quoi</h2><ul><li>Ton CV, ta lettre, tes textes LinkedIn et ton suivi&nbsp;: toi seul, sur ton appareil.</li><li>Ton formateur ne voit rien de ce que tu écris ici&nbsp;: c'est toi qui lui montres ce que tu veux.</li><li>Les autres apprenants ne voient rien de toi&nbsp;: la page n'affiche ni nom, ni classement.</li></ul></div>
         <div class="card"><h2 class="sub">Intelligence artificielle</h2><ul><li>Sur ce site, Kéro répond seulement avec les réponses de la page, sans IA. Aucune de tes questions n'est envoyée à une IA.</li><li>Kéro ne lit pas le fichier PDF ou Word que tu déposes. Depuis ce site, ton CV guidé et ta lettre ne sont envoyés à aucune IA.</li><li>Kéro peut se tromper&nbsp;: vérifie avec ton formateur.</li><li>Rien n'est envoyé à une entreprise par l'IA ni par ton formateur&nbsp;: c'est toi qui envoies chaque candidature.</li></ul></div>
         <div class="card"><h2 class="sub">À qui tes données sont transmises</h2><ul><li>Aux entreprises&nbsp;: uniquement les pièces de la candidature que tu envoies toi-même, depuis ta propre messagerie.</li><li>À GitHub (GitHub, Inc., États-Unis)&nbsp;: il héberge ce site et reçoit comme tout hébergeur l'adresse IP de ta connexion internet, pas ton nom ni ton e-mail.</li><li>GitHub a des serveurs hors de l'Union européenne.</li><li>À LinkedIn et aux autres sites&nbsp;: seulement si tu ouvres un lien. Leurs propres règles s'appliquent alors.</li><li>La page ne contient ni publicité ni outil de mesure d'audience ajouté par le formateur.</li></ul></div>
-        <div class="card"><h2 class="sub">Combien de temps</h2><ul><li>Tu peux supprimer ton CV et chaque candidature depuis leurs onglets, à tout moment.</li><li>Tes données restent sur ton appareil tant que tu ne les effaces pas&nbsp;: «&nbsp;Tout effacer sur cet appareil&nbsp;» est dans <a href="#donnees">Mes données</a>.</li><li>La page n'envoie rien à ton formateur ni à un serveur&nbsp;: il n'y a rien à faire supprimer ailleurs.</li></ul></div>
+        <div class="card"><h2 class="sub">Combien de temps</h2><ul><li>Tu peux supprimer ton CV, tes textes LinkedIn et chaque candidature depuis leurs onglets, à tout moment.</li><li>Tes données restent sur ton appareil tant que tu ne les effaces pas&nbsp;: «&nbsp;Tout effacer sur cet appareil&nbsp;» est dans <a href="#donnees">Mes données</a>.</li><li>La page n'envoie rien à ton formateur ni à un serveur&nbsp;: il n'y a rien à faire supprimer ailleurs.</li></ul></div>
         <div class="card"><h2 class="sub">Tes droits</h2><ul><li>Voir, corriger, récupérer ou effacer tes données, limiter leur usage ou t'y opposer.</li><li>Comme tout reste sur ton appareil, tu le fais toi-même dans <a href="#donnees">Mes données</a>&nbsp;: tout voir et tout récupérer avec «&nbsp;Télécharger mes données&nbsp;», tout effacer avec «&nbsp;Tout effacer sur cet appareil&nbsp;».</li><li>Si tu es mineur, ton représentant légal peut le faire avec toi.</li><li>Écris d'abord à ton formateur. Sans réponse satisfaisante, tu peux <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener">saisir la CNIL</a> (réclamation sur www.cnil.fr/fr/plaintes).</li><li>Le contact du centre pour ces demandes (accès, rectification, effacement)&nbsp;: à compléter par le centre.</li></ul></div>
         <div class="card"><h2 class="sub">Accessibilité</h2><ul><li>La page vise le RGAA&nbsp;: clavier, contrastes, zones tactiles, lecteurs d'écran, animations réduites.</li><li>Elle a passé des tests automatiques, pas d'audit RGAA&nbsp;: sa conformité n'est pas établie.</li><li>Un blocage&nbsp;? Signale-le, ton formateur te donnera l'information autrement.</li></ul><button class="btn" id="repAccess" type="button" data-report="acces">Signaler un blocage</button></div>
         <div class="card" id="licences"><h2 class="sub">Sources et licences</h2><ul><li>Outil qui fabrique les PDF&nbsp;: jsPDF 2.5.1, <a href="https://opensource.org/license/mit" target="_blank" rel="noopener">licence MIT</a>.</li><li>Polices Inter et Space Grotesk&nbsp;: <a href="https://openfontlicense.org/" target="_blank" rel="noopener">SIL Open Font License</a>, publiées avec la page.</li><li>Styles de la page&nbsp;: fabriqués avec Tailwind CSS, licence MIT.</li><li>Communes et régions&nbsp;: Licence Ouverte, sources en bas de page.</li><li>Photos&nbsp;: liens et licences en bas de page. Titres des fichiers sur Wikimedia Commons&nbsp;: «&nbsp;Patrouille de France at Paris Air Show 2019 (2)&nbsp;», «&nbsp;Dassault-Dornier Alpha Jets - Duxford Air Festival 2018 - 2&nbsp;», «&nbsp;AirExpo 2014 - PAF 09&nbsp;», «&nbsp;RIAS 2014 Patrouille de France 01&nbsp;», «&nbsp;Dassault Rafale del Rafale Solo Display del 1-7 Escadron de Chasse Provence del Armée de l'Air de Francia (14542229728)&nbsp;».</li><li>Les noms, marques et logos appartiennent à leurs propriétaires.</li></ul></div>
@@ -4445,7 +4513,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <p>Service pédagogique indépendant, sans affiliation ni partenariat avec les entreprises citées, le ministère des Armées, l'Armée de l'Air et de l'Espace, la Patrouille de France ou les unités dont l'insigne figure ici pour les identifier. Les noms, marques et logos appartiennent à leurs propriétaires.</p>
     <p class="credits" id="credits">Photos de la Patrouille de France, Wikimedia Commons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Patrouille_de_France_at_Paris_Air_Show_2019_(2).jpg" target="_blank" rel="noopener">Salon du Bourget 2019</a>, Ibex73, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:Dassault-Dornier_Alpha_Jets_-_Duxford_Air_Festival_2018_-_2.jpg" target="_blank" rel="noopener">Duxford 2018</a>, Colin, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:AirExpo_2014_-_PAF_09.jpg" target="_blank" rel="noopener">AirExpo 2014</a>, Don-vip, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:RIAS_2014_Patrouille_de_France_01.jpg" target="_blank" rel="noopener">RIAS 2014</a>, Oren Rozen, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Photo du Rafale Solo Display&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Dassault_Rafale_del_Rafale_Solo_Display_del_1-7_Escadron_de_Chasse_Provence_del_Arm%C3%A9e_de_l%E2%80%99Air_de_Francia_(14542229728).jpg" target="_blank" rel="noopener">La Corogne 2014</a>, Contando Estrelas, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 2.0</a>. Photos recadrées, réduites et assombries pour la page, diffusées sous la même licence que l'original.</p>
     <p class="credits" id="geoSrc">Communes (noms, codes postaux, coordonnées, population)&nbsp;: <a href="https://geo.api.gouv.fr/decoupage-administratif" target="_blank" rel="noopener">API Découpage administratif</a> (geo.api.gouv.fr), données de l'INSEE et de La Poste, coordonnées fournies par l'API, téléchargées le 29/11/2026. Contours des régions&nbsp;: <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>, d'après IGN Admin Express COG, édition 2018, téléchargés le 29/11/2026 puis simplifiés. Données sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence" target="_blank" rel="noopener">Licence Ouverte</a> (Etalab).</p>
-    <p class="ver" id="pageVer">Cap Alternance Aéro · version 44 du 20/12/2026 · la même page pour tous les apprenants</p>
+    <p class="ver" id="pageVer">Cap Alternance Aéro · version 45 du 21/12/2026 · la même page pour tous les apprenants</p>
   </footer>
 </main>
 
@@ -4956,9 +5024,9 @@ function renderMode(){
 /* Ordinateur partagé (version 39) : sans compte, dire à qui est le dossier ouvert sur cet appareil. Ligne toujours visible dans Mon dossier et Mes candidatures, jamais repliée, jamais « calme ». Le bouton mène à l'effacement de la vue Confidentialité, il n'efface rien lui-même. */
 function quiMaj(remet){const box=$("#modeBox"),f=S.cvForm||{},net=x=>String(x||"").replace(/\s+/g," ").trim(),qui=(net(f.prenom)||net(f.nom)).slice(0,40);
   /* Pendant la saisie du CV ou de la lettre, la ligne ne bouge pas : elle se met à jour au changement de vue. remet : renderMode vient de refaire le bandeau, la ligne qui y était est remise. */
-  const act=document.activeElement;if(remet!==true&&act&&act.closest&&act.closest("#cvgForm,#lmForm"))return;
+  const act=document.activeElement;if(remet!==true&&act&&act.closest&&act.closest("#cvgForm,#lmForm,#liTools"))return;
   /* Sans prénom ni nom, un suivi, un fichier CV ou une lettre laissés ici suffisent à afficher la ligne. */
-  let plein=false;try{plein=!!((S.cands||[]).length||S.cv||S.cvLink||cgPlein(S.cvForm)||lmPlein(S.lmForm));}catch(e){}
+  let plein=false;try{plein=!!((S.cands||[]).length||S.cv||S.cvLink||cgPlein(S.cvForm)||lmPlein(S.lmForm)||liPlein(liS()));}catch(e){}
   const H=S.mode==="local"&&(qui||plein)&&["dossier","candidatures"].includes(GROUP[document.body.dataset.view])?`<div class="mode local flex-wrap" id="quiBox"><svg aria-hidden="true"><use href="#i-device"/></svg><div class="min-w-0 flex-[1_1_240px]">${qui?`Dossier ${/^[aeiouàâäéèêëîïôöùûü]/i.test(qui)?"d'":"de "}<b>${esc(qui)}</b> sur cet appareil. Ce n'est pas toi ?`:"Un dossier est déjà ouvert sur cet appareil. Ce n'est pas le tien ?"}</div><button class="btn" type="button" id="quiEff">Tout effacer sur cet appareil</button></div>`:"";
   /* Une seule commande « Tout effacer » à la fois : le lien du bandeau replié s'efface quand la ligne est là. */
   const lien=$("#modeBox .calme>#modeEff");if(lien)lien.hidden=!!H;
@@ -5662,7 +5730,7 @@ const KQ={
     "Des aides existent pour les apprentis (permis, logement, transport) : demande à ton formateur ou à ton CFA ce à quoi tu as droit. Les montants changent, et je préfère ne pas inventer de chiffres, contrairement à certaines annonces."],
   age:[
     "Tu as moins de 18 ans ? Tu peux tout à fait être apprenti ; certaines règles changent (horaires, travaux encadrés), et ton représentant légal signe aussi le contrat. Ton formateur t'explique tout. Les questions à Claude demandent un compte Claude, réservé aux 18 ans et plus : pour toi, les boutons font le travail.",
-    "LinkedIn, c'est 16 ans minimum. Avant, la page te prépare quand même tes recherches et tes messages, sans compte."],
+    "LinkedIn, c'est 16 ans minimum. Avant, passe par La bonne alternance, l'onglet Entreprises et ton formateur : tu as tout pour candidater sans LinkedIn."],
   carriere:[
     "Après le Bac pro, le BTS Aéronautique est une suite classique ; après le BTS, une licence professionnelle ou l'emploi. En maintenance, la licence européenne Part-66 ouvre le droit de signer certaines remises en service : elle se prépare par modules et par expérience. Ton formateur te dira quel chemin colle à ton projet.",
     "Ta carrière n'est pas décidée à 17 ans, ni à 20. On a vu des mécaniciens devenir pilotes, et des pilotes devenir… recruteurs. Personne n'est parfait."],
@@ -5764,7 +5832,7 @@ function kRoute(q){const s=norm(q),court=s.length<30;
   if(/salon|job dating|forum|portes? ouvertes?|meeting|reseau/.test(s))return kP("salon");
   if(/\b(qui es.tu|t.es qui|tu es qui|kero)\b/.test(s)&&!K.grave)return kP("moi");
   if(/\b(cv|lettre|lettres|piece|pieces|dossier)\b/.test(s))return KS.cv(q);
-  if(/linkedin/.test(s))return "L'onglet LinkedIn te prépare les recherches d'offres, les liens vers les entreprises, ton titre et tes messages. Il faut avoir 16 ans, et c'est toi qui envoies."+(K.grave?"":" Moi, je n'ai pas de profil : personne n'a voulu recommander mes compétences en pliage de CV.");
+  if(/linkedin/.test(s))return "L'onglet LinkedIn te prépare les recherches d'offres, les liens vers les entreprises, ton titre, ton « À propos » et tes messages. Il faut avoir 16 ans, et c'est toi qui envoies."+(K.grave?"":" Moi, je n'ai pas de profil : personne n'a voulu recommander mes compétences en pliage de CV.");
   if(/relanc/.test(s))return KS.relance();
   if(/entretien|\boral\b/.test(s))return KS.entretien(q);
   if(/check|verif|avant d.envoyer|pret a/.test(s))return KS.check();
@@ -6142,7 +6210,7 @@ $("#addCand").addEventListener("click",()=>{if(S.mode==="none")return toast("Ton
 
 /* ---------- Export / import (mode appareil) ---------- */
 /* Sauvegarde du suivi (version 28) : un fichier quand le téléchargement existe, sinon un texte à copier et à recoller */
-function sauvegarde(avecFichier){return {attention:"Sauvegarde personnelle Cap Alternance Aéro. Elle contient tes coordonnées et tes notes : garde-la pour toi.",app:"cap-alternance-aero",version:1,exporte:new Date().toISOString(),candidatures:S.cands,kit:S.kit,cv_lien:S.cvLink,cv_form:S.cvForm||{},lm_form:S.lmForm||{},entretien:keep.get("cap.entretien")||null,stage:stgMem?{...(keep.get("cap.stage")||{}),f:stgMem}:keep.get("cap.stage")||null,commune:keep.get("cap.commune")||null,cv:avecFichier?S.cv:null};}
+function sauvegarde(avecFichier){return {attention:"Sauvegarde personnelle Cap Alternance Aéro. Elle contient tes coordonnées et tes notes : garde-la pour toi.",app:"cap-alternance-aero",version:1,exporte:new Date().toISOString(),candidatures:S.cands,kit:S.kit,cv_lien:S.cvLink,cv_form:S.cvForm||{},lm_form:S.lmForm||{},entretien:keep.get("cap.entretien")||null,linkedin:liPropre(liS()),stage:stgMem?{...(keep.get("cap.stage")||{}),f:stgMem}:keep.get("cap.stage")||null,commune:keep.get("cap.commune")||null,cv:avecFichier?S.cv:null};}
 /* Reprise d'une sauvegarde (version 39) : seule la forme attendue passe. Textes d'une candidature bornés (mêmes longueurs que la fiche de saisie), listes connues en tableaux, fichier CV contrôlé comme au dépôt. */
 const CAND_TXT=[["entreprise",300],["ville",300],["poste",300],["lien_offre",2000],["statut",300],["canal",300],["objet",300],["entreprise_id",300],["offre_id",300],["notes",4000]];
 const SAUV_MAX=400000;
@@ -6173,6 +6241,11 @@ async function reprendre(j){
   if(lmf&&lmPlein(lmf)){if(lmPlein(S.lmForm))r.lm=["p1","p2","p3"].every(k=>cgT(lmf[k])===cgT(S.lmForm[k]))?"":"garde";else{S.lmForm=lmf;r.lm="repris";}}
   await Store.saveProfil();
   if(simple(j.entretien)&&!keep.get("cap.entretien")){const en={...j.entretien};["etats","notes","kit"].forEach(k=>{if(k in en&&!simple(en[k]))delete en[k];});keep.set("cap.entretien",en);try{enRender();enKit();}catch(e){}}
+  /* Textes LinkedIn (version 45) : champs connus et bornés, jamais par-dessus : ce qui est écrit ici reste, le reste revient */
+  if(simple(j.linkedin)){const a=liPropre(j.linkedin),b=liPropre(liS()),m={...a,...b,ap:{...a.ap,...b.ap},ph:{...a.ph,...b.ph}};if(b.dip){if("spe" in b)m.spe=b.spe;else delete m.spe;}
+    const ici=["ap","ph"].some(k=>Object.keys(a[k]).some(x=>b[k][x]&&b[k][x]!==a[k][x])),plus=["ap","ph"].some(k=>Object.keys(a[k]).some(x=>!b[k][x]))||["dip","debut"].some(k=>k in a&&!(k in b));
+    if(plus){liGarde(m);liCharge();r.li="repris";}
+    if(ici)r.li=plus?"mixte":"garde";}
   if(j.stage&&typeof j.stage==="object"&&!Array.isArray(j.stage)){
     const ici=keep.get("cap.stage")||{},a=stgPropre(j.stage.f),b=stgF(),k={...j.stage,...ici};delete k.f;
     if(stgPlein(a)&&!stgPlein(b)){k.f=a;r.st="repris";}else{if(Object.keys(b).length)k.f=b;const u=x=>JSON.stringify(STG_CH.map(([c])=>x[c]||"").concat(x.edit?x.txt||"":""));if(stgPlein(a)&&u(a)!==u(stgPropre(b)))r.st="garde";}
@@ -6185,14 +6258,15 @@ async function reprendre(j){
       loadLieux().then(()=>{renderEnt();renderOff();stgPres();}).catch(()=>{});}}
   remplir();renderCands();renderCV();return r;
 }
-function repriseDit(r){return "Sauvegarde reprise : "+r.n+" candidature(s) ajoutée(s)."+(r.cv==="repris"?" Ton CV guidé est revenu.":"")+(r.lm==="repris"?" Ta lettre est revenue.":"")+(r.st==="repris"?" Ta demande de stage est revenue.":"")+(r.com==="repris"?" Ta commune est revenue.":"")+(r.fichier==="ignore"?" Le fichier CV de la sauvegarde n'a pas été repris : il faut un PDF, Word, ODT, PNG ou JPG de moins de 2 Mo. Dépose ton fichier dans « Mon CV ».":r.fichier==="absent"?" Ton fichier CV n'est pas dans cette sauvegarde : dépose-le dans « Mon CV ».":"")+(r.st==="garde"?" La demande de stage d'ici n'est pas vide : elle n'a pas été remplacée. Pour prendre celle de la sauvegarde, vide d'abord les champs et le message de « Stage de BTS », puis recommence.":"")
+function repriseDit(r){return "Sauvegarde reprise : "+r.n+" candidature(s) ajoutée(s)."+(r.cv==="repris"?" Ton CV guidé est revenu.":"")+(r.lm==="repris"?" Ta lettre est revenue.":"")+(r.st==="repris"?" Ta demande de stage est revenue.":"")+(r.li==="repris"?" Tes textes LinkedIn sont revenus.":"")+(r.li==="mixte"?" Tes textes LinkedIn sont revenus, sauf ceux que tu avais déjà écrits ici.":"")+(r.com==="repris"?" Ta commune est revenue.":"")+(r.fichier==="ignore"?" Le fichier CV de la sauvegarde n'a pas été repris : il faut un PDF, Word, ODT, PNG ou JPG de moins de 2 Mo. Dépose ton fichier dans « Mon CV ».":r.fichier==="absent"?" Ton fichier CV n'est pas dans cette sauvegarde : dépose-le dans « Mon CV ».":"")+(r.st==="garde"?" La demande de stage d'ici n'est pas vide : elle n'a pas été remplacée. Pour prendre celle de la sauvegarde, vide d'abord les champs et le message de « Stage de BTS », puis recommence.":"")
   +(r.cv==="garde"?" Le CV guidé d'ici n'est pas vide : il n'a pas été remplacé. Pour prendre celui de la sauvegarde, vide d'abord le formulaire de « Mon CV », puis recommence.":"")
+  +(r.li==="garde"?" Les textes LinkedIn déjà écrits ici ont été gardés. Pour prendre ceux de la sauvegarde, utilise d'abord « Effacer mes textes LinkedIn » dans « LinkedIn », puis recommence.":"")
   +(r.lm==="garde"?" La lettre d'ici n'est pas vide : elle n'a pas été remplacée. Pour prendre celle de la sauvegarde, efface d'abord celle de « Ma lettre », puis recommence.":"");}
 async function copieOuMontre(t,ta,m,okMsg){
   if(await copyText(t,"Copié")){ta.hidden=true;m.textContent=okMsg;return true;}
   ta.value=t;ta.hidden=false;ta.focus();ta.select();m.textContent="La copie automatique est bloquée ici : le texte est sélectionné, copie-le toi-même.";return false;
 }
-function sauvDit(){return "Sauvegarde copiée. Colle-la dans une note ou dans un message que tu t'envoies. Elle contient ton CV guidé avec tes coordonnées, ta lettre, ta demande de stage, ton suivi et tes notes, mais pas ton fichier CV : garde-la pour toi. Pour la reprendre"+(S.mode==="none"?", dans un autre navigateur ou sur un autre appareil, hors navigation privée":", ici ou sur un autre appareil")+" : « Mon suivi », puis « Coller une sauvegarde ».";}
+function sauvDit(){return "Sauvegarde copiée. Colle-la dans une note ou dans un message que tu t'envoies. Elle contient ton CV guidé avec tes coordonnées, ta lettre, ta demande de stage, tes textes LinkedIn, ton suivi et tes notes, mais pas ton fichier CV : garde-la pour toi. Pour la reprendre"+(S.mode==="none"?", dans un autre navigateur ou sur un autre appareil, hors navigation privée":", ici ou sur un autre appareil")+" : « Mon suivi », puis « Coller une sauvegarde ».";}
 /* Version 44 : dans « Mon suivi », la sauvegarde se copie toujours (solution de secours) ; le fichier est dans « Mes données » */
 $("#exportBtn").addEventListener("click",async()=>{
   if(pasPret()){$("#sauvMsg").textContent="Ton espace s'ouvre encore. Réessaie dans un instant.";return;}
@@ -6206,7 +6280,7 @@ $("#donTel").addEventListener("click",async()=>{const m=$("#donMsg");
   if(!S.dl){await copieOuMontre(JSON.stringify(sauvegarde(false)),$("#donTxt"),m,sauvDit());return;}
   const nom=donNom();
   try{const r=await S.dl.save({filename:nom,data:JSON.stringify(sauvegarde(true),null,1)});
-    if(r&&r.status==="saved"){toast("Fichier téléchargé");$("#donTxt").hidden=true;m.textContent="Fichier « "+nom+" » téléchargé. Il contient tes coordonnées, ton CV, ta lettre et ton suivi : garde-le pour toi, et supprime-le d'un ordinateur partagé.";}}
+    if(r&&r.status==="saved"){toast("Fichier téléchargé");$("#donTxt").hidden=true;m.textContent="Fichier « "+nom+" » téléchargé. Il contient tes coordonnées, ton CV, ta lettre, tes textes LinkedIn et ton suivi : garde-le pour toi, et supprime-le d'un ordinateur partagé.";}}
   catch(e){if(e&&e.code!=="declined")m.textContent="Le téléchargement n'a pas abouti. Réessaie, ou utilise « Copier ma sauvegarde » dans « Mon suivi ».";}
 });
 /* Recharger : même contrôle champ par champ que toute reprise (reprendre) ; un CV ou une lettre déjà remplis ne sont jamais remplacés */
@@ -6222,7 +6296,7 @@ $("#sauvOk").addEventListener("click",async()=>{const m=$("#sauvMsg");
   const brut=$("#sauvIn").value.trim();let j=null;try{j=JSON.parse(brut);}catch(e){}
   if(sauvTrop(brut,j)){m.textContent="Ce texte est trop long pour être une sauvegarde de Cap Alternance Aéro. Colle seulement ta sauvegarde, sans rien autour.";return;}
   try{const r=await reprendre(j);m.textContent=repriseDit(r);
-    if(r.cv!=="garde"&&r.lm!=="garde"&&r.st!=="garde"){$("#sauvIn").value="";$("#collerZone").hidden=true;$("#collerBtn").setAttribute("aria-expanded","false");$("#collerBtn").focus();}}
+    if(r.cv!=="garde"&&r.lm!=="garde"&&r.st!=="garde"&&r.li!=="garde"&&r.li!=="mixte"){$("#sauvIn").value="";$("#collerZone").hidden=true;$("#collerBtn").setAttribute("aria-expanded","false");$("#collerBtn").focus();}}
   catch(e){m.textContent=e&&e.message==="format"?"Ce texte n'est pas une sauvegarde de Cap Alternance Aéro. Copie-la en entier, du premier au dernier caractère.":e&&e.message==="attente"?"Ton espace s'ouvre encore. Réessaie dans un instant.":"La reprise n'a pas abouti. Garde ta sauvegarde et réessaie.";}
 });
 /* Point : un résumé du suivi que l'apprenant copie pour lui, ou pour qui il veut. La page ne l'envoie à personne. */
@@ -6497,7 +6571,7 @@ function lmPlein(f){return ["p1","p2","p3"].some(k=>cgT((f||{})[k]));}
 function cgComplet(f){f=f||{};return !!(cgT(f.prenom)&&cgT(f.nom)&&f.dip&&(cgT(f.tel)||cgT(f.email))&&((f.exps||[]).length||(f.forms||[]).length)&&(f.comp||[]).length>=4);}
 let cgLast=null;
 function cgRender(){
-  const f=cgF(),B=cgBlocks(f),L=cgFit(B,cgMeasure);cgLast={B,L};
+  const f=cgF(),B=cgBlocks(f),L=cgFit(B,cgMeasure);cgLast={B,L};if(S.liPret)liDuCv();
   $("#cg-prev").innerHTML=cgSvg(L,cgEmpty(f));
   const R=cgReview(f,B,L),ok=R.filter(r=>r.ok).length;
   $("#cg-revN").textContent=cgEmpty(f)?"La relecture se fait au fur et à mesure.":ok===R.length?"Tout est bon. Relis encore une fois à voix haute.":`${ok} points sur ${R.length} sont bons.`;
@@ -7301,7 +7375,26 @@ const LI_JOBS=["mécanicien aéronautique","maintenance aéronautique","technici
 const LI_ROLES=["Chargé de recrutement alternance","Responsable ressources humaines","Responsable maintenance","Chef d'atelier","Responsable production","Responsable méthodes","Responsable qualité","Maître d'apprentissage"];
 const LI_DIP=["Bac pro Aéronautique","BTS Aéronautique"];
 const LI_SPE={"Bac pro Aéronautique":["option systèmes","option structure","option avionique"],"BTS Aéronautique":["maintenance","production","méthodes","qualité"]};
-const LI_KINDS=[["invite","Demande de contact"],["suite","Après acceptation"],["relance","Relance après 10 jours"],["merci","Après un entretien"]];
+const LI_KINDS=[["invite","Demande de contact, avec message"],["suite","Acceptée, premier message"],["suite2","Acceptée, après un message"],["relance","Relance, 10 jours après ton message"],["merci","Après un entretien"]];
+/* Textes LinkedIn de l'apprenant (version 45), gardés sur l'appareil (cap.linkedin) : {ap:{a1..a4}, ph:{<id de fiche>:phrase}, dip?, spe?, debut?}.
+   dip, spe et debut n'y sont que si l'apprenant a changé ce que donne son CV guidé. liMem prend le relais si le navigateur ne garde rien. */
+const LI_AP=["a1","a2","a3","a4"],LI_PHMAX=300;
+let liMem=null;
+const liS=()=>{const s=liMem||keep.get("cap.linkedin");return s&&typeof s==="object"&&!Array.isArray(s)?s:{};};
+function liPropre(o){const r={ap:{},ph:{}};if(!o||typeof o!=="object")return r;
+  const a=o.ap&&typeof o.ap==="object"?o.ap:{},p=o.ph&&typeof o.ph==="object"&&!Array.isArray(o.ph)?o.ph:{};
+  LI_AP.forEach(k=>{if(typeof a[k]==="string"&&a[k].trim())r.ap[k]=a[k].slice(0,400);});
+  Object.keys(p).filter(k=>/^e-[0-9a-f]{12}$/.test(k)&&typeof p[k]==="string"&&p[k].trim()).slice(-LI_PHMAX).forEach(k=>{r.ph[k]=p[k].slice(0,300);});
+  if(LI_DIP.includes(o.dip)){r.dip=o.dip;if(o.spe===""||LI_SPE[o.dip].includes(o.spe))r.spe=o.spe;}
+  if(typeof o.debut==="string")r.debut=o.debut.slice(0,30);
+  return r;}
+const liPlein=o=>{const p=liPropre(o);return Object.keys(p.ap).length+Object.keys(p.ph).length>0;};
+function liGarde(o){const n=liPropre(o);liMem=null;keep.set("cap.linkedin",n);
+  const ok=JSON.stringify(keep.get("cap.linkedin"))===JSON.stringify(n);if(!ok)liMem=n;
+  const m=ok?"Gardé sur cet appareil.":"Ce navigateur ne garde rien : copie tes textes avant de fermer la page.";
+  liDit("#liSave",m);liDit("#liPhSave",ok?"":m);}
+/* Zone annoncée aux lecteurs d'écran : réécrite seulement quand le texte change */
+function liDit(s,m){const z=$(s);if(z.textContent!==m)z.textContent=m;}
 const LI_MAX=200;
 const liURL=(chemin,params)=>"https://www.linkedin.com/"+chemin+"/?"+Object.entries(params).map(([k,v])=>k+"="+encodeURIComponent(v)).join("&");
 function liOptions(sel,L){$(sel).innerHTML=L.map(x=>`<option>${esc(x)}</option>`).join("");}
@@ -7309,21 +7402,95 @@ function liFill(){
   const s=$("#liEnt"),v=s.value;
   s.innerHTML=`<option value="">Choisir un établissement</option>`+S.ent.slice().sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr")).map(e=>`<option value="${esc(e.id)}">${esc(e.nom)} · ${esc(e.ville||"")}</option>`).join("");
   s.value=S.ent.some(e=>e.id===v)?v:"";
-  renderLinkedIn();
+  liPhMet();renderLinkedIn();
 }
+/* Diplôme, option et date repris du CV guidé, sauf si l'apprenant les a changés ici */
+const LI_MOISL=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+function liCv(){const cv=cgF(),d=String(cv.dip||""),r={dip:"",spe:"",debut:""};
+  if(d==="bts")r.dip="BTS Aéronautique";else if(/^bp-/.test(d)){r.dip="Bac pro Aéronautique";r.spe="option "+d.slice(3).replace("systemes","systèmes");}
+  if(!cgStage(cv)){const p=cgPeriode(cv.debut);r.debut=p.ok?liLong(p.txt.split(" – ")[0]):cgT(cv.debut).slice(0,30);}
+  return r;}
+const liLong=s=>CG_MOIS.reduce((x,m,i)=>x.replace(m+" ",LI_MOISL[i]+" "),s);
+/* Début écrit à la main ou repris du CV, mis dans une phrase ; "" si la page ne sait pas l'écrire correctement */
+function liQuand(t){const s=cgT(t).toLowerCase(),n=norm(s);if(!s)return "";
+  const de=x=>(/^[aeiouyàâéèêîô]/i.test(x)?" à partir d'":" à partir de ")+x;
+  if(/^\d{4}$/.test(s))return " en "+s;
+  if(/^(aujourd|des maintenant|maintenant$)/.test(n))return " dès maintenant";
+  if(/^rentree\b/.test(n))return " à la "+s;
+  if(/^(1er|\d{1,2})(\s+[a-z]{3,}\.?(\s+\d{4})?|\s*[\/.\-]\s*\d{1,2}\s*[\/.\-]\s*\d{4})$/.test(n))return " à partir du "+s;
+  const d=cgDate(s);if(d)return de(liLong(d));
+  if(/^[a-z]+\.?$/.test(n)&&cgMois(n)>=0)return de(LI_MOISL[cgMois(n)]);
+  if(/^(des|a partir d)/.test(n)&&/\d{4}|janv|fevr|mars|avril|mai|juin|juil|aout|sept|octo|nove|dece/.test(n))return " "+s;
+  return "";}
+/* « chez » ne va pas devant un nom commun */
+function liChez(nom){const n=norm(nom),b=nom.charAt(0).toLowerCase()+nom.slice(1);
+  return /^(aeroport|atelier industriel) /.test(n)?" à l'"+b:/^base aerienne /.test(n)?" à la "+b:/^groupement /.test(n)?" au "+b:" chez "+nom;}
+/* Place gardée pour le prénom que l'apprenant ajoute en signature */
+const liMax=()=>{const p=cgT(cgF().prenom);return LI_MAX-(p?Math.min(p.length,30)+1:15);};
+const liMaj=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function liDuCv(){const s=liS(),c=liCv(),dip=s.dip||c.dip||LI_DIP[0],spe=s.dip?(s.spe||""):c.dip?c.spe:"";
+  $("#liDip").value=dip;liSpeListe();$("#liSpe").value=spe;
+  if(document.activeElement!==$("#liStart"))$("#liStart").value=s.debut!=null?s.debut:c.debut;
+  const change=!!(c.dip&&s.dip&&(s.dip!==c.dip||(c.spe&&(s.spe||"")!==c.spe)))||!!(c.debut&&s.debut!=null&&s.debut!==c.debut);
+  $("#liCvN").textContent=cgStage(cgF())?"Ton CV guidé demande un stage : les textes d'ici parlent d'alternance. Pour un stage, passe par « Stage de BTS ».":change?"Différent de ton CV guidé : un recruteur compare les deux.":c.dip?"Repris de ton CV guidé.":"Choisis ton diplôme. Si tu remplis ton CV guidé, il se reprend ici tout seul.";
+  $("#liCvBack").hidden=!change;const q=$("#liStart").value.trim();
+  $("#liStartN").textContent=q&&!liQuand(q)?"Cette date n'est pas reprise dans tes messages. Écris un mois et une année, comme « septembre 2027 ».":"";
+  renderLinkedIn();}
+function liSpeListe(){$("#liSpe").innerHTML=`<option value="">Ne pas l'indiquer</option>`+LI_SPE[$("#liDip").value].map(x=>`<option>${esc(x)}</option>`).join("");}
+/* Remet à l'écran ce qui est gardé (ouverture, reprise d'une sauvegarde, effacement) */
+function liCharge(){const a=liS().ap||{};LI_AP.forEach(k=>{$("#liA"+k.slice(1)).value=typeof a[k]==="string"?a[k]:"";});liPhMet();liDuCv();$("#liSave").textContent="";}
+function liPhMet(){const p=liS().ph||{},id=$("#liEnt").value;$("#liPh").value=id&&typeof p[id]==="string"?p[id]:"";}
+const liPhrase=()=>{const p=cgT($("#liPh").value);return p&&$("#liEnt").value?liMaj(/[.?!…]$/.test(p)?p:p+"."):"";};
 function liText(kind,e){
   const dip=$("#liDip").value,spe=$("#liSpe").value,debut=$("#liStart").value.trim(),
-    nom=e?baseName(e.nom):"",chez=e?" chez "+nom:" dans votre entreprise",
-    quand=debut?(/^\d/.test(debut)?" à partir du "+debut:/^[aeiouyàâéèêîô]/i.test(debut)?" à partir d'"+debut:" à partir de "+debut):"";
+    nom=e?baseName(e.nom):"",chez=e?liChez(nom):" dans votre entreprise",ph=liPhrase(),quand=liQuand(debut);
   if(kind==="invite"){
-    const long=`Bonjour, je prépare un ${dip} et je cherche une alternance${chez}${quand}. J'aimerais échanger avec vous sur vos métiers. Merci.`;
-    if(long.length<=LI_MAX)return long;
-    const court=`Bonjour, je cherche une alternance en ${dip}${chez}. Puis-je échanger avec vous ? Merci.`;
-    return court.length<=LI_MAX?court:`Bonjour, je cherche une alternance en ${dip}. Puis-je échanger avec vous ? Merci.`;}
-  if(kind==="suite")return `Bonjour, merci d'avoir accepté ma demande.\n\nJe prépare un ${dip} (${spe}) et je cherche une alternance${chez}${quand}. Pouvez-vous me dire à qui adresser ma candidature, ou par quel canal la déposer ?\n\nBonne journée.`;
+    /* La phrase de l'apprenant n'est jamais coupée : c'est le texte autour qui se raccourcit */
+    const L=ph?[`Bonjour, je prépare un ${dip}. ${ph} Je cherche une alternance${chez}${quand}. Merci.`,`Bonjour, je prépare un ${dip}. ${ph} Je cherche une alternance${quand}. Merci.`,`Bonjour. ${ph} Je cherche une alternance en ${dip}. Merci.`]
+      :[`Bonjour, je prépare un ${dip} et je cherche une alternance${chez}${quand}. J'aimerais échanger avec vous sur vos métiers. Merci.`,`Bonjour, je cherche une alternance en ${dip}${chez}. Puis-je échanger avec vous ? Merci.`,`Bonjour, je cherche une alternance en ${dip}. Puis-je échanger avec vous ? Merci.`];
+    return L.find(x=>x.length<=liMax())||L[L.length-1];}
+  if(kind==="suite")return `Bonjour, merci d'avoir accepté ma demande.\n\nJe prépare un ${dip}${spe?` (${spe})`:""} et je cherche une alternance${chez}${quand}.${ph?" "+ph:""}\n\nPouvez-vous me dire à qui adresser ma candidature, ou par quel canal la déposer ?\n\nBonne journée.`;
+  if(kind==="suite2")return `Bonjour, merci d'avoir accepté ma demande.\n\nPour mon alternance en ${dip}${quand}, à qui puis-je adresser ma candidature${chez}, ou par quel canal la déposer ?\n\nBonne journée.`;
   if(kind==="relance")return `Bonjour, je reviens vers vous au sujet de ma recherche d'alternance en ${dip}${chez}. Si vous n'êtes pas la bonne personne, pouvez-vous m'indiquer le bon contact ?\n\nMerci et bonne journée.`;
-  return `Bonjour, merci pour le temps que vous m'avez accordé en entretien. Notre échange a confirmé mon intérêt pour l'alternance${chez}. Je reste disponible si vous avez besoin d'un document.\n\nBonne journée.`;
+  return `Bonjour, merci pour le temps que vous m'avez accordé en entretien pour l'alternance${chez}. Je reste disponible si vous avez besoin d'un document.\n\nBonne journée.`;
 }
+const liRev=L=>L.map(r=>`<li class="${r[0]?"ok":"ko"}"><span class="rev-tag">${r[0]?"Bon":"À revoir"}</span><span><b>${esc(r[1])}</b>${r[0]||!r[2]?"":`<br><span class="rev-tip">${esc(r[2])}</span>`}</span></li>`).join("");
+/* Mêmes listes que la relecture du CV et de la lettre */
+function liTics(x){const low=" "+norm(x.replace(/’/g,"'")).replace(/\s+/g," ")+" ";
+  return CG_FORMULES.filter(m=>[" ",",","."].some(s=>low.includes(" "+norm(m)+s))).map(m=>"« "+m+" »").concat(lmIA([x]));}
+const liMetier=x=>/[a-z]/i.test(x)&&x.split(/\s+/).length>=5;
+/* Mots du secteur : présents dans presque toutes les fiches, ils ne prouvent rien */
+const LI_SECT=/\b(maintenance|aeronaut\w*|aeronefs?|mecanicien\w*|mecanique|technicien\w*|production|avions?|ateliers?|assemblage|entreprise|service?s?)\b/g;
+const LI_COORD=/[^\s@]+@[^\s@]+\.[a-z]{2,}|(?:\+33|\b0)[\s.]?[1-9](?:[\s.\-]?\d{2}){4}/i;
+function liPhVoir(e,kind){
+  const avec=kind==="invite"||kind==="suite";
+  $("#liPhZ").hidden=!avec;$("#liPhVide").hidden=!!e;$("#liPhC").hidden=!e;
+  if(!e||!avec)return;
+  const F=lmFacts({cible:{type:"ent",id:e.id}}).filter(x=>x[0]!=="alternance");
+  $("#liFactsZ").hidden=!F.length;$("#liFactsT").textContent="Ce que dit la fiche «\u00a0"+baseName(e.nom)+"\u00a0», pour t'aider :";
+  $("#liFacts").innerHTML=F.map(x=>`<li><b>${esc(x[1])}</b>&nbsp;: ${esc(x[2])}</li>`).join("");$("#liFiche").dataset.detail=e.id;
+  const p=cgT($("#liPh").value),R=[];
+  if(p){
+    const P=liS().ph||{},n=norm(p),dj=Object.keys(P).find(k=>k!==e.id&&norm(cgT(P[k]))===n),d=dj&&S.ent.find(x=>x.id===dj),t=liTics(p);
+    R.push([liMetier(p),"Une vraie phrase","Dis ce que tu as fait, puis le lien avec l'entreprise."]);
+    R.push([!dj,"Une phrase pour cette entreprise seulement","Tu as déjà écrit cette phrase pour "+(d?baseName(d.nom)+(d.ville?" ("+d.ville+")":""):"une autre entreprise")+" : change-la."]);
+    if(F.length)R.push([n.includes(norm(baseName(e.nom)))||F.some(x=>lmCite(x[2],n.replace(LI_SECT," "))),"Elle parle de cette entreprise","Reprends un élément de la fiche : son activité, son site ou un de ses métiers."]);
+    R.push([!t.length,"Aucune formule toute faite","À reprendre avec tes mots : "+t.join(" ; ")+"."]);
+  }
+  $("#liPhRev").innerHTML=liRev(R);}
+function liApTxt(){return LI_AP.map(k=>liMaj(cgT($("#liA"+k.slice(1)).value))).filter(Boolean).join("\n\n");}
+function liApVoir(){
+  const cv=cgF(),c=liCv(),x=liApTxt(),n=x?x.split(/\s+/).length:0,t=x?liTics(x):[],v=LI_AP.filter(k=>!cgT($("#liA"+k.slice(1)).value)).length;
+  const E=(cv.exps||[]).filter(y=>cgT(y.entreprise)||cgT(y.taches)).map(y=>[cgT(y.entreprise),String(y.taches||"").split(/\n+/).map(cgT).filter(Boolean).join(", ")].filter(Boolean).join(" : ")),
+    fo=(cv.forms||[]).map(y=>[cgT(y.intitule),cgT(y.ecole)].filter(Boolean).join(", ")).filter(Boolean)[0],m=CG_MOB[cv.mob]||"";
+  $("#liA1N").textContent=c.dip||fo?"Ton CV guidé dit : "+[c.dip?c.dip+(c.spe?" ("+c.spe+")":""):"",fo].filter(Boolean).join(" ; ")+".":"Ton diplôme, ton option, ton centre de formation.";
+  $("#liA2N").textContent=E.length?"Ton CV guidé dit : "+E.join(" ; ")+". Choisis un exemple et raconte-le.":"Un exemple précis suffit : la pièce ou l'appareil, ce que tu as fait dessus. Un projet d'atelier ou un job compte aussi.";
+  $("#liA3N").textContent=c.debut||cgT(cv.rythme)&&!cgStage(cv)?"Ton CV guidé dit : "+[c.debut?"début du contrat : "+c.debut:"",cgT(cv.rythme)&&!cgStage(cv)?"rythme "+cgT(cv.rythme):""].filter(Boolean).join(", ")+".":"Le contrat, le type d'atelier, le mois de début.";
+  $("#liA4N").textContent=m?"Ton CV guidé dit : "+m+".":"Une région ou une distance suffit, pas ton adresse.";
+  $("#liAp").textContent=x||"Ton texte s'affiche ici au fur et à mesure.";
+  $("#liApCopy").disabled=!x;
+  $("#liApN").textContent=x?n+" mot"+(n>1?"s":"")+(v?", "+v+" question"+(v>1?"s":"")+" sans réponse.":"."):"";
+  $("#liApRev").innerHTML=x?liRev([[n>=40&&n<=150,"Entre 40 et 150 mots",n<40?"C'est un peu court : ajoute un exemple de ce que tu as fait.":"C'est long pour un écran de téléphone : garde l'essentiel."],[!LI_COORD.test(x),"Ni téléphone ni e-mail","Retire-les : ce texte peut être lu par des inconnus."],[!t.length,"Aucune formule toute faite","À reprendre avec tes mots : "+t.join(" ; ")+"."]]):"";}
 function renderLinkedIn(){
   const ok=$("#liAge").checked;
   $("#liTools").hidden=!ok;$("#liYoung").hidden=ok;$("#liAlt").hidden=ok;
@@ -7338,25 +7505,49 @@ function renderLinkedIn(){
     if(!res.hidden)res.innerHTML=`<b>À savoir&nbsp;:</b> ${typo(reserve(e))}`;
   }
   const debut=$("#liStart").value.trim();
-  $("#liTitle").textContent=`${$("#liDip").value} (${$("#liSpe").value}) | Recherche une alternance${debut?", "+debut:""}`;
+  $("#liTitle").textContent=`${$("#liDip").value}${$("#liSpe").value?` (${$("#liSpe").value})`:""} | Recherche une alternance${debut?", "+debut:""}`;
   const kind=$("#liKind").value,msg=liText(kind,e);
   $("#liMsg").textContent=msg;
-  $("#liCount").textContent=kind==="invite"?`${msg.length} caractères, version courte (${LI_MAX} au plus)`:`${msg.length} caractères`;
+  const max=liMax(),trop=msg.length-max,sans=(kind==="invite"||kind==="suite")&&!liPhrase();
+  $("#liCount").textContent=(kind!=="invite"?`${msg.length} caractères.`:trop>0?`${msg.length} caractères : ${trop} de trop (${max} au plus, pour garder la place de ton prénom). Raccourcis ta phrase.`:`${msg.length} caractères sur ${max}, place gardée pour ton prénom (limite de LinkedIn : ${LI_MAX}).`)+(sans?(e?" Sans ta phrase, ce message ressemble à ceux de toute ta classe.":" Sans entreprise ni phrase à toi, ce message ressemble à ceux de toute ta classe."):kind==="merci"?" Ajoute un point précis de l'entretien, sinon ce message ressemble à ceux de toute ta classe.":"");
+  $("#liMsgCopy").disabled=kind==="invite"&&trop>0;$("#liQuota").hidden=kind!=="invite";
+  liPhVoir(e,kind);liApVoir();
+  liDit("#liAlerte",kind==="invite"&&trop>0?"Message trop long : raccourcis ta phrase.":LI_COORD.test(liApTxt())?"Retire ton téléphone ou ton e-mail de « À propos ».":"");
 }
-liOptions("#liJob",LI_JOBS);liOptions("#liRole",LI_ROLES);liOptions("#liDip",LI_DIP);liOptions("#liSpe",LI_SPE[LI_DIP[0]]);
+liOptions("#liJob",LI_JOBS);liOptions("#liRole",LI_ROLES);liOptions("#liDip",LI_DIP);liSpeListe();
 $("#liReg").innerHTML=`<option value="">Toute la France</option>`+Object.values(REGIONS).sort((a,b)=>a.localeCompare(b,"fr")).map(x=>`<option>${esc(x)}</option>`).join("");
 $("#liKind").innerHTML=LI_KINDS.map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
-$("#liDip").addEventListener("input",()=>liOptions("#liSpe",LI_SPE[$("#liDip").value]));
-["#liAge","#liJob","#liReg","#liEnt","#liRole","#liDip","#liSpe","#liStart","#liKind"].forEach(s=>$(s).addEventListener("input",renderLinkedIn));
+["#liAge","#liJob","#liReg","#liRole","#liKind"].forEach(s=>$(s).addEventListener("input",renderLinkedIn));
+$("#liEnt").addEventListener("input",()=>{liPhMet();renderLinkedIn();});
+/* Un choix égal au CV guidé n'est pas gardé : le CV reste la référence et ses changements se voient ici */
+function liChoix(quoi){const s={...liS()},c=liCv(),d=$("#liDip").value,p=$("#liSpe").value,q=$("#liStart").value.trim();
+  if(quoi==="dip"){if(d===c.dip&&p===c.spe){delete s.dip;delete s.spe;}else{s.dip=d;s.spe=p;}}
+  else if(q===c.debut)delete s.debut;else s.debut=q;
+  liGarde(s);liDuCv();}
+$("#liDip").addEventListener("input",()=>{const c=liCv();liSpeListe();if($("#liDip").value===c.dip)$("#liSpe").value=c.spe;liChoix("dip");});
+$("#liSpe").addEventListener("input",()=>liChoix("dip"));$("#liStart").addEventListener("input",()=>liChoix("debut"));
+$("#liCvBack").addEventListener("click",()=>{const s={...liS()};["dip","spe","debut"].forEach(k=>delete s[k]);liGarde(s);liDuCv();$("#liDip").focus();toast("Repris de ton CV guidé");});
+$("#liTools").addEventListener("input",ev=>{const x=ev.target,s=liS();
+  if(x.dataset.liAp)liGarde({...s,ap:{...(s.ap||{}),[x.dataset.liAp]:x.value}});
+  else if(x.id==="liPh"&&$("#liEnt").value){const id=$("#liEnt").value,ph={...(s.ph||{})};delete ph[id];ph[id]=x.value;liGarde({...s,ph});}
+  else return;
+  renderLinkedIn();});
+$("#liTools").addEventListener("change",ev=>{const x=ev.target;if(!x.matches("textarea"))return;const r=cgNettoie(x.value);if(r.fix.length){x.value=r.v;x.dispatchEvent(new Event("input",{bubbles:true}));toast("Texte nettoyé : "+r.fix.join(", "));}});
 document.addEventListener("click",async ev=>{
   const c=ev.target.closest("[data-li-copy]");
   if(c){const z=document.getElementById(c.dataset.liCopy);
     if(!(await copyText(z.textContent,"Texte copié"))){const r=document.createRange();r.selectNodeContents(z);const s=getSelection();s.removeAllRanges();s.addRange(r);toast("Texte sélectionné : copie-le");}
     return;}
   const b=ev.target.closest("[data-li-ent]");
-  if(b){$("#liEnt").value=b.dataset.liEnt;renderLinkedIn();versVue("linkedin");}
+  if(b){$("#liEnt").value=b.dataset.liEnt;liPhMet();renderLinkedIn();versVue("linkedin");}
 });
-renderLinkedIn();
+$("#liEffZ").addEventListener("click",ev=>{const z=$("#liEffZ"),b=`<button class="btn danger" type="button" id="liEff">Effacer mes textes LinkedIn</button>`;
+  if(ev.target.closest("#liEff")){z.innerHTML=`<button class="btn danger" type="button" id="liEff2">Oui, effacer</button><button class="btn" type="button" id="liEff3">Annuler</button>`;$("#liEff3").focus();}
+  else if(ev.target.closest("#liEff2")){liMem=null;keep.set("cap.linkedin",null);z.innerHTML=b;liCharge();$("#liEff").focus();toast("Textes LinkedIn effacés");}
+  else if(ev.target.closest("#liEff3")){z.innerHTML=b;$("#liEff").focus();}});
+S.liPret=true;liCharge();
+/* Un autre onglet a changé ou effacé ces textes : l'écran suit, sauf pendant la saisie */
+addEventListener("storage",ev=>{if(ev.key!=="cap.linkedin"||(document.hasFocus()&&$("#liTools").contains(document.activeElement)))return;liCharge();});
 
 /* Sans téléchargement (visiteur sans compte) : les boutons qui marchent passent devant, et la page le dit avant le clic (version 28) */
 const DL_CPT="Le téléchargement n'est pas disponible pour l'instant. Recharge la page, ou copie le texte et colle-le dans un traitement de texte.",DL_SANS={};
@@ -7366,7 +7557,7 @@ function renderDl(){const sans=!S.dl;
   $("#cg-pdf").hidden=sans;$("#cg-keep").hidden=sans;$("#cg-copy").classList.toggle("primary",sans);$("#cg-sansDl").hidden=!sans;
   $("#lm-pdf").hidden=sans;$("#lm-copy").classList.toggle("primary",sans);$("#lm-sansDl").hidden=!sans;
   $("#donTel").textContent=sans?"Copier mes données":"Télécharger mes données";
-  $("#donTelNote").textContent=sans?(S.compteVu?"Le téléchargement n'est pas disponible pour l'instant : recharge la page. En attendant, le bouton copie tes données, sans ton fichier CV : colle-les dans une note que tu gardes.":"Ici, la page ne peut pas créer de fichier (il faut un compte Claude, 18 ans et plus). Le bouton copie tes données, sans ton fichier CV : colle-les dans une note que tu gardes."):"Un seul fichier, avec ton CV guidé, ta lettre, ton fichier CV, ton suivi, tes notes d'entretien, ta demande de stage et ta commune.";
+  $("#donTelNote").textContent=sans?(S.compteVu?"Le téléchargement n'est pas disponible pour l'instant : recharge la page. En attendant, le bouton copie tes données, sans ton fichier CV : colle-les dans une note que tu gardes.":"Ici, la page ne peut pas créer de fichier (il faut un compte Claude, 18 ans et plus). Le bouton copie tes données, sans ton fichier CV : colle-les dans une note que tu gardes."):"Un seul fichier, avec ton CV guidé, ta lettre, ton fichier CV, ton suivi, tes notes d'entretien, tes textes LinkedIn, ta demande de stage et ta commune.";
   renderCV();}
 /* Tout effacer sur cet appareil (version 28) : pour un ordinateur partagé. Deux temps, comme les autres suppressions. */
 function effBtn(){$("#effZone").innerHTML=`<button class="btn danger" type="button" id="eff1">Tout effacer sur cet appareil</button>`;}
@@ -7381,7 +7572,7 @@ $("#effZone").addEventListener("click",async e=>{
     const enCompte=S.mode==="db",m=$("#effMsg");
     /* Toute clé cap.* part, sauf les copies publiques (cap.rep : répertoire, cap.lieux : coordonnées des communes) et le signal aux autres onglets (cap.efface.t) */
     try{const G=["cap.rep","cap.lieux","cap.efface.t"],C=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf("cap.")===0&&!G.includes(k))C.push(k);}C.forEach(k=>keep.set(k,null));}catch(x){}
-    stgEdit=false;stgMem=null;stgAvant="";stgInit();$("#stgMsg").textContent="";
+    stgEdit=false;stgMem=null;stgAvant="";stgInit();$("#stgMsg").textContent="";liMem=null;liCharge();
     if(!enCompte){S.cvDeja=false;S.mode="none";S.cands=[];S.cv=null;S.kit={};S.cvLink="";S.cvForm={};S.lmForm={};oublieTape();remplir();renderCands();renderCV();}
     $("#effTxt").value="";$("#effTxt").hidden=true;$("#sauvTxt").value="";$("#sauvTxt").hidden=true;$("#sauvIn").value="";
     let fait=false;
