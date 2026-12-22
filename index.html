@@ -4146,7 +4146,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
             <fieldset>
               <legend>Pourquoi cette entreprise</legend>
               <div class="lm-facts" id="lm-factsZ" hidden>
-                <p class="msg m-0" id="lm-factsT">Faits de la fiche, vérifiés à la source. Coche ceux que tu veux citer, puis redis-les avec tes mots.</p>
+                <p class="msg m-0" id="lm-factsT">Faits de la fiche, lus à la source. Coche ceux que tu veux citer, puis redis-les avec tes mots. Une ligne « à vérifier » se demande avant de s'écrire.</p>
                 <div class="checks" id="lm-facts"></div>
                 <div><button class="btn" type="button" id="lm-fiche">Voir la fiche</button></div>
               </div>
@@ -4529,7 +4529,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <p>Service pédagogique indépendant, sans affiliation ni partenariat avec les entreprises citées, le ministère des Armées, l'Armée de l'Air et de l'Espace, la Patrouille de France ou les unités dont l'insigne figure ici pour les identifier. Les noms, marques et logos appartiennent à leurs propriétaires.</p>
     <p class="credits" id="credits">Photos de la Patrouille de France, Wikimedia Commons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Patrouille_de_France_at_Paris_Air_Show_2019_(2).jpg" target="_blank" rel="noopener">Salon du Bourget 2019</a>, Ibex73, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:Dassault-Dornier_Alpha_Jets_-_Duxford_Air_Festival_2018_-_2.jpg" target="_blank" rel="noopener">Duxford 2018</a>, Colin, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:AirExpo_2014_-_PAF_09.jpg" target="_blank" rel="noopener">AirExpo 2014</a>, Don-vip, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:RIAS_2014_Patrouille_de_France_01.jpg" target="_blank" rel="noopener">RIAS 2014</a>, Oren Rozen, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Photo du Rafale Solo Display&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Dassault_Rafale_del_Rafale_Solo_Display_del_1-7_Escadron_de_Chasse_Provence_del_Arm%C3%A9e_de_l%E2%80%99Air_de_Francia_(14542229728).jpg" target="_blank" rel="noopener">La Corogne 2014</a>, Contando Estrelas, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 2.0</a>. Photos recadrées, réduites et assombries pour la page, diffusées sous la même licence que l'original.</p>
     <p class="credits" id="geoSrc">Communes (noms, codes postaux, coordonnées, population)&nbsp;: <a href="https://geo.api.gouv.fr/decoupage-administratif" target="_blank" rel="noopener">API Découpage administratif</a> (geo.api.gouv.fr), données de l'INSEE et de La Poste, coordonnées fournies par l'API, téléchargées le 29/11/2026. Contours des régions&nbsp;: <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>, d'après IGN Admin Express COG, édition 2018, téléchargés le 29/11/2026 puis simplifiés. Données sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence" target="_blank" rel="noopener">Licence Ouverte</a> (Etalab).</p>
-    <p class="ver" id="pageVer">Cap Alternance Aéro · version 48 du 22/12/2026 · la même page pour tous les apprenants</p>
+    <p class="ver" id="pageVer">Cap Alternance Aéro · version 49 du 22/12/2026 · la même page pour tous les apprenants</p>
   </footer>
 </main>
 
@@ -4686,7 +4686,7 @@ document.addEventListener("touchstart",()=>{},{passive:true});
 route();
 
 /* ---------- Vérifications : contrôles datés (meta/verifications), sinon date où la source a été vue ---------- */
-const VPOINTS=[["adresse","adresse du site"],["statut","statut de l'alternance"],["diplome","diplôme vu"],["contact","contact ou page recrutement"],["metiers","métiers"],["textes","explications et source"]];
+const VPOINTS=[["adresse","adresse du site"],["activite","activité du site"],["statut","statut de l'alternance"],["diplome","diplôme vu"],["contact","contact ou page recrutement"],["metiers","métiers"],["textes","explications et source"]];
 function verifEnt(e){
   const v=((S.verif&&S.verif.fiches)||{})[e.id];
   if(v){
@@ -4715,6 +4715,19 @@ function siteDe(e){
   const p=((S.sites&&S.sites.fiches)||{})[e.id],u=safeUrl(p&&p.url);
   return u?{url:u,groupe:p.groupe||"",doute:!!p.doute}:null;}
 /* « Pas de site officiel trouvé », écrit à la création d'une fiche, ne s'affiche plus quand le site a été retrouvé depuis. */
+/* Métiers relevés (meta/metiers, version 49) : lus sur une source officielle après la création des fiches, sans niveau de diplôme.
+   portee "site" = la source parle de cet établissement ; "entreprise" = de la société en général. */
+function metDe(e){
+  const p=((S.met&&S.met.fiches)||{})[e.id],L=((p&&p.liste)||[]).filter(x=>x&&x.m),f=k=>[...new Set(L.filter(x=>(x.portee==="site")===k).map(x=>String(x.m)))];
+  const site=f(true);
+  return {site,ent:f(false).filter(m=>!site.includes(m)),src:[...new Set(L.map(x=>safeUrl(x.url)).filter(Boolean))],precis:Object.fromEntries(L.filter(x=>x.precis).map(x=>[x.m,String(x.precis)])),note:String((p&&p.note)||""),vu:p&&p.vu_le};}
+const metNb=e=>{const m=metDe(e);return m.site.length+m.ent.length;};
+/* Une annonce ferme un jour, même sur le portail de l'employeur : elle est nommée comme telle. */
+const metSrc=u=>/gouv\.fr|cnes\.fr/.test(u)?"site public":/francetravail|labonnealternance|engagement-jeunes|welcometothejungle|cadremploi|handicap\.fr|talent-soft|myworkday|oraclecloud|nous-recrutons|\/\/(careers|jobs|recrutement)[.-]|\/(jobs?|offres?|emplois?|carrieres?|careers|recrutement)\//i.test(u)?"annonce d'emploi":"site de l'employeur";
+function metHtml(e){
+  const m=metDe(e);if(!metNb(e))return "";
+  const T=L=>L.map(x=>esc(x)+(m.precis[x]?" ("+esc(m.precis[x])+")":"")).join(", "),ann=m.src.some(u=>metSrc(u)==="annonce d'emploi");
+  return `<div class="dbloc" id="dmet"><h3>Métiers vus dans cette entreprise</h3>${m.site.length?`<p class="metiers"><b>Sur ce site&nbsp;:</b> ${T(m.site)}</p>`:""}${m.ent.length?`<p class="metiers"><b>Dans l'entreprise&nbsp;:</b> ${T(m.ent)}</p>`:""}<p class="msg m-0">Ce n'est pas une liste de postes ouverts. Demande à l'entreprise ${m.ent.length?"quels métiers se font sur ce site, et ":""}à quel niveau elle prend des alternants.</p>${m.note?`<p class="msg m-0"><b>Bon à savoir&nbsp;:</b> ${typo(m.note)}</p>`:""}${m.src.length?`<p class="msg m-0">Lu sur&nbsp;: ${m.src.map(u=>{const k=metSrc(u),n=m.src.filter(x=>metSrc(x)===k);return `<a class="lien" href="${esc(u)}" target="_blank" rel="noopener">${k}${n.length>1?" "+(n.indexOf(u)+1):""}</a>`;}).join(", ")}${m.vu?", le "+esc(fmtDate(m.vu)):""}.${ann?" Une annonce peut fermer, et elle ne propose pas forcément d'alternance.":""}</p>`:""}</div>`;}
 function sansSite(e,t){t=String(t||"");return !safeUrl(e.site)&&siteDe(e)?t.replace(/pas de site officiel trouvé, /i,"").replace(/\s*pas de site officiel trouvé\./i,""):t;}
 const SITE_DOUTE="Site retrouvé par le nom et l'activité, avec une adresse ou un numéro SIREN différent de la fiche. Vérifie que c'est la bonne entreprise.";
 function canalNom(c){
@@ -4848,7 +4861,7 @@ function applyCopie(j,raison){
   S.copie=j.copie_du||"";S.copieRaison=raison;
   S.ent=Object.entries(j.entreprises||{}).map(([id,d])=>({id,...d}));S.entLoaded=true;
   S.off=Object.entries(j.offres||{}).map(([id,d])=>({id,...d}));S.offLoaded=true;
-  const m=j.meta||{};S.canaux=m.canaux||null;S.verif=m.verifications||null;S.meta=m.etat||null;S.faq=m.faq||null;S.lk=m.linkedin||null;S.sites=m.sites||null;
+  const m=j.meta||{};S.canaux=m.canaux||null;S.verif=m.verifications||null;S.meta=m.etat||null;S.faq=m.faq||null;S.lk=m.linkedin||null;S.sites=m.sites||null;S.met=m.metiers||null;
   fillSelects();renderEnt();renderOff();renderHead();renderCands();renderMode();
 }
 /* Version 23 : la dernière copie lue reste sur l'appareil (localStorage, clé cap.rep). Elle s'affiche tout de suite
@@ -4856,7 +4869,7 @@ function applyCopie(j,raison){
 let repTimer=0;
 function garderBase(){clearTimeout(repTimer);repTimer=setTimeout(()=>{if(S.copie||!S.ent.length)return;
   const o=L=>Object.fromEntries(L.map(({id,...d})=>[id,d]));
-  keep.set("cap.rep",{copie_du:today(),entreprises:o(S.ent),offres:o(S.off),meta:{etat:S.meta,canaux:S.canaux,verifications:S.verif,faq:S.faq,linkedin:S.lk,sites:S.sites}});},4000);}
+  keep.set("cap.rep",{copie_du:today(),entreprises:o(S.ent),offres:o(S.off),meta:{etat:S.meta,canaux:S.canaux,verifications:S.verif,faq:S.faq,linkedin:S.lk,sites:S.sites,metiers:S.met}});},4000);}
 function copieAppareil(){
   const j=keep.get("cap.rep");if(!j||!j.entreprises)return;
   try{applyCopie(j,"appareil");}catch(e){}
@@ -5083,6 +5096,7 @@ function subscribeShared(){
   },e=>{loadCopie("erreur");});
   S.db.collection("offres").onSnapshot(snap=>{S.off=snap.docs.map(d=>({id:d.id,...d.data()}));S.offLoaded=true;renderOff();},()=>{S.offLoaded=true;renderOff();});
   S.db.doc("meta/canaux").onSnapshot(s=>{S.canaux=s.exists?s.data():null;if(!$("#v-stages").hidden){stgPres();stgMaj();}},()=>{});
+  S.db.doc("meta/metiers").onSnapshot(s=>{if(s.exists){S.met=s.data();garderBase();renderEnt();renderLinkedIn();if(!$("#v-lettre").hidden)lmRender();if(!$("#v-stages").hidden)stgListe();}},()=>{});
   S.db.doc("meta/sites").onSnapshot(s=>{if(s.exists){S.sites=s.data();garderBase();if(!$("#v-stages").hidden){stgPres();stgMaj();}}},()=>{});
   S.db.doc("meta/linkedin").onSnapshot(s=>{if(s.exists){S.lk=s.data();renderLinkedIn();garderBase();}},()=>{});
   S.db.doc("meta/faq").onSnapshot(s=>{if(s.exists)S.faq=s.data();},()=>{});
@@ -5193,7 +5207,8 @@ function altTag(e){
   return `<span class="tag">Alternance à vérifier</span>`;
 }
 /* Depuis le 22/11/2026, « alternance » est un texte rédigé pour les apprenants sur toutes les fiches. */
-function reserve(e){return sansSite(e,e.alternance).trim();}
+/* Quand des métiers ont été lus à la source, seul le niveau reste à vérifier. */
+function reserve(e){const t=sansSite(e,e.alternance).trim();return metNb(e)?t.replace("Métiers et niveaux à vérifier","Niveaux à vérifier"):t;}
 function rank(e){return (e.bts_aero||e.bac_pro_aero?0:10)+(e.statut_alternance==="confirmee"?0:e.statut_alternance==="probable"?3:6);}
 /* Version 23 : « À faire maintenant », trois actions au plus, calculées sur l'appareil à partir du lot,
    du suivi, du CV et de la commune. Rien n'est envoyé ailleurs. */
@@ -5258,7 +5273,7 @@ function renderEnt(){
     if(ft&&ft!=="bts"&&ft!=="btsmet"&&ft!=="bacpro"&&e.statut_alternance!==ft)return false;
     const g=groupOf(e.nom);
     if(S.grp&&(!g||g.id!==S.grp))return false;
-    if(mots.length){const h=norm([e.nom,e.groupe,g?g.nom:"",e.etablissement,e.ville,e.site_proche,e.activite,sectorOf(e),regionOf(e),(e.metiers_bts||[]).join(" "),(e.metiers_bac_pro||[]).join(" ")].join(" "));if(!mots.every(m=>h.includes(m)))return false;}
+    if(mots.length){const h=norm([e.nom,e.groupe,g?g.nom:"",e.etablissement,e.ville,e.site_proche,e.activite,sectorOf(e),regionOf(e),(e.metiers_bts||[]).join(" "),(e.metiers_bac_pro||[]).join(" "),metDe(e).site.join(" "),metDe(e).ent.join(" ")].join(" "));if(!mots.every(m=>h.includes(m)))return false;}
     return true;
   }).sort((a,b)=>rank(a)-rank(b)||String(a.nom).localeCompare(String(b.nom),"fr"));
   L=nearFilter(L);
@@ -5464,6 +5479,7 @@ function openDetail(e){
       <p class="avert" id="davert">Informations tirées de sources publiques, à vérifier auprès de l'entreprise. Elles n'engagent pas l'entreprise citée.</p>
       ${(e.metiers_bts||[]).length?`<div><h3>Métiers BTS</h3><p class="metiers">${esc(e.metiers_bts.join(", "))}</p></div>`:""}
       ${(e.metiers_bac_pro||[]).length?`<div><h3>Métiers bac pro</h3><p class="metiers">${esc(e.metiers_bac_pro.join(", "))}</p></div>`:""}
+      ${metHtml(e)}
       <div class="dbloc"><h3>Prépare ton dossier</h3><div class="dbtn"><button class="btn" id="adapt-${id}" type="button" data-adapt-ent="${id}">Adapter mon CV</button><button class="btn" id="lm-${id}" type="button" data-lm-ent="${id}">Écrire ma lettre</button>${stgHors()?"":`<button class="btn" id="dstg-${id}" type="button" data-stg-ent="${id}">Demander un stage ici${cgF().dip==="bts"?"":" (BTS)"}</button>`}<button class="btn" id="li-${id}" type="button" data-li-ent="${id}">Préparer une approche LinkedIn</button></div></div>
       <div class="dbloc" id="dcand"><h3 id="dcandT" tabindex="-1">Pour candidater</h3>${canalHtml(e)}${car||site||li||g?`<div class="links">${car?`<a href="${esc(car)}" target="_blank" rel="noopener">Page recrutement</a>`:""}${site?`<a href="${esc(site.url)}" target="_blank" rel="noopener">${site.groupe?"Site du groupe "+esc(site.groupe):site.doute?"Site à vérifier":"Site officiel"}</a>`:""}${li?`<a href="${esc(li.url)}" target="_blank" rel="noopener">${li.groupe?"LinkedIn du groupe "+esc(li.groupe):"LinkedIn"}</a>`:""}${g&&!(site&&site.groupe)?`<a href="https://${esc(g.domaine)}" target="_blank" rel="noopener">Site du groupe</a>`:""}</div>`:""}${site&&site.doute?`<p class="msg m-0">${SITE_DOUTE}</p>`:""}${canalDe(e)||car||e.email_rh?"":`<p class="msg m-0">Aucun canal de candidature vérifié pour l'instant. Vois avec ton formateur.</p>`}</div>
       ${(e.email_rh||e.telephone)?`<div><h3>Contact publié</h3><div class="contact">${e.email_rh?`<span class="copy"><span>${esc(e.email_rh)}</span><button class="mini" type="button" id="copy-${id}" data-copy="${esc(e.email_rh)}">Copier</button></span>`:""}${e.telephone?`<span class="copy"><span>${esc(e.telephone)}</span></span>`:""}</div></div>`:""}
@@ -5826,7 +5842,7 @@ const KS={
     return "Personne à relancer aujourd'hui dans « Mes candidatures ». La règle : 10 jours sans réponse, une relance polie, une seule. Note bien tes dates d'envoi"+(K.grave?".":", sinon je pilote dans le brouillard.")+kPique("relance");},
   entretien(q){const L=q?findEnts(q):[],e=L.length===1?L[0]:null;
     const base="Briefing avant entretien :\n- Sache dire en une phrase ce que fait le site : avions, moteurs ou équipements.\n- Prépare un exemple d'atelier ou de stage : ce que tu as fait, et ce que tu as appris.\n- Connais ton rythme d'alternance et tes dates.\n- Prépare deux questions : sur l'équipe, et sur ce que tu apprendras.\n- Tenue propre, dix minutes d'avance. En aviation, l'heure c'est l'heure."+kPique("entretien");
-    if(e){const m=(e.metiers_bts||[]).concat(e.metiers_bac_pro||[]);return base+`\n\nPour ${e.nom}${e.ville?" à "+e.ville:""} : ${[e.activite,e.site_proche].filter(Boolean).join(", ")}.${m.length?" Métiers repérés : "+m.join(", ")+".":""}${reserve(e)?" À savoir : "+reserve(e):""}${verifEnt(e).attente?" Attention, correction en attente sur : "+verifEnt(e).points.join(", ")+".":""}${e.notes?" Note de la fiche : "+sansSite(e,e.notes):""}`;}
+    if(e){const mr=metDe(e),m=(e.metiers_bts||[]).concat(e.metiers_bac_pro||[],mr.site);return base+`\n\nPour ${e.nom}${e.ville?" à "+e.ville:""} : ${[e.activite,e.site_proche].filter(Boolean).join(", ")}.${m.length?" Métiers repérés : "+m.join(", ")+".":""}${mr.ent.length?" Dans l'entreprise, pas forcément sur ce site : "+mr.ent.join(", ")+".":""}${reserve(e)?" À savoir : "+reserve(e):""}${verifEnt(e).attente?" Attention, correction en attente sur : "+verifEnt(e).points.join(", ")+".":""}${e.notes?" Note de la fiche : "+sansSite(e,e.notes):""}`;}
     if(L.length>1)return base+`\n\nJe vois ${L.length} sites possibles :\n`+L.map(x=>`- ${x.nom}, ${x.ville||""}`).join("\n")+"\nÉcris-moi « entretien chez », le nom et la ville, que je vise la bonne piste.";
     return base+"\n\nÉcris-moi « entretien chez » suivi du nom de l'entreprise, et j'ajoute ce que dit sa fiche.";},
   canal(q){const L=findEnts(q||"");
@@ -6461,7 +6477,7 @@ const CG_MOTS=[["Câblage et faisceaux électriques",/cabl|faisceau/],["Sertissa
   ["Structure, cellule",/structur|cellule/],["Composites",/composite|stratifi/],["Rivetage",/rivet/],["Perçage, ajustage",/percage|ajust|alesage/],["Chaudronnerie, tôlerie",/chaudronn|\btoles?\b|tolerie/],["Peinture",/peint/],["Traitement de surface, anticorrosion",/traitements? de surface|corrosion/],["Étanchéité, mastics",/etanch|mastic/],
   ["Mécanique",/mecani/],["Maintenance",/mainten/],["Moteurs",/moteur|turbin|propuls/],["Hydraulique",/hydraul/],["Trains, roues et freins",/atterriss|\bfreins?\b|\broues?\b/],["Commandes de vol",/commandes? de vol/],["Montage, assemblage",/montage|assembl|monteur/],["Inspection, contrôle visuel",/inspect|visite/],["Usinage",/usin/],["Soudure",/soud/],
   ["Documentation technique (AMM, IPC, SRM)",/\bamm\b|\bipc\b|\bsrm\b|documentation technique/],["Réglementation Part-145, Part-66",/part[ -]?(145|66)/],["Anglais",/anglais/],["Contrôle qualité, non-conformités",/qualite|non[- ]conformit/],["Méthodes, gammes",/methode|\bgammes?\b/],["Planification",/planifi|ordonnanc/],["GMAO",/gmao/],
-  ["Décharges électrostatiques (ESD)",/\besd\b|electrostati/],["Sécurité, EPI",/securite|\bepi\b/],["Rangement, 5S",/\b5s\b|rangement/],["Traçabilité",/tracab/],["Lecture de plans",/lecture de plans?|cotation|dessin technique/],["Habilitation électrique",/habilitation/],["Permis B",/permis/],["Travail en équipe",/equipe/],["Hélicoptères",/helicopt/],["Bureautique",/bureautique|excel/]];
+  ["Décharges électrostatiques (ESD)",/\besd\b|electrostati/],["Sécurité, EPI",/securite|\bepi\b/],["Rangement, 5S",/\b5s\b|rangement/],["Traçabilité",/tracab/],["Lecture de plans",/lecture de plans?|cotation|dessin technique/],["Habilitation électrique",/habilitation/],["Permis B",/permis/],["Travail en équipe",/\bequip(e|es|ier|iers)\b/],["Hélicoptères",/helicopt/],["Bureautique",/bureautique|excel/]];
 const CG_IA=["en tant que","doté d'","dotée d'","doté de","dotée de","solide expérience","solides compétences","solides connaissances","véritable passion","passion pour","passionné","passionnée","proactif","proactive","synergie","écosystème","levier","booster","désireux","désireuse","soucieux du détail","soucieuse du détail","sens aigu","force de proposition","savoir-être","excellent relationnel","capacité d'adaptation","grande capacité","appétence","plus-value","hautement","au service de","fort intérêt","pleinement","parfaitement"];
 const CG_QUAL=/^(dynamiques?|motivee?s?|rigoureu(x|se|ses)|serieu(x|se|ses)|curieu(x|se|ses)|autonomes?|ponctuel(le)?s?|polyvalente?s?|organisee?s?|minutieu(x|se|ses)|perseverante?s?|determinee?s?|impliquee?s?|reacti(f|ve)s?|assidue?s?|consciencieu(x|se|ses)|investie?s?|souriante?s?|appliquee?s?|volontaires?)$/;
 function cgNettoie(v){const fix=[];let s=String(v);
@@ -6483,10 +6499,10 @@ function cgIA(f){const P=cgT(f.profil),T=(f.exps||[]).map(x=>String(x.taches||""
 function cgOffTitre(t){let s=cgT(t).replace(/\(?\b[hf]\s*\/\s*[hf]\b\)?/gi,"").replace(/(apprenti)\s*\(e\)/gi,"$1").replace(/\s+[-–]\s+alternante?\b.*$/i,"");
   const p=s.split(/\s+[-–]\s+/).map(cgT).filter(Boolean);let r=p[0]||"";if(r.length<15&&p[1])r+=" "+p[1].charAt(0).toLowerCase()+p[1].slice(1);
   return cgT(r).replace(/[\s,;:–-]+$/,"");}
-const cgEntTxt=e=>e?[e.nom,e.activite,...(e.metiers_bts||[]),...(e.metiers_bac_pro||[]),e.alternance,e.notes].filter(Boolean).join(" "):"";
+const cgEntTxt=e=>e?[e.nom,e.activite,...(e.metiers_bts||[]),...(e.metiers_bac_pro||[]),...metDe(e).site,e.alternance,e.notes].filter(Boolean).join(" "):"";
 const cgEntLib=e=>e.nom+(e.ville?" ("+e.ville+")":"");
 function cgCibleInfo(f){const c=f.cible||{};
-  if(c.type==="offre"){const o=(S.off||[]).find(x=>x.id===c.id);if(!o)return {absent:true};const e=(S.ent||[]).find(x=>x.nom===o.entreprise);
+  if(c.type==="offre"){const o=(S.off||[]).find(x=>x.id===c.id);if(!o)return {absent:true};const e=(S.ent||[]).find(x=>x.nom===o.entreprise&&norm(x.ville)===norm(o.ville));
     return {o,e,src:e?"l'offre et la fiche de l'entreprise":"l'offre",txt:[o.titre,o.diplome].join(" ")+" "+cgEntTxt(e)};}
   if(c.type==="ent"){const e=(S.ent||[]).find(x=>x.id===c.id);if(!e)return c.id?{absent:true}:{vide:"Choisis l'entreprise dans la liste."};return {e,src:"la fiche de l'entreprise",txt:cgEntTxt(e)};}
   if(c.type==="texte")return cgT(c.texte)?{src:"l'annonce collée",txt:c.texte}:{vide:"Colle le texte de l'annonce."};
@@ -6800,13 +6816,15 @@ function lmFacts(f){const i=lmCible(f);if(!i||i.absent||i.vide||i.autre)return [
     F.push(["activite","Activité",cgT(e.activite)]);
     F.push(["site","Site",[...new Set([e.etablissement,e.ville,e.site_proche].map(cgT).filter(Boolean))].join(", ")]);
     const M=cv.dip==="bts"?(e.metiers_bts||[]):String(cv.dip||"").startsWith("bp")?(e.metiers_bac_pro||[]):[...(e.metiers_bac_pro||[]),...(e.metiers_bts||[])];
-    F.push(["metiers","Métiers cités",M.map(cgT).filter(Boolean).join(", ")]);
+    const mr=metDe(e);F.push(["metiers","Métiers cités",[...new Set([...M,...mr.site].map(cgT).filter(Boolean))].join(", ")]);
+    F.push(["metiersEnt","Métiers de l'entreprise (à vérifier pour ce site)",mr.ent.join(", ")]);
     F.push(["notes","En bref",cgT(sansSite(e,e.notes).replace(/\s*Adresse de recrutement[^.]*?publiée sur https?:\/\/\S+/g,"").replace(/\s*selon l'eAIP, https?:\/\/[^\s,]+, source du téléphone/g,"").replace(/\s*\(\s*https?:\/\/[^\s)]+\s*\)/g,"").replace(/(?:\s*[,;:.]?\s*(?:Article|(?:indiqué|publié)e?s? sur))?\s*:?\s*https?:\/\/[^\s)]*[^\s).,;]/g,"").replace(/,\s*,/g,","))]);
     F.push(["alternance","À savoir",cgT(reserve(e))]);
   }
   return F.filter(x=>x[2]);}
 function lmKeys(s){return [...new Set((norm(s).match(/[a-z]{5,}|\d{2,}/g)||[]).filter(w=>!LM_STOP.has(w)))];}
-function lmCite(fact,txt){const W=norm(txt).match(/[a-z]{4,}|\d{2,}/g)||[];return lmKeys(fact).some(k=>W.some(w=>/^\d/.test(k)?w===k:w.startsWith(k.slice(0,6))));}
+/* « équipements » ne se valide pas avec « équipe », ni « contrôle qualité » avec « travail de qualité ». */
+function lmCite(fact,txt){const W=norm(txt).match(/[a-z]{4,}|\d{2,}/g)||[],K=lmKeys(fact),F=K.filter(k=>!/^(qualite|methode)/.test(k));return (F.length?F:K).some(k=>W.some(w=>/^\d/.test(k)?w===k:w.startsWith(k.slice(0,/^equipement/.test(k)?9:6))));}
 function lmDate(){return new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}).replace(/^1 /,"1er ");}
 function lmParas(f){const P=f.ordre==="moi"?[f.p2,f.p1,f.p3]:[f.p1,f.p2,f.p3];return P.flatMap(p=>String(p||"").split(/\n+/).map(cgT).filter(Boolean));}
 function lmObjet(f){const p=cgT(f.poste);return "Objet : "+(cgStage(cgF())?"Demande de stage":"Candidature en alternance")+(p?" – "+p:"");}
@@ -7367,7 +7385,7 @@ function stgListe(){
   if(stgVuA!==o&&document.activeElement!==a){const v=a.value;stgVuA=o;a.innerHTML=o;a.value=v;if(a.selectedIndex<0)a.value="";}
   const n=L.filter(e=>(e.metiers_bts||[]).length).length;
   $("#stgTout").textContent="Voir toutes les entreprises"+(L.length?" ("+L.length+")":"");
-  $("#stgBtsN").textContent=L.length?"Métiers de niveau BTS relevés sur "+n+" fiches sur "+L.length+". Les autres peuvent aussi convenir : on n'a simplement pas encore relevé leurs métiers.":"";
+  $("#stgBtsN").textContent=L.length?"Métiers de niveau BTS relevés sur "+n+" fiches sur "+L.length+"."+(k=>k?" Sur "+k+" autres, des métiers sont indiqués sans le niveau : ouvre la fiche et demande.":"")(L.filter(e=>!(e.metiers_bts||[]).length&&metNb(e)).length)+" Les autres peuvent aussi convenir : on n'a pas trouvé leurs métiers de niveau BTS.":"";
   stgPres();}
 function stgInit(){stgKit();stgListe();stgRemplir();stgVue();stgMaj();}
 STG_CH.forEach(([,id])=>$("#"+id).addEventListener("input",()=>{stgCopie=false;stgVuAvis="";if(id==="stgWhy")stgWhyE=stgEntV();$("#stgMsg").textContent="";stgMaj();stgSauve();}));
