@@ -4529,7 +4529,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <p>Service pédagogique indépendant, sans affiliation ni partenariat avec les entreprises citées, le ministère des Armées, l'Armée de l'Air et de l'Espace, la Patrouille de France ou les unités dont l'insigne figure ici pour les identifier. Les noms, marques et logos appartiennent à leurs propriétaires.</p>
     <p class="credits" id="credits">Photos de la Patrouille de France, Wikimedia Commons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Patrouille_de_France_at_Paris_Air_Show_2019_(2).jpg" target="_blank" rel="noopener">Salon du Bourget 2019</a>, Ibex73, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:Dassault-Dornier_Alpha_Jets_-_Duxford_Air_Festival_2018_-_2.jpg" target="_blank" rel="noopener">Duxford 2018</a>, Colin, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:AirExpo_2014_-_PAF_09.jpg" target="_blank" rel="noopener">AirExpo 2014</a>, Don-vip, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:RIAS_2014_Patrouille_de_France_01.jpg" target="_blank" rel="noopener">RIAS 2014</a>, Oren Rozen, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Photo du Rafale Solo Display&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Dassault_Rafale_del_Rafale_Solo_Display_del_1-7_Escadron_de_Chasse_Provence_del_Arm%C3%A9e_de_l%E2%80%99Air_de_Francia_(14542229728).jpg" target="_blank" rel="noopener">La Corogne 2014</a>, Contando Estrelas, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 2.0</a>. Photos recadrées, réduites et assombries pour la page, diffusées sous la même licence que l'original.</p>
     <p class="credits" id="geoSrc">Communes (noms, codes postaux, coordonnées, population)&nbsp;: <a href="https://geo.api.gouv.fr/decoupage-administratif" target="_blank" rel="noopener">API Découpage administratif</a> (geo.api.gouv.fr), données de l'INSEE et de La Poste, coordonnées fournies par l'API, téléchargées le 29/11/2026. Contours des régions&nbsp;: <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>, d'après IGN Admin Express COG, édition 2018, téléchargés le 29/11/2026 puis simplifiés. Données sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence" target="_blank" rel="noopener">Licence Ouverte</a> (Etalab).</p>
-    <p class="ver" id="pageVer">Cap Alternance Aéro · version 51 du 22/12/2026 · la même page pour tous les apprenants</p>
+    <p class="ver" id="pageVer">Cap Alternance Aéro · version 52 du 22/12/2026 · la même page pour tous les apprenants</p>
   </footer>
 </main>
 
@@ -4691,7 +4691,7 @@ function verifEnt(e){
   const v=((S.verif&&S.verif.fiches)||{})[e.id];
   if(v){
     const pts=VPOINTS.filter(([k])=>(v.points||[]).includes(k)).map(x=>x[1]),attente=!!pts.length;
-    return {attente,court:`Contrôlée le ${fmtDate(v.date)}${attente?", correction en attente":""}`,points:pts};}
+    return {attente,court:`${v.date?"Contrôlée le "+fmtDate(v.date):e.date_ajout?"Source vue le "+fmtDate(String(e.date_ajout).slice(0,10)):"Date de contrôle inconnue"}${attente?", correction en attente":""}`,points:pts};}
   const d=String(e.date_ajout||"").slice(0,10);
   return {attente:false,court:d?`Source vue le ${fmtDate(d)}`:"Date de contrôle inconnue",points:[]};
 }
@@ -4734,6 +4734,8 @@ function canalNom(c){
   if(c.canal==="la_bonne_alternance")return "Candidater sur La bonne alternance";
   if(c.depot==="dépôt de CV")return "Déposer un CV sur le portail";
   if(c.depot==="offres seulement")return "Voir les offres du portail";
+  if(c.depot==="page de contact")return "Ouvrir la page de contact officielle";
+  if(c.depot==="page d'information")return "Lire la page officielle sur l'alternance";
   return "Candidature spontanée sur le site officiel";
 }
 function canalTel(c){return String(c.standard||"").replace(/(\d\d)(?=\d)/g,"$1 ");}
@@ -4743,10 +4745,11 @@ function canalHtml(e){
   return `<div class="canal" id="canal-${esc(e.id)}">
         ${u?`<a class="btn primary" id="cgo-${esc(e.id)}" href="${esc(u)}" target="_blank" rel="noopener">${esc(canalNom(c))}</a>`:`<p class="canal-none">Aucun dépôt en ligne vérifié</p>`}
         ${u&&c.depot==="offres seulement"?`<p class="msg m-0">Ce portail publie des offres. Aucune candidature spontanée n'y a été vue.</p>`:""}
+        ${u&&c.depot==="page de contact"?`<p class="msg m-0">Ce n'est pas un dépôt de candidature : sers-t'en pour demander si l'entreprise prend des alternants et où envoyer ton CV.</p>`:""}
         ${s?`<div class="links"><a id="calt-${esc(e.id)}" href="${esc(s)}" target="_blank" rel="noopener">Autre moyen&nbsp;: ${esc(canalNom(c.secours).replace(/^./,m=>m.toLowerCase()))}</a></div>`:""}
         ${c.note?`<p class="msg m-0">${typo(c.note)}</p>`:""}
         ${c.standard?`<span class="copy"><span>Standard&nbsp;: ${esc(canalTel(c))}</span><button class="mini" id="ctel-${esc(e.id)}" type="button" data-copy="${esc(c.standard)}" data-copy-msg="Numéro copié">Copier</button></span>`:""}
-        <p class="verif">${u?"Canal vu":"Recherche faite"} le ${esc(fmtDate(c.vu_le))}.${u?" C'est toi qui déposes, avec ton CV et la lettre faits pour cette entreprise.":""}</p>
+        <p class="verif">${u?"Canal vu":"Recherche faite"} le ${esc(fmtDate(c.vu_le))}.${u&&c.depot!=="page de contact"?" C'est toi qui déposes, avec ton CV et la lettre faits pour cette entreprise.":""}</p>
       </div>`;
 }
 function canalTexte(e){
