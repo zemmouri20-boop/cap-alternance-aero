@@ -4340,6 +4340,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
       </div>
       <p class="sr-only" id="liAlerte" role="status"></p>
       <div class="grid gap-3.5" id="liTools" hidden>
+        <div><button class="btn" type="button" id="liConfVa">16 ou 17 ans&nbsp;? Règle d'abord qui voit ton profil</button></div>
         <div class="li-grid">
           <div class="card">
             <h2 class="sub">Chercher des offres</h2>
@@ -4395,8 +4396,10 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
             <pre class="sendmsg" id="liMsg"></pre>
             <p class="msg m-0" id="liCount"></p>
             <button class="btn" id="liMsgCopy" type="button" data-li-copy="liMsg">Copier le message</button>
-            <p class="msg m-0" id="liQuota">Compte gratuit&nbsp;: LinkedIn limite les demandes de contact avec message, de 3 à 5 par mois selon ses pages d'aide. Garde-les pour tes trois meilleures cibles. Pour les autres, envoie la demande sans message et écris après l'acceptation.</p>
-            <p class="msg m-0">Relis le message et signe avec ton prénom avant de l'envoyer.</p>
+            <p class="msg m-0" id="liQuota">Compte gratuit&nbsp;: trois demandes de contact avec message par mois au plus, selon l'<a class="lien" href="https://www.linkedin.com/help/linkedin/answer/a563153" target="_blank" rel="noopener">aide de LinkedIn</a>. Garde-les pour tes trois meilleures cibles. Pour les autres, envoie la demande sans message et écris après l'acceptation.</p>
+            <p class="msg m-0" id="liSigne">Relis le message et signe avec ton prénom avant de l'envoyer.</p>
+            <p class="msg m-0" id="liEnvN"></p>
+            <div class="flex flex-wrap gap-2"><button class="btn primary" id="liEnvoye" type="button" aria-describedby="liEnvN" hidden>Je l'ai envoyé</button><a class="btn" id="liEnvVoir" href="#candidatures" hidden>Voir mon suivi</a></div>
           </div>
         </div>
         <div class="card" id="liApCarte">
@@ -4424,11 +4427,23 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2" id="liEffZ"><button class="btn danger" type="button" id="liEff">Effacer mes textes LinkedIn</button></div>
-          <p class="msg m-0" id="liEffN">Efface «&nbsp;À propos&nbsp;», tes phrases par entreprise et tes choix de profil. Ton CV et ton suivi restent.</p>
+          <p class="msg m-0" id="liEffN">Efface «&nbsp;À propos&nbsp;», tes phrases par entreprise, tes choix de profil et tes cases cochées. Ton CV et ton suivi restent.</p>
+        </div>
+        <div class="card" id="liConf">
+          <h2 class="sub" id="liConfT" tabindex="-1">Qui voit ton profil</h2>
+          <ul>
+            <li>En général, tout membre connecté à LinkedIn voit ton profil en entier. Tes coordonnées sont en principe réservées à tes contacts directs, mais une personne à qui tu as déjà écrit peut voir ton e-mail, et l'adresse d'un site web peut être visible de tous.</li>
+            <li>Une version publique peut apparaître dans Google, même pour quelqu'un sans compte.</li>
+            <li>«&nbsp;Ouvert aux opportunités&nbsp;» a trois réglages&nbsp;: tous les membres, avec un cadre sur ta photo&nbsp;; les recruteurs seulement&nbsp;; ou toi seul. LinkedIn ne garantit pas une discrétion totale.</li>
+          </ul>
+          <div class="checks" id="liCkC"></div>
+          <p class="msg m-0" id="liCkCN"></p>
+          <p class="m-0"><b>Tu as 16 ou 17 ans&nbsp;?</b> Fais ces réglages avec un parent ou un adulte de confiance avant ton premier contact. Choisis «&nbsp;recruteurs seulement&nbsp;» et coupe le profil public. Si un message te met mal à l'aise, ne réponds pas&nbsp;: garde une capture, bloque la personne et parles-en à un adulte. En cas de harcèlement en ligne, appelle le 3018, tous les jours de 9&nbsp;h à 23&nbsp;h.</p>
+          <p class="msg m-0">Aide de LinkedIn, lue le 22/12/2026&nbsp;: <a class="lien" href="https://www.linkedin.com/help/linkedin/answer/a545600" target="_blank" rel="noopener">ce que les autres voient</a>, <a class="lien" href="https://www.linkedin.com/help/linkedin/answer/a518980" target="_blank" rel="noopener">profil public</a>, <a class="lien" href="https://www.linkedin.com/help/linkedin/answer/a507508" target="_blank" rel="noopener">Ouvert aux opportunités</a>, <a class="lien" href="https://www.linkedin.com/help/linkedin/answer/a1339473" target="_blank" rel="noopener">conseils pour les adolescents</a>. Le nom des réglages peut changer.</p>
         </div>
         <div class="steps li-steps">
-          <div class="card"><h2 class="sub">Profil au niveau</h2><ul><li>Photo nette, visage visible, tenue simple</li><li>Titre avec diplôme, spécialité et date de début</li><li>«&nbsp;À propos&nbsp;» écrit avec tes mots, à partir des quatre questions de cette page</li><li>Formation, stages, projets et habilitations réels, avec leurs dates</li><li>Statut «&nbsp;Ouvert aux opportunités&nbsp;» réglé sur l'alternance</li></ul></div>
-          <div class="card"><h2 class="sub">Routine de 15 minutes</h2><ul><li>Suis les pages de tes dix entreprises cibles</li><li>Crée une alerte sur chaque recherche d'offres utile</li><li>Deux contacts choisis par semaine au plus, jamais un envoi en masse</li><li>Une demande avec message pour tes trois meilleures cibles du mois, sans message pour les autres</li><li>Pas de réponse à ton message après 10 jours&nbsp;: une seule relance</li><li>Demande de contact pas acceptée&nbsp;: n'insiste pas, passe par «&nbsp;Pour candidater&nbsp;» dans la fiche de l'entreprise</li><li>Note chaque démarche dans «&nbsp;Mes candidatures&nbsp;», canal LinkedIn</li></ul></div>
+          <div class="card"><h2 class="sub">Profil au niveau</h2><div class="checks" id="liCkP"></div><p class="msg m-0" id="liCkPN"></p></div>
+          <div class="card"><h2 class="sub">Routine de 15 minutes</h2><ul><li>Suis les pages de tes dix entreprises cibles</li><li>Crée une alerte sur chaque recherche d'offres utile</li><li>Deux contacts choisis par semaine au plus, jamais un envoi en masse</li><li>Une demande avec message pour tes trois meilleures cibles du mois, sans message pour les autres</li><li>Pas de réponse à ton message après 10 jours&nbsp;: une seule relance</li><li>Demande de contact pas acceptée&nbsp;: n'insiste pas, passe par «&nbsp;Pour candidater&nbsp;» dans la fiche de l'entreprise</li><li>Après chaque envoi, clique «&nbsp;Je l'ai envoyé&nbsp;»&nbsp;: ton suivi te dira quand relancer</li></ul></div>
           <div class="card"><h2 class="sub">Rester en sécurité</h2><ul><li>Ne paie jamais pour obtenir un poste ou un entretien</li><li>N'envoie ni pièce d'identité, ni RIB, ni numéro de sécurité sociale avant une embauche confirmée avec ton formateur</li><li>Aucun rendez-vous privé, aucun passage sur une messagerie personnelle</li><li>Aucun robot ni extension d'envoi automatique&nbsp;: LinkedIn les interdit</li><li>Ne publie ni badge d'accès, ni photo d'atelier sans accord, ni information de site de défense</li></ul></div>
         </div>
       </div>
@@ -4496,7 +4511,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <div class="card"><h2 class="sub">Qui s'en occupe</h2><ul><li>Ton formateur, pour ton centre de formation. C'est ton premier contact.</li><li>Ce site est hébergé par GitHub (GitHub Pages), qui reçoit comme tout hébergeur l'adresse IP de ta connexion internet. Aucun compte n'est demandé.</li><li>Cette page est un service pédagogique indépendant des entreprises citées.</li></ul></div>
         <div class="card" id="mentions"><h2 class="sub" id="mentionsT" tabindex="-1">Mentions légales</h2><ul><li>Éditeur de la page (nom, adresse, téléphone)&nbsp;: à compléter par le centre.</li><li>Directeur de la publication&nbsp;: à compléter par le centre.</li><li>Contact&nbsp;: à compléter par le centre. En attendant, passe par ton formateur.</li><li>Hébergeur de ce site&nbsp;: GitHub (GitHub Pages). GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis. En Europe&nbsp;: GitHub B.V., Prins Bernhardplein 200, Amsterdam 1097JB, Pays-Bas. Adresses lues le 20/12/2026 dans sa <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">déclaration de confidentialité</a>. Téléphone&nbsp;: à compléter.</li></ul></div>
         <div class="card"><h2 class="sub">Ce que la page enregistre</h2><ul><li>Rien de ce que tu écris n'est enregistré en ligne. Ton CV, ta lettre, tes textes LinkedIn, ta check-list et ton suivi restent dans le navigateur de cet appareil, et personne d'autre ne les voit, ton formateur compris.</li><li>La page n'a ni tableau public, ni liste d'apprenants, ni suivi lu par ton formateur.</li><li>Pour retrouver ton travail sur un autre appareil, télécharge ton fichier dans <a href="#donnees">Mes données</a>.</li></ul></div>
-        <div class="card" id="appCarte"><h2 class="sub">Sur cet appareil</h2><ul><li>Ce navigateur garde ta commune, tes cartes d'entretien, tes textes LinkedIn, ta liste, ta demande de stage, ton CV guidé, ta lettre, ton fichier CV et ton suivi.</li><li>Ta commune, pour «&nbsp;Près de chez moi&nbsp;» (cap.commune).</li><li>Tes cartes d'entretien&nbsp;: avancement, notes et liste de la veille (cap.entretien).</li><li>Tes textes LinkedIn&nbsp;: «&nbsp;À propos&nbsp;», phrases par entreprise, diplôme, spécialité et date choisis (cap.linkedin).</li><li>Ta liste «&nbsp;Avant d'envoyer&nbsp;» et ta demande de stage (cap.stage).</li><li>Des réglages d'affichage&nbsp;: encart «&nbsp;Par où commencer&nbsp;» fermé, notes déjà lues, étape en cours du CV guidé (cap.debut, cap.mode, cap.cvEtape).</li><li>Ton CV guidé, ta lettre, ton fichier CV et ton suivi sont dans la base du navigateur (IndexedDB «&nbsp;cap-alternance-aero&nbsp;»).</li><li>Une copie du répertoire public et des coordonnées des communes, pour afficher la liste sans attendre et sans réseau (cap.rep, cap.lieux). Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Un signal qui prévient tes autres onglets quand tu effaces tout (cap.efface.t, cap.efface).</li><li>Ce site garde une copie de la page, du répertoire et de l'outil PDF dans le cache du navigateur, pour marcher sans réseau. Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Sur un ordinateur du centre ou d'un ami, efface tout avant de partir&nbsp;: sinon la personne suivante les voit.</li><li>Pour télécharger tes données, les recharger ou tout effacer&nbsp;: <a href="#donnees">Mes données</a>.</li></ul></div>
+        <div class="card" id="appCarte"><h2 class="sub">Sur cet appareil</h2><ul><li>Ce navigateur garde ta commune, tes cartes d'entretien, tes textes LinkedIn, ta liste, ta demande de stage, ton CV guidé, ta lettre, ton fichier CV et ton suivi.</li><li>Ta commune, pour «&nbsp;Près de chez moi&nbsp;» (cap.commune).</li><li>Tes cartes d'entretien&nbsp;: avancement, notes et liste de la veille (cap.entretien).</li><li>Tes textes LinkedIn&nbsp;: «&nbsp;À propos&nbsp;», phrases par entreprise, diplôme, spécialité et date choisis, cases cochées (cap.linkedin).</li><li>Ta liste «&nbsp;Avant d'envoyer&nbsp;» et ta demande de stage (cap.stage).</li><li>Des réglages d'affichage&nbsp;: encart «&nbsp;Par où commencer&nbsp;» fermé, notes déjà lues, étape en cours du CV guidé (cap.debut, cap.mode, cap.cvEtape).</li><li>Ton CV guidé, ta lettre, ton fichier CV et ton suivi sont dans la base du navigateur (IndexedDB «&nbsp;cap-alternance-aero&nbsp;»).</li><li>Une copie du répertoire public et des coordonnées des communes, pour afficher la liste sans attendre et sans réseau (cap.rep, cap.lieux). Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Un signal qui prévient tes autres onglets quand tu effaces tout (cap.efface.t, cap.efface).</li><li>Ce site garde une copie de la page, du répertoire et de l'outil PDF dans le cache du navigateur, pour marcher sans réseau. Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Sur un ordinateur du centre ou d'un ami, efface tout avant de partir&nbsp;: sinon la personne suivante les voit.</li><li>Pour télécharger tes données, les recharger ou tout effacer&nbsp;: <a href="#donnees">Mes données</a>.</li></ul></div>
         <div class="card"><h2 class="sub">Qui voit quoi</h2><ul><li>Ton CV, ta lettre, tes textes LinkedIn et ton suivi&nbsp;: toi seul, sur ton appareil.</li><li>Ton formateur ne voit rien de ce que tu écris ici&nbsp;: c'est toi qui lui montres ce que tu veux.</li><li>Les autres apprenants ne voient rien de toi&nbsp;: la page n'affiche ni nom, ni classement.</li></ul></div>
         <div class="card"><h2 class="sub">Intelligence artificielle</h2><ul><li>Sur ce site, Kéro répond seulement avec les réponses de la page, sans IA. Aucune de tes questions n'est envoyée à une IA.</li><li>Kéro ne lit pas le fichier PDF ou Word que tu déposes. Depuis ce site, ton CV guidé et ta lettre ne sont envoyés à aucune IA.</li><li>Kéro peut se tromper&nbsp;: vérifie avec ton formateur.</li><li>Rien n'est envoyé à une entreprise par l'IA ni par ton formateur&nbsp;: c'est toi qui envoies chaque candidature.</li></ul></div>
         <div class="card"><h2 class="sub">À qui tes données sont transmises</h2><ul><li>Aux entreprises&nbsp;: uniquement les pièces de la candidature que tu envoies toi-même, depuis ta propre messagerie.</li><li>À GitHub (GitHub, Inc., États-Unis)&nbsp;: il héberge ce site et reçoit comme tout hébergeur l'adresse IP de ta connexion internet, pas ton nom ni ton e-mail.</li><li>GitHub a des serveurs hors de l'Union européenne.</li><li>À LinkedIn et aux autres sites&nbsp;: seulement si tu ouvres un lien. Leurs propres règles s'appliquent alors.</li><li>La page ne contient ni publicité ni outil de mesure d'audience ajouté par le formateur.</li></ul></div>
@@ -4513,7 +4528,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <p>Service pédagogique indépendant, sans affiliation ni partenariat avec les entreprises citées, le ministère des Armées, l'Armée de l'Air et de l'Espace, la Patrouille de France ou les unités dont l'insigne figure ici pour les identifier. Les noms, marques et logos appartiennent à leurs propriétaires.</p>
     <p class="credits" id="credits">Photos de la Patrouille de France, Wikimedia Commons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Patrouille_de_France_at_Paris_Air_Show_2019_(2).jpg" target="_blank" rel="noopener">Salon du Bourget 2019</a>, Ibex73, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:Dassault-Dornier_Alpha_Jets_-_Duxford_Air_Festival_2018_-_2.jpg" target="_blank" rel="noopener">Duxford 2018</a>, Colin, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:AirExpo_2014_-_PAF_09.jpg" target="_blank" rel="noopener">AirExpo 2014</a>, Don-vip, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:RIAS_2014_Patrouille_de_France_01.jpg" target="_blank" rel="noopener">RIAS 2014</a>, Oren Rozen, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Photo du Rafale Solo Display&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Dassault_Rafale_del_Rafale_Solo_Display_del_1-7_Escadron_de_Chasse_Provence_del_Arm%C3%A9e_de_l%E2%80%99Air_de_Francia_(14542229728).jpg" target="_blank" rel="noopener">La Corogne 2014</a>, Contando Estrelas, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 2.0</a>. Photos recadrées, réduites et assombries pour la page, diffusées sous la même licence que l'original.</p>
     <p class="credits" id="geoSrc">Communes (noms, codes postaux, coordonnées, population)&nbsp;: <a href="https://geo.api.gouv.fr/decoupage-administratif" target="_blank" rel="noopener">API Découpage administratif</a> (geo.api.gouv.fr), données de l'INSEE et de La Poste, coordonnées fournies par l'API, téléchargées le 29/11/2026. Contours des régions&nbsp;: <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>, d'après IGN Admin Express COG, édition 2018, téléchargés le 29/11/2026 puis simplifiés. Données sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence" target="_blank" rel="noopener">Licence Ouverte</a> (Etalab).</p>
-    <p class="ver" id="pageVer">Cap Alternance Aéro · version 45 du 21/12/2026 · la même page pour tous les apprenants</p>
+    <p class="ver" id="pageVer">Cap Alternance Aéro · version 46 du 22/12/2026 · la même page pour tous les apprenants</p>
   </footer>
 </main>
 
@@ -5154,7 +5169,7 @@ let qTimer=0;
 $("#q").addEventListener("input",()=>{clearTimeout(qTimer);qTimer=setTimeout(()=>{renderEnt();if(document.body.dataset.view==="entreprises"&&$("#entRes").getBoundingClientRect().top<0)(large.matches?$("#entRes"):$("#puces")).scrollIntoView({block:"start"});},150);});
 ["#fReg","#fDep","#fAct","#fAlt"].forEach(s=>$(s).addEventListener("input",renderEnt));
 ["#oNiv","#oReg"].forEach(s=>$(s).addEventListener("input",renderOff));
-function myCandFor(entId,nom){return S.cands.find(c=>c.entreprise_id===entId)||null;}
+function myCandFor(entId,nom){return S.cands.find(c=>c.entreprise_id===entId&&!c.li)||null;}
 function altTag(e){
   if(e.statut_alternance==="confirmee")return `<span class="tag ok">Alternance confirmée</span>`;
   if(e.statut_alternance==="probable")return `<span class="tag prob">Alternance probable</span>`;
@@ -5181,7 +5196,7 @@ function renderTodo(){
   const stg=stgF();
   if(!stgHors()&&stgPlein(stg)&&!stg.copie)T.push(["stages","Termine ta demande de stage"+(cgT(stg.ent)?"&nbsp;: "+esc(cgT(stg.ent)):"")]);
   if(!S.cv&&!attente()&&(S.dl||!cgComplet(S.cvForm))){const f=S.cvForm||{};T.push(["cv",f.prenom||f.dip||f.profil?(S.dl?"Termine ton CV guidé, puis garde-le comme ton CV":"Termine ton CV guidé"):"Prépare ton CV avec le CV guidé"]);}
-  if(!attente()&&cgComplet(S.cvForm)&&!lmPlein(S.lmForm)&&!((S.lmForm||{}).hist||[]).length&&!S.cands.some(c=>c.statut!=="a_envoyer"))T.push(["lettre","Écris ta lettre pour une première entreprise"]);
+  if(!attente()&&cgComplet(S.cvForm)&&!lmPlein(S.lmForm)&&!((S.lmForm||{}).hist||[]).length&&!S.cands.some(c=>c.statut!=="a_envoyer"&&!c.li))T.push(["lettre","Écris ta lettre pour une première entreprise"]);
   if(S.cands.some(c=>c.statut==="envoyee"||c.statut==="relance")&&!rdv.length&&!Object.keys(enS().etats||{}).length)T.push(["entretien","Entraîne-toi avec les premières cartes d'entretien"]);
   if(!GEO.me)T.push(["commune","Indique ta commune pour voir les entreprises les plus proches"]);
   box.hidden=!T.length;
@@ -5790,7 +5805,7 @@ const KS={
     return "Prends le CV de l'onglet « Mon CV », adapte-le à l'annonce, et écris une lettre pour cette entreprise dans « Ma lettre » : une lettre par entreprise, jamais celle d'une autre. C'est toi qui envoies."+(K.grave?"":" Une lettre passe-partout, un recruteur la repère à 10 000 pieds.")+kPique("cv");},
   check(){return "Check-list avant décollage :\n- Le nom de l'entreprise est le bon partout : lettre, objet du mail, intitulé du poste.\n- CV et lettre en PDF, une page chacun.\n- Tu as relu ta lettre : chaque phrase, tu peux la redire en entretien.\n- L'objet du mail donne le poste et ton nom.\n- Ton téléphone et ton e-mail sont justes.\n- Les pièces sont jointes.\n- Tu notes l'envoi dans « Mes candidatures » le jour même."+kPique("check");},
   relance(){const due=S.cands.filter(isDue);
-    if(due.length)return "Ces candidatures attendent une relance :\n"+due.map(c=>`- ${c.entreprise}${c.poste?" ("+c.poste+")":""} : envoyée le ${fmtDate(c.date_envoi)}`).join("\n")+"\n\nUn mail court suffit : le poste, la date d'envoi, ton intérêt toujours là, une proposition d'appel. Pas de reproche. Le texte t'attend dans « Mon suivi », bouton « Message de relance »."+kPique("relance");
+    if(due.length)return "Ces envois attendent une relance :\n"+due.map(c=>`- ${c.entreprise}${c.poste?" ("+c.poste+")":""} : envoyée le ${fmtDate(c.date_envoi)}`).join("\n")+(due.some(c=>!c.li)?"\n\nUn mail court suffit : le poste, la date d'envoi, ton intérêt toujours là, une proposition d'appel. Pas de reproche.":"")+(due.some(c=>c.li)?"\n\nPour un message LinkedIn, relance une seule fois au même endroit, pas par mail.":"")+"\n\nLe texte t'attend dans « Mon suivi », bouton « Message de relance »."+kPique("relance");
     return "Personne à relancer aujourd'hui dans « Mes candidatures ». La règle : 10 jours sans réponse, une relance polie, une seule. Note bien tes dates d'envoi"+(K.grave?".":", sinon je pilote dans le brouillard.")+kPique("relance");},
   entretien(q){const L=q?findEnts(q):[],e=L.length===1?L[0]:null;
     const base="Briefing avant entretien :\n- Sache dire en une phrase ce que fait le site : avions, moteurs ou équipements.\n- Prépare un exemple d'atelier ou de stage : ce que tu as fait, et ce que tu as appris.\n- Connais ton rythme d'alternance et tes dates.\n- Prépare deux questions : sur l'équipe, et sur ce que tu apprendras.\n- Tenue propre, dix minutes d'avance. En aviation, l'heure c'est l'heure."+kPique("entretien");
@@ -5989,16 +6004,18 @@ $("#kStop").addEventListener("click",()=>{if(K.ctl)K.ctl.abort();});
 
 /* ---------- Candidatures ---------- */
 /* Une seule relance par candidature (version 29) : une fois relancée, elle ne redevient pas « à relancer » */
-function relanceDue(c){if(c.statut!=="envoyee")return null;return c.date_relance||(c.date_envoi?addDays(c.date_envoi,10):null);}
+/* Une vraie candidature est déjà partie chez cette entreprise : le contact LinkedIn n'a plus à être relancé */
+function liPartie(c){return !!(c.li&&c.entreprise_id)&&S.cands.some(y=>!y.li&&y.entreprise_id===c.entreprise_id&&y.statut!=="a_envoyer"&&(y.statut!=="refus"||String(y.date_envoi||"")>=String(c.date_envoi||"")));}
+function relanceDue(c){if(c.statut!=="envoyee"||(c.li&&(c.li!=="message"||liPartie(c))))return null;return c.date_relance||(c.date_envoi?addDays(c.date_envoi,10):null);}
 function isDue(c){const d=relanceDue(c);return d&&d<=today();}
 $("#candFilter").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.candFilter=b.dataset.f;$$("#candFilter button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderCands();});
-function renderCands(){quiMaj();
+function renderCands(){quiMaj();if(S.liPret)liSuivi();
   renderTodo();enRdv();if(!$("#v-stages").hidden)stgPres();
   renderHead();
   const C=S.cands;
   const n=s=>C.filter(c=>c.statut===s).length;
   const due=C.filter(isDue).length;
-  $("#stats").innerHTML=[["Total",C.length,""],["Envoyées",C.filter(c=>c.statut!=="a_envoyer").length,""],["À relancer",due,due?"hot":""],["Entretiens",n("entretien"),""],["Acceptées",n("acceptee"),""]].map(([l,v,c])=>`<div class="stat ${c}"><small>${l}</small><b>${v}</b></div>`).join("");
+  $("#stats").innerHTML=[["Total",C.length,""],["Envoyées",C.filter(c=>c.statut!=="a_envoyer"&&!c.li).length,""],["À relancer",due,due?"hot":""],["Entretiens",n("entretien"),""],["Acceptées",n("acceptee"),""]].map(([l,v,c])=>`<div class="stat ${c}"><small>${l}</small><b>${v}</b></div>`).join("");
   /* Version 35 : sans candidature, ni compteurs ni filtres ; l'invitation passe avant les outils */
   const vide=!C.length;$("#stats").hidden=$("#candFilter").hidden=vide;S.suiviVide=vide;pointVu();
   {const z=$("#candBox"),o=$("#stats");if(vide&&z.nextElementSibling!==o)o.before(z);else if(!vide&&z.nextElementSibling)z.parentNode.append(z);}
@@ -6013,7 +6030,7 @@ function renderCands(){quiMaj();
     return `<tr role="row"><td role="cell" data-l="Entreprise"><b>${esc(c.entreprise||"")}</b>${c.ville?`<span class="sub">${esc(c.ville)}</span>`:""}</td>
     <td role="cell" data-l="Poste">${esc(c.poste||"")}${u?`<span class="sub"><a href="${esc(u)}" target="_blank" rel="noopener">Annonce</a></span>`:""}${nt?`<span class="sub">${esc(nt.length>90?nt.slice(0,90)+"…":nt)}</span>`:""}</td>
     <td role="cell" class="tabnum" data-l="Envoi">${esc(fmtDate(c.date_envoi))||"<span class='sub'>pas encore</span>"}</td>
-    <td role="cell" data-l="Statut"><span class="st st-${esc(c.statut)}">${esc(STL[c.statut]||c.statut)}</span>${d?(d<=today()?`<span class="due">À relancer</span>`:`<span class="sub">Relance le ${esc(fmtDate(d))}</span>`):""}${c.date_entretien?`<span class="sub">Entretien le ${esc(fmtDate(c.date_entretien))}</span>`:""}</td>
+    <td role="cell" data-l="Statut"><span class="st st-${esc(c.statut)}">${esc(c.li&&c.statut==="envoyee"?"Contact envoyé":STL[c.statut]||c.statut)}</span>${d?(d<=today()?`<span class="due">À relancer</span>`:`<span class="sub">Relance le ${esc(fmtDate(d))}</span>`):""}${c.date_entretien?`<span class="sub">Entretien le ${esc(fmtDate(c.date_entretien))}</span>`:""}</td>
     <td role="cell" data-l="Canal">${esc(c.canal||"")}</td>
     <td role="cell"><button class="btn ghost" type="button" id="cedit-${esc(c.id)}" data-edit="${esc(c.id)}">Modifier</button></td></tr>${gesteHtml(c)}`;}catch(e){const id=c&&typeof c.id==="string"&&/^[\w-]{1,80}$/.test(c.id)?c.id:"";return `<tr role="row"><td role="cell" colspan="6">Candidature illisible${id?` <button class="btn ghost" type="button" id="cedit-${esc(id)}" data-edit="${esc(id)}">Modifier ou supprimer</button>`:""}</td></tr>`;}}).join("")}</tbody></table></div>`;
 }
@@ -6021,9 +6038,20 @@ function renderCands(){quiMaj();
 const rdvVenir=()=>S.cands.filter(c=>c.statut==="entretien"&&dateOk(c.date_entretien)&&c.date_entretien>=today()).sort((a,b)=>a.date_entretien.localeCompare(b.date_entretien));
 const candStage=c=>c.objet?c.objet==="stage":!c.offre_id&&cgStage(cgF());
 const merciDu=c=>c.statut==="entretien"&&dateOk(c.date_entretien)&&c.date_entretien<today()&&!c.merci_le&&addDays(c.date_entretien,3)>=today();
-const posteNet=c=>(c.offre_id?cgOffTitre(c.poste||""):"")||cgT(c.poste);
+/* Contact LinkedIn (version 46) : c.li = "demande", "demande_msg" ou "message" ; c.li_dem = jour de la demande avec message */
+const LI_ETAPES={demande:"Demande de contact LinkedIn",demande_msg:"Demande de contact LinkedIn",message:"Message LinkedIn"},liPoste=x=>Object.values(LI_ETAPES).includes(x);
+const posteNet=c=>liPoste(c.poste)?"":(c.offre_id?cgOffTitre(c.poste||""):"")||cgT(c.poste);
 /* Rend [phrase, boutons] ; un bouton = [action, libellé, principal] ou un lien [#vue, libellé] */
 function geste(c){const t=today(),st=candStage(c);
+  if(c.li&&["envoyee","relance"].includes(c.statut)){const fi=S.ent.some(e=>e.id===c.entreprise_id)?[["lifiche","Voir la fiche"]]:[],ou=fi.length?"par le canal indiqué dans la fiche":"par le site de l'entreprise",
+      ac=fi.length?["lisuite","Demande acceptée"]:["limsg","Premier message envoyé"],cand=["licand","Noter ma candidature"],rdv=["entretien","J'ai un entretien"];
+    if(liPartie(c))return ["Ta candidature est notée : suis-la sur sa propre ligne, sans relancer aussi sur LinkedIn.",c.li==="message"?[rdv]:[ac]];
+    if(c.statut==="relance")return ["Relance faite : n'écris plus à cette personne sans réponse de sa part. Si ta candidature n'est pas partie, envoie-la "+ou+", puis note-la.",[...fi.map(x=>[...x,1]),cand,rdv]];
+    if(c.li!=="message")return dateOk(c.date_envoi)&&addDays(c.date_envoi,10)<=t?["Demande toujours pas acceptée après dix jours : n'insiste pas. Candidate "+ou+".",[...fi.map(x=>[...x,1]),ac,cand]]
+      :["Quand la personne accepte ta demande, écris-lui ton premier message. Sans attendre, tu peux candidater "+ou+".",[[...ac,1],...fi,cand]];
+    if(!relanceDue(c))return ["Note la date d'envoi : la page te dira quand relancer.",[["date","Noter la date",1]]];
+    if(isDue(c))return ["Dix jours ont passé. Sans réponse, relance une seule fois, au même endroit. Réponse reçue ? Ne relance pas : envoie ta candidature, puis note-la.",[["lirelance","Message de relance",1],["relancee","Relance faite"],cand]];
+    return ["Attends jusqu'au "+fmtDate(relanceDue(c))+" avant de relancer. Réponse reçue ? Envoie ta candidature par le canal donné dans la réponse. Une fois partie, note-la.",[...fi,cand,rdv]];}
   if(c.statut==="a_envoyer"&&st)return ["Termine ta demande de stage et joins ton CV en version stage. Une fois le message parti, note l'envoi.",[[stgHors()?"#stages":"stage","Ouvrir ma demande",1],["envoyee","C'est envoyé"]]];
   if(c.statut==="a_envoyer")return ["Adapte ton CV et écris ta lettre pour cette entreprise. Une fois la candidature partie, note l'envoi.",[["lettre","Écrire ma lettre",1],["envoyee","C'est envoyé"]]];
   if(c.statut==="envoyee"){
@@ -6088,7 +6116,7 @@ function openMsg(c,k){
   setTimeout(()=>{const n=$("#msgT");if(n)n.focus();},30);
 }
 /* Second clic d'un double clic : la ligne vient de changer, rien ne doit partir */
-document.addEventListener("click",e=>{if(e.detail>1&&e.target.closest(".geste")){e.preventDefault();e.stopPropagation();}},true);
+document.addEventListener("click",e=>{if(e.detail>1&&e.target.closest(".geste,#liEnvVoir")){e.preventDefault();e.stopPropagation();}},true);
 /* Retour sur cet onglet : la liste a pu changer dans un autre */
 document.addEventListener("visibilitychange",async()=>{if(document.visibilityState!=="visible"||S.mode!=="local"||!IDB.db||$("#layer").firstChild)return;
   try{await (Store.file||Promise.resolve());}catch(e){}
@@ -6100,12 +6128,17 @@ const gesCours=new Set();
 const GES={
   envoyee:(c,t)=>({statut:"envoyee",date_envoi:c.date_envoi&&c.date_envoi<=t?c.date_envoi:t,date_relance:c.date_relance>t?c.date_relance:""}),
   relancee:(c,t)=>({statut:"relance",date_relance:t}),
+  limsg:(c,t)=>({li:"message",statut:"envoyee",date_envoi:t,date_relance:"",...(liPoste(c.poste)?{poste:LI_ETAPES.message}:{})}),
   remercie:(c,t)=>({merci_le:t}),
   oui:()=>({statut:"acceptee"}),
   non:()=>({statut:"refus"})};
-const GES_DIT={envoyee:n=>"Envoi noté au "+fmtDate(n.date_envoi)+". Relance à partir du "+fmtDate(relanceDue(n)),relancee:()=>"Relance notée aujourd'hui",remercie:()=>"Remerciement noté",oui:()=>"Réponse notée : acceptée",non:()=>"Réponse notée : refus"};
+const GES_DIT={envoyee:n=>"Envoi noté au "+fmtDate(n.date_envoi)+". Relance à partir du "+fmtDate(relanceDue(n)),relancee:()=>"Relance notée aujourd'hui",limsg:n=>"Message noté"+(relanceDue(n)?". Relance à partir du "+fmtDate(relanceDue(n)):""),remercie:()=>"Remerciement noté",oui:()=>"Réponse notée : acceptée",non:()=>"Réponse notée : refus"};
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-ges]");if(!b)return;
   const c=S.cands.find(x=>x.id===b.dataset.gid),a=b.dataset.ges;if(!c)return;
+  if(a==="lifiche"){const en=S.ent.find(x=>x.id===c.entreprise_id);if(en)openDetail(en);return;}
+  if(a==="lisuite"||a==="lirelance"){liOuvre(c,a==="lirelance"?"relance":c.li==="demande_msg"?"suite2":"suite");return;}
+  if(a==="licand"){const x=S.cands.find(y=>!y.li&&y.statut==="a_envoyer"&&y.entreprise_id&&y.entreprise_id===c.entreprise_id);
+    openForm(x?{...x,statut:"envoyee",date_envoi:x.date_envoi||today()}:{statut:"envoyee",date_envoi:today(),entreprise_id:c.entreprise_id||"",entreprise:c.entreprise||"",ville:c.ville||""});S.back="cedit-"+c.id;return;}
   if(MSG_A[a]){openMsg(c,a);return;}
   if(a==="stage"){stgStart(S.ent.find(x=>x.id===c.entreprise_id)||{nom:c.entreprise||"",ville:c.ville||""});return;}
   if(a==="lettre"){const f=lmF(),o=f.cible||{};let cible={type:"autre"};
@@ -6130,7 +6163,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-ges]
 /* Rappel du rendez-vous en haut des cartes d'entretien : rien d'autre que le suivi et la fiche */
 function enRdv(){const L=rdvVenir().slice(0,2);$("#en-rdv").hidden=!L.length;$("#en-rdvT").textContent=L.length>1?"Tes prochains entretiens":"Ton prochain entretien";
   $("#en-rdvL").innerHTML=L.map(c=>{const e=S.ent.find(x=>x.id===c.entreprise_id),id=esc(c.id);
-    return `<div class="grid gap-2"><p class="m-0"><b>${esc(c.entreprise||"")}</b>${c.ville?", "+esc(c.ville):""}, ${c.date_entretien===today()?"aujourd'hui":"le "+esc(stgJour(c.date_entretien))}${c.poste?"&nbsp;: "+esc(c.poste):""}</p>${e?`<p class="msg m-0">${esc([e.activite,e.site_proche].filter(Boolean).join(", "))}${reserve(e)?". À savoir&nbsp;: "+esc(reserve(e)):""}</p>`:""}<div class="flex flex-wrap gap-2">${e?`<button class="btn" type="button" id="rdv-fiche-${id}" data-detail="${esc(e.id)}">Relire la fiche</button>`:""}${c.date_entretien>today()?`<button class="btn" type="button" id="rdv-msg-${id}" data-ges="confirme" data-gid="${id}">Message de confirmation</button>`:""}</div></div>`;}).join("");}
+    return `<div class="grid gap-2"><p class="m-0"><b>${esc(c.entreprise||"")}</b>${c.ville?", "+esc(c.ville):""}, ${c.date_entretien===today()?"aujourd'hui":"le "+esc(stgJour(c.date_entretien))}${c.poste&&!liPoste(c.poste)?"&nbsp;: "+esc(c.poste):""}</p>${e?`<p class="msg m-0">${esc([e.activite,e.site_proche].filter(Boolean).join(", "))}${reserve(e)?". À savoir&nbsp;: "+esc(reserve(e)):""}</p>`:""}<div class="flex flex-wrap gap-2">${e?`<button class="btn" type="button" id="rdv-fiche-${id}" data-detail="${esc(e.id)}">Relire la fiche</button>`:""}${c.date_entretien>today()?`<button class="btn" type="button" id="rdv-msg-${id}" data-ges="confirme" data-gid="${id}">Message de confirmation</button>`:""}</div></div>`;}).join("");}
 addEventListener("hashchange",()=>{renderTodo();enRdv();});
 /* De la lettre au suivi */
 $("#lm-suivi").addEventListener("click",()=>{const f=lmF(),i=lmCible(f),m=$("#lm-suiviMsg");
@@ -6138,7 +6171,7 @@ $("#lm-suivi").addEventListener("click",()=>{const f=lmF(),i=lmCible(f),m=$("#lm
   if(pasPret()){m.className="msg m-0";m.textContent="Ton espace s'ouvre encore. Réessaie dans un instant.";return;}
   if(S.mode==="none"){m.className="msg m-0 bad";m.textContent="Ton navigateur n'enregistre rien ici : ouvre la page hors navigation privée pour tenir ton suivi.";return;}
   m.textContent="";
-  const va=S.cands.filter(c=>c.statut!=="refus"&&(i.o?c.offre_id===i.o.id:i.e?c.entreprise_id===i.e.id&&!S.off.some(o=>o.id===c.offre_id):norm(c.entreprise)===norm(i.nom)&&norm(c.ville)===norm(i.ville)));
+  const va=S.cands.filter(c=>c.statut!=="refus"&&!c.li&&(i.o?c.offre_id===i.o.id:i.e?c.entreprise_id===i.e.id&&!S.off.some(o=>o.id===c.offre_id):norm(c.entreprise)===norm(i.nom)&&norm(c.ville)===norm(i.ville)));
   const deja=va.find(c=>c.statut==="a_envoyer")||va.sort((a,b)=>String(b.date_envoi||"").localeCompare(String(a.date_envoi||"")))[0];
   openForm(deja?(deja.statut==="a_envoyer"?{...deja,statut:"envoyee",date_envoi:deja.date_envoi||today()}:deja):{statut:"envoyee",date_envoi:today(),offre_id:i.o?i.o.id:"",entreprise_id:i.e?i.e.id:"",entreprise:i.nom,ville:i.ville,poste:cgT(f.poste),lien_offre:i.o&&i.o.url||""});});
 
@@ -6175,7 +6208,7 @@ function openForm(c){
     const nom=$("#fNom").value.trim();if(!nom){$("#fMsg").textContent="Indique le nom de l'entreprise.";$("#fMsg").className="msg bad";$("#fNom").focus();return;}
     const lien=$("#fLien").value.trim();if(lien&&!safeUrl(lien)){$("#fMsg").textContent="Le lien doit commencer par https://";$("#fMsg").className="msg bad";return;}
     for(const k of ["fEnv","fRel","fEntr"]){const z=$("#"+k);if((z.value&&!dateOk(z.value))||(z.validity&&z.validity.badInput)){$("#fMsg").textContent="Cette date n'est pas valable : vérifie le jour, le mois et l'année.";$("#fMsg").className="msg bad";z.focus();return;}}
-    const out={id:c.id,objet:$("#fObj")?$("#fObj").value:(c.objet||""),merci_le:$("#fEntr").value===(c.date_entretien||"")?(c.merci_le||""):"",entreprise_id:$("#fEnt").value||"",offre_id:c.offre_id||"",entreprise:nom,ville:$("#fVille").value.trim(),poste:$("#fPoste").value.trim(),lien_offre:lien,statut:$("#fStat").value,canal:$("#fCanal").value,date_envoi:$("#fEnv").value,date_relance:$("#fRel").value,date_entretien:$("#fEntr").value,notes:$("#fNotes").value.trim().slice(0,4000),cree:c.cree||new Date().toISOString(),maj:new Date().toISOString()};
+    const out={id:c.id,objet:$("#fObj")?$("#fObj").value:(c.objet||""),merci_le:$("#fEntr").value===(c.date_entretien||"")?(c.merci_le||""):"",entreprise_id:$("#fEnt").value||"",offre_id:c.offre_id||"",entreprise:nom,ville:$("#fVille").value.trim(),poste:$("#fPoste").value.trim(),lien_offre:lien,statut:$("#fStat").value,canal:$("#fCanal").value,date_envoi:$("#fEnv").value,date_relance:$("#fRel").value,date_entretien:$("#fEntr").value,notes:$("#fNotes").value.trim().slice(0,4000),...(c.li&&$("#fCanal").value==="LinkedIn"?{li:c.li,li_dem:c.li_dem||""}:{}),cree:c.cree||new Date().toISOString(),maj:new Date().toISOString()};
     if(out.statut==="envoyee"&&c.statut==="relance"&&out.date_relance<=today())out.date_relance="";
     if(out.statut==="relance"&&!out.date_relance)out.date_relance=today();
     const ok=await guarded(()=>Store.saveCand(out),isNew?"Ajoutée à ton suivi":"Candidature enregistrée",document.body.dataset.view!=="candidatures");if(ok)closeForm();
@@ -6212,7 +6245,7 @@ $("#addCand").addEventListener("click",()=>{if(S.mode==="none")return toast("Ton
 /* Sauvegarde du suivi (version 28) : un fichier quand le téléchargement existe, sinon un texte à copier et à recoller */
 function sauvegarde(avecFichier){return {attention:"Sauvegarde personnelle Cap Alternance Aéro. Elle contient tes coordonnées et tes notes : garde-la pour toi.",app:"cap-alternance-aero",version:1,exporte:new Date().toISOString(),candidatures:S.cands,kit:S.kit,cv_lien:S.cvLink,cv_form:S.cvForm||{},lm_form:S.lmForm||{},entretien:keep.get("cap.entretien")||null,linkedin:liPropre(liS()),stage:stgMem?{...(keep.get("cap.stage")||{}),f:stgMem}:keep.get("cap.stage")||null,commune:keep.get("cap.commune")||null,cv:avecFichier?S.cv:null};}
 /* Reprise d'une sauvegarde (version 39) : seule la forme attendue passe. Textes d'une candidature bornés (mêmes longueurs que la fiche de saisie), listes connues en tableaux, fichier CV contrôlé comme au dépôt. */
-const CAND_TXT=[["entreprise",300],["ville",300],["poste",300],["lien_offre",2000],["statut",300],["canal",300],["objet",300],["entreprise_id",300],["offre_id",300],["notes",4000]];
+const CAND_TXT=[["entreprise",300],["ville",300],["poste",300],["lien_offre",2000],["statut",300],["canal",300],["objet",300],["li",20],["li_dem",10],["entreprise_id",300],["offre_id",300],["notes",4000]];
 const SAUV_MAX=400000;
 const simple=x=>!!x&&typeof x==="object"&&!Array.isArray(x);
 function formNet(f,listes,fiches){if(!simple(f))return null;const o={...f};
@@ -6226,7 +6259,7 @@ async function reprendre(j){
   if(S.mode==="db"){try{await Store.saveProfil();}catch(e){if(e&&e.code==="invalid_argument")await basculer();else throw e;}}
   if(S.mode==="none")throw new Error("stockage");
   S.touche=true;
-  const ids=new Set(S.cands.map(c=>c.id)),add=j.candidatures.filter(c=>simple(c)&&typeof c.id==="string"&&/^[\w-]{1,80}$/.test(c.id)&&!ids.has(c.id)).map(c=>{const n={...c};["date_envoi","date_relance","date_entretien","merci_le"].forEach(k=>{if(k in n&&!dateOk(n[k]))n[k]="";});CAND_TXT.forEach(([k,N])=>{if(k in n)n[k]=String(n[k]||"").slice(0,N);});return n;}),r={n:add.length,cv:"",lm:""},cvf=formNet(j.cv_form,["exps","forms","comp"],["exps","forms"]),lmf=formNet(j.lm_form,["faits","hist"]);
+  const ids=new Set(S.cands.map(c=>c.id)),add=j.candidatures.filter(c=>simple(c)&&typeof c.id==="string"&&/^[\w-]{1,80}$/.test(c.id)&&!ids.has(c.id)).map(c=>{const n={...c};["date_envoi","date_relance","date_entretien","merci_le"].forEach(k=>{if(k in n&&!dateOk(n[k]))n[k]="";});CAND_TXT.forEach(([k,N])=>{if(k in n)n[k]=String(n[k]||"").slice(0,N);});if(!Object.hasOwn(LI_ETAPES,n.li||"")){delete n.li;delete n.li_dem;}else if(!dateOk(n.li_dem))n.li_dem="";return n;}),r={n:add.length,cv:"",lm:""},cvf=formNet(j.cv_form,["exps","forms","comp"],["exps","forms"]),lmf=formNet(j.lm_form,["faits","hist"]);
   if(S.mode==="db"){for(const c of add)await Store.saveCand(c);}
   else if(add.length)await Store.surListe(L=>unirCands(L,add));
   if(S.mode==="local"&&simple(j.cv)&&typeof j.cv.b64==="string"&&j.cv.b64&&!S.cv){const v=j.cv;
@@ -6242,8 +6275,8 @@ async function reprendre(j){
   await Store.saveProfil();
   if(simple(j.entretien)&&!keep.get("cap.entretien")){const en={...j.entretien};["etats","notes","kit"].forEach(k=>{if(k in en&&!simple(en[k]))delete en[k];});keep.set("cap.entretien",en);try{enRender();enKit();}catch(e){}}
   /* Textes LinkedIn (version 45) : champs connus et bornés, jamais par-dessus : ce qui est écrit ici reste, le reste revient */
-  if(simple(j.linkedin)){const a=liPropre(j.linkedin),b=liPropre(liS()),m={...a,...b,ap:{...a.ap,...b.ap},ph:{...a.ph,...b.ph}};if(b.dip){if("spe" in b)m.spe=b.spe;else delete m.spe;}
-    const ici=["ap","ph"].some(k=>Object.keys(a[k]).some(x=>b[k][x]&&b[k][x]!==a[k][x])),plus=["ap","ph"].some(k=>Object.keys(a[k]).some(x=>!b[k][x]))||["dip","debut"].some(k=>k in a&&!(k in b));
+  if(simple(j.linkedin)){const a=liPropre(j.linkedin),b=liPropre(liS()),m={...a,...b,ap:{...a.ap,...b.ap},ph:{...a.ph,...b.ph},ck:{...a.ck,...b.ck}};if(b.dip){if("spe" in b)m.spe=b.spe;else delete m.spe;}
+    const ici=["ap","ph"].some(k=>Object.keys(a[k]).some(x=>b[k][x]&&b[k][x]!==a[k][x])),plus=["ap","ph","ck"].some(k=>Object.keys(a[k]).some(x=>!b[k][x]))||["dip","debut"].some(k=>k in a&&!(k in b));
     if(plus){liGarde(m);liCharge();r.li="repris";}
     if(ici)r.li=plus?"mixte":"garde";}
   if(j.stage&&typeof j.stage==="object"&&!Array.isArray(j.stage)){
@@ -7375,20 +7408,24 @@ const LI_JOBS=["mécanicien aéronautique","maintenance aéronautique","technici
 const LI_ROLES=["Chargé de recrutement alternance","Responsable ressources humaines","Responsable maintenance","Chef d'atelier","Responsable production","Responsable méthodes","Responsable qualité","Maître d'apprentissage"];
 const LI_DIP=["Bac pro Aéronautique","BTS Aéronautique"];
 const LI_SPE={"Bac pro Aéronautique":["option systèmes","option structure","option avionique"],"BTS Aéronautique":["maintenance","production","méthodes","qualité"]};
-const LI_KINDS=[["invite","Demande de contact, avec message"],["suite","Acceptée, premier message"],["suite2","Acceptée, après un message"],["relance","Relance, 10 jours après ton message"],["merci","Après un entretien"]];
-/* Textes LinkedIn de l'apprenant (version 45), gardés sur l'appareil (cap.linkedin) : {ap:{a1..a4}, ph:{<id de fiche>:phrase}, dip?, spe?, debut?}.
+const LI_KINDS=[["invite","Demande de contact, avec message"],["seule","Demande de contact, sans message"],["suite","Acceptée, premier message"],["suite2","Acceptée, après un message"],["relance","Relance, 10 jours après ton message"],["merci","Après un entretien"]];
+/* Textes LinkedIn de l'apprenant (version 45), gardés sur l'appareil (cap.linkedin) : {ap:{a1..a4}, ph:{<id de fiche>:phrase}, ck:{<case>:1}, dip?, spe?, debut?}.
    dip, spe et debut n'y sont que si l'apprenant a changé ce que donne son CV guidé. liMem prend le relais si le navigateur ne garde rien. */
 const LI_AP=["a1","a2","a3","a4"],LI_PHMAX=300;
+const LI_CKP=[["photo","Photo nette, visage visible, tenue simple"],["titre","Titre avec diplôme, spécialité et date de début"],["apropos","« À propos » écrit avec tes mots, à partir des quatre questions de cette page"],["parcours","Formation, stages, projets et habilitations réels, avec leurs dates"],["ouvert","« Ouvert aux opportunités » réglé sur l'alternance"]];
+const LI_CKC=[["voit","J'ai choisi qui voit « Ouvert aux opportunités »"],["public","J'ai réglé mon profil public, celui que Google peut montrer"],["ecrit","J'ai regardé qui peut m'écrire et m'inviter (« contacts seulement » bloque aussi les recruteurs)"],["perso","Ni adresse, ni téléphone, ni date de naissance visibles sur mon profil"]];
+const LI_CK=LI_CKP.concat(LI_CKC).map(x=>x[0]);
 let liMem=null;
 const liS=()=>{const s=liMem||keep.get("cap.linkedin");return s&&typeof s==="object"&&!Array.isArray(s)?s:{};};
-function liPropre(o){const r={ap:{},ph:{}};if(!o||typeof o!=="object")return r;
+function liPropre(o){const r={ap:{},ph:{},ck:{}};if(!o||typeof o!=="object")return r;
   const a=o.ap&&typeof o.ap==="object"?o.ap:{},p=o.ph&&typeof o.ph==="object"&&!Array.isArray(o.ph)?o.ph:{};
   LI_AP.forEach(k=>{if(typeof a[k]==="string"&&a[k].trim())r.ap[k]=a[k].slice(0,400);});
   Object.keys(p).filter(k=>/^e-[0-9a-f]{12}$/.test(k)&&typeof p[k]==="string"&&p[k].trim()).slice(-LI_PHMAX).forEach(k=>{r.ph[k]=p[k].slice(0,300);});
+  if(o.ck&&typeof o.ck==="object")LI_CK.forEach(k=>{if(o.ck[k]===1)r.ck[k]=1;});
   if(LI_DIP.includes(o.dip)){r.dip=o.dip;if(o.spe===""||LI_SPE[o.dip].includes(o.spe))r.spe=o.spe;}
   if(typeof o.debut==="string")r.debut=o.debut.slice(0,30);
   return r;}
-const liPlein=o=>{const p=liPropre(o);return Object.keys(p.ap).length+Object.keys(p.ph).length>0;};
+const liPlein=o=>{const p=liPropre(o);return Object.keys(p.ap).length+Object.keys(p.ph).length+Object.keys(p.ck).length>0;};
 function liGarde(o){const n=liPropre(o);liMem=null;keep.set("cap.linkedin",n);
   const ok=JSON.stringify(keep.get("cap.linkedin"))===JSON.stringify(n);if(!ok)liMem=n;
   const m=ok?"Gardé sur cet appareil.":"Ce navigateur ne garde rien : copie tes textes avant de fermer la page.";
@@ -7438,7 +7475,7 @@ function liDuCv(){const s=liS(),c=liCv(),dip=s.dip||c.dip||LI_DIP[0],spe=s.dip?(
   renderLinkedIn();}
 function liSpeListe(){$("#liSpe").innerHTML=`<option value="">Ne pas l'indiquer</option>`+LI_SPE[$("#liDip").value].map(x=>`<option>${esc(x)}</option>`).join("");}
 /* Remet à l'écran ce qui est gardé (ouverture, reprise d'une sauvegarde, effacement) */
-function liCharge(){const a=liS().ap||{};LI_AP.forEach(k=>{$("#liA"+k.slice(1)).value=typeof a[k]==="string"?a[k]:"";});liPhMet();liDuCv();$("#liSave").textContent="";}
+function liCharge(){const a=liS().ap||{};LI_AP.forEach(k=>{$("#liA"+k.slice(1)).value=typeof a[k]==="string"?a[k]:"";});liPhMet();liDuCv();liCkVoir();$("#liSave").textContent="";}
 function liPhMet(){const p=liS().ph||{},id=$("#liEnt").value;$("#liPh").value=id&&typeof p[id]==="string"?p[id]:"";}
 const liPhrase=()=>{const p=cgT($("#liPh").value);return p&&$("#liEnt").value?liMaj(/[.?!…]$/.test(p)?p:p+"."):"";};
 function liText(kind,e){
@@ -7449,6 +7486,7 @@ function liText(kind,e){
     const L=ph?[`Bonjour, je prépare un ${dip}. ${ph} Je cherche une alternance${chez}${quand}. Merci.`,`Bonjour, je prépare un ${dip}. ${ph} Je cherche une alternance${quand}. Merci.`,`Bonjour. ${ph} Je cherche une alternance en ${dip}. Merci.`]
       :[`Bonjour, je prépare un ${dip} et je cherche une alternance${chez}${quand}. J'aimerais échanger avec vous sur vos métiers. Merci.`,`Bonjour, je cherche une alternance en ${dip}${chez}. Puis-je échanger avec vous ? Merci.`,`Bonjour, je cherche une alternance en ${dip}. Puis-je échanger avec vous ? Merci.`];
     return L.find(x=>x.length<=liMax())||L[L.length-1];}
+  if(kind==="seule")return "Pas de message : envoie la demande telle quelle. Tu écriras une fois qu'elle sera acceptée.";
   if(kind==="suite")return `Bonjour, merci d'avoir accepté ma demande.\n\nJe prépare un ${dip}${spe?` (${spe})`:""} et je cherche une alternance${chez}${quand}.${ph?" "+ph:""}\n\nPouvez-vous me dire à qui adresser ma candidature, ou par quel canal la déposer ?\n\nBonne journée.`;
   if(kind==="suite2")return `Bonjour, merci d'avoir accepté ma demande.\n\nPour mon alternance en ${dip}${quand}, à qui puis-je adresser ma candidature${chez}, ou par quel canal la déposer ?\n\nBonne journée.`;
   if(kind==="relance")return `Bonjour, je reviens vers vous au sujet de ma recherche d'alternance en ${dip}${chez}. Si vous n'êtes pas la bonne personne, pouvez-vous m'indiquer le bon contact ?\n\nMerci et bonne journée.`;
@@ -7467,7 +7505,7 @@ function liPhVoir(e,kind){
   $("#liPhZ").hidden=!avec;$("#liPhVide").hidden=!!e;$("#liPhC").hidden=!e;
   if(!e||!avec)return;
   const F=lmFacts({cible:{type:"ent",id:e.id}}).filter(x=>x[0]!=="alternance");
-  $("#liFactsZ").hidden=!F.length;$("#liFactsT").textContent="Ce que dit la fiche «\u00a0"+baseName(e.nom)+"\u00a0», pour t'aider :";
+  $("#liFactsZ").hidden=!F.length;$("#liFactsT").textContent="Ce que dit la fiche «\u00a0"+baseName(e.nom)+"\u00a0», pour t'aider\u00a0:";
   $("#liFacts").innerHTML=F.map(x=>`<li><b>${esc(x[1])}</b>&nbsp;: ${esc(x[2])}</li>`).join("");$("#liFiche").dataset.detail=e.id;
   const p=cgT($("#liPh").value),R=[];
   if(p){
@@ -7510,10 +7548,45 @@ function renderLinkedIn(){
   $("#liMsg").textContent=msg;
   const max=liMax(),trop=msg.length-max,sans=(kind==="invite"||kind==="suite")&&!liPhrase();
   $("#liCount").textContent=(kind!=="invite"?`${msg.length} caractères.`:trop>0?`${msg.length} caractères : ${trop} de trop (${max} au plus, pour garder la place de ton prénom). Raccourcis ta phrase.`:`${msg.length} caractères sur ${max}, place gardée pour ton prénom (limite de LinkedIn : ${LI_MAX}).`)+(sans?(e?" Sans ta phrase, ce message ressemble à ceux de toute ta classe.":" Sans entreprise ni phrase à toi, ce message ressemble à ceux de toute ta classe."):kind==="merci"?" Ajoute un point précis de l'entretien, sinon ce message ressemble à ceux de toute ta classe.":"");
-  $("#liMsgCopy").disabled=kind==="invite"&&trop>0;$("#liQuota").hidden=kind!=="invite";
+  $("#liMsgCopy").disabled=kind==="invite"&&trop>0;$("#liMsgCopy").hidden=$("#liCount").hidden=$("#liSigne").hidden=kind==="seule";$("#liQuota").hidden=kind!=="invite"&&kind!=="seule";liSuivi();
   liPhVoir(e,kind);liApVoir();
   liDit("#liAlerte",kind==="invite"&&trop>0?"Message trop long : raccourcis ta phrase.":LI_COORD.test(liApTxt())?"Retire ton téléphone ou ton e-mail de « À propos ».":"");
 }
+/* « Je l'ai envoyé » : une ligne de contact par entreprise dans « Mes candidatures ». Rend [phrase, libellé affiché ou non, écriture] */
+function liEtape(){
+  const e=S.ent.find(x=>x.id===$("#liEnt").value),k=$("#liKind").value,t=today();
+  if(!e)return ["Choisis un établissement pour pouvoir noter ton envoi."];
+  if(S.mode==="none")return ["Ce navigateur n'enregistre rien : ouvre la page hors navigation privée pour noter ton envoi."];
+  if(k==="merci"){const c=S.cands.find(x=>x.entreprise_id===e.id&&x.statut==="entretien"&&dateOk(x.date_entretien)&&x.date_entretien<=t);
+    return !c?["Pour noter ce remerciement, inscris d'abord la date de ton entretien dans « Mon suivi ».",0,null,1]:c.merci_le?["Remerciement déjà noté le "+fmtDate(c.merci_le)+".",0,null,1]:["Clique une fois le message parti : la page le note dans ton suivi.",1,()=>Store.majCand(c.id,{merci_le:t,maj:new Date().toISOString()})];}
+  const c=S.cands.filter(x=>x.li&&x.entreprise_id===e.id&&["envoyee","relance"].includes(x.statut)).pop(),
+    dit=c&&(c.statut==="relance"?"Relance déjà notée le "+fmtDate(c.date_relance)+" : n'en envoie pas d'autre.":(c.li==="message"?"Message déjà noté":"Demande déjà notée")+(c.date_envoi?" le "+fmtDate(c.date_envoi):"")+"."+(relanceDue(c)?" Relance à partir du "+fmtDate(relanceDue(c))+".":""));
+  const neuve=(li,p)=>()=>Store.saveCand({id:newId(),li,li_dem:"",objet:"alternance",offre_id:"",entreprise_id:e.id,entreprise:e.nom,ville:e.ville||"",poste:LI_ETAPES[li],lien_offre:"",statut:"envoyee",canal:"LinkedIn",date_envoi:t,date_relance:"",date_entretien:"",merci_le:"",notes:"",cree:new Date().toISOString(),maj:new Date().toISOString(),...p});
+  if(k==="invite"||k==="seule"){if(c)return [dit+" Ton suivi garde une ligne par entreprise : si tu écris à une deuxième personne, ajoute-le dans les notes de cette ligne.",0,null,1];
+    const n=S.cands.filter(x=>String(x.li_dem||"").slice(0,7)===t.slice(0,7)).length;
+    return ["Clique une fois la demande partie : la page l'ajoute à ton suivi."+(k==="invite"&&n?" Demandes avec message notées ce mois-ci : "+n+" sur 3"+(n>=3?", LinkedIn peut refuser la suivante":"")+".":""),1,k==="invite"?neuve("demande_msg",{li_dem:t}):neuve("demande")];}
+  if(k==="relance"){if(!c||c.li!=="message")return ["Note d'abord ton premier message : la page te dira quand relancer.",0,null,c?1:0];
+    if(c.statut!=="relance"&&!relanceDue(c))return [liPartie(c)?"Ta candidature est déjà notée : suis plutôt cette ligne dans « Mon suivi ».":"Note d'abord la date de ton message dans « Mon suivi ».",0,null,1];
+    return c.statut==="relance"?[dit,0,null,1]:[(isDue(c)?"":"Trop tôt : attends le "+fmtDate(relanceDue(c))+". ")+"Clique une fois la relance partie.",isDue(c)?1:0,()=>Store.majCand(c.id,{statut:"relance",date_relance:t,maj:new Date().toISOString()}),1];}
+  if(c&&c.li==="message")return [dit,0,null,1];
+  return ["Clique une fois le message parti : la page l'ajoute à ton suivi et te dit quand relancer.",1,c?()=>Store.majCand(c.id,{li:"message",statut:"envoyee",date_envoi:t,date_relance:"",...(liPoste(c.poste)?{poste:LI_ETAPES.message}:{}),maj:new Date().toISOString()}):neuve("message")];}
+function liSuivi(){const [n,b,,v]=liEtape();$("#liEnvN").textContent=n;$("#liEnvoye").hidden=!b||($("#liKind").value==="invite"&&$("#liMsgCopy").disabled);$("#liEnvVoir").hidden=!v;}
+/* Depuis « Mon suivi » : ouvre le bon message pour cette entreprise */
+function liOuvre(c,k){const s=$("#liEnt");s.value=S.ent.some(e=>e.id===c.entreprise_id)?c.entreprise_id:"";$("#liKind").value=k;liPhMet();renderLinkedIn();versVue("linkedin");
+  setTimeout(()=>{if($("#liTools").hidden){liVa=true;$("#liAge").focus();toast("Coche « J'ai 16 ans ou plus » pour voir ton message.");return;}liMontre();},250);}
+let liVa=false;
+function liMontre(){const z=$("#liKind");z.scrollIntoView({block:"center"});z.focus({preventScroll:true});}
+$("#liAge").addEventListener("change",()=>{if(liVa&&$("#liAge").checked){liVa=false;renderLinkedIn();liMontre();}});
+$("#liConfVa").addEventListener("click",()=>{const h=$("#liConfT");h.closest(".card").scrollIntoView({block:"start"});h.focus({preventScroll:true});});
+$("#liEnvoye").addEventListener("click",async()=>{
+  if(gesCours.has("li"))return;if(pasPret())return toast("Ton espace s'ouvre encore. Réessaie dans un instant.");
+  const [,b,fn]=liEtape();if(!b||!fn)return;
+  gesCours.add("li");let ok=false;try{ok=await guarded(fn,"Noté dans ton suivi",true);}finally{gesCours.delete("li");}
+  if(ok){liSuivi();const v=$("#liEnvVoir");if(!v.hidden)v.focus();}});
+/* Cases à cocher : profil et confidentialité, gardées sur l'appareil */
+[["#liCkP",LI_CKP],["#liCkC",LI_CKC]].forEach(([z,L])=>{$(z).innerHTML=L.map(([k,l])=>`<label for="liCk-${k}"><input type="checkbox" id="liCk-${k}" data-li-ck="${k}"><span>${esc(l)}</span></label>`).join("");});
+function liCkVoir(){const o=liPropre(liS()).ck;LI_CK.forEach(k=>{$("#liCk-"+k).checked=!!o[k];});
+  [["#liCkPN",LI_CKP,"Profil prêt."],["#liCkCN",LI_CKC,"Réglages faits."]].forEach(([z,L,fin])=>{const n=L.filter(([k])=>o[k]).length;$(z).textContent=(n===L.length?fin:n+" sur "+L.length+" cochés.")+(liMem?" Ce navigateur ne garde rien : ces cases seront perdues.":"");});}
 liOptions("#liJob",LI_JOBS);liOptions("#liRole",LI_ROLES);liOptions("#liDip",LI_DIP);liSpeListe();
 $("#liReg").innerHTML=`<option value="">Toute la France</option>`+Object.values(REGIONS).sort((a,b)=>a.localeCompare(b,"fr")).map(x=>`<option>${esc(x)}</option>`).join("");
 $("#liKind").innerHTML=LI_KINDS.map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
@@ -7528,6 +7601,7 @@ $("#liDip").addEventListener("input",()=>{const c=liCv();liSpeListe();if($("#liD
 $("#liSpe").addEventListener("input",()=>liChoix("dip"));$("#liStart").addEventListener("input",()=>liChoix("debut"));
 $("#liCvBack").addEventListener("click",()=>{const s={...liS()};["dip","spe","debut"].forEach(k=>delete s[k]);liGarde(s);liDuCv();$("#liDip").focus();toast("Repris de ton CV guidé");});
 $("#liTools").addEventListener("input",ev=>{const x=ev.target,s=liS();
+  if(x.dataset.liCk){const ck={...(s.ck||{})};if(x.checked)ck[x.dataset.liCk]=1;else delete ck[x.dataset.liCk];liGarde({...s,ck});liCkVoir();return;}
   if(x.dataset.liAp)liGarde({...s,ap:{...(s.ap||{}),[x.dataset.liAp]:x.value}});
   else if(x.id==="liPh"&&$("#liEnt").value){const id=$("#liEnt").value,ph={...(s.ph||{})};delete ph[id];ph[id]=x.value;liGarde({...s,ph});}
   else return;
