@@ -4529,7 +4529,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <p>Service pédagogique indépendant, sans affiliation ni partenariat avec les entreprises citées, le ministère des Armées, l'Armée de l'Air et de l'Espace, la Patrouille de France ou les unités dont l'insigne figure ici pour les identifier. Les noms, marques et logos appartiennent à leurs propriétaires.</p>
     <p class="credits" id="credits">Photos de la Patrouille de France, Wikimedia Commons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Patrouille_de_France_at_Paris_Air_Show_2019_(2).jpg" target="_blank" rel="noopener">Salon du Bourget 2019</a>, Ibex73, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:Dassault-Dornier_Alpha_Jets_-_Duxford_Air_Festival_2018_-_2.jpg" target="_blank" rel="noopener">Duxford 2018</a>, Colin, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:AirExpo_2014_-_PAF_09.jpg" target="_blank" rel="noopener">AirExpo 2014</a>, Don-vip, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:RIAS_2014_Patrouille_de_France_01.jpg" target="_blank" rel="noopener">RIAS 2014</a>, Oren Rozen, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Photo du Rafale Solo Display&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Dassault_Rafale_del_Rafale_Solo_Display_del_1-7_Escadron_de_Chasse_Provence_del_Arm%C3%A9e_de_l%E2%80%99Air_de_Francia_(14542229728).jpg" target="_blank" rel="noopener">La Corogne 2014</a>, Contando Estrelas, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 2.0</a>. Photos recadrées, réduites et assombries pour la page, diffusées sous la même licence que l'original.</p>
     <p class="credits" id="geoSrc">Communes (noms, codes postaux, coordonnées, population)&nbsp;: <a href="https://geo.api.gouv.fr/decoupage-administratif" target="_blank" rel="noopener">API Découpage administratif</a> (geo.api.gouv.fr), données de l'INSEE et de La Poste, coordonnées fournies par l'API, téléchargées le 29/11/2026. Contours des régions&nbsp;: <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>, d'après IGN Admin Express COG, édition 2018, téléchargés le 29/11/2026 puis simplifiés. Données sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence" target="_blank" rel="noopener">Licence Ouverte</a> (Etalab).</p>
-    <p class="ver" id="pageVer">Cap Alternance Aéro · version 47 du 22/12/2026 · la même page pour tous les apprenants</p>
+    <p class="ver" id="pageVer">Cap Alternance Aéro · version 48 du 22/12/2026 · la même page pour tous les apprenants</p>
   </footer>
 </main>
 
@@ -4709,6 +4709,14 @@ function liPage(e){
   const p=((S.lk&&S.lk.fiches)||{})[e.id],u=safeUrl(p&&p.url),v=safeUrl(e.linkedin_page);
   const seule=LK_RE.test(v)?{url:v,groupe:"",fiche:1}:null;
   return LK_RE.test(u)?(p.groupe&&seule&&v.replace(/\/$/,"")!==u.replace(/\/$/,"")?seule:{url:u,groupe:p.groupe||""}):seule;}
+/* Sites officiels (meta/sites, version 48) : retrouvés après la création des fiches, sans modifier celles-ci. Le site écrit dans la fiche passe avant. */
+function siteDe(e){
+  const v=safeUrl(e.site);if(v)return {url:v,groupe:"",doute:false};
+  const p=((S.sites&&S.sites.fiches)||{})[e.id],u=safeUrl(p&&p.url);
+  return u?{url:u,groupe:p.groupe||"",doute:!!p.doute}:null;}
+/* « Pas de site officiel trouvé », écrit à la création d'une fiche, ne s'affiche plus quand le site a été retrouvé depuis. */
+function sansSite(e,t){t=String(t||"");return !safeUrl(e.site)&&siteDe(e)?t.replace(/pas de site officiel trouvé, /i,"").replace(/\s*pas de site officiel trouvé\./i,""):t;}
+const SITE_DOUTE="Site retrouvé par le nom et l'activité, avec une adresse ou un numéro SIREN différent de la fiche. Vérifie que c'est la bonne entreprise.";
 function canalNom(c){
   if(c.canal==="la_bonne_alternance")return "Candidater sur La bonne alternance";
   if(c.depot==="dépôt de CV")return "Déposer un CV sur le portail";
@@ -4840,7 +4848,7 @@ function applyCopie(j,raison){
   S.copie=j.copie_du||"";S.copieRaison=raison;
   S.ent=Object.entries(j.entreprises||{}).map(([id,d])=>({id,...d}));S.entLoaded=true;
   S.off=Object.entries(j.offres||{}).map(([id,d])=>({id,...d}));S.offLoaded=true;
-  const m=j.meta||{};S.canaux=m.canaux||null;S.verif=m.verifications||null;S.meta=m.etat||null;S.faq=m.faq||null;S.lk=m.linkedin||null;
+  const m=j.meta||{};S.canaux=m.canaux||null;S.verif=m.verifications||null;S.meta=m.etat||null;S.faq=m.faq||null;S.lk=m.linkedin||null;S.sites=m.sites||null;
   fillSelects();renderEnt();renderOff();renderHead();renderCands();renderMode();
 }
 /* Version 23 : la dernière copie lue reste sur l'appareil (localStorage, clé cap.rep). Elle s'affiche tout de suite
@@ -4848,7 +4856,7 @@ function applyCopie(j,raison){
 let repTimer=0;
 function garderBase(){clearTimeout(repTimer);repTimer=setTimeout(()=>{if(S.copie||!S.ent.length)return;
   const o=L=>Object.fromEntries(L.map(({id,...d})=>[id,d]));
-  keep.set("cap.rep",{copie_du:today(),entreprises:o(S.ent),offres:o(S.off),meta:{etat:S.meta,canaux:S.canaux,verifications:S.verif,faq:S.faq,linkedin:S.lk}});},4000);}
+  keep.set("cap.rep",{copie_du:today(),entreprises:o(S.ent),offres:o(S.off),meta:{etat:S.meta,canaux:S.canaux,verifications:S.verif,faq:S.faq,linkedin:S.lk,sites:S.sites}});},4000);}
 function copieAppareil(){
   const j=keep.get("cap.rep");if(!j||!j.entreprises)return;
   try{applyCopie(j,"appareil");}catch(e){}
@@ -5075,6 +5083,7 @@ function subscribeShared(){
   },e=>{loadCopie("erreur");});
   S.db.collection("offres").onSnapshot(snap=>{S.off=snap.docs.map(d=>({id:d.id,...d.data()}));S.offLoaded=true;renderOff();},()=>{S.offLoaded=true;renderOff();});
   S.db.doc("meta/canaux").onSnapshot(s=>{S.canaux=s.exists?s.data():null;if(!$("#v-stages").hidden){stgPres();stgMaj();}},()=>{});
+  S.db.doc("meta/sites").onSnapshot(s=>{if(s.exists){S.sites=s.data();garderBase();if(!$("#v-stages").hidden){stgPres();stgMaj();}}},()=>{});
   S.db.doc("meta/linkedin").onSnapshot(s=>{if(s.exists){S.lk=s.data();renderLinkedIn();garderBase();}},()=>{});
   S.db.doc("meta/faq").onSnapshot(s=>{if(s.exists)S.faq=s.data();},()=>{});
   S.db.doc("meta/verifications").onSnapshot(s=>{S.verif=s.exists?s.data():null;renderEnt();renderOff();},()=>{});
@@ -5184,7 +5193,7 @@ function altTag(e){
   return `<span class="tag">Alternance à vérifier</span>`;
 }
 /* Depuis le 22/11/2026, « alternance » est un texte rédigé pour les apprenants sur toutes les fiches. */
-function reserve(e){return String(e.alternance||"").trim();}
+function reserve(e){return sansSite(e,e.alternance).trim();}
 function rank(e){return (e.bts_aero||e.bac_pro_aero?0:10)+(e.statut_alternance==="confirmee"?0:e.statut_alternance==="probable"?3:6);}
 /* Version 23 : « À faire maintenant », trois actions au plus, calculées sur l'appareil à partir du lot,
    du suivi, du CV et de la commune. Rien n'est envoyé ailleurs. */
@@ -5440,7 +5449,7 @@ $("#mapBox").addEventListener("keydown",e=>{const b=e.target.closest("path[data-
 function openDetail(e){
   if(!$("#layer").firstChild)S.back=document.activeElement&&document.activeElement.id;
   const mine=myCandFor(e.id),g=groupOf(e.nom),id=esc(e.id),reg=regionOf(e);
-  const site=safeUrl(e.site),car=safeUrl(e.page_carrieres),li=liPage(e),src=safeUrl(e.source);
+  const site=siteDe(e),car=safeUrl(e.page_carrieres),li=liPage(e),src=safeUrl(e.source);
   const dep=e.departement?`${DEPS[e.departement]||""} (${e.departement})`:"";
   const faits=[["Adresse",[[e.cp,e.ville].filter(Boolean).join(" "),dep].filter(Boolean).join(", ")],["Région",reg],["Site proche",e.site_proche],["Activité",e.activite],["Groupe",e.groupe],["Siège du groupe",g?g.siege:""]].filter(x=>x[1]);
   $("#layer").innerHTML=`<div class="scrim" data-close></div>
@@ -5456,10 +5465,10 @@ function openDetail(e){
       ${(e.metiers_bts||[]).length?`<div><h3>Métiers BTS</h3><p class="metiers">${esc(e.metiers_bts.join(", "))}</p></div>`:""}
       ${(e.metiers_bac_pro||[]).length?`<div><h3>Métiers bac pro</h3><p class="metiers">${esc(e.metiers_bac_pro.join(", "))}</p></div>`:""}
       <div class="dbloc"><h3>Prépare ton dossier</h3><div class="dbtn"><button class="btn" id="adapt-${id}" type="button" data-adapt-ent="${id}">Adapter mon CV</button><button class="btn" id="lm-${id}" type="button" data-lm-ent="${id}">Écrire ma lettre</button>${stgHors()?"":`<button class="btn" id="dstg-${id}" type="button" data-stg-ent="${id}">Demander un stage ici${cgF().dip==="bts"?"":" (BTS)"}</button>`}<button class="btn" id="li-${id}" type="button" data-li-ent="${id}">Préparer une approche LinkedIn</button></div></div>
-      <div class="dbloc" id="dcand"><h3 id="dcandT" tabindex="-1">Pour candidater</h3>${canalHtml(e)}${car||site||li||g?`<div class="links">${car?`<a href="${esc(car)}" target="_blank" rel="noopener">Page recrutement</a>`:""}${site?`<a href="${esc(site)}" target="_blank" rel="noopener">Site officiel</a>`:""}${li?`<a href="${esc(li.url)}" target="_blank" rel="noopener">${li.groupe?"LinkedIn du groupe "+esc(li.groupe):"LinkedIn"}</a>`:""}${g?`<a href="https://${esc(g.domaine)}" target="_blank" rel="noopener">Site du groupe</a>`:""}</div>`:""}${canalDe(e)||car||e.email_rh?"":`<p class="msg m-0">Aucun canal de candidature vérifié pour l'instant. Vois avec ton formateur.</p>`}</div>
+      <div class="dbloc" id="dcand"><h3 id="dcandT" tabindex="-1">Pour candidater</h3>${canalHtml(e)}${car||site||li||g?`<div class="links">${car?`<a href="${esc(car)}" target="_blank" rel="noopener">Page recrutement</a>`:""}${site?`<a href="${esc(site.url)}" target="_blank" rel="noopener">${site.groupe?"Site du groupe "+esc(site.groupe):site.doute?"Site à vérifier":"Site officiel"}</a>`:""}${li?`<a href="${esc(li.url)}" target="_blank" rel="noopener">${li.groupe?"LinkedIn du groupe "+esc(li.groupe):"LinkedIn"}</a>`:""}${g&&!(site&&site.groupe)?`<a href="https://${esc(g.domaine)}" target="_blank" rel="noopener">Site du groupe</a>`:""}</div>`:""}${site&&site.doute?`<p class="msg m-0">${SITE_DOUTE}</p>`:""}${canalDe(e)||car||e.email_rh?"":`<p class="msg m-0">Aucun canal de candidature vérifié pour l'instant. Vois avec ton formateur.</p>`}</div>
       ${(e.email_rh||e.telephone)?`<div><h3>Contact publié</h3><div class="contact">${e.email_rh?`<span class="copy"><span>${esc(e.email_rh)}</span><button class="mini" type="button" id="copy-${id}" data-copy="${esc(e.email_rh)}">Copier</button></span>`:""}${e.telephone?`<span class="copy"><span>${esc(e.telephone)}</span></span>`:""}</div></div>`:""}
       <div class="dbloc"><h3>Informations</h3><dl class="facts">${faits.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>
-      <details class="proof"><summary id="why-${id}">Pourquoi cette fiche</summary>${e.preuve_alternance?`<p>${typo(e.preuve_alternance)}</p>`:""}${e.notes?`<p>${typo(e.notes)}</p>`:""}${verifEnt(e).attente?"":`<p>${esc(verifEnt(e).court)}.</p>`}${e.siren?`<p>SIREN&nbsp;: ${esc(e.siren)}</p>`:""}${src?`<p><a class="lien" href="${esc(src)}" target="_blank" rel="noopener">Source de la fiche</a></p>`:""}</details>
+      <details class="proof"><summary id="why-${id}">Pourquoi cette fiche</summary>${e.preuve_alternance?`<p>${typo(e.preuve_alternance)}</p>`:""}${e.notes?`<p>${typo(sansSite(e,e.notes))}</p>`:""}${verifEnt(e).attente?"":`<p>${esc(verifEnt(e).court)}.</p>`}${e.siren?`<p>SIREN&nbsp;: ${esc(e.siren)}</p>`:""}${src?`<p><a class="lien" href="${esc(src)}" target="_blank" rel="noopener">Source de la fiche</a></p>`:""}</details>
       <div><button class="btn ghost" id="rep-${id}" type="button" data-report="${id}">Signaler une erreur sur cette fiche</button></div>
     </div>
     <footer role="none">${mine?`<button class="btn" id="dEdit" type="button" data-edit="${esc(mine.id)}">Modifier le suivi</button>`:`<button class="btn" id="dApply" type="button" data-apply-ent="${id}" ${S.mode==="none"?"disabled":""}><svg aria-hidden="true"><use href="#i-plus"/></svg>Ajouter au suivi</button>`}<button class="btn primary" id="dGo" type="button">Candidater</button></footer>
@@ -5817,7 +5826,7 @@ const KS={
     return "Personne à relancer aujourd'hui dans « Mes candidatures ». La règle : 10 jours sans réponse, une relance polie, une seule. Note bien tes dates d'envoi"+(K.grave?".":", sinon je pilote dans le brouillard.")+kPique("relance");},
   entretien(q){const L=q?findEnts(q):[],e=L.length===1?L[0]:null;
     const base="Briefing avant entretien :\n- Sache dire en une phrase ce que fait le site : avions, moteurs ou équipements.\n- Prépare un exemple d'atelier ou de stage : ce que tu as fait, et ce que tu as appris.\n- Connais ton rythme d'alternance et tes dates.\n- Prépare deux questions : sur l'équipe, et sur ce que tu apprendras.\n- Tenue propre, dix minutes d'avance. En aviation, l'heure c'est l'heure."+kPique("entretien");
-    if(e){const m=(e.metiers_bts||[]).concat(e.metiers_bac_pro||[]);return base+`\n\nPour ${e.nom}${e.ville?" à "+e.ville:""} : ${[e.activite,e.site_proche].filter(Boolean).join(", ")}.${m.length?" Métiers repérés : "+m.join(", ")+".":""}${reserve(e)?" À savoir : "+reserve(e):""}${verifEnt(e).attente?" Attention, correction en attente sur : "+verifEnt(e).points.join(", ")+".":""}${e.notes?" Note de la fiche : "+e.notes:""}`;}
+    if(e){const m=(e.metiers_bts||[]).concat(e.metiers_bac_pro||[]);return base+`\n\nPour ${e.nom}${e.ville?" à "+e.ville:""} : ${[e.activite,e.site_proche].filter(Boolean).join(", ")}.${m.length?" Métiers repérés : "+m.join(", ")+".":""}${reserve(e)?" À savoir : "+reserve(e):""}${verifEnt(e).attente?" Attention, correction en attente sur : "+verifEnt(e).points.join(", ")+".":""}${e.notes?" Note de la fiche : "+sansSite(e,e.notes):""}`;}
     if(L.length>1)return base+`\n\nJe vois ${L.length} sites possibles :\n`+L.map(x=>`- ${x.nom}, ${x.ville||""}`).join("\n")+"\nÉcris-moi « entretien chez », le nom et la ville, que je vise la bonne piste.";
     return base+"\n\nÉcris-moi « entretien chez » suivi du nom de l'entreprise, et j'ajoute ce que dit sa fiche.";},
   canal(q){const L=findEnts(q||"");
@@ -6792,8 +6801,8 @@ function lmFacts(f){const i=lmCible(f);if(!i||i.absent||i.vide||i.autre)return [
     F.push(["site","Site",[...new Set([e.etablissement,e.ville,e.site_proche].map(cgT).filter(Boolean))].join(", ")]);
     const M=cv.dip==="bts"?(e.metiers_bts||[]):String(cv.dip||"").startsWith("bp")?(e.metiers_bac_pro||[]):[...(e.metiers_bac_pro||[]),...(e.metiers_bts||[])];
     F.push(["metiers","Métiers cités",M.map(cgT).filter(Boolean).join(", ")]);
-    F.push(["notes","En bref",cgT(String(e.notes||"").replace(/\s*Adresse de recrutement[^.]*?publiée sur https?:\/\/\S+/g,"").replace(/\s*selon l'eAIP, https?:\/\/[^\s,]+, source du téléphone/g,"").replace(/\s*\(\s*https?:\/\/[^\s)]+\s*\)/g,"").replace(/(?:\s*[,;:.]?\s*(?:Article|(?:indiqué|publié)e?s? sur))?\s*:?\s*https?:\/\/[^\s)]*[^\s).,;]/g,"").replace(/,\s*,/g,","))]);
-    F.push(["alternance","À savoir",cgT(e.alternance)]);
+    F.push(["notes","En bref",cgT(sansSite(e,e.notes).replace(/\s*Adresse de recrutement[^.]*?publiée sur https?:\/\/\S+/g,"").replace(/\s*selon l'eAIP, https?:\/\/[^\s,]+, source du téléphone/g,"").replace(/\s*\(\s*https?:\/\/[^\s)]+\s*\)/g,"").replace(/(?:\s*[,;:.]?\s*(?:Article|(?:indiqué|publié)e?s? sur))?\s*:?\s*https?:\/\/[^\s)]*[^\s).,;]/g,"").replace(/,\s*,/g,","))]);
+    F.push(["alternance","À savoir",cgT(reserve(e))]);
   }
   return F.filter(x=>x[2]);}
 function lmKeys(s){return [...new Set((norm(s).match(/[a-z]{5,}|\d{2,}/g)||[]).filter(w=>!LM_STOP.has(w)))];}
@@ -7303,10 +7312,10 @@ function stgAides(D){const v=stgEntV(),fiche=stgFiche(),f=cgF(),why=cgT($("#stgW
 function stgContact(e,v){if(!v)return `<p class="msg m-0">Choisis d'abord une entreprise&nbsp;: son numéro s'affiche ici quand la fiche le donne.</p>`;
   if(!e&&stgSites(v).length>1)return `<p class="msg m-0">Plusieurs sites portent ce nom&nbsp;: choisis la ville dans la liste du champ « Entreprise ».</p>`;
   if(!e)return `<p class="msg m-0">«&nbsp;${esc(v)}&nbsp;» n'a pas de fiche ici&nbsp;: cherche son numéro sur son site officiel, ou vois avec ton formateur.</p>`;
-  const cn=canalDe(e),site=safeUrl(e.site),L=[["Téléphone publié",e.telephone,"Numéro copié"],["Standard",cn&&cn.standard&&norm(e.telephone).replace(/\D/g,"")!==String(cn.standard).replace(/\D/g,"")?canalTel(cn):"","Numéro copié"],["Adresse publiée",e.email_rh,"Adresse copiée"]].filter(x=>cgT(x[1]));
+  const cn=canalDe(e),site=siteDe(e),L=[["Téléphone publié",e.telephone,"Numéro copié"],["Standard",cn&&cn.standard&&norm(e.telephone).replace(/\D/g,"")!==String(cn.standard).replace(/\D/g,"")?canalTel(cn):"","Numéro copié"],["Adresse publiée",e.email_rh,"Adresse copiée"]].filter(x=>cgT(x[1]));
   return L.map(([l,x,m])=>`<span class="copy">${l}&nbsp;: <span>${esc(x)}</span><button class="mini" type="button" data-copy="${esc(x)}" data-copy-msg="${m}" aria-label="Copier ${esc(x)}">Copier</button></span>`).join("")
-    +(site?`<div class="links"><a href="${esc(site)}" target="_blank" rel="noopener">Site officiel de ${esc(e.nom)}</a></div>`:"")
-    +(L.length?"":`<p class="msg m-0">${site?"Pas de numéro dans la fiche&nbsp;: cherche «&nbsp;contact&nbsp;» sur le site officiel.":"Aucun contact dans la fiche&nbsp;: vois avec ton formateur."}</p>`);}
+    +(site?`<div class="links"><a href="${esc(site.url)}" target="_blank" rel="noopener">${site.groupe?"Site du groupe "+esc(site.groupe):(site.doute?"Site à vérifier&nbsp;: ":"Site officiel de ")+esc(e.nom)}</a></div>${site.doute?`<p class="msg m-0">${SITE_DOUTE}</p>`:""}`:"")
+    +(L.length?"":`<p class="msg m-0">${site?"Pas de numéro dans la fiche&nbsp;: cherche «&nbsp;contact&nbsp;» sur ce site.":"Aucun contact dans la fiche&nbsp;: vois avec ton formateur."}</p>`);}
 /* Page réservée au BTS : avec un autre diplôme dans le CV guidé, aucune demande n'est écrite */
 const stgHors=()=>!!(S.cvForm&&S.cvForm.dip&&S.cvForm.dip!=="bts");
 function stgVue(){const hors=stgHors(),f=cgF(),c=$("#stgCv");
@@ -7326,7 +7335,7 @@ function stgPres(){const act=$("#stgAct").value,ol=$("#stgPresL"),pl=$("#stgPlus
     .sort((a,b)=>Math.round(a.d)-Math.round(b.d)||((b.e.metiers_bts||[]).length>0)-((a.e.metiers_bts||[]).length>0)||tel(b.e)-tel(a.e)||String(a.e.nom).localeCompare(String(b.e.nom),"fr"));
   const n=Math.min(10,L.length),vus=L.slice(0,Math.min(stgNb,n)),reste=n-vus.length,ex=L.length>10&&Math.round(L[9].d)===Math.round(L[10].d);
   met(vus.map(({e,d})=>{const id=esc(e.id),q=esc(e.nom+(e.ville?", "+e.ville:"")),mine=S.cands.filter(c=>c.entreprise_id===e.id&&candStage(c)).sort((a,b)=>(a.statut==="refus")-(b.statut==="refus"))[0];
-    return `<li><div class="min-w-0"><h3>${esc(e.nom)}</h3><p class="m-0">${esc(e.ville||"")}, <b>${d<10?"":"à "}${fmtKm(d)}</b></p><p class="msg m-0">${esc(e.activite||"")}. ${tel(e)?"Téléphone dans la fiche":safeUrl(e.site)?"Site officiel dans la fiche":"Aucun contact dans la fiche"}.${mine?" <b>Stage déjà dans ton suivi&nbsp;: "+esc(STL[mine.statut]||"")+".</b>":""}</p></div><div class="flex flex-wrap gap-2"><button class="btn" type="button" id="sp-f-${id}" data-detail="${id}" aria-label="Voir la fiche : ${q}">Voir la fiche</button><button class="btn" type="button" id="sp-d-${id}" data-stg-ent="${id}" aria-label="Demander un stage ici : ${q}">Demander un stage ici</button></div></li>`;}).join(""));
+    return `<li><div class="min-w-0"><h3>${esc(e.nom)}</h3><p class="m-0">${esc(e.ville||"")}, <b>${d<10?"":"à "}${fmtKm(d)}</b></p><p class="msg m-0">${esc(e.activite||"")}. ${tel(e)?"Téléphone dans la fiche":siteDe(e)?(siteDe(e).groupe?"Site du groupe dans la fiche":siteDe(e).doute?"Site à vérifier dans la fiche":"Site officiel dans la fiche"):"Aucun contact dans la fiche"}.${mine?" <b>Stage déjà dans ton suivi&nbsp;: "+esc(STL[mine.statut]||"")+".</b>":""}</p></div><div class="flex flex-wrap gap-2"><button class="btn" type="button" id="sp-f-${id}" data-detail="${id}" aria-label="Voir la fiche : ${q}">Voir la fiche</button><button class="btn" type="button" id="sp-d-${id}" data-stg-ent="${id}" aria-label="Demander un stage ici : ${q}">Demander un stage ici</button></div></li>`;}).join(""));
   pl.hidden=!reste;pl.textContent=reste>1?"Voir les "+reste+" suivantes":"Voir la suivante";
   stgPresMsg((L.length?`Distances à vol d'oiseau depuis <b>${esc(GEO.me.nom)}</b>&nbsp;: la route est souvent plus longue.${ex?" D'autres entreprises sont aussi près : « Voir toutes les entreprises », plus bas, les montre.":""}`:`Aucune entreprise du répertoire à moins de 500 km de <b>${esc(GEO.me.nom)}</b> pour ce choix.`)+' <button class="linkbtn" type="button" id="sForget">Oublier ma commune</button>');}
 $("#stgPlus").addEventListener("click",()=>{const i=stgNb;stgNb=10;stgPres();const b=$$("#stgPresL li")[i];if(b)b.querySelector("button").focus();});
