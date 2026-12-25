@@ -3551,6 +3551,268 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
   margin:0px;
   font-size:13px; color:var(--muted);
 }
+
+/* Offres (offres 2026) : recherche « Quoi ? / Où ? », cartes courtes, fiche d'offre */
+.ofs{
+  display:grid;
+  align-items:flex-end;
+  gap:0.75rem;
+  border-radius:10px;
+  border-width:1px;
+  border-style:solid;
+  padding:0.75rem;
+}
+@media (min-width: 640px){
+  .ofs{
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    padding:1rem;
+  }
+}
+@media (min-width: 1024px){
+  .ofs{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;
+  }
+}
+.ofs{ background:var(--surface); border-color:var(--line)}
+.ofs>.btn{
+  min-height:48px;
+}
+@media (min-width: 640px){
+  .ofs>.btn{
+    grid-column:span 2 / span 2;
+  }
+}
+@media (min-width: 1024px){
+  .ofs>.btn{
+    grid-column:span 1 / span 1;
+    padding-left:1.5rem;
+    padding-right:1.5rem;
+  }
+}
+.ofs>.near-msg{grid-column:1/-1} .ofs>.near-msg:empty{position:absolute} .ofs>.near-msg .linkbtn{
+  font-size:13px;
+}
+.ofs>.ofb{grid-column:1/-1}
+.ofi>svg{
+  pointer-events:none;
+  position:absolute;
+  left:0.75rem;
+  top:15px;
+  height:18px;
+  width:18px; color:var(--muted);
+}
+.ofi .fld{padding-left:38px}
+.ofb{
+  display:flex;
+  flex-wrap:wrap;
+  gap:0.5rem;
+}
+.ofb .btn[aria-pressed="false"]{background:var(--surface);border-color:var(--field);color:var(--fg)}
+.ofb .btn[aria-pressed="true"]{background:var(--sel);border-color:var(--sel);color:var(--sel-fg)}
+.ofr{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  column-gap:1rem;
+  row-gap:0.5rem;
+}
+.ofn{
+  margin:0px;
+  font-size:1.25rem;
+  font-weight:700;
+  line-height:1.25; font-family:var(--f-display);
+}
+.coeur{
+  position:relative;
+  z-index:1;
+  display:inline-flex;
+  height:44px;
+  width:44px;
+  flex:none;
+  cursor:pointer;
+  align-items:center;
+  justify-content:center;
+  border-radius:0.5rem;
+  border-width:1px;
+  border-style:solid;
+  padding:0px; background:var(--surface); border-color:var(--field); color:var(--accent);
+}
+.coeur svg{
+  height:22px;
+  width:22px;
+} .coeur[aria-pressed="true"]{--plein:currentColor;background:var(--accent-soft);border-color:var(--accent)}
+.coeur:active{background-image:linear-gradient(var(--press),var(--press))}
+.off-l,.off-r{
+  margin:0px;
+  display:grid;
+  list-style-type:none;
+  gap:0.375rem;
+  padding:0px;
+  font-size:14px;
+}
+.off-l li{
+  display:flex;
+  align-items:flex-start;
+  gap:0.5rem;
+} .off-l svg{
+  margin-top:2px;
+  height:18px;
+  width:18px;
+  flex:none; color:var(--muted);
+} .off-l span{min-width:0}
+.off-r{
+  gap:0.5rem;
+  border-radius:0.5rem;
+  padding:0.75rem; background:var(--surface-2);
+}
+.off-r li{
+  display:flex;
+  align-items:flex-start;
+  gap:0.5rem;
+} .off-r svg{
+  margin-top:1px;
+  height:1.25rem;
+  width:1.25rem;
+  flex:none;
+} .off-r .oui svg{color:var(--good)} .off-r .dem svg{color:var(--warn)}
+.card.co.offre .foot{
+  grid-template-columns:repeat(1, minmax(0, 1fr));
+} .card.co.offre .foot .btn{
+  font-size:14px;
+}
+#odT{
+  font-size:1.1rem;
+  line-height:1.375;
+}
+@media (min-width: 640px){
+  #odT{
+    font-size:1.25rem;
+  }
+}
+.offre .reserve span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+@media (min-width:1280px){#offList{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:639px){.ofr .ofb{
+    display:grid;
+    width:100%;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+  } .ofr .ofb .btn{
+    padding-left:0.375rem;
+    padding-right:0.375rem;
+    font-size:13.5px;
+  } .ofs{
+    gap:0.625rem;
+  } .offre .logo:has(img[data-haut]){height:72px}}
+/* Habillage aéronautique : panneau de bord marine, carte d'embarquement, trajet */
+.view-head:has(+.ofs){border-bottom-left-radius:0;border-bottom-right-radius:0}
+@media (min-width: 640px){
+  .ofs{
+    padding-left:1.5rem;
+    padding-right:1.5rem;
+  }
+}
+.ofs{ margin-top:-12px;border-color:var(--navy);border-top-color:var(--navy-line);border-top-left-radius:0;border-top-right-radius:0;background:var(--navy);color:var(--navy-fg)}
+@media (min-width:640px){.ofs{background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' fill='none' stroke='%238fb3ff' stroke-opacity='.3' stroke-width='1.5'%3E%3Ccircle cx='150' cy='150' r='138'/%3E%3Ccircle cx='150' cy='150' r='104'/%3E%3Cpath d='M288 150L276 150M285.9 174L280 172.9M279.7 197.2L274 195.1M269.5 219L259.1 213M255.7 238.7L251.1 234.8M238.7 255.7L234.8 251.1M219 269.5L213 259.1M197.2 279.7L195.1 274M174 285.9L172.9 280M150 288L150 276M126 285.9L127.1 280M102.8 279.7L104.9 274M81 269.5L87 259.1M61.3 255.7L65.2 251.1M44.3 238.7L48.9 234.8M30.5 219L40.9 213M20.3 197.2L26 195.1M14.1 174L20 172.9M12 150L24 150M14.1 126L20 127.1M20.3 102.8L26 104.9M30.5 81L40.9 87M44.3 61.3L48.9 65.2M61.3 44.3L65.2 48.9M81 30.5L87 40.9M102.8 20.3L104.9 26M126 14.1L127.1 20M150 12L150 24M174 14.1L172.9 20M197.2 20.3L195.1 26M219 30.5L213 40.9M238.7 44.3L234.8 48.9M255.7 61.3L251.1 65.2M269.5 81L259.1 87M279.7 102.8L274 104.9M285.9 126L280 127.1M150 60l-9 16h18z'/%3E%3Cpath stroke='none' fill='%238fb3ff' fill-opacity='.3' transform='translate(90 90) scale(5)' d='M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z'/%3E%3C/svg%3E") no-repeat right 190px top 118px/210px}}
+.ofs .f{color:var(--navy-fg)} .ofs .combo{color:var(--fg)}
+.ofs .near-msg,.ofs .near-msg b,.ofs .linkbtn{color:var(--navy-fg)} .ofs .near-msg.bad{color:#ffd08a}
+.ofs :focus-visible{outline-color:var(--navy-fg)}
+.ofs>.btn.primary,.ofs>.btn.primary:hover{background:#8fb3ff;border-color:#8fb3ff;color:#06132b}
+.ofs .ofb .btn[aria-pressed="false"]{background:var(--navy-2);border-color:#7c93b8;color:var(--navy-fg)}
+.ofs .ofb .btn[aria-pressed="true"]{background:#fff;border-color:#fff;color:#061631}
+.emb{
+  display:flex;
+  min-height:52px;
+  align-items:center;
+  gap:0.5rem;
+  font-size:13.5px; background:#061631; color:#fff;
+}
+.emb .av{
+  height:18px;
+  width:18px;
+  flex:none; color:#8fb3ff; transform:rotate(90deg);
+} .emb b{
+  min-width:0px;
+  font-weight:600;
+}
+.emb .niv{
+  border-radius:0.25rem;
+  border-width:1px;
+  border-style:solid;
+  padding-left:0.375rem;
+  padding-right:0.375rem;
+  padding-top:0.125rem;
+  padding-bottom:0.125rem;
+  font-size:12.5px;
+  font-weight:600;
+  line-height:1.25; border-color:#7c93b8;
+}
+.offre .emb{
+  margin-left:-1rem;
+  margin-right:-1rem;
+  margin-top:-1rem;
+  border-top-left-radius:9px;
+  border-top-right-radius:9px;
+  padding-left:1rem;
+  padding-right:0.25rem;
+}
+@media (min-width: 640px){
+  .offre .emb{
+    margin-left:-18px;
+    margin-right:-18px;
+    margin-top:-18px;
+    padding-left:18px;
+  }
+}
+.emb .coeur{
+  margin-left:auto;
+  border-color:transparent; background:transparent; color:#fff;
+} .emb .coeur[aria-pressed="true"]{background:transparent;border-color:transparent;color:#8fb3ff} .emb .coeur:focus-visible{outline-color:#fff;outline-offset:-3px}
+.tj{
+  display:grid;
+  align-items:center;
+  gap:0.5rem; grid-template-columns:minmax(0,1fr) minmax(64px,.8fr) minmax(0,1fr);
+}
+.tj>span{
+  display:grid;
+  min-width:0px;
+  gap:0.125rem;
+} .tj>span:last-child{text-align:right}
+.tj small{
+  font-size:12.5px;
+  line-height:1.25; color:var(--muted);
+} .tj b{
+  font-size:15px;
+  font-weight:700;
+  line-height:1.25; font-family:var(--f-display); overflow-wrap:anywhere;
+}
+.tj .ligne{
+  justify-items:center;
+  text-align:center;
+} .tj .ligne small{
+  white-space:nowrap;
+  font-weight:600; color:var(--accent); font-variant-numeric:tabular-nums;
+}
+.tj i{
+  position:relative;
+  display:block;
+  height:1.25rem;
+  width:100%;
+} .tj i::before{content:"";position:absolute;left:0;right:0;top:9px;border-top:2px dashed var(--field)}
+.tj i svg{position:absolute;left:50%;top:0;width:20px;height:20px;color:var(--accent);transform:translateX(-50%) rotate(90deg);background:var(--surface)}
+.vol{
+  display:grid;
+  gap:0.75rem;
+  border-radius:10px;
+  padding-left:1rem;
+  padding-right:1rem;
+  padding-bottom:1rem; background:#061631; color:#fff;
+} .vol .emb{border-bottom:1px solid var(--navy-line)}
+.vol .tj small,.vol .tj .ligne small{color:#b9c7de} .vol .tj i::before{border-color:#7c93b8} .vol .tj i svg{color:#8fb3ff;background:#061631}
+/* Talon détachable : pointillé et deux encoches de la couleur du fond de page */
+.card.co.offre .foot{border-top:2px dashed var(--line)}
+.offre .foot::before,.offre .foot::after{content:"";position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:1px solid var(--line);--b:calc(-1*(16px + 10px))}
+.offre .foot::before{left:var(--b);-webkit-clip-path:inset(0 0 0 8px);clip-path:inset(0 0 0 8px)} .offre .foot::after{right:var(--b);-webkit-clip-path:inset(0 8px 0 0);clip-path:inset(0 8px 0 0)}
+@media (min-width:640px){.offre .foot::before,.offre .foot::after{--b:calc(-1*(18px + 10px))}}
 /*tailwind:fin*/
 </style>
 
@@ -3571,6 +3833,10 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
   <symbol id="i-brief" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5V5h6v2.5M3 12.5h18"/></g></symbol>
   <symbol id="i-lot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 14l2.5 2.5 4.5-5"/></g></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M9 10.5h6"/></g></symbol>
+  <symbol id="i-coeur" viewBox="0 0 24 24"><path fill="var(--plein,none)" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></g></symbol>
+  <symbol id="i-toque" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.8V16c1.6 1.6 3.4 2.3 5.5 2.3s3.9-.7 5.5-2.3v-4.2M21.5 9.5V15"/></g></symbol>
+  <symbol id="i-demande" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.8v5M12 16v.2"/></g></symbol>
   <symbol id="b-prevol" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="4.5" width="13" height="16" rx="2"/><path d="M9 3.5h6v3H9zM8.8 13l2.2 2.2 4.3-4.4"/></g></symbol>
   <symbol id="b-solo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4.5 15.5l12.5-6.2c1.4-.7 2.9.2 2.6 1.1-.2.6-.8 1-1.4 1.3L10 15.6l-2.6 2.2-1.4-.4 1.2-2.1-2.4.9z"/><path d="M9 11.6L7.4 7.5l1.5-.6 3.6 3"/></g></symbol>
   <symbol id="b-brevet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l4 6 4-6"/><circle cx="12" cy="15" r="5.5"/><path d="M12 12.2l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/></g></symbol>
@@ -3734,14 +4000,20 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <p class="lead">Offres publiques relevées le mardi et le jeudi.</p>
         <p class="lead" id="det-v-offres" hidden>Sources&nbsp;: La bonne alternance, France Travail et les sites des employeurs. Une offre disparaît d'ici quand elle est retirée ou expirée.</p>
       </div>
-      <div class="filters off" role="search">
-        <select id="oNiv" aria-label="Niveau">
-          <option value="">Tous les niveaux</option>
-          <option value="bac">Niveau bac (Bac pro)</option>
-          <option value="bac+2">Bac+2 (BTS)</option>
-        </select>
-        <select id="oReg" aria-label="Région"><option value="">Toutes les régions</option></select>
-        <span class="count" id="offCount" aria-live="polite"></span>
+      <form class="ofs" id="oForm" role="search" aria-label="Chercher une offre">
+        <label class="f" for="oQ">Quoi&nbsp;?
+          <span class="combo ofi"><svg aria-hidden="true"><use href="#i-search"/></svg><input class="fld" id="oQ" type="search" autocomplete="off" placeholder="Métier, entreprise, région"></span>
+        </label>
+        <label class="f" for="oCom">Où&nbsp;?
+          <span class="combo ofi"><svg aria-hidden="true"><use href="#i-pin"/></svg><input class="fld" id="oCom" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="oList" autocomplete="off" spellcheck="false" placeholder="Ta commune ou ton code postal"><ul id="oList" role="listbox" aria-label="Communes proposées" hidden></ul></span>
+        </label>
+        <button class="btn primary" id="oGo" type="submit"><svg aria-hidden="true"><use href="#i-search"/></svg>Rechercher</button>
+        <p class="near-msg" id="oMsg" role="status"></p>
+        <div class="ofb" id="oDip" role="group" aria-label="Diplôme préparé"><button class="btn" type="button" id="od-tous" data-ofd="" aria-pressed="true">Tous</button><button class="btn" type="button" id="od-bac" data-ofd="bac" aria-pressed="false"><svg aria-hidden="true"><use href="#i-toque"/></svg>Bac pro</button><button class="btn" type="button" id="od-bts" data-ofd="bac+2" aria-pressed="false"><svg aria-hidden="true"><use href="#i-toque"/></svg>BTS</button></div>
+      </form>
+      <div class="ofr" id="oRes">
+        <div role="status"><p class="ofn" id="offCount"></p><p class="near-msg" id="oOrdre"></p></div>
+        <div class="ofb" id="oVue" role="group" aria-label="Offres à afficher"><button class="btn" type="button" id="ov-toutes" data-ofv="" aria-pressed="true">Toutes</button><button class="btn" type="button" id="ov-neuf" data-ofv="neuf" aria-pressed="false">Nouvelles</button><button class="btn" type="button" id="ov-gard" data-ofv="gard" aria-pressed="false">Gardées</button></div>
       </div>
       <h2 class="sr">Liste des offres</h2>
       <div class="list" id="offList"><div class="skel"></div></div>
@@ -4625,7 +4897,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <div class="card"><h2 class="sub">Qui s'en occupe</h2><ul><li>Ton formateur, pour ton centre de formation. C'est ton premier contact.</li><li>Ce site est hébergé par GitHub (GitHub Pages), qui reçoit comme tout hébergeur l'adresse IP de ta connexion internet. Aucun compte n'est demandé.</li><li>Cette page est un service pédagogique indépendant des entreprises citées.</li></ul></div>
         <div class="card" id="mentions"><h2 class="sub" id="mentionsT" tabindex="-1">Mentions légales</h2><ul><li>Éditeur de la page (nom, adresse, téléphone)&nbsp;: à compléter par le centre.</li><li>Directeur de la publication&nbsp;: à compléter par le centre.</li><li>Contact&nbsp;: à compléter par le centre. En attendant, passe par ton formateur.</li><li>Hébergeur de ce site&nbsp;: GitHub (GitHub Pages). GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis. En Europe&nbsp;: GitHub B.V., Prins Bernhardplein 200, Amsterdam 1097JB, Pays-Bas. Adresses lues le 20/12/2026 dans sa <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">déclaration de confidentialité</a>. Téléphone&nbsp;: à compléter.</li></ul></div>
         <div class="card"><h2 class="sub">Ce que la page enregistre</h2><ul><li>Rien de ce que tu écris n'est enregistré en ligne. Ton CV, ta lettre, tes textes LinkedIn, ta check-list et ton suivi restent dans le navigateur de cet appareil, et personne d'autre ne les voit, ton formateur compris.</li><li>La page n'a ni tableau public, ni liste d'apprenants, ni suivi lu par ton formateur.</li><li>Pour retrouver ton travail sur un autre appareil, télécharge ton fichier dans <a href="#donnees">Mes données</a>.</li></ul></div>
-        <div class="card" id="appCarte"><h2 class="sub">Sur cet appareil</h2><ul><li>Ce navigateur garde ta commune, tes cartes d'entretien, tes textes LinkedIn, ta liste, ta demande de stage, ton CV guidé, ta lettre, ton fichier CV et ton suivi.</li><li>Ta commune, pour «&nbsp;Près de chez moi&nbsp;» (cap.commune).</li><li>Tes cartes d'entretien&nbsp;: avancement, notes et liste de la veille (cap.entretien).</li><li>Tes textes LinkedIn&nbsp;: «&nbsp;À propos&nbsp;», phrases par entreprise, diplôme, spécialité et date choisis, cases cochées (cap.linkedin).</li><li>Ta liste «&nbsp;Avant d'envoyer&nbsp;» et ta demande de stage (cap.stage).</li><li>Des réglages d'affichage&nbsp;: encart «&nbsp;Par où commencer&nbsp;» fermé, notes déjà lues, étape en cours du CV guidé (cap.debut, cap.mode, cap.cvEtape).</li><li>Ton CV guidé, ta lettre, ton fichier CV et ton suivi sont dans la base du navigateur (IndexedDB «&nbsp;cap-alternance-aero&nbsp;»).</li><li>Une copie du répertoire public et des coordonnées des communes, pour afficher la liste sans attendre et sans réseau (cap.rep, cap.lieux). Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Un signal qui prévient tes autres onglets quand tu effaces tout (cap.efface.t, cap.efface).</li><li>Ce site garde une copie de la page, du répertoire et de l'outil PDF dans le cache du navigateur, pour marcher sans réseau. Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Sur un ordinateur du centre ou d'un ami, efface tout avant de partir&nbsp;: sinon la personne suivante les voit.</li><li>Pour télécharger tes données, les recharger ou tout effacer&nbsp;: <a href="#donnees">Mes données</a>.</li></ul></div>
+        <div class="card" id="appCarte"><h2 class="sub">Sur cet appareil</h2><ul><li>Ce navigateur garde ta commune, tes offres gardées, tes cartes d'entretien, tes textes LinkedIn, ta liste, ta demande de stage, ton CV guidé, ta lettre, ton fichier CV et ton suivi.</li><li>Ta commune, pour «&nbsp;Près de chez moi&nbsp;» (cap.commune).</li><li>Les offres que tu gardes avec le cœur, et celles déjà affichées à ta dernière visite, pour signaler les nouvelles (cap.offres).</li><li>Tes cartes d'entretien&nbsp;: avancement, notes et liste de la veille (cap.entretien).</li><li>Tes textes LinkedIn&nbsp;: «&nbsp;À propos&nbsp;», phrases par entreprise, diplôme, spécialité et date choisis, cases cochées (cap.linkedin).</li><li>Ta liste «&nbsp;Avant d'envoyer&nbsp;» et ta demande de stage (cap.stage).</li><li>Des réglages d'affichage&nbsp;: encart «&nbsp;Par où commencer&nbsp;» fermé, notes déjà lues, étape en cours du CV guidé (cap.debut, cap.mode, cap.cvEtape).</li><li>Ton CV guidé, ta lettre, ton fichier CV et ton suivi sont dans la base du navigateur (IndexedDB «&nbsp;cap-alternance-aero&nbsp;»).</li><li>Une copie du répertoire public et des coordonnées des communes, pour afficher la liste sans attendre et sans réseau (cap.rep, cap.lieux). Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Un signal qui prévient tes autres onglets quand tu effaces tout (cap.efface.t, cap.efface).</li><li>Ce site garde une copie de la page, du répertoire et de l'outil PDF dans le cache du navigateur, pour marcher sans réseau. Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Sur un ordinateur du centre ou d'un ami, efface tout avant de partir&nbsp;: sinon la personne suivante les voit.</li><li>Pour télécharger tes données, les recharger ou tout effacer&nbsp;: <a href="#donnees">Mes données</a>.</li></ul></div>
         <div class="card"><h2 class="sub">Qui voit quoi</h2><ul><li>Ton CV, ta lettre, tes textes LinkedIn et ton suivi&nbsp;: toi seul, sur ton appareil.</li><li>Ton formateur ne voit rien de ce que tu écris ici&nbsp;: c'est toi qui lui montres ce que tu veux.</li><li>Les autres apprenants ne voient rien de toi&nbsp;: la page n'affiche ni nom, ni classement.</li></ul></div>
         <div class="card"><h2 class="sub">Intelligence artificielle</h2><ul><li>Sur ce site, Kéro répond seulement avec les réponses de la page, sans IA. Aucune de tes questions n'est envoyée à une IA.</li><li>Kéro ne lit pas le fichier PDF ou Word que tu déposes. Depuis ce site, ton CV guidé et ta lettre ne sont envoyés à aucune IA.</li><li>Kéro peut se tromper&nbsp;: vérifie avec ton formateur.</li><li>Rien n'est envoyé à une entreprise par l'IA ni par ton formateur&nbsp;: c'est toi qui envoies chaque candidature.</li></ul></div>
         <div class="card"><h2 class="sub">À qui tes données sont transmises</h2><ul><li>Aux entreprises&nbsp;: uniquement les pièces de la candidature que tu envoies toi-même, depuis ta propre messagerie.</li><li>À GitHub (GitHub, Inc., États-Unis)&nbsp;: il héberge ce site et reçoit comme tout hébergeur l'adresse IP de ta connexion internet, pas ton nom ni ton e-mail.</li><li>GitHub a des serveurs hors de l'Union européenne.</li><li>À LinkedIn et aux autres sites&nbsp;: seulement si tu ouvres un lien. Leurs propres règles s'appliquent alors.</li><li>La page ne contient ni publicité ni outil de mesure d'audience ajouté par le formateur.</li></ul></div>
@@ -4642,7 +4914,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <p>Service pédagogique indépendant, sans affiliation ni partenariat avec les entreprises citées, le ministère des Armées, l'Armée de l'Air et de l'Espace, la Patrouille de France ou les unités dont l'insigne figure ici pour les identifier. Les noms, marques et logos appartiennent à leurs propriétaires.</p>
     <p class="credits" id="credits">Photos de la Patrouille de France, Wikimedia Commons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Patrouille_de_France_at_Paris_Air_Show_2019_(2).jpg" target="_blank" rel="noopener">Salon du Bourget 2019</a>, Ibex73, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:Dassault-Dornier_Alpha_Jets_-_Duxford_Air_Festival_2018_-_2.jpg" target="_blank" rel="noopener">Duxford 2018</a>, Colin, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:AirExpo_2014_-_PAF_09.jpg" target="_blank" rel="noopener">AirExpo 2014</a>, Don-vip, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:RIAS_2014_Patrouille_de_France_01.jpg" target="_blank" rel="noopener">RIAS 2014</a>, Oren Rozen, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Photo du Rafale Solo Display&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Dassault_Rafale_del_Rafale_Solo_Display_del_1-7_Escadron_de_Chasse_Provence_del_Arm%C3%A9e_de_l%E2%80%99Air_de_Francia_(14542229728).jpg" target="_blank" rel="noopener">La Corogne 2014</a>, Contando Estrelas, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 2.0</a>. Photos recadrées, réduites et assombries pour la page, diffusées sous la même licence que l'original.</p>
     <p class="credits" id="geoSrc">Communes (noms, codes postaux, coordonnées, population)&nbsp;: <a href="https://geo.api.gouv.fr/decoupage-administratif" target="_blank" rel="noopener">API Découpage administratif</a> (geo.api.gouv.fr), données de l'INSEE et de La Poste, coordonnées fournies par l'API, téléchargées le 29/11/2026. Contours des régions&nbsp;: <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>, d'après IGN Admin Express COG, édition 2018, téléchargés le 29/11/2026 puis simplifiés. Données sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence" target="_blank" rel="noopener">Licence Ouverte</a> (Etalab).</p>
-    <p class="ver" id="pageVer">Cap Alternance Aéro · version 57 du 25/12/2026 · la même page pour tous les apprenants</p>
+    <p class="ver" id="pageVer">Cap Alternance Aéro · version 58 du 25/12/2026 · la même page pour tous les apprenants</p>
   </footer>
 </main>
 
@@ -4693,6 +4965,7 @@ const DEPS={},DEP_REG={};
 const regionOf=x=>(x&&(x.region||DEP_REG[x.departement]))||"";
 /* Près de chez moi (version 14) : déclarés tôt, car renderEnt et renderOff les lisent dès le premier affichage. */
 const GEO={com:null,idx:null,load:null,lieux:null,lieuxLoad:null,reg:null,regLoad:null,me:null,cache:new Map(),open:false,act:-1,opts:[]};
+let ofMem=null;const OFV={dip:"",vue:""},OF_ID=/^[\w-]{1,80}$/,ofIc=n=>`<svg aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const PRJ={lon0:-5.3,lat0:51.2,k:52,cos:Math.cos(46.5*Math.PI/180),w:562,h:541};
 const proj=(lat,lon)=>[(lon-PRJ.lon0)*PRJ.cos*PRJ.k+12,(PRJ.lat0-lat)*PRJ.k+12];
 const nv=s=>norm(s).replace(/œ/g,"oe").replace(/\bcedex\b.*$/,"").replace(/\b(st|ste)\b\.?/g,m=>m.startsWith("ste")?"sainte":"saint").replace(/[^a-z0-9]+/g," ").trim();
@@ -4789,7 +5062,7 @@ marque();
 document.addEventListener("click",e=>{const a=HIS.attend&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const v=a.getAttribute("href");HIS.apres=()=>{location.hash=v;};},true);
 addEventListener("popstate",()=>{if(HIS.attend){histLibre();return;}if(etat().cap){S.hist=true;if(!$("#layer").firstChild&&!panOuvert())histFerme();return;}
   if(!S.hist)return;S.hist=false;if($("#layer").firstChild)closeForm(true);else fermePan(true);});
-addEventListener("hashchange",()=>{$$(".toast a").forEach(a=>a.parentNode.remove());closeNav();HIS.pos[HIS.n]=scrollY;fermePan(true);if($("#edetail"))closeForm(true);
+addEventListener("hashchange",()=>{$$(".toast a").forEach(a=>a.parentNode.remove());closeNav();HIS.pos[HIS.n]=scrollY;fermePan(true);if($("#edetail")||$("#odetail"))closeForm(true);
   const retour=marque();route();scrollTo(0,retour?HIS.pos[HIS.n]||0:0);focusVue();});
 function focusVue(){if($("#layer").firstChild)return;const v=document.body.dataset.view,h=v==="entreprises"?$("#heroTitle"):$("#v-"+v+" h1");if(h)h.focus({preventScroll:true});}
 $("#skipLink").addEventListener("click",ev=>{ev.preventDefault();const m=$("#main");m.focus({preventScroll:true});m.scrollIntoView();});
@@ -4933,7 +5206,7 @@ const Store={
     if(S.mode==="db"){await this.candCol().doc(id).delete();}
     else await this.surListe(L=>L.filter(x=>x.id!==id));
   },
-  surListe(fn){const p=(this.file||Promise.resolve()).catch(()=>{}).then(async()=>{const G=await IDB.get("cands"),L=fn(Array.isArray(G)?G:this.vu?[]:S.cands.slice());await IDB.set("cands",L);this.vu=true;S.cands=L;renderCands();});this.file=p;return p;},
+  surListe(fn){const p=(this.file||Promise.resolve()).catch(()=>{}).then(async()=>{const G=await IDB.get("cands"),L=fn(Array.isArray(G)?G:this.vu?[]:S.cands.slice());await IDB.set("cands",L);this.vu=true;S.cands=L;renderCands();renderOff();});this.file=p;return p;},
   /* Action rapide : seuls les champs changés sont écrits, sur la version gardée */
   async majCand(id,p){const c=S.cands.find(x=>x.id===id);if(!c)throw new Error("absente");
     if(S.mode==="db")return this.saveCand({...c,...p});
@@ -5315,7 +5588,6 @@ let qTimer=0;
 /* Recherche tapée au milieu de la liste : les résultats repartent du haut */
 $("#q").addEventListener("input",()=>{clearTimeout(qTimer);qTimer=setTimeout(()=>{renderEnt();if(document.body.dataset.view==="entreprises"&&$("#entRes").getBoundingClientRect().top<0)(large.matches?$("#entRes"):$("#puces")).scrollIntoView({block:"start"});},150);});
 ["#fReg","#fDep","#fAct","#fAlt"].forEach(s=>$(s).addEventListener("input",renderEnt));
-["#oNiv","#oReg"].forEach(s=>$(s).addEventListener("input",renderOff));
 function myCandFor(entId,nom){return S.cands.find(c=>c.entreprise_id===entId&&!c.li)||null;}
 function altTag(e){
   if(e.statut_alternance==="confirmee")return `<span class="tag ok">Alternance confirmée</span>`;
@@ -5459,13 +5731,14 @@ function nearFilter(L){const r=Number($("#nRay").value);if(r&&GEO.me&&geoOk())L=
 /* Reçoit du HTML : toute donnée passe par esc() */
 function nearMsg(t,bad){const m=$("#nMsg");m.classList.toggle("bad",!!bad);m.innerHTML=t;}
 function nearState(){
+  ofCom();
   const on=!!GEO.me;["#nRay","#nTri"].forEach(s=>$(s).disabled=!on);
   if(!on){$("#nRay").value="";$("#nTri").value="";nearMsg("Ta commune reste sur cet appareil.");return;}
   nearMsg(`<span>À vol d'oiseau depuis <b>${esc(GEO.me.nom)}</b><span class="lg">&nbsp;: la route est souvent plus longue</span>.</span> <button class="linkbtn" type="button" id="nForget" aria-label="Oublier ma commune"><span>Oublier<span class="lg"> ma commune</span></span></button>`);
 }
 function comLabel(c){return `${c[0]} (${c[2]})`;}
-/* Deux champs pour la même commune : la liste des entreprises (n) et la page Stage (s) */
-const CH_N={i:"#nCom",l:"#nList",o:"nOpt-",m:(t,b)=>nearMsg(t,b)},CH_S={i:"#sCom",l:"#sList",o:"sOpt-",m:(t,b)=>stgPresMsg(t,b)};
+/* Trois champs pour la même commune : la liste des entreprises (n), la page Stage (s) et les offres (o) */
+const CH_N={i:"#nCom",l:"#nList",o:"nOpt-",m:(t,b)=>nearMsg(t,b)},CH_S={i:"#sCom",l:"#sList",o:"sOpt-",m:(t,b)=>stgPresMsg(t,b)},CH_O={i:"#oCom",l:"#oList",o:"oOpt-",m:(t,b)=>ofMsg(t,b)};
 function suggest(ch){
   const raw=$(ch.i).value.trim(),q=nv(raw);
   if(q.length<2||!GEO.idx){closeList(ch);return;}
@@ -5488,13 +5761,13 @@ function moveAct(ch,d){
 function pickCommune(c,ch){
   const first=!GEO.me;
   GEO.me={nom:c[0],cp:c[1].split(" ")[0],dep:c[2],lat:c[3],lon:c[4]};keep.set("cap.commune",GEO.me);
-  $("#nCom").value=$("#sCom").value=comLabel(c);closeList(ch);stgNb=5;
+  $("#nCom").value=$("#sCom").value=$("#oCom").value=comLabel(c);closeList(ch);stgNb=5;
   if(first||!$("#nTri").value){nearState();$("#nTri").value="dist";}else nearState();
   renderEnt();renderOff();stgPres();if(GEO.open)drawMap();
 }
-function forgetCommune(ch){GEO.me=null;keep.set("cap.commune",null);$("#nCom").value=$("#sCom").value="";nearState();renderEnt();renderOff();stgPres();if(GEO.open)drawMap();$(ch.i).focus();}
+function forgetCommune(ch){GEO.me=null;keep.set("cap.commune",null);$("#nCom").value=$("#sCom").value=$("#oCom").value="";nearState();renderEnt();renderOff();stgPres();if(GEO.open)drawMap();$(ch.i).focus();}
 let nTimer=0;
-[CH_N,CH_S].forEach(ch=>{const inp=$(ch.i),ul=$(ch.l);
+[CH_N,CH_S,CH_O].forEach(ch=>{const inp=$(ch.i),ul=$(ch.l);
 inp.addEventListener("input",()=>{
   clearTimeout(nTimer);
   if(!inp.value.trim()){closeList(ch);if(GEO.me)forgetCommune(ch);return;}
@@ -5572,7 +5845,7 @@ $("#mapBox").addEventListener("keydown",e=>{const b=e.target.closest("path[data-
 })();
 (function initNear(){
   const m=keep.get("cap.commune");
-  if(m&&m.nom&&isFinite(m.lat)&&isFinite(m.lon)){GEO.me=m;$("#nCom").value=$("#sCom").value=`${m.nom} (${m.dep})`;nearState();$("#nTri").value="dist";loadLieux().then(()=>{renderEnt();renderOff();stgPres();}).catch(()=>nearMsg("La liste des communes n'a pas pu se charger. Recharge la page pour réessayer.",true));}
+  if(m&&m.nom&&isFinite(m.lat)&&isFinite(m.lon)){GEO.me=m;$("#nCom").value=$("#sCom").value=$("#oCom").value=`${m.nom} (${m.dep})`;nearState();$("#nTri").value="dist";loadLieux().then(()=>{renderEnt();renderOff();stgPres();}).catch(()=>nearMsg("La liste des communes n'a pas pu se charger. Recharge la page pour réessayer.",true));}
   else nearState();
 })();
 
@@ -5612,33 +5885,116 @@ function openDetail(e){
 
 /* ---------- Offres ---------- */
 function openOffers(){const t=today();return S.off.filter(o=>!o.date_limite||o.date_limite>=t).sort((a,b)=>String(b.date_publication||"").localeCompare(String(a.date_publication||"")));}
+/* Refonte des offres. Gardé sur l'appareil, clé cap.offres : {g: offres gardées, j: jour de la dernière visite, vus: offres vues aux visites
+   d'avant ce jour, cour: offres vues ce jour-là}. « Nouveau » = ouverte et absente de vus ; l'étiquette tient toute la journée.
+   Première visite : vus vaut null, rien n'est annoncé nouveau. */
+function ofS(){const s=keep.get("cap.offres")||ofMem,l=x=>Array.isArray(x)?x.filter(i=>typeof i==="string"&&OF_ID.test(i)).slice(0,300):null;
+  return s&&typeof s==="object"&&!Array.isArray(s)?{g:l(s.g)||[],j:typeof s.j==="string"?s.j:"",vus:l(s.vus),cour:l(s.cour)}:{g:[],j:"",vus:null,cour:null};}
+function ofSave(s){ofMem=s;keep.set("cap.offres",s);}
+function ofVisite(all){const s=ofS(),j=today(),avant=JSON.stringify(s);if(s.j!==j){if(s.cour)s.vus=s.cour;if(!$("#v-offres").hidden)s.j=j;}
+  if(!$("#v-offres").hidden&&S.offLoaded)s.cour=all.map(o=>o.id);if(!$("#v-offres").hidden&&JSON.stringify(s)!==avant)ofSave(s);return s;}
+function ofMsg(t,bad){const m=$("#oMsg");m.classList.toggle("bad",!!bad);m.innerHTML=t;}
+function ofCom(){ofMsg(GEO.me?`À vol d'oiseau depuis <b>${esc(GEO.me.nom)}</b>. <button class="linkbtn" type="button" id="oForget" aria-label="Oublier ma commune">Oublier</button>`:"");}
+function ofNiv(o){return o.niveau==="bac"?"Niveau bac":o.niveau==="bac+2"?"Bac+2":o.niveau||"Niveau non précisé";}
+function ofContrat(o){const c=String(o.contrat||"").trim();return !c||/^non pr/i.test(c)?"Contrat à préciser":c.charAt(0).toUpperCase()+c.slice(1);}
+function ofDate(o){return o.date_publication?"Publiée le "+fmtDate(o.date_publication):o.date_releve?"Relevée le "+fmtDate(o.date_releve):"Date non indiquée";}
+function ofLieu(o){return [o.ville||regionOf(o),o.departement?"("+o.departement+")":""].filter(Boolean).join(" ")||"Lieu non précisé";}
+function ofFaits(o){return `<ul class="off-l"><li>${ofIc("cal")}<span>${esc(ofDate(o))}${o.date_limite?", jusqu'au "+esc(fmtDate(o.date_limite)):""}</span></li></ul>`;}
+/* Habillage « carte d'embarquement » : contrat et niveau sur la bande marine, puis le trajet. Le dessin est caché aux lecteurs d'écran, qui lisent la phrase. */
+function ofBande(o,droite){return `<div class="emb"><svg class="av" aria-hidden="true"><use href="#i-plane"/></svg><b>${esc(ofContrat(o))}</b><span class="niv">${esc(ofNiv(o))}</span>${droite||""}</div>`;}
+function ofTrajet(o){const d=distOf(o),l=ofLieu(o);
+  return `<div class="trajet"><p class="sr">Lieu&nbsp;: ${esc(l)}${d==null?"":", à "+fmtKm(d)+" de "+esc(GEO.me.nom)+" à vol d'oiseau"}.</p><div class="tj" aria-hidden="true"><span><small>Départ</small><b>${d==null?"Chez toi":esc(GEO.me.nom)}</b></span><span class="ligne">${d==null?"":`<small>${d<10?"&lt; 10 km":fmtKm(d)}</small>`}<i><svg><use href="#i-plane"/></svg></i></span><span><small>Arrivée</small><b>${esc(l)}</b></span></div></div>`;}
+function ofCoeur(o,p,g){return `<button class="coeur" type="button" id="${p}-${esc(o.id)}" data-gard="${esc(o.id)}" aria-pressed="${g.includes(o.id)}" aria-label="Garder l'offre ${esc(o.titre)}, ${esc(o.entreprise||"")}">${ofIc("coeur")}</button>`;}
+function ofTags(o,neuf){const m=S.cands.find(c=>c.offre_id===o.id);return neuf||m?`<div class="tags">${neuf?'<span class="tag bts">Nouveau</span>':""}${m?`<span class="tag mine">Dans mon suivi : ${esc(STL[m.statut]||"")}</span>`:""}</div>`:"";}
+/* Ce qui rapproche l'offre de l'apprenant, et ce qu'il doit demander. Rien n'est supposé : une information absente devient une question. Pas de score. */
+function ofRaisons(o){const R=[],f=cgF().dip,cv=f==="bts"?"bac+2":String(f||"").startsWith("bp")?"bac":"",moi=cv||OFV.dip,nom=moi==="bac+2"?"BTS":"Bac pro",dip=String(o.diplome||"").trim(),nd=norm(dip),nt=nd+" "+norm(o.titre);
+  if(!moi)R.push([0,"Niveau.",`${ofNiv(o)}. Choisis Bac pro ou BTS au-dessus de la liste, ou remplis ton CV guidé, pour comparer.`]);
+  else if(o.niveau===moi)R.push([1,"Niveau.",`${ofNiv(o)}, celui de ton ${nom}.`]);
+  else R.push([0,"Niveau.",`${ofNiv(o)}, alors que tu prépares un ${nom} : demande si ton profil convient.`]);
+  if(!dip||/^non pr/.test(nd))R.push([0,"Diplôme.","L'annonce n'en cite pas de précis : demande si le tien convient."]);
+  else if(moi&&/aero/.test(nd)&&(moi==="bac+2"?/\bbts\b/:/bac pro/).test(nd))R.push([1,"Diplôme.",`L'annonce cite : ${dip}.`]);
+  else R.push([0,"Diplôme.",`L'annonce demande : ${dip}. Vérifie que le tien convient.`]);
+  if(f==="bp-avionique"&&/avioni/.test(nt)||f==="bp-structure"&&/structure/.test(nt)||f==="bp-systemes"&&/option systeme/.test(nt))R.push([1,"Option.","L'annonce parle de ta spécialité."]);
+  R.push(/apprentissage|professionnalisation/i.test(o.contrat||"")?[1,"Contrat.",ofContrat(o)+", indiqué dans l'annonce."]:[0,"Contrat.","Le type de contrat n'est pas clair : fais-le préciser."]);
+  const d=distOf(o);R.push(d!=null?[d<=50?1:0,"Distance.",`${fmtKm(d).replace(/^m/,"M")} de ${GEO.me.nom}, à vol d'oiseau${d<=50?".":" : pense au trajet ou au logement."}`]:[0,"Distance.",GEO.me?"Distance inconnue pour cette commune.":"Indique ta commune dans « Où ? » pour la connaître."]);
+  return R;}
 function renderOff(){
   renderHead();
   if(!S.db&&!S.copie)return;
   if(!S.offLoaded){return;}
-  const all=openOffers();
-  fillRegions($("#oReg"),all);
-  const fn=$("#oNiv").value,fr=$("#oReg").value;
-  const L=nearSort(all.filter(o=>(!fn||o.niveau===fn)&&(!fr||regionOf(o)===fr)));
-  $("#offCount").textContent=all.length?`${L.length} sur ${all.length}`:"";
-  if(all.length&&!L.length){$("#offList").innerHTML=emptyHtml("Aucune offre ne correspond","Change de niveau ou de région pour revoir les autres offres.");return;}
+  const all=openOffers(),st=ofVisite(all),neufs=st.vus?all.filter(o=>!st.vus.includes(o.id)).map(o=>o.id):[],gard=all.filter(o=>st.g.includes(o.id));
+  const mots=norm($("#oQ").value).split(/\s+/).filter(Boolean);
+  const L=nearSort(all.filter(o=>(!OFV.dip||o.niveau===OFV.dip)&&(!OFV.vue||(OFV.vue==="neuf"?neufs:st.g).includes(o.id))&&(!mots.length||(t=>mots.every(m=>t.includes(m)))(norm([o.titre,o.entreprise,o.ville,DEPS[o.departement],regionOf(o),o.diplome,o.contrat].filter(Boolean).join(" "))))));
+  $$("#oDip button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ofd===OFV.dip)));
+  $$("#oVue button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ofv===OFV.vue)));
+  $("#ov-neuf").textContent=`Nouvelles (${neufs.length})`;$("#ov-gard").textContent=`Gardées (${gard.length})`;
+  const ecrit=(s,t)=>{if($(s).textContent!==t)$(s).textContent=t;},perdu=st.g.length-gard.length;
+  ecrit("#offCount",all.length?`${L.length} offre${L.length>1?"s":""}${L.length<all.length?" sur "+all.length:""}`:"");
+  ecrit("#oOrdre",!L.length?"":(GEO.me&&geoOk()&&$("#nTri").value==="dist"?`Les plus proches de ${GEO.me.nom} d'abord.`:"Les plus récentes d'abord.")+(OFV.vue==="gard"&&perdu>0?` ${perdu>1?perdu+" offres gardées ne sont":"Une offre gardée n'est"} plus en ligne.`:""));
+  const z=$("#offList"),foc=z.contains(document.activeElement)?document.activeElement.id:"";
+  if(all.length&&!L.length){
+    const [t,p]=OFV.vue==="gard"&&!gard.length?["Aucune offre gardée",perdu>0?"Les offres que tu avais gardées ne sont plus en ligne.":"Appuie sur le cœur d'une offre pour la retrouver ici. Elle reste sur cet appareil."]:OFV.vue==="neuf"&&!neufs.length?["Rien de nouveau depuis ta dernière visite","Les offres sont relevées le mardi et le jeudi."]:["Aucune offre ne correspond","Essaie un autre mot ou un autre diplôme."];
+    z.innerHTML=emptyHtml(t,p,'<button class="btn" type="button" id="oVider">Voir toutes les offres</button>');if(foc)$("#oVider").focus();return;}
   if(!L.length){
     const note=(S.meta&&S.meta.note_offres)||"Aucune offre d'alternance Bac pro ou BTS Aéronautique encore ouverte n'a été relevée cette semaine. Chaque entreprise ouvre ses offres à son propre calendrier : reviens voir chaque semaine.";
-    $("#offList").innerHTML=emptyHtml("Pas d'offre ouverte cette semaine",esc(note)+" En attendant, les candidatures spontanées auprès des entreprises « Alternance confirmée » fonctionnent bien.",`<a class="btn primary" href="#entreprises">Voir les entreprises</a><a class="btn" href="https://labonnealternance.apprentissage.beta.gouv.fr/" target="_blank" rel="noopener">Chercher sur La bonne alternance</a>`);
+    z.innerHTML=emptyHtml("Pas d'offre ouverte cette semaine",esc(note)+" En attendant, les candidatures spontanées auprès des entreprises « Alternance confirmée » fonctionnent bien.",`<a class="btn primary" href="#entreprises">Voir les entreprises</a><a class="btn" href="https://labonnealternance.apprentissage.beta.gouv.fr/" target="_blank" rel="noopener">Chercher sur La bonne alternance</a>`);
     return;
   }
-  $("#offList").innerHTML=L.map(o=>{const u=safeUrl(o.url);const mine=S.cands.find(c=>c.offre_id===o.id);
-    return `<article class="card co">
-      <div class="top"><span class="logo">${logoHtml(o.entreprise)}</span><span class="code" title="${esc(DEPS[o.departement]||"")}">${esc(o.departement||"--")}</span></div>
+  z.innerHTML=L.map(o=>{const n=verifOffre(o).note;
+    return `<article class="card co offre">
+      ${ofBande(o,ofCoeur(o,"ogard",st.g))}
+      <div class="top"><span class="logo">${logoHtml(o.entreprise)}</span></div>
+      ${ofTags(o,neufs.includes(o.id))}
       <div class="name"><h3>${esc(o.titre)}</h3><small>${esc(o.entreprise||"")}</small></div>
-      <p class="loc"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>${esc([o.ville,regionOf(o)].filter(Boolean).join(", "))}</span>${distHtml(o)}</p>
-      <div class="tags">${mine?`<span class="tag mine">Dans mon suivi : ${esc(STL[mine.statut]||"")}</span>`:""}${o.niveau?`<span class="tag bts">${o.niveau==="bac"?"Niveau bac":o.niveau==="bac+2"?"Bac+2":esc(o.niveau)}</span>`:""}${o.diplome?`<span class="tag">${esc(o.diplome)}</span>`:""}${o.contrat?`<span class="tag act">${esc(o.contrat)}</span>`:""}${o.date_publication?`<span class="tag">Publiée le ${esc(fmtDate(o.date_publication))}</span>`:`<span class="tag">Date de publication non indiquée</span>`}${o.date_limite?`<span class="tag prob">Jusqu'au ${esc(fmtDate(o.date_limite))}</span>`:""}</div>
-      <p class="desc">Source&nbsp;: ${esc(o.source||"")}${!o.date_publication&&o.date_releve?`, relevée le ${esc(fmtDate(o.date_releve))}`:""}</p>
-      ${verifOffre(o).note?`<p class="reserve"><b>À savoir&nbsp;:</b> ${typo(verifOffre(o).note)}</p>`:""}
-      <div class="verifline"><p class="verif">${esc(verifOffre(o).court)}</p><button class="linkbtn" id="orep-${esc(o.id)}" type="button" data-report="${esc(o.id)}">Signaler une erreur</button></div>
-      <div class="foot">${u?`<a class="btn primary" href="${esc(u)}" target="_blank" rel="noopener">Voir l'annonce</a>`:"<span></span>"}<button class="btn" type="button" id="oadapt-${esc(o.id)}" data-adapt-off="${esc(o.id)}" aria-label="Adapter mon CV à l'offre ${esc(o.titre)}">Adapter mon CV</button><button class="btn" type="button" id="olm-${esc(o.id)}" data-lm-off="${esc(o.id)}" aria-label="Écrire ma lettre pour l'offre ${esc(o.titre)}">Écrire ma lettre</button>${mine?`<button class="btn" type="button" id="oedit-${esc(o.id)}" data-edit="${esc(mine.id)}">Modifier le suivi</button>`:`<button class="btn" type="button" id="oapp-${esc(o.id)}" data-apply-off="${esc(o.id)}" aria-label="Ajouter au suivi l'offre ${esc(o.titre)}" ${S.mode==="none"?"disabled":""}><svg aria-hidden="true"><use href="#i-plus"/></svg>Ajouter au suivi</button>`}</div>
+      ${ofTrajet(o)}
+      ${ofFaits(o)}
+      ${n?`<p class="reserve"><span><b>À savoir&nbsp;:</b> ${typo(n)}</span></p>`:""}
+      <div class="foot"><button class="btn primary" type="button" id="ovoir-${esc(o.id)}" data-offre="${esc(o.id)}" aria-haspopup="dialog" aria-label="Voir l'offre ${esc(o.titre)}, ${esc(o.entreprise||"")}">Voir l'offre</button></div>
     </article>`;}).join("");
+  if(foc)(document.getElementById(foc)||$("#ov-gard")).focus({preventScroll:true});
 }
+function openOffre(o){
+  if(!$("#layer").firstChild)S.back=document.activeElement&&document.activeElement.id;
+  const id=esc(o.id),u=safeUrl(o.url),mine=S.cands.find(c=>c.offre_id===o.id),v=verifOffre(o),st=ofS(),neuf=!!st.vus&&!st.vus.includes(o.id);
+  $("#layer").innerHTML=`<div class="scrim" data-close></div>
+  <div class="sheet detail" id="odetail" role="dialog" aria-modal="true" aria-labelledby="odT">
+    <header role="none"><span class="logo">${logoHtml(o.entreprise,true)}</span><div class="dnom"><h2 id="odT">${esc(o.titre)}</h2><p>${esc(o.entreprise||"")}</p></div><button class="x" id="odClose" type="button" data-close aria-label="Fermer">×</button></header>
+    <div class="body">
+      ${ofTags(o,neuf)}
+      <div class="vol">${ofBande(o)}${ofTrajet(o)}</div>
+      ${ofFaits(o)}
+      <div class="dbloc"><h3>Check-list&nbsp;: pourquoi cette offre peut te convenir</h3><ul class="off-r">${ofRaisons(o).map(([ok,n,t])=>`<li class="${ok?"oui":"dem"}">${ofIc(ok?"check":"demande")}<span><span class="sr">${ok?"Convient. ":"À vérifier. "}</span><b>${n}</b> ${typo(t)}</span></li>`).join("")}</ul></div>
+      ${v.note?`<p class="reserve"><b>À savoir&nbsp;:</b> ${typo(v.note)}</p>`:""}
+      <div class="dbloc"><h3>Prépare ton dossier</h3><div class="dbtn"><button class="btn" type="button" id="oadapt-${id}" data-adapt-off="${id}">Adapter mon CV</button><button class="btn" type="button" id="olm-${id}" data-lm-off="${id}">Écrire ma lettre</button></div></div>
+      <div class="verifline"><p class="verif">Source&nbsp;: ${esc(o.source||"non précisée")}. ${esc(v.court)}.</p>${ofCoeur(o,"odgard",st.g)}</div>
+      <p class="avert">Informations tirées de l'annonce, à vérifier auprès de l'entreprise.</p>
+      <div><button class="btn ghost" id="orep-${id}" type="button" data-report="${id}">Signaler une erreur sur cette offre</button></div>
+    </div>
+    <footer role="none">${mine?`<button class="btn" type="button" id="oedit-${id}" data-edit="${esc(mine.id)}">Modifier le suivi</button>`:`<button class="btn" type="button" id="oapp-${id}" data-apply-off="${id}" ${S.mode==="none"?"disabled":""}><svg aria-hidden="true"><use href="#i-plus"/></svg>Ajouter au suivi</button>`}${u?`<a class="btn primary" id="odGo" href="${esc(u)}" target="_blank" rel="noopener">Voir l'annonce</a>`:""}</footer>
+  </div>`;
+  document.body.style.overflow="hidden";histOuvre();$("#odClose").focus();
+}
+document.addEventListener("click",ev=>{
+  const b=ev.target.closest("[data-offre]");if(b){const o=S.off.find(x=>x.id===b.dataset.offre);if(o)openOffre(o);return;}
+  const c=ev.target.closest("[data-gard]");if(!c)return;
+  const s=ofS(),i=c.dataset.gard,on=!s.g.includes(i);s.g=on?s.g.concat(i):s.g.filter(x=>x!==i);ofSave(s);c.setAttribute("aria-pressed",String(on));renderOff();toast(on?"Offre gardée sur cet appareil":"Offre retirée des offres gardées");});
+$("#oDip").addEventListener("click",ev=>{const b=ev.target.closest("[data-ofd]");if(b){OFV.dip=b.dataset.ofd;renderOff();}});
+$("#oVue").addEventListener("click",ev=>{const b=ev.target.closest("[data-ofv]");if(b){OFV.vue=b.dataset.ofv;renderOff();}});
+$("#offList").addEventListener("click",ev=>{if(!ev.target.closest("#oVider"))return;OFV.dip=OFV.vue="";$("#oQ").value="";renderOff();$("#ov-toutes").focus({preventScroll:true});});
+let oTimer=0;$("#oQ").addEventListener("input",()=>{clearTimeout(oTimer);oTimer=setTimeout(renderOff,150);});
+$("#oMsg").addEventListener("click",ev=>{if(ev.target.closest("#oForget"))forgetCommune(CH_O);});
+/* « Rechercher » : retient la commune tapée si elle n'a pas été choisie dans la liste, puis montre les résultats */
+$("#oForm").addEventListener("submit",async ev=>{ev.preventDefault();clearTimeout(oTimer);clearTimeout(nTimer);
+  const t=$("#oCom").value.trim();
+  if(t&&!(GEO.me&&t===`${GEO.me.nom} (${GEO.me.dep})`)){
+    try{ofMsg("Chargement de la liste des communes…");await loadCommunes();}catch(e){ofMsg("La liste des communes n'a pas pu se charger. Recharge la page pour réessayer.",true);return;}
+    ofCom();GEO.opts=[];suggest(CH_O);const c=GEO.opts[0];closeList(CH_O);
+    if(!c){ofMsg("Commune introuvable : vérifie l'orthographe ou tape ton code postal.",true);$("#oCom").focus();return;}
+    pickCommune(c,CH_O);}
+  renderOff();if(document.activeElement&&$("#oForm").contains(document.activeElement))document.activeElement.blur();$("#oGo").focus({preventScroll:true});
+  if($("#oRes").getBoundingClientRect().bottom>innerHeight*.6)$("#oRes").scrollIntoView({block:"start"});});
+addEventListener("hashchange",()=>{if(document.body.dataset.view==="offres")renderOff();});
+addEventListener("storage",ev=>{if(ev.key==="cap.offres"){ofMem=null;renderOff();}});
 /* Reçoit du HTML : toute donnée passe par esc() */
 function emptyHtml(t,p,acts){return `<div class="empty"><svg aria-hidden="true"><use href="#i-plane"/></svg><strong>${esc(t)}</strong><p>${p}</p>${acts?`<div class="row">${acts}</div>`:""}</div>`;}
 
@@ -6401,7 +6757,7 @@ $("#addCand").addEventListener("click",()=>{if(S.mode==="none")return toast("Ton
 
 /* ---------- Export / import (mode appareil) ---------- */
 /* Sauvegarde du suivi (version 28) : un fichier quand le téléchargement existe, sinon un texte à copier et à recoller */
-function sauvegarde(avecFichier){return {attention:"Sauvegarde personnelle Cap Alternance Aéro. Elle contient tes coordonnées et tes notes : garde-la pour toi.",app:"cap-alternance-aero",version:1,exporte:new Date().toISOString(),candidatures:S.cands,kit:S.kit,cv_lien:S.cvLink,cv_form:S.cvForm||{},lm_form:S.lmForm||{},entretien:keep.get("cap.entretien")||null,linkedin:liPropre(liS()),stage:stgMem?{...(keep.get("cap.stage")||{}),f:stgMem}:keep.get("cap.stage")||null,commune:keep.get("cap.commune")||null,cv:avecFichier?S.cv:null};}
+function sauvegarde(avecFichier){return {attention:"Sauvegarde personnelle Cap Alternance Aéro. Elle contient tes coordonnées et tes notes : garde-la pour toi.",app:"cap-alternance-aero",version:1,exporte:new Date().toISOString(),candidatures:S.cands,kit:S.kit,cv_lien:S.cvLink,cv_form:S.cvForm||{},lm_form:S.lmForm||{},entretien:keep.get("cap.entretien")||null,linkedin:liPropre(liS()),stage:stgMem?{...(keep.get("cap.stage")||{}),f:stgMem}:keep.get("cap.stage")||null,commune:keep.get("cap.commune")||null,offres_gardees:ofS().g,cv:avecFichier?S.cv:null};}
 /* Reprise d'une sauvegarde (version 39) : seule la forme attendue passe. Textes d'une candidature bornés (mêmes longueurs que la fiche de saisie), listes connues en tableaux, fichier CV contrôlé comme au dépôt. */
 const CAND_TXT=[["entreprise",300],["ville",300],["poste",300],["lien_offre",2000],["statut",300],["canal",300],["objet",300],["li",20],["li_dem",10],["entreprise_id",300],["offre_id",300],["notes",4000]];
 const SAUV_MAX=400000;
@@ -6441,11 +6797,13 @@ async function reprendre(j){
     const ici=keep.get("cap.stage")||{},a=stgPropre(j.stage.f),b=stgF(),k={...j.stage,...ici};delete k.f;
     if(stgPlein(a)&&!stgPlein(b)){k.f=a;r.st="repris";}else{if(Object.keys(b).length)k.f=b;const u=x=>JSON.stringify(STG_CH.map(([c])=>x[c]||"").concat(x.edit?x.txt||"":""));if(stgPlein(a)&&u(a)!==u(stgPropre(b)))r.st="garde";}
     stgMem=null;keep.set("cap.stage",k);if(k.f&&JSON.stringify(stgF())!==JSON.stringify(k.f))stgMem=k.f;stgInit();}
+  /* Offres gardées (offres 2026) : identifiants seulement, ajoutés à ceux de l'appareil */
+  if(Array.isArray(j.offres_gardees)){const s=ofS();s.g=[...new Set(s.g.concat(j.offres_gardees.filter(x=>typeof x==="string"&&OF_ID.test(x))))].slice(0,300);ofSave(s);renderOff();}
   /* Commune (version 44) : cinq champs connus, coordonnées en France et outre-mer, jamais par-dessus une commune déjà choisie */
   if(simple(j.commune)&&!GEO.me){const c=j.commune,lat=Number(c.lat),lon=Number(c.lon);
     if(typeof c.nom==="string"&&c.nom.trim()&&isFinite(lat)&&isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180){
       const m={nom:c.nom.slice(0,120),cp:String(c.cp||"").slice(0,10),dep:String(c.dep||"").slice(0,3),lat,lon};
-      GEO.me=m;keep.set("cap.commune",m);$("#nCom").value=$("#sCom").value=m.nom+" ("+m.dep+")";nearState();$("#nTri").value="dist";r.com="repris";
+      GEO.me=m;keep.set("cap.commune",m);$("#nCom").value=$("#sCom").value=$("#oCom").value=m.nom+" ("+m.dep+")";nearState();$("#nTri").value="dist";r.com="repris";
       loadLieux().then(()=>{renderEnt();renderOff();stgPres();}).catch(()=>{});}}
   remplir();renderCands();renderCV();return r;
 }
