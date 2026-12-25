@@ -1,5 +1,5 @@
-// Cap Alternance Aéro, version 58 du 25/12/2026. Fichier fabriqué par outils/construire_site.mjs : ne pas le modifier à la main.
-const CACHE="cap-5927b0de57";
+// Cap Alternance Aéro, version 59 du 25/12/2026. Fichier fabriqué par outils/construire_site.mjs : ne pas le modifier à la main.
+const CACHE="cap-27bffe6223";
 const DEPART=["./","manifest.webmanifest","data/repertoire.json","data/lieux.json","icones/icone-192.png","lib/jspdf.umd.min.js","fonts/inter-latin.woff2","fonts/space-grotesk-latin.woff2"];
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(DEPART)).catch(()=>{}));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(L=>Promise.all(L.filter(k=>k.startsWith("cap-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
