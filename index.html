@@ -3480,6 +3480,77 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
 @media (max-width:349px){.stat:nth-child(4){border-left:0}.stat:nth-child(n+4){border-top:1px solid var(--line)}}
 /* Téléphone couché : le panneau prend tout l'écran, la liste des communes reste lisible */
 @media (max-width:1023px) and (max-height:480px){.panneau.ouvert{top:env(safe-area-inset-top,0px);border-radius:0}.pan-h{padding-top:2px;padding-bottom:2px}.pan-f{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}.pan-b{padding-top:8px}.pan-b .combo ul{max-height:136px}}
+
+/* Conseils à déplier (version 57) */
+.cs{
+  min-width:0px;
+  border-radius:10px;
+  border-width:1px;
+  border-style:solid; background:var(--surface); border-color:var(--line);
+}
+.cs summary{
+  display:flex;
+  min-height:56px;
+  cursor:pointer;
+  list-style-type:none;
+  align-items:center;
+  justify-content:space-between;
+  gap:0.75rem;
+  border-radius:10px;
+  padding-left:1rem;
+  padding-right:1rem;
+  padding-top:0.75rem;
+  padding-bottom:0.75rem;
+}
+.cs summary::-webkit-details-marker{display:none}
+.cs summary b{
+  display:block;
+  font-size:16px;
+  font-weight:600; font-family:var(--f-display); color:var(--fg);
+}
+.cs-s{
+  display:block;
+  font-size:14px; color:var(--muted);
+}
+.cs summary::after{content:"";height:0.5rem;width:0.75rem;flex:none; background:var(--chev) center/12px 8px no-repeat}
+.cs[open] summary::after{transform:rotate(180deg)}
+.cs-in{
+  display:grid;
+  max-width:72ch;
+  gap:0.5rem;
+  padding-left:1rem;
+  padding-right:1rem;
+  padding-bottom:1rem;
+}
+.cs-in h3{
+  margin:0px;
+  margin-top:0.5rem;
+  font-size:15px;
+  font-weight:600;
+}
+.cs-in ul{
+  margin:0px;
+  display:grid;
+  gap:0.375rem;
+  padding-left:1.25rem;
+}
+.cs-src{
+  margin:0px;
+  display:flex;
+  flex-wrap:wrap;
+  column-gap:1rem;
+}
+.cs-src a{
+  display:inline-flex;
+  min-height:44px;
+  align-items:center;
+  font-weight:600;
+  text-underline-offset:4px; overflow-wrap:anywhere;
+}
+.cs-d{
+  margin:0px;
+  font-size:13px; color:var(--muted);
+}
 /*tailwind:fin*/
 </style>
 
@@ -3841,6 +3912,9 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
           <button class="btn" type="button" data-kq="tenue" id="kq-tenue">La tenue d'entretien</button>
           <button class="btn" type="button" data-kq="stress" id="kq-stress">Le trac</button>
           <button class="btn" type="button" data-kq="mobilite" id="kq-mobilite">Logement et transport</button>
+          <button class="btn" type="button" data-kq="apres" id="kq-apres">L'entreprise a dit oui</button>
+          <button class="btn" type="button" data-kq="rupture" id="kq-rupture">Mon contrat se passe mal</button>
+          <button class="btn" type="button" data-kq="handicap" id="kq-handicap">Handicap</button>
           <button class="btn" type="button" data-kq="carriere" id="kq-carriere">Après le diplôme</button>
           <a class="btn" href="#lexique" id="k-lexique">Un mot inconnu&nbsp;: le lexique</a>
         </div>
@@ -4309,12 +4383,12 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <div class="grid gap-3.5">
       <div class="view-head">
         <div class="vh-top"><h1 tabindex="-1">Lexique</h1><button class="vh-plus" type="button" id="plus-lexique" data-plus="det-v-lexique" aria-expanded="false" aria-controls="det-v-lexique">Détails</button></div>
-        <p class="lead">Les sigles et les mots des annonces et de l'atelier, expliqués simplement.</p>
+        <p class="lead">Les sigles, les mots de l'atelier et l'anglais des manuels, expliqués simplement.</p>
         <p class="lead" id="det-v-lexique" hidden>Si un mot de ton annonce n'y est pas, demande à ton formateur.</p>
       </div>
       <div class="card">
         <h2 class="sub">Chercher un mot</h2>
-        <label class="f" for="lx-q">Un sigle ou un mot, comme AMM, Part-145 ou sertissage
+        <label class="f" for="lx-q">Un sigle ou un mot, comme AMM, sertissage ou torque
           <input class="fld" id="lx-q" type="search" autocomplete="off" enterkeyhint="search">
         </label>
         <p class="sublabel" id="lx-catT">Famille</p>
@@ -4462,7 +4536,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
       <div class="card">
         <h2 class="sub">Quand chercher&nbsp;?</h2>
         <p class="m-0">Dès maintenant, même si ta rentrée est loin. Chaque entreprise a son calendrier, et nous n'avons pas de source sûre pour te donner les meilleurs mois.</p>
-        <ul><li>Regarde les offres chaque semaine</li><li>N'attends pas une annonce&nbsp;: envoie aussi des candidatures spontanées</li><li>Relance une seule fois, 10 jours après ton envoi</li></ul>
+        <ul><li>Regarde les offres chaque semaine</li><li>N'attends pas une annonce&nbsp;: envoie aussi des candidatures spontanées</li><li>Relance une seule fois, 10 jours après ton envoi</li><li>Pas d'entreprise à la rentrée&nbsp;? En apprentissage, tu peux demander à commencer les cours sans contrat, pendant 3 mois au maximum. Tu es alors stagiaire, sans salaire d'apprenti. Demande à ton CFA s'il a une place, et ce qui se passe après 3 mois (<a class="lien" href="https://code.travail.gouv.fr/code-du-travail/l6222-12-1" target="_blank" rel="noopener">lire la règle</a>)</li></ul>
       </div>
       <div class="steps">
         <div class="card"><h2 class="sub">Te faire connaître</h2><ul><li>Dis à ton formateur que tu es prêt&nbsp;: la page ne lui envoie rien, c'est toi qui lui parles</li><li>Montre-lui ton CV, ta lettre ou ton suivi quand tu veux un avis&nbsp;: ils restent sur ton appareil</li><li>Un mot inconnu dans une fiche&nbsp;? Cherche-le dans le <a class="lien" href="#lexique">Lexique</a></li></ul></div>
@@ -4471,6 +4545,45 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <div class="card"><h2 class="sub">Cibler</h2><ul><li>Commence par les fiches «&nbsp;Bac pro Aéro vu&nbsp;» ou «&nbsp;BTS Aéro vu&nbsp;», puis «&nbsp;Alternance confirmée&nbsp;»</li><li>Filtre par région selon ta mobilité&nbsp;: le temps de trajet compte, et un logement loin de chez toi aussi</li><li>Note le métier visé&nbsp;: structure, systèmes, avionique, moteurs, méthodes</li></ul></div>
         <div class="card"><h2 class="sub">Postuler</h2><ul><li>Suis le lien «&nbsp;Pour candidater&nbsp;» de la fiche&nbsp;: page recrutement de l'entreprise ou candidature simplifiée sur La bonne alternance</li><li>Ajoute chaque envoi dans «&nbsp;Mes candidatures&nbsp;» le jour même</li><li>Garde la référence de l'offre dans les notes</li></ul></div>
         <div class="card"><h2 class="sub">Relancer</h2><ul><li>Sans réponse après 10 jours, relance une seule fois, poliment, par e-mail ou téléphone</li><li>Prépare l'entretien&nbsp;: l'entreprise, ses avions, ses sites</li><li>Préviens ton formateur dès qu'un entretien est fixé</li></ul></div>
+      </div>
+      <!-- CONSEILS À DÉPLIER (version 57) : sources officielles lues le 25/12/2026, relevé dans veille/conseils_2026-12-25.json -->
+      <div class="grid gap-2.5" id="csBox">
+        <h2 class="sub">Aller plus loin</h2>
+        <details class="cs" id="cs-handicap"><summary id="cs-handicap-b"><span><b>Handicap</b> <span class="cs-s">Tes droits, et à qui en parler si tu le souhaites.</span></span></summary><div class="cs-in">
+          <h3>En parler, ou pas</h3><ul><li>La première personne à voir est le référent handicap de ton CFA. Chaque CFA doit en avoir un&nbsp;: demande son nom à l'accueil. Il t'aide pour les cours, l'entreprise, les aides et l'examen.</li><li>Tu n'es pas obligé de parler de ton handicap à un recruteur ou à ton employeur. C'est toi qui décides, et tu peux le faire plus tard. En parler permet d'adapter ton poste de travail.</li><li>Le médecin du travail est tenu au secret&nbsp;: il ne donne pas tes informations de santé à ton employeur. Tu peux demander à le voir à tout moment.</li><li>T'écarter d'un recrutement ou d'un stage à cause d'un handicap est interdit. Au 3928, des juristes du Défenseur des droits te répondent, du lundi au vendredi. L'échange est confidentiel.</li></ul>
+          <h3>La reconnaissance (RQTH)</h3><ul><li>La RQTH est la reconnaissance de la qualité de travailleur handicapé. Elle ouvre des droits au travail et en apprentissage.</li><li>Entre 15 et 20 ans, tu n'as pas à la demander si tu as déjà l'une de ces trois choses&nbsp;: l'AEEH (allocation d'éducation de l'enfant handicapé), la PCH (prestation de compensation du handicap) ou un PPS (projet personnalisé de scolarisation). Garde le courrier reçu. Un PAP ou un PAI seul ne suffit pas.</li><li>Cette règle s'arrête à 20 ans&nbsp;: renseigne-toi plusieurs mois avant.</li><li>Sinon, demande la RQTH à la MDPH (maison départementale des personnes handicapées) de ton département. C'est possible dès 16 ans, ou à 15 ans si tu es autorisé à commencer un apprentissage.</li><li>Fais-le tôt&nbsp;: la réponse peut prendre 4 mois. Rien reçu après 4 mois&nbsp;? Cela compte comme un refus. Tu as alors 2 mois pour contester, d'abord auprès de la MDPH.</li></ul>
+          <h3>À l'examen et dans ton contrat</h3><ul><li>Temps en plus, aide humaine, matériel&nbsp;: tu peux demander des aménagements pour ton examen. Fais-le le plus tôt possible, et au plus tard à la date limite d'inscription. Si ton handicap est reconnu après cette date, tu peux encore faire la demande.</li><li>En apprentissage, avec une RQTH ou son équivalent, ton contrat peut durer un an de plus que la formation, 4 ans au maximum. Pour en profiter, ta reconnaissance doit être écrite dans le contrat&nbsp;: ton employeur le saura donc. Si elle arrive après la signature, le contrat peut être prolongé.</li></ul>
+          <h3>Chercher une entreprise</h3><ul><li>Cap emploi et l'Agefiph aident les personnes handicapées à trouver un contrat. Pour Cap emploi, ton handicap doit être reconnu ou en cours de reconnaissance. Si tu es mineur, appelle d'abord pour savoir s'ils peuvent te suivre.</li></ul>
+          <h3>Pour vérifier</h3><p class="cs-src"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1650" target="_blank" rel="noopener">RQTH</a> <a href="https://code.travail.gouv.fr/code-du-travail/l5213-2" target="_blank" rel="noopener">Équivalence de 15 à 20 ans</a> <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F219" target="_blank" rel="noopener">Apprenti handicapé</a> <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F15112" target="_blank" rel="noopener">Aménagement des examens</a> <a href="https://www.monparcourshandicap.gouv.fr/alternance/quel-suivi-medical-pendant-votre-alternance" target="_blank" rel="noopener">Médecin du travail</a> <a href="https://www.monparcourshandicap.gouv.fr/principaux-interlocuteurs/cap-emploi" target="_blank" rel="noopener">Trouver un Cap emploi</a> <a href="https://www.antidiscriminations.fr/" target="_blank" rel="noopener">Discrimination&nbsp;: 3928</a></p><p class="cs-d">Pages lues le 25/12/2026. Les règles changent&nbsp;: vérifie avant une démarche, ou demande à ton CFA.</p>
+        </div></details>
+        <details class="cs" id="cs-contrat"><summary id="cs-contrat-b"><span><b>L'entreprise a dit oui</b> <span class="cs-s">Signer, commencer, et tes droits au quotidien.</span></span></summary><div class="cs-in">
+          <h3>Avant de signer</h3><ul><li>Demande une réponse écrite et préviens ton centre le jour même. Garde tes autres pistes tant que le contrat n'est pas signé.</li><li>Vérifie avec ton formateur le diplôme, les dates, le rythme et le salaire écrits dans le contrat.</li><li>Le contrat d'apprentissage se signe avant ton premier jour de travail. Ton employeur et toi le signez. Si tu es mineur, ton représentant légal (un parent ou ton tuteur légal) signe aussi. On te demande de commencer sans contrat signé&nbsp;? Préviens ton CFA.</li><li>Personne ne peut te demander d'argent pour signer, déposer ou rompre un contrat d'apprentissage.</li></ul>
+          <h3>Les premières semaines, en apprentissage</h3><ul><li>C'est ton employeur qui envoie le contrat pour le faire accepter, pas toi. Un mois après ton début, demande-lui si c'est fait.</li><li>Tu passes une visite de santé au travail dans les 2 mois après ton embauche. Si tu es mineur ou si tu travailles de nuit, elle a lieu avant l'embauche.</li><li>Avant 18 ans, certains travaux sont interdits. D'autres sont possibles seulement si l'employeur a fait une déclaration et si un médecin est d'accord. Il faut aussi une formation à la sécurité et un encadrement. Avant une tâche nouvelle, demande à ton maître d'apprentissage si tu as le droit de la faire.</li></ul>
+          <h3>Au quotidien, en apprentissage</h3><ul><li>Tu as 5 semaines de congés payés par an. L'employeur fixe la période&nbsp;: attends son accord avant de réserver.</li><li>Dans le mois avant tes épreuves, tu as 5 jours ouvrables payés en plus pour réviser. Demande-les à ton employeur.</li><li>Les heures au CFA sont du temps de travail. Il en faut un minimum pour passer l'examen. Si tu as manqué des cours, demande vite à ton CFA comment les rattraper.</li><li>Le CFA te remet une carte d'étudiant des métiers dans les 30 jours après ton inscription. Elle donne des réductions et l'accès aux restaurants universitaires.</li></ul>
+          <h3>En contrat de professionnalisation</h3><ul><li>Les règles ne sont pas les mêmes, pour la visite de santé et pour les congés d'examen par exemple. Pose tes questions à ton centre avant de signer.</li></ul>
+          <h3>Pour vérifier</h3><p class="cs-src"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2918" target="_blank" rel="noopener">Contrat d'apprentissage</a> <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F3059" target="_blank" rel="noopener">Apprentissage dans le public</a> <a href="https://code.travail.gouv.fr/code-du-travail/l6222-4" target="_blank" rel="noopener">Signature du contrat</a> <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2344" target="_blank" rel="noopener">Travaux avant 18 ans</a> <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F15478" target="_blank" rel="noopener">Contrat de professionnalisation</a></p><p class="cs-d">Pages lues le 25/12/2026. Les règles changent&nbsp;: vérifie avant une démarche, ou demande à ton CFA.</p>
+        </div></details>
+        <details class="cs" id="cs-rupture"><summary id="cs-rupture-b"><span><b>Mon contrat se passe mal</b> <span class="cs-s">À qui parler, et comment arrêter sans perdre ta formation.</span></span></summary><div class="cs-in">
+          <h3>D'abord, ta sécurité</h3><ul><li>Danger grave et immédiat au travail&nbsp;: tu as le droit d'arrêter la tâche et de t'éloigner, en prévenant tout de suite ton employeur. Ce n'est pas une rupture de contrat. Préviens aussi ton CFA.</li><li>Violence ou harcèlement&nbsp;: n'attends pas et ne reste pas seul. Parles-en à un adulte de confiance. Urgence&nbsp;: 112, à tout âge. Si tu es mineur et en danger, tu peux aussi appeler le 119.</li></ul>
+          <h3>En parler avant de décider</h3><ul><li>En dehors d'un danger, ne quitte pas ton poste du jour au lendemain. Parles-en à ton CFA.</li><li>Le médiateur de l'apprentissage aide à régler un conflit avec l'employeur. C'est gratuit. Si tu es mineur, c'est ton représentant légal ou ton CFA qui le contacte. Dans une administration, demande aux ressources humaines qui s'en charge.</li></ul>
+          <h3>Arrêter un contrat d'apprentissage</h3><ul><li>Pendant les 45 premiers jours passés en entreprise, à la suite ou non, ton employeur ou toi pouvez l'arrêter, par écrit. Les jours au CFA ne comptent pas.</li><li>Après, il faut un accord écrit entre ton employeur et toi. Un accord, ça se refuse&nbsp;: ne signe pas sous la pression, appelle d'abord ton CFA.</li><li>Pas d'accord&nbsp;? On contacte d'abord le médiateur. Au moins 5 jours après, tu préviens ton employeur, en gardant une preuve de la date. Tu peux partir au moins 7 jours plus tard. Ton CFA t'aide à suivre ces étapes.</li><li>Après les 45 jours, ton employeur ne peut te renvoyer que dans des cas précis, comme une faute grave, et en suivant une procédure.</li><li>Si tu es mineur, ton représentant légal signe aussi la rupture.</li></ul>
+          <h3>Après la rupture, en apprentissage</h3><ul><li>Ta formation n'est pas perdue&nbsp;: tu peux suivre les cours pendant 6 mois, et le CFA doit t'aider à retrouver une entreprise. Demande-lui ce que cela change pour tes revenus et ton examen.</li></ul>
+          <h3>En contrat de professionnalisation</h3><ul><li>La rupture suit d'autres règles, celles du CDD ou du CDI. Regarde dans ton contrat lequel tu as, et s'il y a une période d'essai.</li><li>Si c'est un CDD, un départ hors des cas prévus peut te coûter de l'argent après la période d'essai. Une clause qui t'oblige à rembourser ta formation est interdite.</li><li>Après une rupture, la suite de la formation n'est pas automatique. Demande conseil à ton centre avant de décider.</li></ul>
+          <h3>Pour vérifier</h3><p class="cs-src"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1136" target="_blank" rel="noopener">Danger au travail</a> <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F31633" target="_blank" rel="noopener">Médiateur de l'apprentissage</a> <a href="https://code.travail.gouv.fr/code-du-travail/l6222-18" target="_blank" rel="noopener">Rupture en apprentissage</a> <a href="https://code.travail.gouv.fr/code-du-travail/d6222-21-1" target="_blank" rel="noopener">Délais avant de partir</a> <a href="https://code.travail.gouv.fr/code-du-travail/l6222-18-2" target="_blank" rel="noopener">Cours après une rupture</a> <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F15478" target="_blank" rel="noopener">Contrat de professionnalisation</a> <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F40" target="_blank" rel="noopener">Fin d'un CDD</a></p><p class="cs-d">Pages lues le 25/12/2026. Les règles changent&nbsp;: vérifie avant une démarche, ou demande à ton CFA.</p>
+        </div></details>
+        <details class="cs" id="cs-logement"><summary id="cs-logement-b"><span><b>Logement et transport</b> <span class="cs-s">Les aides qui existent, et les pièges à éviter.</span></span></summary><div class="cs-in">
+          <h3>Trouver où dormir</h3><ul><li>Demande d'abord à ton CFA s'il a un internat ou un partenaire, et ce qu'il te restera à payer.</li><li>Les résidences Habitat Jeunes accueillent les 16 à 30 ans, apprentis compris. Si tu es mineur, appelle la résidence avant.</li><li>Pour 1 à 10 mois, cherche un «&nbsp;bail mobilité&nbsp;»&nbsp;: une location meublée, sans dépôt de garantie, ouverte aux apprentis. Il ne se renouvelle pas.</li><li>Ne verse rien avant d'avoir visité, signé et reçu les clés, et paie seulement par virement ou par chèque. Un loyer très bas, un propriétaire qu'on ne peut pas rencontrer ou de l'argent demandé pour réserver sont des signes d'arnaque.</li></ul>
+          <h3>Tu es mineur</h3><ul><li>C'est un parent ou ton tuteur légal, pas ton tuteur d'entreprise, qui signe le bail (le contrat de location). Seul un mineur émancipé signe lui-même.</li><li>Avant de compter sur une aide au logement, demande si tu y as droit à ton âge.</li><li>Une question&nbsp;? L'ADIL, l'agence d'information sur le logement de ton département, te conseille gratuitement.</li></ul>
+          <h3>Payer moins</h3><ul><li>Mobili-Jeune paie une partie du loyer si tu as moins de 30 ans et un employeur privé, hors agriculture. Il y a d'autres conditions, sur ton salaire et ton trajet&nbsp;: lis la page «&nbsp;Mobili-Jeune&nbsp;» plus bas.</li><li>Demande-la entre 3 mois avant et 5 mois après le début du contrat, ou sa date anniversaire si tu l'as déjà commencé. N'attends pas&nbsp;: quand le budget est épuisé, l'aide n'est plus accordée.</li><li>Visale est une garantie gratuite pour le propriétaire&nbsp;: si tu ne paies pas un loyer, elle le paie, et tu la rembourses ensuite. Demande-la avant de signer le bail. L'âge minimum est autour de 18 ans&nbsp;: vérifie avant.</li><li>L'avance Loca-Pass te prête l'argent du dépôt de garantie, la somme demandée à l'entrée. Tu la rembourses, sans intérêt. Demande-la au plus tard 2 mois après ton entrée. Le logement doit être ta résidence principale.</li><li>Avant de demander l'aide au logement, parles-en à tes parents&nbsp;: l'argent qu'ils reçoivent pour toi peut baisser ou s'arrêter. Comparez, puis fais la demande à la Caf (ou à la MSA, pour le monde agricole) dès ton installation.</li></ul>
+          <h3>Te déplacer</h3><ul><li>Dans le privé, l'employeur paie la moitié de l'abonnement de transport public entre ton domicile et ton travail, pas les tickets à l'unité. Donne-lui ton justificatif. Dans une administration, demande aux ressources humaines ce qui existe. Pour la voiture, l'aide d'un employeur privé est facultative.</li><li>En TGV ou Intercités, le tarif Élève-Étudiant-Apprenti existe entre chez toi et ton lieu d'apprentissage. La demande prend de 4 à 20 jours&nbsp;: fais-la avant la rentrée. Pour les TER, regarde les offres de ta région.</li><li>L'aide de l'État au permis des apprentis n'existe plus depuis le 21 février 2026, même si d'anciennes pages en parlent encore. Il reste des aides locales&nbsp;: demande à ta mairie, à ta région et à ton CFA.</li></ul>
+          <h3>Pour vérifier</h3><p class="cs-src"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F33173" target="_blank" rel="noopener">Mobili-Jeune</a> <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F33453" target="_blank" rel="noopener">Visale</a> <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F18490" target="_blank" rel="noopener">Avance Loca-Pass</a> <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F34759" target="_blank" rel="noopener">Bail mobilité</a> <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1220" target="_blank" rel="noopener">Bail et mineur</a> <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1563" target="_blank" rel="noopener">Aide au logement</a> <a href="https://www.cybermalveillance.gouv.fr/tous-nos-contenus/fiches-reflexes/arnaques-location-immobiliere" target="_blank" rel="noopener">Arnaques à la location</a> <a href="https://www.habitatjeunes.org/" target="_blank" rel="noopener">Habitat Jeunes</a> <a href="https://www.anil.org/votre-besoin/louer/trouver-un-logement/jeunes-trouvez-votre-logement/" target="_blank" rel="noopener">Conseil logement (ADIL)</a> <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F19846" target="_blank" rel="noopener">Abonnement de transport</a> <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F34964" target="_blank" rel="noopener">Tarif train apprenti</a> <a href="https://www.service-public.gouv.fr/particuliers/actualites/A18840" target="_blank" rel="noopener">Fin de l'aide au permis</a></p><p class="cs-d">Pages lues le 25/12/2026. Les règles changent&nbsp;: vérifie avant une démarche, ou demande à ton CFA.</p>
+        </div></details>
+        <details class="cs" id="cs-anglais"><summary id="cs-anglais-b"><span><b>L'anglais d'atelier</b> <span class="cs-s">Pourquoi il compte, et par quoi commencer.</span></span></summary><div class="cs-in">
+          <h3>Ce qu'on attend de toi</h3><ul><li>En Bac pro Aéronautique, tu apprends à te servir de la documentation technique, y compris en anglais.</li><li>En BTS Aéronautique, l'anglais est obligatoire à l'examen. Le niveau visé est B2 sur l'échelle européenne des langues&nbsp;: rien à voir avec la licence B2 de maintenance.</li></ul>
+          <h3>Par quoi commencer</h3><ul><li>Apprends d'abord les verbes des tâches&nbsp;: «&nbsp;<span lang="en">remove</span>&nbsp;» (déposer), «&nbsp;<span lang="en">install</span>&nbsp;» (poser), «&nbsp;<span lang="en">inspect</span>&nbsp;» (inspecter), «&nbsp;<span lang="en">tighten</span>&nbsp;» (serrer).</li><li>Repère les alertes&nbsp;: «&nbsp;<span lang="en">WARNING</span>&nbsp;» signale un risque pour les personnes, «&nbsp;<span lang="en">CAUTION</span>&nbsp;» un risque pour le matériel.</li><li>Méfie-toi des faux amis&nbsp;: «&nbsp;<span lang="en">control</span>&nbsp;» veut souvent dire commande, et «&nbsp;<span lang="en">dent</span>&nbsp;» veut dire enfoncement.</li><li>Une phrase du manuel n'est pas claire&nbsp;? Demande avant de faire le geste.</li></ul>
+          <p class="m-0"><a class="lien" href="#lexique" id="cs-lxen" data-lxgo="en">Voir les mots anglais du lexique</a></p>
+          <h3>Pour vérifier</h3><p class="cs-src"><a href="https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/Bac_pro_Aeronautique_2013.pdf" target="_blank" rel="noopener">Référentiel du Bac pro (PDF)</a> <a href="https://referentiels-professionnels.eduscol.education.fr/referentiels_BTS/BTS_AeronautiqueV2026.pdf" target="_blank" rel="noopener">Référentiel du BTS (PDF)</a></p><p class="cs-d">Pages lues le 25/12/2026.</p>
+        </div></details>
       </div>
       <div class="card">
         <h2 class="sub">Sites officiels de recherche</h2>
@@ -4529,7 +4642,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <p>Service pédagogique indépendant, sans affiliation ni partenariat avec les entreprises citées, le ministère des Armées, l'Armée de l'Air et de l'Espace, la Patrouille de France ou les unités dont l'insigne figure ici pour les identifier. Les noms, marques et logos appartiennent à leurs propriétaires.</p>
     <p class="credits" id="credits">Photos de la Patrouille de France, Wikimedia Commons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Patrouille_de_France_at_Paris_Air_Show_2019_(2).jpg" target="_blank" rel="noopener">Salon du Bourget 2019</a>, Ibex73, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:Dassault-Dornier_Alpha_Jets_-_Duxford_Air_Festival_2018_-_2.jpg" target="_blank" rel="noopener">Duxford 2018</a>, Colin, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:AirExpo_2014_-_PAF_09.jpg" target="_blank" rel="noopener">AirExpo 2014</a>, Don-vip, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:RIAS_2014_Patrouille_de_France_01.jpg" target="_blank" rel="noopener">RIAS 2014</a>, Oren Rozen, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Photo du Rafale Solo Display&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Dassault_Rafale_del_Rafale_Solo_Display_del_1-7_Escadron_de_Chasse_Provence_del_Arm%C3%A9e_de_l%E2%80%99Air_de_Francia_(14542229728).jpg" target="_blank" rel="noopener">La Corogne 2014</a>, Contando Estrelas, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 2.0</a>. Photos recadrées, réduites et assombries pour la page, diffusées sous la même licence que l'original.</p>
     <p class="credits" id="geoSrc">Communes (noms, codes postaux, coordonnées, population)&nbsp;: <a href="https://geo.api.gouv.fr/decoupage-administratif" target="_blank" rel="noopener">API Découpage administratif</a> (geo.api.gouv.fr), données de l'INSEE et de La Poste, coordonnées fournies par l'API, téléchargées le 29/11/2026. Contours des régions&nbsp;: <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>, d'après IGN Admin Express COG, édition 2018, téléchargés le 29/11/2026 puis simplifiés. Données sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence" target="_blank" rel="noopener">Licence Ouverte</a> (Etalab).</p>
-    <p class="ver" id="pageVer">Cap Alternance Aéro · version 56 du 25/12/2026 · la même page pour tous les apprenants</p>
+    <p class="ver" id="pageVer">Cap Alternance Aéro · version 57 du 25/12/2026 · la même page pour tous les apprenants</p>
   </footer>
 </main>
 
@@ -5777,8 +5890,11 @@ const KQ={
     "Combien de candidatures ? Plus que tu ne crois : dix, vingt, parfois davantage. Vise régulier plutôt qu'énorme : quelques-unes par semaine, chacune adaptée, et des relances à 10 jours. Cent CV identiques envoyés le même soir, c'est de l'épandage, pas une recherche.",
     "Une candidature par entreprise et par site, pas plus. Écrire deux fois au même atelier la même semaine, c'est faire deux fois le tour de piste sans autorisation."],
   mobilite:[
-    "Pense au trajet avant de postuler : horaires d'atelier, transports, temps de route. Une entreprise à 40 minutes de bus, c'est faisable. À deux heures sans permis, c'est un projet de vie. Le filtre « Près de chez moi » t'aide à mesurer.",
-    "Des aides existent pour les apprentis (permis, logement, transport) : demande à ton formateur ou à ton CFA ce à quoi tu as droit. Les montants changent, et je préfère ne pas inventer de chiffres, contrairement à certaines annonces."],
+    "Pense au trajet avant de postuler : horaires d'atelier, transports, temps de route. Le filtre « Près de chez moi » t'aide à mesurer. Trop loin pour rentrer le soir ? Demande à ton CFA s'il a un internat ou un partenaire. Les aides sont dans « Conseils », partie « Logement et transport ». Un réveil à 4 h, ça se négocie mal, même avec un bon CV.",
+    "Des aides existent pour le logement et le transport : la liste est dans « Conseils », partie « Logement et transport ». L'aide de l'État au permis des apprentis, elle, n'existe plus depuis février 2026. Les montants changent, et je préfère ne pas inventer de chiffres, contrairement à certaines annonces."],
+  handicap:["Tu n'es pas obligé de parler de ton handicap à un recruteur ou à ton employeur : c'est toi qui décides. En parler permet d'adapter ton poste. Ton CFA doit avoir un référent handicap : c'est la première personne à voir, aussi pour l'examen. La suite est dans « Conseils », partie « Handicap »."],
+  apres:["L'entreprise a dit oui : préviens ton centre aujourd'hui et demande une réponse écrite. Garde tes autres pistes tant que rien n'est signé. Un contrat d'apprentissage se signe avant ton premier jour de travail. Si tu es mineur, ton représentant légal signe aussi. Personne ne peut te demander d'argent pour ce contrat. Les étapes sont dans « Conseils », partie « L'entreprise a dit oui ». La fête attendra la signature."],
+  rupture:["Si tu es en danger, n'attends pas : 112, à tout âge. Si tu es mineur, il y a aussi le 119. Un danger grave au travail te donne le droit d'arrêter la tâche, en prévenant tout de suite ton employeur. Sinon, parles-en à ton CFA avant de décider, et ne quitte pas ton poste du jour au lendemain. Un contrat d'apprentissage peut s'arrêter, mais par écrit et dans les règles. Le médiateur de l'apprentissage peut aider, gratuitement. Après une rupture en apprentissage, tu peux suivre les cours 6 mois, le temps de retrouver une entreprise. En contrat de professionnalisation, les règles sont différentes. Les étapes sont dans « Conseils », partie « Mon contrat se passe mal »."],
   age:[
     "Tu as moins de 18 ans ? Tu peux tout à fait être apprenti ; certaines règles changent (horaires, travaux encadrés), et ton représentant légal signe aussi le contrat. Ton formateur t'explique tout. Les questions à Claude demandent un compte Claude, réservé aux 18 ans et plus : pour toi, les boutons font le travail.",
     "LinkedIn, c'est 16 ans minimum. Avant, passe par La bonne alternance, l'onglet Entreprises et ton formateur : tu as tout pour candidater sans LinkedIn."],
@@ -5815,7 +5931,10 @@ const KQS={
   telephone:"Avant d'appeler une entreprise, prépare trois phrases : qui tu es, ce que tu cherches, quand tu peux commencer. Demande à qui envoyer ton CV et note le nom du service.",
   tenue:"Pour un entretien : une tenue propre et simple, des chaussures fermées. Un costume n'est pas nécessaire pour un atelier.",
   stress:"Le trac avant un entretien est normal. Prépare ta présentation de deux minutes à voix haute, plusieurs fois. Si le stress t'empêche de dormir ou d'avancer, parles-en à ton formateur.",
-  mobilite:"Regarde le trajet avant de postuler : horaires d'atelier, transports, temps de route. Le filtre « Près de chez moi » t'aide à mesurer. Des aides existent pour les apprentis : demande à ton formateur ou à ton CFA ce à quoi tu as droit.",
+  mobilite:"Regarde le trajet avant de postuler : horaires d'atelier, transports, temps de route. Le filtre « Près de chez moi » t'aide à mesurer. Des aides existent pour le logement et le transport : elles sont dans « Conseils », partie « Logement et transport ». L'aide de l'État au permis des apprentis n'existe plus.",
+  handicap:"Tu n'es pas obligé de parler de ton handicap à un recruteur ou à ton employeur : c'est toi qui décides. En parler permet d'adapter ton poste. Ton CFA doit avoir un référent handicap : c'est la première personne à voir, aussi pour l'examen. La suite est dans « Conseils », partie « Handicap ».",
+  apres:"L'entreprise a dit oui : préviens ton centre aujourd'hui et demande une réponse écrite. Garde tes autres pistes tant que rien n'est signé. Un contrat d'apprentissage se signe avant ton premier jour de travail. Si tu es mineur, ton représentant légal signe aussi. Personne ne peut te demander d'argent pour ce contrat. Les étapes sont dans « Conseils », partie « L'entreprise a dit oui ».",
+  rupture:"Si tu es en danger, n'attends pas : 112, à tout âge. Si tu es mineur, il y a aussi le 119. Un danger grave au travail te donne le droit d'arrêter la tâche, en prévenant tout de suite ton employeur. Sinon, parles-en à ton CFA avant de décider, et ne quitte pas ton poste du jour au lendemain. Un contrat d'apprentissage peut s'arrêter, mais par écrit et dans les règles. Le médiateur de l'apprentissage peut aider, gratuitement. Après une rupture en apprentissage, tu peux suivre les cours 6 mois, le temps de retrouver une entreprise. En contrat de professionnalisation, les règles sont différentes. Les étapes sont dans « Conseils », partie « Mon contrat se passe mal ».",
   carriere:"Après le Bac pro, le BTS Aéronautique est une suite classique ; après le BTS, une licence professionnelle ou l'emploi. En maintenance, la licence européenne Part-66 se prépare par modules et par expérience. Ton formateur te dira quel chemin convient à ton projet.",
   motivation:"Une lettre tient en trois parties : ce que tu prépares, ce que tu as déjà fait en atelier, pourquoi cette entreprise. L'onglet « Ma lettre » t'aide à l'écrire.",
   spontanee:"Pour une candidature spontanée, vise les fiches « Alternance confirmée » qui acceptent ce type d'envoi : c'est écrit sous « Pour candidater » dans chaque fiche. Dis en une phrase pourquoi cet atelier.",
@@ -5863,10 +5982,13 @@ const KS={
 };
 function kRoute(q){const s=norm(q),court=s.length<30;
   if(kGrave(q))return kSerieux();
+  if(/handicap|\brqth\b|\bmdph\b|\baeeh\b|\bpps\b|agefiph|cap emploi|dyslexi|dyspraxi|dysphasi|tiers temps/.test(s))return kP("handicap");
+  if(/\brompre\b|\brupture\b|\bdemission|mediateur|(quitter|arreter|casser) (mon |le |ce )?(contrat|apprentissage|alternance|entreprise|patron|poste)|\bviree?\b|\blicenci/.test(s))return kP("rupture");
   if(!K.grave){
     if(/\b(refus|refuse|refusee|recale|recalee|rateau|decourage|decouragee|marre)\b/.test(s))return kP("refus");
     if(/\b(blague|blagues|vanne|vannes|fais.moi rire|raconte)\b/.test(s))return kP("blague");}
   if(/\b(bravo|youpi)\b|j.ai (signe|ete (pris|prise|accepte|acceptee|embauche|embauchee)|decroche)|j.ai (eu|obtenu) (un |l.|mon )?(entretien|contrat|alternance)/.test(s)&&!/\bpas\b/.test(s))return kP("bravo");
+  if(/\bcerfa\b|\bopco\b|(signer|signature|etapes?) (du |le |mon |un |de |d )*(contrat|apprentissage)|apres le oui|(a|ont) dit oui|visite medicale/.test(s))return kP("apres");
   if(/\bstages?\b/.test(s))return kP("stage");
   if(/salaire|remunera|\bpaye|\bpaie\b|gagner|\bgagne|touche(s|nt|r)? (combien|quoi|un salaire|le smic)|combien .*\btouche|smic|argent/.test(s))return kP("salaire");
   if(/professionnalisation|contrat pro\b|apprentissage|difference.*contrat|quel contrat/.test(s))return kP("contrat");
@@ -5915,7 +6037,7 @@ function kLex(q,strict){const n0=x=>norm(x).replace(/[^a-z0-9]+/g," ").trim();le
   if(strict?!demande:s.trim().split(" ").length>3)return null;
   let best=null,ba="";
   for(const x of LX){const t=n0(x[0]);if(!t)continue;const A=[t];
-    t.split(" et ").forEach(p=>{p=p.trim();if(p&&p!==t)A.push(p);});
+    t.split(" et ").forEach(p=>{p=p.trim();if(p&&p!==t)A.push(p);});if(x[3]==="en")x[0].split(",").forEach(p=>{p=n0(p);if(p&&p!==t)A.push(p);});
     const m=/^licence (b[12])$/.exec(t);if(m)A.push(m[1]);
     for(const a of A){const ac=a.replace(/ /g,"");
       /* « part145 » écrit collé vaut « part 145 » */
@@ -7154,7 +7276,7 @@ enRender();enKit();
 /* ---------- Lexique (version 26) ----------
    Sigles et mots des annonces et de l'atelier. Définitions courtes, sans nom d'entreprise ni chiffre.
    Liste LX : [mot, développé du sigle ou "", définition, famille]. Familles dans LX_C. */
-const LX_C=[["doc","Documents"],["regl","Règles et licences"],["atelier","Atelier"],["avion","Avion"],["contrat","Contrat et annonces"]];
+const LX_C=[["doc","Documents"],["regl","Règles et licences"],["atelier","Atelier"],["avion","Avion"],["contrat","Contrat et annonces"],["en","Anglais d'atelier"]];
 const LX=[
  ["AMM","Aircraft Maintenance Manual","Manuel de maintenance de l'aéronef, écrit par le constructeur. Il décrit chaque opération pas à pas. On travaille avec lui sous les yeux, jamais de mémoire.","doc"],
  ["IPC","Illustrated Parts Catalog","Catalogue illustré des pièces. Il sert à trouver la référence exacte d'une pièce à partir d'un dessin éclaté.","doc"],
@@ -7209,7 +7331,7 @@ const LX=[
  ["Drapage","","Pose des couches de fibres d'une pièce composite, une par une, dans un moule.","atelier"],
  ["Chaudronnerie","","Mise en forme de tôles par pliage, roulage ou formage.","atelier"],
  ["Banc d'essai","","Installation qui sert à faire fonctionner et à mesurer un équipement ou un moteur hors de l'avion.","atelier"],
- ["Dépose et repose","","Démonter un élément de l'avion, puis le remonter ou en monter un autre.","atelier"],
+ ["Dépose et repose","","Retirer un équipement de l'avion, puis le remettre en place ou en poser un autre. À ne pas confondre avec le démontage, qui sépare un ensemble en pièces.","atelier"],
  ["Cellule","","La structure de l'avion : fuselage, voilure, empennage. Tout sauf les moteurs et les équipements.","avion"],
  ["Voilure","","Les ailes.","avion"],
  ["Empennage","","Les surfaces de la queue de l'avion : dérive et plan horizontal.","avion"],
@@ -7237,7 +7359,68 @@ const LX=[
  ["Compagnon","","Dans l'industrie aéronautique, l'ouvrier qualifié de l'atelier : monteur, ajusteur, câbleur.","contrat"],
  ["Ajusteur-monteur","","Compagnon qui assemble les éléments de structure : il ajuste, perce, rivette et monte.","contrat"],
  ["Zone réservée","","Partie d'un aéroport dont l'accès est contrôlé. Pour y travailler, il faut un badge, délivré après une enquête administrative.","contrat"],
- ["GIFAS","Groupement des industries françaises aéronautiques et spatiales","L'organisation professionnelle des entreprises du secteur.","contrat"]
+ ["GIFAS","Groupement des industries françaises aéronautiques et spatiales","L'organisation professionnelle des entreprises du secteur.","contrat"],
+ /* Anglais d'atelier (version 57) : [mot anglais, équivalent français, définition, "en"]. Sources dans veille/conseils_2026-12-25.json */
+ ["remove, removal","déposer, dépose","Retirer un équipement de son support, sans l'abîmer. Le mot ouvre beaucoup de tâches du manuel.","en"],
+ ["install, installation","poser, pose","Mettre un équipement en place sur l'avion.","en"],
+ ["inspect, inspection","inspecter, inspection","Regarder l'état d'une pièce ou d'une zone pour repérer un défaut. « Visual inspection » : inspection à l'œil.","en"],
+ ["replace","remplacer","Mettre une autre pièce à la place de celle qui a été déposée.","en"],
+ ["tighten","serrer","Serrer une vis, un écrou ou un raccord.","en"],
+ ["torque","couple de serrage","La valeur de serrage donnée par la documentation. « To torque » : serrer au couple.","en"],
+ ["lockwire, safety wire","fil à freiner","Fil qui empêche une vis ou un écrou de se desserrer. Rien à voir avec les freins de roue.","en"],
+ ["rivet, riveting","rivet, rivetage","Assembler des tôles ou des éléments de structure avec des rivets.","en"],
+ ["drill, drilling","percer, perçage","« Drill size » donne le diamètre de perçage. « A drill » désigne aussi l'outil : le foret ou la perceuse, selon la phrase.","en"],
+ ["deburr","ébavurer","Enlever les bavures au bord d'un trou ou d'une découpe.","en"],
+ ["crimp, crimping","sertir, sertissage","Fixer une cosse ou un contact sur un fil électrique avec une pince à sertir.","en"],
+ ["disassembly","démontage","Séparer un ensemble en pièces. Différent de « removal », la dépose. Remonter se dit « re-assembly ».","en"],
+ ["troubleshooting","recherche de panne, dépannage","Chercher d'où vient une panne avant de changer une pièce.","en"],
+ ["jacking","mise sur vérins","Lever l'avion sur des vérins, avec les mesures de sécurité prévues.","en"],
+ ["towing","tractage, remorquage","Déplacer l'avion au sol avec un tracteur.","en"],
+ ["bonding","métallisation, ou collage","En électricité, relier entre elles les pièces métalliques de l'avion. Sur un composite ou une structure, le mot veut dire collage : regarde le contexte.","en"],
+ ["calibration","étalonnage","Vérifier qu'un outil de mesure, comme une clé dynamométrique, donne la bonne valeur.","en"],
+ ["WARNING","avertissement","Alerte du manuel : risque de blessure ou de mort si la consigne n'est pas suivie. Le mot français change d'un document à l'autre : fie-toi au mot anglais.","en"],
+ ["CAUTION","attention, précaution","Alerte du manuel : risque de dommage au matériel si la consigne n'est pas suivie. Le mot français change d'un document à l'autre : fie-toi au mot anglais. Rien à voir avec une caution d'argent.","en"],
+ ["NOTE","remarque","Information importante mise en avant dans le manuel.","en"],
+ ["work card, task card","carte de travail","La fiche qui détaille la tâche étape par étape et garde la trace de ce qui est fait.","en"],
+ ["work order","ordre de travaux","Le document qui liste les travaux d'entretien demandés sur l'avion.","en"],
+ ["logbook","carnet, livret","Le document qui garde l'historique d'un avion, d'un moteur ou d'une hélice. « Engine logbook » : livret moteur.","en"],
+ ["frame","cadre, couple","Élément de structure du fuselage, souvent repéré par un numéro. Ici, « couple » n'a rien à voir avec le couple de serrage.","en"],
+ ["stringer","lisse","Pièce de renfort fixée sous le revêtement, dans le sens de la longueur.","en"],
+ ["bulkhead","cloison","Paroi de structure en travers du fuselage.","en"],
+ ["skin","revêtement","La peau extérieure de l'avion.","en"],
+ ["spar","longeron","La poutre principale dans la longueur d'une aile.","en"],
+ ["wing","aile","« Wing tip » désigne l'extrémité de l'aile.","en"],
+ ["flap","volet","Surface mobile de l'aile, sortie au décollage et à l'atterrissage.","en"],
+ ["flight controls","commandes de vol","L'ensemble qui fait bouger les gouvernes. Faux ami : « control » veut souvent dire commande. Vérifier se dit « to check ».","en"],
+ ["aileron","aileron","La gouverne de l'aile qui incline l'avion à gauche ou à droite (le roulis).","en"],
+ ["rudder","gouverne de direction","La gouverne de la dérive, qui tourne le nez de l'avion à gauche ou à droite (le lacet).","en"],
+ ["elevator","gouverne de profondeur","La gouverne arrière qui fait monter ou descendre le nez de l'avion (le tangage). Rien à voir avec un ascenseur.","en"],
+ ["landing gear","train d'atterrissage","Les jambes, les roues et les freins. On lit aussi « undercarriage ».","en"],
+ ["shock absorber","amortisseur","La partie du train qui absorbe le choc à l'atterrissage.","en"],
+ ["cowling, engine cowl","capot moteur","Le capot qu'on ouvre pour accéder au moteur.","en"],
+ ["firewall","cloison pare-feu","La paroi qui sépare la zone du moteur du reste de l'avion.","en"],
+ ["hose","tuyauterie souple","Tuyau souple. Un tube rigide se dit « pipe ».","en"],
+ ["bearing","roulement, palier","La pièce qui guide un arbre en rotation. Roulement s'il y a des billes ou des rouleaux, sinon palier.","en"],
+ ["defect","défaut","Le mot général pour une anomalie constatée. On la signale et on la note.","en"],
+ ["crack","crique, fissure","Fente dans le métal, parfois à peine visible.","en"],
+ ["dent","enfoncement","Creux local dans le revêtement après un choc. Rien à voir avec une dent.","en"],
+ ["scratch","rayure","Marque en surface laissée par un objet à arête vive.","en"],
+ ["leak","fuite","« Check for leaks » : vérifie qu'il n'y a pas de fuite.","en"],
+ ["wear","usure","« Wear limits » : les limites d'usure d'une pièce.","en"],
+ ["clearance","jeu","L'espace entre deux pièces. On le mesure et on le compare à la valeur admise.","en"],
+ ["chafing","usure par frottement","Un câble ou un tuyau qui frotte contre une autre pièce et s'abîme.","en"],
+ ["delamination","délamination, délaminage","Des couches d'un matériau composite qui se séparent.","en"],
+ ["unserviceable","hors service","Une pièce qu'on ne peut pas monter en l'état. Le contraire est « serviceable ».","en"],
+ ["torque wrench","clé dynamométrique","La clé qui permet de serrer à un couple donné.","en"],
+ ["feeler gauge","jauge d'épaisseur, jeu de cales","Des lames fines qu'on glisse entre deux pièces pour mesurer un jeu.","en"],
+ ["borescope","boroscope, endoscope","L'appareil qui permet de regarder à l'intérieur d'un moteur sans le démonter.","en"],
+ ["chock","cale de roue","Ce qu'on place contre les roues pour que l'avion ne bouge pas.","en"],
+ ["cotter pin, split pin","goupille fendue","La goupille dont on replie les extrémités pour empêcher un écrou ou un axe de bouger.","en"],
+ ["washer","rondelle","« Tab washer » : rondelle frein.","en"],
+ ["bolt","boulon, vis","Fixation filetée à tête. Le mot désigne souvent la vis seule, sans son écrou.","en"],
+ ["stud","goujon","Tige filetée sans tête, montée dans une pièce.","en"],
+ ["nut","écrou","« Self-locking nut » : écrou autofreiné, conçu pour résister au desserrage.","en"],
+ ["sealant","mastic d'étanchéité","Le produit appliqué pour rendre un assemblage étanche.","en"]
 ];
 const lxS={q:"",c:""};
 function lxRender(){
@@ -7245,10 +7428,11 @@ function lxRender(){
   const L=LX.filter(x=>(!lxS.c||x[3]===lxS.c)&&(!q||(" "+n0(x[0]+" "+x[1]+" "+x[2])).includes(" "+q)||n0(x[0]).replace(/ /g,"").includes(q.replace(/ /g,"")))).sort((a,b)=>a[0].localeCompare(b[0],"fr",{numeric:true}));
   $("#lx-cats").innerHTML=[["","Tout"]].concat(LX_C).map(([k,l])=>`<button type="button" id="lx-c-${k||"tout"}" data-lxc="${k}" aria-pressed="${lxS.c===k}">${esc(l)}</button>`).join("");
   $("#lx-n").textContent=L.length?L.length+" mot"+(L.length>1?"s":"")+(q||lxS.c?" sur "+LX.length:""):"Aucun mot trouvé. Essaie le sigle seul, ou demande à ton formateur.";
-  $("#lx-list").innerHTML=L.map(x=>`<div class="lx-i"><dt>${esc(x[0])}${x[1]?` <span class="lx-s">${esc(x[1])}</span>`:""}</dt><dd>${esc(x[2])}</dd></div>`).join("");
+  $("#lx-list").innerHTML=L.map(x=>`<div class="lx-i"><dt>${x[3]==="en"?`<span lang="en">${esc(x[0])}</span>`:esc(x[0])}${x[1]?` <span class="lx-s">${esc(x[1])}</span>`:""}</dt><dd>${esc(x[2])}</dd></div>`).join("");
 }
 $("#lx-q").addEventListener("input",e=>{lxS.q=e.target.value;lxRender();});
 $("#lx-cats").addEventListener("click",e=>{const b=e.target.closest("[data-lxc]");if(!b)return;lxS.c=b.dataset.lxc;lxRender();const n=$("#lx-c-"+(lxS.c||"tout"));if(n)n.focus();});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-lxgo]");if(!b)return;lxS.c=b.dataset.lxgo;lxS.q="";$("#lx-q").value="";lxRender();});
 lxRender();
 
 /* ---------- Stage de BTS (version 17) ---------- */
