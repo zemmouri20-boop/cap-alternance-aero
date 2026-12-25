@@ -2778,7 +2778,7 @@ textarea.fld{resize:vertical}
 }
 
 /* Version 32 : listes déroulantes, cadres allégés sur téléphone */
-select.fld,.filters select,.pan-b .more select{appearance:none;-webkit-appearance:none;background-image:var(--chev);background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px;padding-right:36px;text-overflow:ellipsis}
+select.fld,.filters select,.pan-b .more select{appearance:none;-webkit-appearance:none;background-image:var(--chev);background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px;padding-right:36px;overflow:hidden;text-overflow:ellipsis}
 @media (forced-colors:active){select.fld,.filters select,.pan-b .more select{appearance:auto;-webkit-appearance:auto;background-image:none;padding-right:8px}}
 #modeBox{display:grid;gap:10px}
 /* Distance et ordre n'ont de sens qu'avec une commune */
@@ -3113,6 +3113,10 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
 @media (max-width:359px){.view-head h1{
     font-size:1.25rem;
   }}
+/* Écrans de 320 px : « Offres d'alternance » débordait sur l'onglet voisin */
+@media (max-width:359px){.subnav{grid-auto-columns:minmax(min-content,auto)}}
+/* Titre sur deux lignes : il ne touche plus le bord ni le texte qui suit */
+@media (max-width:767px){.view-head h1{padding-top:.375rem;padding-bottom:.375rem}}
 
 /* ---------- Version 35 : agir sans se perdre ---------- */
 /* Panneau de filtres : en bas de l'écran sous 1024 px, à plat au-dessus */
@@ -4340,7 +4344,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
           <h2 class="sub" id="cvDepotT" tabindex="-1">Mon fichier CV</h2>
           <div id="cvFile"></div>
           <p class="msg m-0" id="cvSansDl" hidden>Ici, la page ne peut pas te rendre ton fichier&nbsp;: garde toujours l'original sur ton téléphone ou ton ordinateur.</p>
-          <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choisir un fichier CV">
+          <div class="drop" id="drop" tabindex="0" role="button">
             <svg aria-hidden="true"><use href="#i-up"/></svg>
             <div><b class="text-[color:var(--fg)]">Choisir ou glisser ton CV ici</b><br><span class="text-[13.5px]">PDF, Word ou image, 2 Mo maximum</span></div>
           </div>
@@ -7322,13 +7326,18 @@ function cgScript(src){return new Promise((res,rej)=>{const s=document.createEle
 function cgLoadLib(){if(window.jspdf&&window.jspdf.jsPDF)return Promise.resolve(window.jspdf.jsPDF);
   if(!cgLib)cgLib=cgScript(CG_PDFLIB).catch(()=>cgScript(CG_PDFSEC)).catch(e=>{cgLib=null;throw e;});
   return cgLib;}
-const cgSafe=s=>String(s).normalize("NFC").replace(/[^\x20-\x7E -ÿ–’•Œœ€]/g,"");
-function cgFileName(f){const a=x=>String(x||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"");return "CV_"+(a(cgT(f.prenom))||"Prenom")+"_"+(a(cgT(f.nom)).toUpperCase()||"NOM")+".pdf";}
+/* Lettres du PDF : la police Helvetica ne connaît que l'alphabet latin de base. Une lettre absente (ł, ễ, ı…) prend sa forme la plus proche au lieu de disparaître ;
+   un autre alphabet ne peut pas être écrit. cgPerte le dit à l'apprenant, avec un mot en exemple. */
+const CG_HORS=/[^\x20-\x7E\u00A0-\u00FFŒœŠšŽžŸ€–—‘’‚“”„…•‹›]/gu,CG_PROCHE={"ł":"l","Ł":"L","ı":"i","đ":"d","Đ":"D","ħ":"h","Ħ":"H","ŧ":"t","Ŧ":"T","ə":"e","Ə":"E","ẞ":"SS","‐":"-","‑":"-","‒":"–","−":"-","′":"’"};
+const cgSafe=s=>String(s).normalize("NFC").replace(CG_HORS,c=>CG_PROCHE[c]||c.normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/./gu,x=>CG_PROCHE[x]||x).replace(CG_HORS,""));
+function cgPerte(B){const M=B.flatMap(b=>[b.s,b.d]).filter(Boolean).join(" ").normalize("NFC").split(/[\s,;:()]+/),x=M.find(w=>/\p{L}/u.test(w)&&!/\p{L}/u.test(cgSafe(w)))||M.find(w=>(w.match(CG_HORS)||[]).some(c=>/\p{L}/u.test(c)));if(!x)return null;
+  const y=cgSafe(x);return /\p{L}/u.test(y)?{t:` Le PDF n'a pas toutes les lettres : « ${x} » y devient « ${y} ». Relis-le avant de l'envoyer.`}:{bad:1,t:` Attention : « ${x} » ne peut pas s'écrire dans le PDF et n'y figure pas. Écris-le en lettres latines, puis recommence.`};}
+function cgFileName(f){const a=x=>cgSafe(x).replace(/[œŒæÆßøØðÐþÞ]/g,c=>({"œ":"oe","Œ":"OE","æ":"ae","Æ":"AE","ß":"ss","ø":"o","Ø":"O","ð":"d","Ð":"D","þ":"th","Þ":"TH"})[c]).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"");return "CV_"+(a(cgT(f.prenom))||"Prenom")+"_"+(a(cgT(f.nom)).toUpperCase()||"NOM")+".pdf";}
 function cgScrub(u){const enc=new TextEncoder(),key=enc.encode("/Producer (");
   outer:for(let i=0;i<u.length-key.length;i++){for(let j=0;j<key.length;j++)if(u[i+j]!==key[j])continue outer;let k=i+key.length;while(k<u.length&&u[k]!==41){u[k]=32;k++;}break;}
   return u;}
 async function cgPdf(){
-  const f=cgF(),B=cgBlocks(f).map(b=>({...b,s:cgSafe(b.s),d:b.d?cgSafe(b.d):b.d}));
+  const f=cgF(),B0=cgBlocks(f),B=B0.map(b=>({...b,s:cgSafe(b.s),d:b.d?cgSafe(b.d):b.d}));
   const J=await cgLoadLib();const doc=new J({unit:"pt",format:"a4",compress:true});
   const m=(s,z,b)=>{doc.setFont("helvetica",b?"bold":"normal");doc.setFontSize(z);return doc.getTextWidth(s);};
   const L=cgFit(B,m);let pg=0;
@@ -7339,7 +7348,7 @@ async function cgPdf(){
   const qui=cgSafe(cgNomComplet(f))||"Candidat";
   doc.setProperties({title:"CV "+qui,author:qui,creator:qui,subject:"",keywords:""});
   try{doc.setLanguage("fr-FR");}catch(e){}
-  return {u:cgScrub(new Uint8Array(doc.output("arraybuffer"))),pages:L.pages,name:cgFileName(f)};
+  return {u:cgScrub(new Uint8Array(doc.output("arraybuffer"))),pages:L.pages,name:cgFileName(f),perte:cgPerte(B0)};
 }
 function cgPdfFail(e){const m=$("#cg-pdfMsg");m.className="msg bad";m.textContent=e&&e.message==="lib"?"Le module PDF n'a pas pu se charger (connexion ?). Réessaie, ou utilise « Copier le texte ».":"Le PDF n'a pas pu être fabriqué. Réessaie dans un instant.";}
 function cgReady(){const f=cgF();if(!cgT(f.prenom)||!cgT(f.nom)||!CG_DIP[f.dip]){const m=$("#cg-pdfMsg");m.className="msg bad";m.textContent="Indique au moins ton prénom, ton nom et ton diplôme.";return false;}return true;}
@@ -7349,7 +7358,7 @@ $("#cg-pdf").addEventListener("click",async()=>{
   const m=$("#cg-pdfMsg");m.className="msg";m.textContent="Fabrication du PDF…";
   let r;try{r=await cgPdf();}catch(e){return cgPdfFail(e);}
   m.textContent=r.pages>1?"Attention : ton CV fait "+r.pages+" pages. Raccourcis-le pour qu'il tienne sur une page.":"";
-  try{const s=await S.dl.save({filename:r.name,data:r.u});if(s&&s.status==="saved"){m.className="msg good";m.textContent=r.name+" téléchargé."+(r.pages>1?" Il fait "+r.pages+" pages : raccourcis-le.":"");}}
+  try{const s=await S.dl.save({filename:r.name,data:r.u});if(s&&s.status==="saved"){m.className=r.perte&&r.perte.bad?"msg bad":"msg good";m.textContent=r.name+" téléchargé."+(r.pages>1?" Il fait "+r.pages+" pages : raccourcis-le.":"")+(r.perte?r.perte.t:"");}}
   catch(e){if(!e||e.code!=="declined"){m.className="msg bad";m.textContent="Le téléchargement n'a pas abouti.";}else m.textContent="";}
 });
 $("#cg-keep").addEventListener("click",async()=>{
@@ -7360,7 +7369,7 @@ $("#cg-keep").addEventListener("click",async()=>{
   if(r.u.length>MAXCV){m.className="msg bad";m.textContent="Le PDF est trop lourd pour être gardé ici.";return;}
   let bin="";for(let i=0;i<r.u.length;i+=0x8000)bin+=String.fromCharCode.apply(null,r.u.subarray(i,i+0x8000));
   const ok=await guarded(()=>Store.saveCV({name:r.name,type:"application/pdf",size:r.u.length},btoa(bin)),"CV enregistré");
-  m.className=ok?"msg good":"msg";m.textContent=ok?"Ton CV guidé remplace le fichier de la carte « Mon fichier CV ».":"";
+  m.className=!ok?"msg":r.perte&&r.perte.bad?"msg bad":"msg good";m.textContent=ok?"Ton CV guidé remplace le fichier de la carte « Mon fichier CV »."+(r.perte?r.perte.t:""):"";
 });
 $("#cg-copy").addEventListener("click",async()=>{
   const txt=cgText(cgBlocks(cgF())),ta=$("#cg-txt");
@@ -7559,7 +7568,7 @@ function lmReady(){const f=lmF(),cv=cgF(),i=lmCible(f),m=$("#lm-pdfMsg");
   if(!i||!i.nom||!lmParas(f).length){m.className="msg bad";m.textContent="Choisis l'entreprise et écris au moins une partie.";return false;}
   return true;}
 async function lmPdf(){
-  const f=lmF(),cv=cgF(),B=lmBlocks(f).map(b=>b.s?{...b,s:cgSafe(b.s)}:b);
+  const f=lmF(),cv=cgF(),B0=lmBlocks(f),B=B0.map(b=>b.s?{...b,s:cgSafe(b.s)}:b);
   const J=await cgLoadLib();const doc=new J({unit:"pt",format:"a4",compress:true});
   const m=(s,z,b)=>{doc.setFont("helvetica",b?"bold":"normal");doc.setFontSize(z);return doc.getTextWidth(s);};
   const L=lmFit(B,m);let pg=0;
@@ -7568,7 +7577,7 @@ async function lmPdf(){
   const qui=cgSafe(cgNomComplet(cv))||"Candidat";
   doc.setProperties({title:"Lettre de motivation "+qui,author:qui,creator:qui,subject:"",keywords:""});
   try{doc.setLanguage("fr-FR");}catch(e){}
-  return {u:cgScrub(new Uint8Array(doc.output("arraybuffer"))),pages:L.pages,name:cgFileName(cv).replace(/^CV_/,"LM_")};
+  return {u:cgScrub(new Uint8Array(doc.output("arraybuffer"))),pages:L.pages,name:cgFileName(cv).replace(/^CV_/,"LM_"),perte:cgPerte(B0)};
 }
 $("#lm-pdf").addEventListener("click",async()=>{
   if(!lmReady())return;const m=$("#lm-pdfMsg");
@@ -7576,7 +7585,7 @@ $("#lm-pdf").addEventListener("click",async()=>{
   m.className="msg";m.textContent="Fabrication du PDF…";
   let r;try{r=await lmPdf();}catch(e){m.className="msg bad";m.textContent=e&&e.message==="lib"?"Le module PDF n'a pas pu se charger (connexion ?). Réessaie, ou utilise « Copier la lettre ».":"Le PDF n'a pas pu être fabriqué. Réessaie dans un instant.";return;}
   m.textContent="";
-  try{const s=await S.dl.save({filename:r.name,data:r.u});if(s&&s.status==="saved"){lmHist();m.className="msg good";m.textContent=r.name+" téléchargé."+(r.pages>1?" Elle fait "+r.pages+" pages : raccourcis-la.":"");}}
+  try{const s=await S.dl.save({filename:r.name,data:r.u});if(s&&s.status==="saved"){lmHist();m.className=r.perte&&r.perte.bad?"msg bad":"msg good";m.textContent=r.name+" téléchargé."+(r.pages>1?" Elle fait "+r.pages+" pages : raccourcis-la.":"")+(r.perte?r.perte.t:"");}}
   catch(e){if(!e||e.code!=="declined"){m.className="msg bad";m.textContent="Le téléchargement n'a pas abouti.";}}
 });
 async function lmCopy(txt,okMsg){const ta=$("#lm-txt"),m=$("#lm-pdfMsg");
