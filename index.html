@@ -2803,6 +2803,16 @@ textarea.fld{resize:vertical}
 .stg-aide .stg-q{
   font-size:13.5px;
 }
+.stg-dip{
+  display:grid;
+  gap:0.5rem;
+}
+@media (min-width: 640px){
+  .stg-dip{
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+  }
+}
+.stg-dip .btn[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--accent)}
 .stg-dire{
   margin:0px;
   border-radius:0.375rem;
@@ -3969,7 +3979,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
   <nav class="subnav" id="subnav" aria-label="Rubrique" hidden>
     <a href="#entreprises" data-v="entreprises" data-in="trouver">Entreprises</a>
     <a href="#offres" data-v="offres" data-in="trouver">Offres d'alternance <b id="tOff">0</b></a>
-    <a href="#stages" data-v="stages" data-in="trouver">Stage de BTS</a>
+    <a href="#stages" data-v="stages" data-in="trouver">Stage et PFMP</a>
     <a href="#cv" data-v="cv" data-in="dossier">Mon CV</a>
     <a href="#lettre" data-v="lettre" data-in="dossier">Ma lettre</a>
     <a href="#linkedin" data-v="linkedin" data-in="dossier">LinkedIn</a>
@@ -4013,6 +4023,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
             <option value="bacpro">Bac pro Aéro vu</option>
             <option value="bts">BTS Aéro vu</option>
             <option value="btsmet">Métiers de niveau BTS</option>
+            <option value="bpmet">Métiers de niveau Bac pro</option>
             <option value="confirmee">Alternance confirmée</option>
             <option value="probable">Probable</option>
             <option value="inconnue">À vérifier</option>
@@ -4107,16 +4118,22 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     </div>
   </section>
 
-  <!-- STAGE DE BTS -->
+  <!-- STAGE ET PFMP -->
   <section id="v-stages" data-view hidden>
     <div class="grid gap-3">
       <div class="view-head">
-        <div class="vh-top"><h1 tabindex="-1">Stage de BTS</h1><button class="vh-plus" type="button" id="plus-stages" data-plus="det-v-stages" aria-expanded="false" aria-controls="det-v-stages">Détails</button></div>
-        <p class="lead">Vois ton formateur avant d'écrire&nbsp;: ton équipe pédagogique valide l'entreprise.</p>
-        <p class="lead" id="det-v-stages" hidden>En voie scolaire, le stage métier est obligatoire pour le diplôme et dure 8 à 12 semaines&nbsp;; ton centre fixe les dates. En apprentissage, ton temps en entreprise relève de ton contrat.</p>
+        <div class="vh-top"><h1 tabindex="-1">Stage et PFMP</h1><button class="vh-plus" type="button" id="plus-stages" data-plus="det-v-stages" aria-expanded="false" aria-controls="det-v-stages">Détails</button></div>
+        <p class="lead"><span data-dip="">Dis ce que tu prépares&nbsp;: la page s'adapte à ton diplôme.</span><span data-dip="bts" hidden>Vois ton formateur avant d'écrire&nbsp;: ton équipe pédagogique valide l'entreprise.</span><span data-dip="bp" hidden>Vois ton formateur avant d'écrire&nbsp;: ton établissement organise tes PFMP.</span></p>
+        <p class="lead" id="det-v-stages" hidden><span data-dip="">Le BTS parle de stage, le Bac pro de PFMP (période de formation en milieu professionnel). Les règles ne sont pas les mêmes.</span><span data-dip="bts" hidden>En voie scolaire, le stage métier est obligatoire pour le diplôme et dure 8 à 12 semaines&nbsp;; ton centre fixe les dates. En apprentissage, ton temps en entreprise relève de ton contrat.</span><span data-dip="bp" hidden>La PFMP (période de formation en milieu professionnel) est le stage du Bac pro par la voie scolaire. Ton établissement fixe les dates et la durée&nbsp;: les sources officielles ne donnent pas toutes le même total. En apprentissage, ton temps en entreprise relève de ton contrat.</span></p>
+      </div>
+      <div class="card" id="stgAsk" hidden>
+        <h2 class="sub" id="stgAskT" tabindex="-1">Que prépares-tu&nbsp;?</h2>
+        <p class="msg m-0">Le vocabulaire, les règles et le message changent avec le diplôme. Ton choix est aussi repris dans ton CV guidé.</p>
+        <div class="stg-dip" id="stgAskB" role="group" aria-labelledby="stgAskT"><button class="btn" type="button" id="sdip-bts" data-stg-dip="bts">BTS Aéronautique</button><button class="btn" type="button" id="sdip-avionique" data-stg-dip="bp-avionique">Bac pro, option avionique</button><button class="btn" type="button" id="sdip-systemes" data-stg-dip="bp-systemes">Bac pro, option systèmes</button><button class="btn" type="button" id="sdip-structure" data-stg-dip="bp-structure">Bac pro, option structure</button></div>
+        <div class="stg-aide" id="stgOld" hidden></div>
       </div>
       <div class="grid gap-3" id="stgCorps">
-      <form class="ofs" id="sForm" role="search" aria-label="Chercher une entreprise pour un stage">
+      <form class="ofs" id="sForm" role="search" aria-label="Chercher une entreprise pour un stage ou une PFMP">
         <label class="f" for="sQ">Quoi&nbsp;?
           <span class="combo ofi"><svg aria-hidden="true"><use href="#i-search"/></svg><input class="fld" id="sQ" type="search" autocomplete="off" placeholder="Métier, entreprise, région"></span>
         </label>
@@ -4125,9 +4142,10 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         </label>
         <button class="btn primary" id="sGo" type="submit"><svg aria-hidden="true"><use href="#i-search"/></svg>Rechercher</button>
         <p class="near-msg" id="sMsg" role="status"></p>
-        <div class="ofb" id="sVite" role="group" aria-label="Filtres rapides"><button class="btn" type="button" id="stgMro" aria-pressed="false">Maintenance</button><button class="btn" type="button" id="stgBts" aria-pressed="false">Métiers de BTS relevés</button><button class="btn" type="button" id="stgTel" aria-pressed="false">Téléphone publié</button></div>
+        <div class="ofb" id="sVite" role="group" aria-label="Filtres rapides"><button class="btn" type="button" id="stgMro" aria-pressed="false">Maintenance</button><button class="btn" type="button" id="stgBts" data-sm="met" aria-pressed="false">Métiers de BTS relevés</button><button class="btn" type="button" id="stgTel" aria-pressed="false">Téléphone publié</button></div>
       </form>
-      <div class="stg-va" role="group" aria-label="Aller à une partie de la page"><button class="btn" type="button" id="sva-mail" data-stg-va="stgMailT">Ma demande</button><button class="btn" type="button" id="sva-appel" data-stg-va="stgAppelT">Appeler</button><button class="btn" type="button" id="sva-ann" data-stg-va="stgAnnT">Annonces</button><button class="btn" type="button" id="sva-kit" data-stg-va="stgKitT">Avant d'envoyer</button></div>
+      <p class="msg m-0">Page affichée pour le <b id="stgNivN"></b>. <button class="linkbtn" type="button" id="stgNivB">Changer de diplôme</button></p>
+      <div class="stg-va" role="group" aria-label="Aller à une partie de la page"><button class="btn" type="button" id="sva-mail" data-stg-va="stgMailT">Ma demande</button><button class="btn" type="button" id="sva-appel" data-stg-va="stgAppelT">Appeler</button><button class="btn" type="button" id="sva-ann" data-stg-va="stgAnnT">Annonces</button><button class="btn" type="button" id="sva-kit" data-stg-va="stgKitT">Avant d'envoyer</button><button class="btn" type="button" id="sva-oui" data-stg-va="stgOuiT">Après l'accord</button></div>
       <div class="ofr" id="sRes">
         <div role="status"><p class="ofn" id="stgN"></p><p class="near-msg" id="stgOrdre"></p></div>
         <div class="ofb" id="sVue" role="group" aria-label="Entreprises à afficher"><button class="btn" type="button" id="sv-toutes" data-stv="" aria-pressed="true">Toutes</button><button class="btn" type="button" id="sv-neuf" data-stv="neuf" aria-pressed="false">Nouvelles</button><button class="btn" type="button" id="sv-gard" data-stv="gard" aria-pressed="false">Gardées</button></div>
@@ -4140,13 +4158,13 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
           <select class="fld" id="sReg"><option value="">Toutes les régions</option></select>
         </label>
       </div>
-      <p class="avert">Aucune entreprise n'a été vérifiée pour les stages&nbsp;: pose la question. <button class="linkbtn" type="button" data-plus="stgInfo" id="stgInfoBtn" aria-expanded="false" aria-controls="stgInfo">Comprendre cette liste</button></p>
+      <p class="avert">Aucune entreprise n'a été vérifiée pour les <span data-sm="pl">stages</span>&nbsp;: pose la question. <button class="linkbtn" type="button" data-plus="stgInfo" id="stgInfoBtn" aria-expanded="false" aria-controls="stgInfo">Comprendre cette liste</button></p>
       <div class="lead text-[13.5px] grid gap-2" id="stgInfo" hidden>
-        <p class="m-0">Écrire directement aux entreprises est ta meilleure piste. Cette liste reprend les fiches du répertoire&nbsp;: elles ont été faites pour l'alternance, et aucune ne dit si l'entreprise prend des stagiaires.</p>
-        <p class="m-0">Les liens de «&nbsp;Pour candidater&nbsp;», dans la fiche complète, servent à l'alternance. Pour un stage, utilise le site ou le téléphone quand la fiche les donne. Sinon, vois avec ton formateur.</p>
+        <p class="m-0">Écrire directement aux entreprises est ta meilleure piste. Cette liste reprend les fiches du répertoire&nbsp;: elles ont été faites pour l'alternance, et aucune ne dit si l'entreprise prend des <span data-sm="gens">stagiaires</span>.</p>
+        <p class="m-0">Les liens de «&nbsp;Pour candidater&nbsp;», dans la fiche complète, servent à l'alternance. Pour <span data-sm="un">un stage</span>, utilise le site ou le téléphone quand la fiche les donne. Sinon, vois avec ton formateur.</p>
         <p class="m-0" id="stgBtsN"></p>
       </div>
-      <h2 class="sr" id="stgListeT">Entreprises où demander un stage</h2>
+      <h2 class="sr" id="stgListeT">Entreprises où demander <span data-sm="un">un stage</span></h2>
       <div class="list" id="stgPresL"><div class="skel"></div></div>
       <div class="plus" id="stgPlusZ" hidden><button class="btn" type="button" id="stgPlus"></button><span class="count" id="stgPlusN"></span></div>
       <div><button class="btn ghost" type="button" id="stgActVoir">Ouvrir cette recherche dans «&nbsp;Entreprises&nbsp;», avec la carte</button></div>
@@ -4155,8 +4173,8 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
           <h2 class="sub" id="stgAnnT" tabindex="-1">Annonces et annuaire</h2>
           <p class="sublabel" id="stgAnn">Annonces de stage</p>
           <div class="links" role="group" aria-labelledby="stgAnn">
-            <a href="https://www.1jeune1solution.gouv.fr/stages?motCle=BTS%20a%C3%A9ronautique&amp;page=1" target="_blank" rel="noopener">1 jeune 1 solution&nbsp;: «&nbsp;BTS aéronautique&nbsp;»</a>
-            <a href="https://ag.wd3.myworkdayjobs.com/fr-FR/Airbus?q=BTS&amp;locationCountry=54c5b6971ffb4bf0b116fe7651ec789a&amp;workerSubType=f5811cef9cb50193723ed01d470a6e15" target="_blank" rel="noopener">Airbus&nbsp;: stages, mot «&nbsp;BTS&nbsp;»</a>
+            <a data-dip="bts" href="https://www.1jeune1solution.gouv.fr/stages?motCle=BTS%20a%C3%A9ronautique&amp;page=1" target="_blank" rel="noopener">1 jeune 1 solution&nbsp;: «&nbsp;BTS aéronautique&nbsp;»</a>
+            <a data-dip="bts" href="https://ag.wd3.myworkdayjobs.com/fr-FR/Airbus?q=BTS&amp;locationCountry=54c5b6971ffb4bf0b116fe7651ec789a&amp;workerSubType=f5811cef9cb50193723ed01d470a6e15" target="_blank" rel="noopener">Airbus&nbsp;: stages, mot «&nbsp;BTS&nbsp;»</a>
             <a href="https://dassault-aviation-cand.talent-soft.com/offre-de-emploi/liste-offres.aspx?lcid=1036&amp;facet_JobDescription_Contract=4161" target="_blank" rel="noopener">Dassault Aviation&nbsp;: stages</a>
             <a href="https://www.aeroemploiformation.com/jobs?q=contract-type:TRAINING" target="_blank" rel="noopener">Aéro Emploi Formation&nbsp;: stages</a>
           </div>
@@ -4171,15 +4189,16 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
           <h2 class="sub" id="stgKitT" tabindex="-1">Avant d'envoyer</h2>
           <div class="checks" id="stgKit"></div>
           <p class="msg m-0" id="stgKitMsg"></p>
-          <p class="msg m-0" id="stgGrat">La convention de stage est obligatoire. Si ton stage dure plus de deux mois dans la même entreprise sur l'année scolaire, d'affilée ou en plusieurs périodes, elle doit te verser une gratification. Le détail est sur <a class="lien" href="https://www.service-public.gouv.fr/particuliers/vosdroits/F16734" target="_blank" rel="noopener">service-public.gouv.fr</a>. Vois les dates avec ton centre.</p>
+          <p class="msg m-0" id="stgPf" data-dip="bp" hidden>La PFMP se fait avec une convention, préparée par ton établissement. Vois les dates avec lui.</p>
+          <p class="msg m-0" id="stgGrat" data-dip="bts">La convention de stage est obligatoire. Si ton stage dure plus de deux mois dans la même entreprise sur l'année scolaire, d'affilée ou en plusieurs périodes, elle doit te verser une gratification. Le détail est sur <a class="lien" href="https://www.service-public.gouv.fr/particuliers/vosdroits/F16734" target="_blank" rel="noopener">service-public.gouv.fr</a>. Vois les dates avec ton centre.</p>
           <div class="links"><a href="#cv" id="stgVersCv">Ouvrir mon CV guidé</a><a href="#candidatures" id="stgVersSuivi">Ouvrir mon suivi</a></div>
         </div>
       </div>
       <div class="card" id="stgMail">
-        <h2 class="sub" id="stgMailT" tabindex="-1">Ta demande de stage</h2>
-        <p class="msg m-0">Un message court, à envoyer avec ton CV en version stage. Ton nom et ton centre viennent du CV guidé. Le brouillon reste sur cet appareil.</p>
+        <h2 class="sub" id="stgMailT" tabindex="-1">Ta demande <span data-sm="de">de stage</span></h2>
+        <p class="msg m-0">Un message court, à envoyer avec ton CV en version <span data-sm="mot">stage</span>. Ton nom et ton centre viennent du CV guidé. Le brouillon reste sur cet appareil.</p>
         <p class="msg m-0" id="stgCv" hidden></p>
-        <label class="f" for="stgType">Quel stage&nbsp;? (celui de découverte existe seulement si ton centre l'organise)
+        <label class="f" for="stgType" data-dip="bts">Quel stage&nbsp;? (celui de découverte existe seulement si ton centre l'organise)
           <select class="fld" id="stgType">
             <option value="metier">Stage métier (8 à 12 semaines)</option>
             <option value="decouverte">Stage de découverte (2 semaines)</option>
@@ -4190,9 +4209,6 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
           <label class="f" for="stgDom">Ce que tu veux voir
             <select class="fld" id="stgDom">
               <option value="la maintenance aéronautique">Maintenance</option>
-              <option value="les méthodes de maintenance ou de production">Méthodes</option>
-              <option value="la production aéronautique">Production</option>
-              <option value="le contrôle qualité">Qualité</option>
             </select>
           </label>
         </div>
@@ -4201,6 +4217,11 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
           <label class="f" for="stgDu">Du<input class="fld" id="stgDu" type="date" min="2026-01-01" max="2099-12-31" aria-describedby="stgDatesMsg"></label>
           <label class="f" for="stgAu">Au<input class="fld" id="stgAu" type="date" min="2026-01-01" max="2099-12-31" aria-describedby="stgDatesMsg"></label>
         </div>
+        <div class="cvg-row" id="stgP2" role="group" aria-label="Deuxième période" hidden>
+          <label class="f" for="stgDu2">Deuxième période, du<input class="fld" id="stgDu2" type="date" min="2026-01-01" max="2099-12-31" aria-describedby="stgDatesMsg"></label>
+          <label class="f" for="stgAu2">Au<input class="fld" id="stgAu2" type="date" min="2026-01-01" max="2099-12-31" aria-describedby="stgDatesMsg"></label>
+        </div>
+        <div id="stgP2Z"><button class="btn" type="button" id="stgP2B" aria-expanded="false" aria-controls="stgP2">Ajouter une deuxième période</button></div>
         <p class="msg m-0" id="stgDatesMsg" role="status"></p>
         <p class="sublabel">Deux phrases à toi</p>
         <p class="msg m-0">Elles vont telles quelles dans ton message&nbsp;: écris deux phrases complètes.</p>
@@ -4221,18 +4242,33 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <h3 class="sublabel">Ce que tu dis</h3>
         <p class="stg-dire" id="stgDire"></p>
         <h3 class="sublabel">Ce que tu demandes ensuite</h3>
-        <ul class="stg-q"><li>Prenez-vous des stagiaires de BTS à cette période&nbsp;?</li><li>Par quel moyen envoyer ma demande&nbsp;?</li><li>Quand puis-je rappeler si je n'ai pas de réponse&nbsp;?</li></ul>
+        <ul class="stg-q"><li data-dip="bts">Prenez-vous des stagiaires de BTS à cette période&nbsp;?</li><li data-dip="bp" hidden>Prenez-vous des élèves de Bac pro en stage (PFMP) à cette période&nbsp;?</li><li>Par quel moyen envoyer ma demande&nbsp;?</li><li>Quand puis-je rappeler si je n'ai pas de réponse&nbsp;?</li></ul>
         <h3 class="sublabel">Ce que tu notes</h3>
         <p class="m-0">Le service, l'adresse exacte (fais-la épeler) et le jour où rappeler.</p>
         <p class="msg m-0">Ne te déplace pas sans rendez-vous sur une base aérienne, un site de défense ou en zone d'aéroport. Ailleurs, va à l'accueil. N'entre jamais dans un hangar, un atelier ou une zone de piste sans y être autorisé par l'entreprise.</p>
         <div><button class="btn" type="button" id="stgNote2" data-stg-note="stgNoteMsg">Noter cette entreprise dans mon suivi</button></div>
         <p class="msg m-0" id="stgNoteMsg" role="status"></p>
       </div>
+      <div class="card" id="stgOui">
+        <h2 class="sub" id="stgOuiT" tabindex="-1"><span data-dip="bts">Ton stage est accepté</span><span data-dip="bp" hidden>Ta PFMP est acceptée</span></h2>
+        <p class="msg m-0">Demande une réponse écrite, puis préviens ton formateur le jour même. Préviens aussi les entreprises qui attendent ta réponse.</p>
+        <div class="grid gap-3" data-dip="bts">
+          <div><h3 class="sublabel">Avant le premier jour</h3><ul class="stg-q"><li>Ta convention est signée par toi, l'entreprise, ton centre, ton enseignant référent et ton tuteur. Il en faut une pour chaque période.</li><li>L'annexe pédagogique de la convention est remplie&nbsp;: un enseignant et ton tuteur y écrivent les objectifs et tes activités.</li><li>Demande tôt à l'entreprise s'il te faut un badge ou une autorisation d'accès, et quels papiers fournir.</li></ul></div>
+          <div><h3 class="sublabel">Pendant le stage</h3><ul class="stg-q"><li>Note chaque jour ce que tu fais, avec la date&nbsp;: ton rapport de stage métier décrit une ou plusieurs de tes activités.</li><li>Relève de quoi présenter l'entreprise&nbsp;: productions, organisation, règles de sécurité et d'environnement.</li><li>Le rapport compte une trentaine de pages, 30 au plus, avec surtout tes propres explications.</li><li>Choisis trois documents en anglais, d'une page chacun, sur le thème du stage&nbsp;: un document technique et deux extraits de presse ou de sites d'information. Ils vont en annexe du rapport et servent à l'oral d'anglais.</li><li>Demande à ton tuteur avant de copier un document ou de prendre une photo.</li></ul></div>
+          <div><h3 class="sublabel">Le dernier jour</h3><ul class="stg-q"><li>Repars avec ton certificat de stage. En voie scolaire, sans celui du stage métier, tu ne peux pas te présenter à l'examen.</li><li>Ton professeur et ton tuteur remplissent ensemble une fiche sur tes activités et tes compétences&nbsp;: demande quand.</li></ul></div>
+          <p class="msg m-0">Si ton centre organise un stage de découverte, il a aussi sa convention et son rapport. En apprentissage, ton contrat de travail ou une attestation de ton employeur remplace le certificat.</p>
+          <p class="msg m-0">Sources lues le 26/12/2026&nbsp;: <a class="lien" href="https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/joe_20231224_0298_0034_BTS_aero.pdf" target="_blank" rel="noopener">arrêté du BTS Aéronautique</a> (Journal officiel du 24/12/2023), <a class="lien" href="https://www.service-public.gouv.fr/particuliers/vosdroits/F16734" target="_blank" rel="noopener">convention de stage</a> (page vérifiée le 01/01/2026).</p>
+        </div>
+        <div class="grid gap-3" data-dip="bp" hidden>
+          <div><h3 class="sublabel">Avant le premier jour</h3><ul class="stg-q"><li>Ta convention est signée avant ton départ. Ton établissement la prépare&nbsp;: demande-lui qui doit signer.</li><li>Demande tôt à l'entreprise s'il te faut un badge ou une autorisation d'accès, et quels papiers fournir.</li><li>Au lycée, l'État peut te verser une allocation pour tes PFMP. Demande à ton établissement si tu y as droit et quels papiers donner. <a class="lien" href="https://eduscol.education.gouv.fr/5478/allocation-de-stage-au-lycee-professionnel" target="_blank" rel="noopener">Page officielle sur l&#39;allocation</a>.</li></ul></div>
+          <div><h3 class="sublabel">Pendant la PFMP</h3><ul class="stg-q"><li>Note chaque jour ce que tu fais, avec la date, l'outil et la pièce.</li><li>Prépare la liste des situations de travail que tu as vécues, et une courte analyse. Ton tuteur vise cette liste à la fin de chaque période.</li><li>Garde une intervention que tu peux raconter en détail&nbsp;: elle peut servir d'étude de cas dans ton dossier de synthèse.</li><li>Demande à ton tuteur avant de copier un document ou de prendre une photo.</li></ul></div>
+          <div><h3 class="sublabel">Le dernier jour</h3><ul class="stg-q"><li>Repars avec ton attestation de fin de PFMP. Elle est demandée pour l'épreuve du Bac pro liée aux PFMP&nbsp;: gardes-en une copie.</li><li>Demande à ton professeur ce qui sera évalué, et pendant quelle période.</li></ul></div>
+          <p class="msg m-0">Ce que tu notes et l'attestation viennent de l'<a class="lien" href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000027378802" target="_blank" rel="noopener">arrêté du Bac pro Aéronautique</a> du 12/04/2013, lu le 16/12/2026. Ton établissement te donne les consignes de cette année.</p>
+        </div>
+        <div><h3 class="sublabel">Si tu as moins de 18 ans</h3><p class="m-0">Certains travaux te sont interdits. D'autres sont possibles pour ta formation, seulement après une déclaration à l'inspection du travail et un avis médical. Vois ton établissement avant de partir. <a class="lien" href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2344" target="_blank" rel="noopener">Règles pour les moins de 18 ans</a> (page vérifiée le 13/04/2026, lue le 26/12/2026).</p></div>
+        <div class="grid gap-2"><h3 class="sublabel">Tes dates dans ton agenda</h3><div class="flex flex-wrap gap-2" id="stgAg"></div><p class="msg m-0" id="stgAgMsg" role="status"></p></div>
+        <div class="links"><a href="#candidatures" id="stgOuiSuivi">Noter l'accord dans mon suivi</a></div>
       </div>
-      <div class="card" id="stgDip" hidden>
-        <h2 class="sub">Cette page est réservée au BTS</h2>
-        <p class="m-0" id="stgDipT"></p>
-        <p class="m-0">Tu prépares bien le BTS&nbsp;? <a class="lien" href="#cv" id="stgDipCv">Change le diplôme dans ton CV guidé</a>, puis reviens ici.</p>
       </div>
     </div>
   </section>
@@ -4276,7 +4312,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
           <button class="btn" type="button" data-kq="salaire" id="kq-salaire">Le salaire</button>
           <button class="btn" type="button" data-kq="contrat" id="kq-contrat">Apprentissage ou professionnalisation&nbsp;?</button>
           <button class="btn" type="button" data-kq="rythme" id="kq-rythme">Le rythme d'alternance</button>
-          <button class="btn" type="button" data-kq="stage" id="kq-stage">Un stage</button>
+          <button class="btn" type="button" data-kq="stage" id="kq-stage">Stage ou PFMP</button>
           <button class="btn" type="button" data-kq="mail" id="kq-mail">Écrire le mail</button>
           <button class="btn" type="button" data-kq="telephone" id="kq-telephone">Appeler une entreprise</button>
           <button class="btn" type="button" data-kq="tenue" id="kq-tenue">La tenue d'entretien</button>
@@ -4445,7 +4481,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
                 <label class="f" for="cg-debut"><span id="cg-debutT">Début du contrat souhaité</span><input class="fld" id="cg-debut" data-cg="debut" placeholder="sept. 2026"></label>
               </div>
               <label class="f" for="cg-objet" id="cg-objetL" hidden>Ce CV est pour
-                <select class="fld" id="cg-objet" data-cg="objet"><option value="">une alternance</option><option value="stage">un stage</option></select>
+                <select class="fld" id="cg-objet" data-cg="objet"><option value="">une alternance</option><option value="stage" id="cg-objetS">un stage</option></select>
               </label>
               <label class="f" for="cg-poste">Poste visé<input class="fld" id="cg-poste" data-cg="poste" list="cg-postes" placeholder="Apprenti mécanicien aéronautique"></label>
               <datalist id="cg-postes"></datalist>
@@ -5012,7 +5048,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <p>Service pédagogique indépendant, sans affiliation ni partenariat avec les entreprises citées, le ministère des Armées, l'Armée de l'Air et de l'Espace, la Patrouille de France ou les unités dont l'insigne figure ici pour les identifier. Les noms, marques et logos appartiennent à leurs propriétaires.</p>
     <p class="credits" id="credits">Photos de la Patrouille de France, Wikimedia Commons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Patrouille_de_France_at_Paris_Air_Show_2019_(2).jpg" target="_blank" rel="noopener">Salon du Bourget 2019</a>, Ibex73, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:Dassault-Dornier_Alpha_Jets_-_Duxford_Air_Festival_2018_-_2.jpg" target="_blank" rel="noopener">Duxford 2018</a>, Colin, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:AirExpo_2014_-_PAF_09.jpg" target="_blank" rel="noopener">AirExpo 2014</a>, Don-vip, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:RIAS_2014_Patrouille_de_France_01.jpg" target="_blank" rel="noopener">RIAS 2014</a>, Oren Rozen, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Photo du Rafale Solo Display&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Dassault_Rafale_del_Rafale_Solo_Display_del_1-7_Escadron_de_Chasse_Provence_del_Arm%C3%A9e_de_l%E2%80%99Air_de_Francia_(14542229728).jpg" target="_blank" rel="noopener">La Corogne 2014</a>, Contando Estrelas, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 2.0</a>. Photos recadrées, réduites et assombries pour la page, diffusées sous la même licence que l'original.</p>
     <p class="credits" id="geoSrc">Communes (noms, codes postaux, coordonnées, population)&nbsp;: <a href="https://geo.api.gouv.fr/decoupage-administratif" target="_blank" rel="noopener">API Découpage administratif</a> (geo.api.gouv.fr), données de l'INSEE et de La Poste, coordonnées fournies par l'API, téléchargées le 29/11/2026. Contours des régions&nbsp;: <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>, d'après IGN Admin Express COG, édition 2018, téléchargés le 29/11/2026 puis simplifiés. Données sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence" target="_blank" rel="noopener">Licence Ouverte</a> (Etalab).</p>
-    <p class="ver" id="pageVer">Cap Alternance Aéro · version 64 du 26/12/2026 · la même page pour tous les apprenants</p>
+    <p class="ver" id="pageVer">Cap Alternance Aéro · version 65 du 26/12/2026 · la même page pour tous les apprenants</p>
   </footer>
 </main>
 
@@ -5535,7 +5571,7 @@ function profilRecu(s){
   if(S.enCours)return;
   S.kit=d.kit||{};renderKit();
   if(document.activeElement!==$("#cvLink")){S.cvLink=d.cv_lien||"";$("#cvLink").value=S.cvLink;}
-  if(!cgTimer&&!$("#cvgForm").contains(document.activeElement)){S.cvForm=d.cv_form||{};cgFill();}
+  if(!cgTimer&&!$("#cvgForm").contains(document.activeElement)){S.cvForm=d.cv_form||{};cgFill();stgVue();stgMaj();}
   if(!lmTimer&&!$("#lmForm").contains(document.activeElement)){S.lmForm=d.lm_form||{};lmFill();}
   cvChoix();
 }
@@ -5755,7 +5791,7 @@ function renderTodo(){
   const env=S.cands.filter(c=>c.statut==="a_envoyer").length;
   if(env)T.push(["candidatures",`${env} ${pl(env,"candidature","candidatures")} à envoyer`]);
   const stg=stgF();
-  if(!stgHors()&&stgPlein(stg)&&!stg.copie)T.push(["stages","Termine ta demande de stage"+(cgT(stg.ent)?"&nbsp;: "+esc(cgT(stg.ent)):"")]);
+  if(stgPlein(stg)&&!stg.copie)T.push(["stages","Termine ta demande "+stgM().de+(cgT(stg.ent)?"&nbsp;: "+esc(cgT(stg.ent)):"")]);
   if(!S.cv&&!attente()&&(S.dl||!cgComplet(S.cvForm))){const f=S.cvForm||{};T.push(["cv",f.prenom||f.dip||f.profil?(S.dl?"Termine ton CV guidé, puis garde-le comme ton CV":"Termine ton CV guidé"):"Prépare ton CV avec le CV guidé"]);}
   if(!attente()&&cgComplet(S.cvForm)&&!lmPlein(S.lmForm)&&!((S.lmForm||{}).hist||[]).length&&!S.cands.some(c=>c.statut!=="a_envoyer"&&!c.li))T.push(["lettre","Écris ta lettre pour une première entreprise"]);
   if(S.cands.some(c=>c.statut==="envoyee"||c.statut==="relance")&&!rdv.length&&!Object.keys(enS().etats||{}).length)T.push(["entretien","Entraîne-toi avec les premières cartes d'entretien"]);
@@ -5805,8 +5841,9 @@ function renderEnt(){
     if(fa&&e.activite!==fa)return false;
     if(ft==="bts"&&!e.bts_aero)return false;
     if(ft==="btsmet"&&!(e.metiers_bts||[]).length)return false;
+    if(ft==="bpmet"&&!(e.metiers_bac_pro||[]).length)return false;
     if(ft==="bacpro"&&!e.bac_pro_aero)return false;
-    if(ft&&ft!=="bts"&&ft!=="btsmet"&&ft!=="bacpro"&&e.statut_alternance!==ft)return false;
+    if(ft&&ft!=="bts"&&ft!=="btsmet"&&ft!=="bpmet"&&ft!=="bacpro"&&e.statut_alternance!==ft)return false;
     const g=groupOf(e.nom);
     if(S.grp&&(!g||g.id!==S.grp))return false;
     if(mots.length){const h=entTexte(e,g);if(!mots.every(m=>h.includes(m)))return false;}
@@ -6024,7 +6061,7 @@ function openDetail(e){
       ${(e.metiers_bts||[]).length?`<div><h3>Métiers BTS</h3><p class="metiers">${esc(e.metiers_bts.join(", "))}</p></div>`:""}
       ${(e.metiers_bac_pro||[]).length?`<div><h3>Métiers bac pro</h3><p class="metiers">${esc(e.metiers_bac_pro.join(", "))}</p></div>`:""}
       ${metHtml(e)}
-      <div class="dbloc"><h3>Prépare ton dossier</h3><div class="dbtn"><button class="btn" id="adapt-${id}" type="button" data-adapt-ent="${id}">Adapter mon CV</button><button class="btn" id="lm-${id}" type="button" data-lm-ent="${id}">Écrire ma lettre</button>${stgHors()?"":`<button class="btn" id="dstg-${id}" type="button" data-stg-ent="${id}">Demander un stage ici${cgF().dip==="bts"?"":" (BTS)"}</button>`}<button class="btn" id="li-${id}" type="button" data-li-ent="${id}">Préparer une approche LinkedIn</button></div></div>
+      <div class="dbloc"><h3>Prépare ton dossier</h3><div class="dbtn"><button class="btn" id="adapt-${id}" type="button" data-adapt-ent="${id}">Adapter mon CV</button><button class="btn" id="lm-${id}" type="button" data-lm-ent="${id}">Écrire ma lettre</button><button class="btn" id="dstg-${id}" type="button" data-stg-ent="${id}">${stgNiv()?"Demander "+stgM().un+" ici":"Stage ou PFMP ici"}</button><button class="btn" id="li-${id}" type="button" data-li-ent="${id}">Préparer une approche LinkedIn</button></div></div>
       <div class="dbloc" id="dcand"><h3 id="dcandT" tabindex="-1">Pour candidater</h3>${canalHtml(e)}${car||site||li||g?`<div class="links">${car?`<a href="${esc(car)}" target="_blank" rel="noopener">Page recrutement</a>`:""}${site?`<a href="${esc(site.url)}" target="_blank" rel="noopener">${site.groupe?"Site du groupe "+esc(site.groupe):site.doute?"Site à vérifier":"Site officiel"}</a>`:""}${li?`<a href="${esc(li.url)}" target="_blank" rel="noopener">${li.groupe?"LinkedIn du groupe "+esc(li.groupe):"LinkedIn"}</a>`:""}${g&&!(site&&site.groupe)?`<a href="https://${esc(g.domaine)}" target="_blank" rel="noopener">Site du groupe</a>`:""}</div>`:""}${site&&site.doute?`<p class="msg m-0">${SITE_DOUTE}</p>`:""}${canalDe(e)||car||e.email_rh?"":`<p class="msg m-0">Aucun canal de candidature vérifié pour l'instant. Vois avec ton formateur.</p>`}${canalDe(e)?"":appelHtml(e)}</div>
       ${(e.email_rh||telBas)?`<div><h3>Contact publié</h3><div class="contact">${e.email_rh?`<span class="copy"><span>${esc(e.email_rh)}</span><button class="mini" type="button" id="copy-${id}" data-copy="${esc(e.email_rh)}">Copier</button></span>`:""}${telBas?`<span class="copy"><span>${esc(e.telephone)}</span></span>`:""}</div></div>`:""}
       <div class="dbloc"><h3>Informations</h3><dl class="facts">${faits.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>
@@ -6368,7 +6405,15 @@ const KQ={
   stage:[
     "Pour ton stage de BTS, écris directement aux entreprises et demande-leur si elles prennent des stagiaires : le répertoire ne le dit pas. Vois ton formateur avant, c'est l'équipe pédagogique qui valide le lieu. Moi, je ne valide que la machine à café.",
     "Stage : les dates et la durée, c'est ton centre qui les fixe, et c'est lui qui fournit la convention, qui est obligatoire. Au-delà de deux mois dans la même entreprise sur l'année scolaire, d'affilée ou en plusieurs périodes, une gratification est due. Vérifie les dates avant d'écrire. Une demande sans dates, c'est un plan de vol sans heure de départ.",
-    "La page « Stage de BTS » te montre les entreprises les plus proches et prépare ta demande à partir de ton CV guidé. Tu ajoutes deux phrases à toi : pourquoi cette entreprise, et ce que tu as déjà fait en atelier. Deux. Pas un roman, ce n'est pas le prix Goncourt."],
+    "La page « Stage et PFMP » te montre les entreprises les plus proches et prépare ta demande à partir de ton CV guidé. Tu ajoutes deux phrases à toi : pourquoi cette entreprise, et ce que tu as déjà fait en atelier. Deux. Pas un roman, ce n'est pas le prix Goncourt.",
+    "Ton stage est accepté ? Convention signée avant le premier jour, puis certificat de stage le dernier. En voie scolaire, sans le certificat du stage métier, pas d'examen. C'est le seul papier du voyage que je te conseille de ne pas plier en avion."],
+  pfmp:[
+    "Pour ta PFMP, vois ton formateur avant d'écrire : ton établissement organise ces périodes et fixe les dates. Demande ensuite aux entreprises si elles prennent des élèves de Bac pro : le répertoire ne le dit pas. Moi, je prends tout le monde, mais je n'ai pas d'atelier.",
+    "PFMP : ton établissement prépare la convention, et elle se signe avant le départ. Une demande sans dates, c'est un plan de vol sans heure de départ : vérifie-les avant d'écrire.",
+    "La page « Stage et PFMP » te montre les entreprises les plus proches et prépare ta demande à partir de ton CV guidé. Tu ajoutes deux phrases à toi. Deux. Pas un roman, ce n'est pas le prix Goncourt.",
+    "Ta PFMP est acceptée ? Note chaque jour ce que tu fais, et repars avec ton attestation de fin de PFMP. Ta mémoire est excellente, mais elle ne porte pas de tampon."],
+  stagesans:[
+    "Stage ou PFMP ? Les règles changent avec le diplôme. Ouvre « Trouver », puis « Stage et PFMP », et dis ce que tu prépares : je serai enfin précis, ce qui m'arrive rarement deux fois par jour."],
   salaire:[
     "Un apprenti est payé selon un barème officiel, qui dépend de son âge et de son année de contrat ; l'entreprise peut donner plus. Pour un chiffre juste, demande à ton formateur ou au CFA, ou utilise le simulateur du portail de l'alternance. Moi, je suis payé en compliments : je ne suis pas une bonne référence.",
     "Le salaire est écrit sur le contrat, avant la signature. Si tu as un doute, montre le contrat à ton formateur. Ne demande jamais le salaire dès la première minute d'entretien : garde la question pour la fin, ou pour l'appel suivant."],
@@ -6441,7 +6486,9 @@ const KQS={
   salaire:"Un apprenti est payé selon un barème officiel, qui dépend de son âge et de son année de contrat. Le salaire est écrit sur le contrat, avant la signature. Pour un chiffre juste, demande à ton formateur ou à ton CFA.",
   contrat:"Contrat d'apprentissage ou de professionnalisation : les deux mêlent entreprise et formation. C'est ton formateur qui te dit lequel convient à ton diplôme. Avant de signer, vérifie que le diplôme préparé, les dates, le rythme et le salaire sont écrits.",
   rythme:"Ton rythme d'alternance est fixé par ton centre. Indique-le dans ton CV. Si une entreprise demande un autre rythme, ne promets rien et renvoie-la vers ton formateur.",
-  stage:"Pour un stage de BTS, les dates et la durée sont fixées par ton centre, qui fournit aussi la convention. Elle est obligatoire. Au-delà de deux mois dans la même entreprise sur l'année scolaire, d'affilée ou en plusieurs périodes, une gratification est due. Ton équipe pédagogique valide l'entreprise. Écris directement aux entreprises et demande-leur si elles prennent des stagiaires : le répertoire ne le dit pas. La page « Trouver », puis « Stage de BTS », montre les entreprises les plus proches et prépare ta demande à partir de ton CV guidé.",
+  stage:"Pour un stage de BTS, les dates et la durée sont fixées par ton centre, qui fournit aussi la convention. Elle est obligatoire. Au-delà de deux mois dans la même entreprise sur l'année scolaire, d'affilée ou en plusieurs périodes, une gratification est due. Ton équipe pédagogique valide l'entreprise. Écris directement aux entreprises et demande-leur si elles prennent des stagiaires : le répertoire ne le dit pas. La page « Trouver », puis « Stage et PFMP », montre les entreprises les plus proches et prépare ta demande à partir de ton CV guidé.",
+  pfmp:"Pour une PFMP, ton établissement fixe les dates et prépare la convention, qui se signe avant le départ. Vois ton formateur avant d'écrire. Demande ensuite aux entreprises si elles prennent des élèves de Bac pro : le répertoire ne le dit pas. La page « Trouver », puis « Stage et PFMP », prépare ta demande à partir de ton CV guidé. À la fin, repars avec ton attestation.",
+  stagesans:"Les règles changent avec le diplôme. Ouvre « Trouver », puis « Stage et PFMP », et indique ce que tu prépares.",
   mail:"Objet du mail : le poste, ton diplôme, ton nom. Dans le mail : trois lignes polies, ton CV et ta lettre en PDF, tes coordonnées en signature. Utilise une adresse du type prénom.nom.",
   telephone:"Avant d'appeler une entreprise, prépare trois phrases : qui tu es, ce que tu cherches, quand tu peux commencer. Demande à qui envoyer ton CV et note le nom du service.",
   tenue:"Pour un entretien : une tenue propre et simple, des chaussures fermées. Un costume n'est pas nécessaire pour un atelier.",
@@ -6459,7 +6506,7 @@ const KQS={
   salon:"Salons, job datings, portes ouvertes : viens avec quelques CV imprimés et une phrase pour te présenter, et note le nom du service qui recrute.",
   bravo:"Bonne nouvelle. Préviens ton formateur et ton CFA aujourd'hui, et note-le dans « Mes candidatures ». Avant de signer, vérifie avec ton formateur les dates, le rythme et le diplôme écrits sur le contrat."
 };
-function kP(k){return K.grave?(KQS[k]||"Je reste sérieux jusqu'à la fin de cette conversation. Pour cette question, regarde l'onglet « Conseils » ou parle à ton formateur."):kPick(k);}
+function kP(k){if(k==="stage")k={bts:"stage",bp:"pfmp"}[stgNiv()]||"stagesans";return K.grave?(KQS[k]||"Je reste sérieux jusqu'à la fin de cette conversation. Pour cette question, regarde l'onglet « Conseils » ou parle à ton formateur."):kPick(k);}
 function kPique(k){return K.grave?"":"\n\n"+kPick(k);}
 /* Sujets graves : aucune blague, et la réponse ne dépend pas du modèle. */
 function kGrave(q){const s=norm(q).replace(/['’-]/g," ").replace(/\s+/g," ");
@@ -6504,7 +6551,7 @@ function kRoute(q){const s=norm(q),court=s.length<30;
     if(/\b(blague|blagues|vanne|vannes|fais.moi rire|raconte)\b/.test(s))return kP("blague");}
   if(/\b(bravo|youpi)\b|j.ai (signe|ete (pris|prise|accepte|acceptee|embauche|embauchee)|decroche)|j.ai (eu|obtenu) (un |l.|mon )?(entretien|contrat|alternance)/.test(s)&&!/\bpas\b/.test(s))return kP("bravo");
   if(/\bcerfa\b|\bopco\b|(signer|signature|etapes?) (du |le |mon |un |de |d )*(contrat|apprentissage)|apres le oui|(a|ont) dit oui|visite medicale/.test(s))return kP("apres");
-  if(/\bstages?\b/.test(s))return kP("stage");
+  if(/\bstages?\b|\bpfmp\b|milieu professionnel/.test(s))return kP("stage");
   if(/salaire|remunera|\bpaye|\bpaie\b|gagner|\bgagne|touche(s|nt|r)? (combien|quoi|un salaire|le smic)|combien .*\btouche|smic|argent/.test(s))return kP("salaire");
   if(/professionnalisation|contrat pro\b|apprentissage|difference.*contrat|quel contrat/.test(s))return kP("contrat");
   if(/\brythme\b|semaines? (en|a l)|jours? (en|au) (cfa|entreprise)/.test(s))return kP("rythme");
@@ -6725,7 +6772,7 @@ function geste(c){const t=today(),st=candStage(c);
     if(!relanceDue(c))return ["Note la date d'envoi : la page te dira quand relancer.",[["date","Noter la date",1]]];
     if(isDue(c))return ["Dix jours ont passé. Sans réponse, relance une seule fois, au même endroit. Réponse reçue ? Ne relance pas : envoie ta candidature, puis note-la.",[["lirelance","Message de relance",1],["relancee","Relance faite"],cand]];
     return ["Attends jusqu'au "+fmtDate(relanceDue(c))+" avant de relancer. Réponse reçue ? Envoie ta candidature par le canal donné dans la réponse. Une fois partie, note-la.",[...fi,cand,rdv]];}
-  if(c.statut==="a_envoyer"&&st)return ["Termine ta demande de stage et joins ton CV en version stage. Une fois le message parti, note l'envoi.",[[stgHors()?"#stages":"stage","Ouvrir ma demande",1],["envoyee","C'est envoyé"]]];
+  if(c.statut==="a_envoyer"&&st)return ["Termine ta demande "+stgM().de+" et joins ton CV en version "+stgM().mot+". Une fois le message parti, note l'envoi.",[["stage","Ouvrir ma demande",1],["envoyee","C'est envoyé"]]];
   if(c.statut==="a_envoyer")return ["Adapte ton CV et écris ta lettre pour cette entreprise. Une fois la candidature partie, note l'envoi.",[["lettre","Écrire ma lettre",1],["envoyee","C'est envoyé"]]];
   if(c.statut==="envoyee"){
     if(!relanceDue(c))return ["Note la date d'envoi : la page te dira quand relancer.",[["date","Noter la date",1]]];
@@ -6740,7 +6787,7 @@ function geste(c){const t=today(),st=candStage(c);
     if(merciDu(c))return ["Entretien passé : envoie un court remerciement, puis note la réponse quand elle arrive.",[["merci","Message de remerciement",1],["remercie","C'est fait"],["oui","Réponse : oui"],["non","Réponse : non"]]];
     return ["Note la réponse quand elle arrive. Sans nouvelles à la date annoncée, demande une fois où en est ta candidature.",[["oui","Réponse : oui"],["non","Réponse : non"]]];}
   if(c.statut==="refus")return ["Un refus ne dit rien de ta valeur. Si le message accepte les réponses, réponds en quelques lignes : l'entreprise peut te recontacter.",[["refus","Répondre au refus"],["#entreprises","Chercher une autre entreprise"]]];
-  if(c.statut==="acceptee")return ["Préviens ton formateur tout de suite : "+(st?"la convention de stage":"le contrat")+" se prépare avec ton centre de formation. Préviens aussi les entreprises qui attendent ta réponse.",[]];
+  if(c.statut==="acceptee")return ["Préviens ton formateur tout de suite : "+(st?"la convention "+stgM().de:"le contrat")+" se prépare avec ton centre de formation. Préviens aussi les entreprises qui attendent ta réponse.",st?[["stgoui","Voir les étapes",1]]:[]];
   return ["",[]];}
 /* ---------- Agenda (version 63) ----------
    Relance prévue ou entretien à venir : un fichier .ics fabriqué sur l'appareil, rien n'est envoyé. Le suivi ne garde pas d'heure : l'événement prend la journée entière, sans fuseau.
@@ -6755,20 +6802,21 @@ function agEv(c){const t=today(),n=cgT(c.entreprise)||"l'entreprise",p=posteNet(
 /* Format iCalendar (RFC 5545) : textes échappés, lignes de 75 octets au plus, fins de ligne CRLF */
 function agIcs(c,e){const T=x=>String(x).replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g," ").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n"),enc=new TextEncoder();
   const plie=l=>{let o="",n=0;for(const x of l){const k=enc.encode(x).length;if(n+k>75){o+="\r\n ";n=1;}o+=x;n+=k;}return o;};
-  const d=new Date(e.j+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+1);const net=s=>s.replace(/-/g,"");
+  const d=new Date((e.fin||e.j)+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+1);const net=s=>s.replace(/-/g,"");
   return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Cap Alternance Aero//FR","CALSCALE:GREGORIAN","METHOD:PUBLISH","BEGIN:VEVENT","UID:"+String(c.id).replace(/[^\w-]/g,"")+"-"+e.k+"@cap-alternance-aero",
     "DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d+/g,""),"SEQUENCE:"+Math.max(0,Math.floor(Date.now()/6e4)-29e6),"DTSTART;VALUE=DATE:"+net(e.j),"DTEND;VALUE=DATE:"+net(d.toISOString().slice(0,10)),
     "SUMMARY:"+T(e.titre),"DESCRIPTION:"+T(e.txt),"TRANSP:TRANSPARENT","END:VEVENT","END:VCALENDAR"].map(plie).join("\r\n")+"\r\n";}
 function agBtn(c,ou){const e=agEv(c);return e?`<button class="btn" type="button" id="ag-${ou}-${esc(c.id)}" data-agenda="${esc(c.id)}" aria-label="${agSite()?"Ajouter à mon agenda":"Copier pour mon agenda"} : ${esc(e.titre)}">${agSite()?"Ajouter à mon agenda":"Copier pour mon agenda"}</button>`:"";}
 const agMsg=(c,ou)=>agEv(c)?`<p class="msg m-0" role="status" id="agm-${ou}-${esc(c.id)}"></p>`:"";
 document.addEventListener("click",async ev=>{const b=ev.target.closest("[data-agenda]");if(!b||ev.detail>1)return;
-  const c=S.cands.find(x=>x.id===b.dataset.agenda),e=c&&agEv(c),dit=t=>{const m=document.getElementById(b.id.replace("ag-","agm-"));if(m)m.textContent=t;};if(!e)return;
-  const maj="Si la date change dans ton suivi, change-la aussi dans ton agenda.";
+  const c=S.cands.find(x=>x.id===b.dataset.agenda),e=c&&agEv(c),dit=t=>{const m=document.getElementById(b.id.replace("ag-","agm-"));if(m)m.textContent=t;};if(e)agFaire(c,e,dit);});
+async function agFaire(c,e,dit){
+  const maj=e.fin?"Si les dates changent, corrige aussi ton agenda.":"Si la date change dans ton suivi, change-la aussi dans ton agenda.",J=e.fin?"du "+stgJour(e.j)+" au "+stgJour(e.fin):stgJour(e.j),du=e.fin?J:"du "+J,le=e.fin?J:"le "+J;
   if(agSite()&&S.dl){try{const r=await S.dl.save({filename:e.k+"-"+(norm(c.entreprise||"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40)||"entreprise")+"-"+e.j+".ics",data:agIcs(c,e)});
-      if(r&&r.status==="saved")dit("Fichier téléchargé : ouvre-le pour ajouter l'événement du "+stgJour(e.j)+", en journée entière. "+(e.k==="entretien"?"Ajoute l'heure dans ton agenda. ":"")+maj);}
-    catch(x){dit("Le fichier n'a pas pu être créé. Note la date dans ton agenda : "+stgJour(e.j)+".");}return;}
-  const ok=await copyText(e.titre+"\n"+stgJour(e.j)+"\n"+e.txt,"Copié");
-  dit((ok?"Texte copié : crée un événement le "+stgJour(e.j)+" dans ton agenda, puis colle-le. ":"La copie est bloquée ici. Crée un événement le "+stgJour(e.j)+" dans ton agenda : « "+e.titre+" ». ")+maj);});
+      if(r&&r.status==="saved")dit("Fichier téléchargé : ouvre-le pour ajouter l'événement "+du+", en journée entière. "+(e.k==="entretien"?"Ajoute l'heure dans ton agenda. ":"")+maj);}
+    catch(x){dit("Le fichier n'a pas pu être créé. Note la date dans ton agenda : "+J+".");}return;}
+  const ok=await copyText(e.titre+"\n"+J+"\n"+e.txt,"Copié");
+  dit((ok?"Texte copié : crée un événement "+le+" dans ton agenda, puis colle-le. ":"La copie est bloquée ici. Crée un événement "+le+" dans ton agenda : « "+e.titre+" ». ")+maj);}
 function gesteHtml(c){const [p,B]=geste(c);if(!p)return "";const id=esc(c.id),chez=" : "+esc(c.entreprise||""),ag=agBtn(c,"s");
   return `<tr role="row" class="geste"><td role="cell" colspan="6"><p><b>Prochain geste<span class="sr"> pour ${esc(c.entreprise||"")}</span></b> ${esc(p)}</p>${B.length?`<div class="flex flex-wrap gap-2">${B.map(([a,l,x])=>a[0]==="#"?`<a class="btn${x?" primary":""}" href="${a}">${esc(l)}</a>`:`<button class="btn${x?" primary":""}" type="button" id="ges-${a}-${id}" data-ges="${a}" data-gid="${id}" aria-label="${esc(l)}${chez}">${esc(l)}</button>`).join("")}${ag}</div>${agMsg(c,"s")}`:""}</td></tr>`;}
 const MSG_T=[["relance","Relance après dix jours"],["confirme","Confirmer un entretien"],["merci","Remercier après un entretien"],["refus","Répondre à un refus"]];
@@ -6778,8 +6826,8 @@ const MSG_A={
   merci:"Ajoute une phrase sur ce que tu as vu ou appris ce jour-là : c'est elle qui rend ton message sincère.",
   refus:"Enlève la question si l'entreprise t'a déjà donné la raison."};
 function msgTexte(c,k){const cv=cgF(),qui=cgNomComplet(cv)||"Prénom NOM",tel=cgTel(cv.tel),st=candStage(c),p=posteNet(c),J=stgJour;
-  const quoi=st?"un stage":"un contrat en alternance",sujet=p?"le poste « "+p+" »":quoi,fin="\n\nCordialement,\n"+qui+(tel.ok?"\n"+tel.txt:"");
-  const obj=t=>"Objet : "+t+(p?" – "+p:st?" – stage":" – alternance")+" – "+qui+"\n\nMadame, Monsieur,\n\n";
+  const bp=stgNiv()==="bp",quoi=st?(bp?"une "+PFMP_L:"un stage"):"un contrat en alternance",sujet=p?"le poste « "+p+" »":quoi,fin="\n\nCordialement,\n"+qui+(tel.ok?"\n"+tel.txt:"");
+  const obj=t=>"Objet : "+t+(p?" – "+p:st?(bp?" – PFMP":" – stage"):" – alternance")+" – "+qui+"\n\nMadame, Monsieur,\n\n";
   if(k==="confirme")return obj("Entretien"+(c.date_entretien?" du "+J(c.date_entretien):""))+"Je vous confirme ma présence à l'entretien"+(c.date_entretien?" du "+J(c.date_entretien):"")+", pour "+sujet+".\n\nPouvez-vous me préciser l'adresse et les papiers à présenter à l'entrée du site ?"+fin;
   if(k==="merci")return obj("Entretien"+(c.date_entretien?" du "+J(c.date_entretien):""))+"Je vous remercie pour l'entretien"+(c.date_entretien?" du "+J(c.date_entretien):"")+", pour "+sujet+". Ma candidature tient toujours.\n\nS'il vous manque un document ou une information, je vous l'envoie rapidement."+fin;
   if(k==="refus")return obj("Votre réponse")+"Je vous remercie de votre réponse. Je cherche toujours "+quoi+" : vous pouvez garder ma candidature si une place se libère.\n\nPouvez-vous me dire ce qui a manqué à mon dossier ? Cela m'aidera pour les suivants."+fin;
@@ -6840,6 +6888,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-ges]
   if(a==="licand"){const x=S.cands.find(y=>!y.li&&y.statut==="a_envoyer"&&y.entreprise_id&&y.entreprise_id===c.entreprise_id);
     openForm(x?{...x,statut:"envoyee",date_envoi:x.date_envoi||today()}:{statut:"envoyee",date_envoi:today(),entreprise_id:c.entreprise_id||"",entreprise:c.entreprise||"",ville:c.ville||""});S.back="cedit-"+c.id;return;}
   if(MSG_A[a]){openMsg(c,a);return;}
+  if(a==="stgoui"){stgAller();return;}
   if(a==="stage"){stgStart(S.ent.find(x=>x.id===c.entreprise_id)||{nom:c.entreprise||"",ville:c.ville||""});return;}
   if(a==="lettre"){const f=lmF(),o=f.cible||{};let cible={type:"autre"};
     if(c.offre_id&&S.off.some(x=>x.id===c.offre_id))cible={type:"offre",id:c.offre_id};
@@ -6887,7 +6936,7 @@ function openForm(c){
     <div class="body">
       <label class="f" for="fEnt">Entreprise de la liste<select class="fld" id="fEnt"><option value="">Autre entreprise (saisie libre)</option>${entOpts}</select></label>
       <div class="two"><label class="f" for="fNom">Nom de l'entreprise<input class="fld" id="fNom" required maxlength="300" value="${esc(c.entreprise||"")}"></label><label class="f" for="fVille">Ville<input class="fld" id="fVille" maxlength="300" value="${esc(c.ville||"")}"></label></div>
-      ${cgF().dip==="bts"||c.objet==="stage"?`<label class="f" for="fObj">Tu demandes<select class="fld" id="fObj"><option value="alternance">Un contrat en alternance</option><option value="stage" ${candStage(c)?"selected":""}>Un stage</option></select></label>`:""}
+      ${stgNiv()||c.objet==="stage"?`<label class="f" for="fObj">Tu demandes<select class="fld" id="fObj"><option value="alternance">Un contrat en alternance</option><option value="stage" ${candStage(c)?"selected":""}>${liMaj(stgM().un)}</option></select></label>`:""}
       <label class="f" for="fPoste">Poste visé<input class="fld" id="fPoste" maxlength="300" placeholder="ex. Apprenti technicien maintenance cellule" value="${esc(c.poste||"")}"></label>
       <label class="f" for="fLien">Lien de l'annonce (facultatif)<input class="fld" id="fLien" type="url" maxlength="2000" placeholder="https://" value="${esc(c.lien_offre||"")}"></label>
       <div class="two"><label class="f" for="fStat">Statut<select class="fld" id="fStat">${STATUTS.map(([k,l])=>`<option value="${k}" ${k===c.statut?"selected":""}>${l}</option>`).join("")}</select></label>
@@ -7138,10 +7187,16 @@ const cgNomComplet=f=>[cgT(f.prenom),cgT(f.nom).toUpperCase()].filter(Boolean).j
 function cgComps(f){const L=(CG_COMP[f.dip]||[]).concat(CG_COMP.commun);const set=new Set(f.comp||[]);
   return {opt:(CG_COMP[f.dip]||[]).filter(x=>set.has(x)),com:CG_COMP.commun.filter(x=>set.has(x)),autres:String(f.autres||"").split(/[,;]/).map(cgT).filter(Boolean),n:L.filter(x=>set.has(x)).length};}
 
-const cgStage=f=>f.dip==="bts"&&f.objet==="stage";
-function cgObjet(){const f=cgF(),bts=f.dip==="bts",st=cgStage(f);$("#cg-objetL").hidden=!bts;
-  $("#cg-debutT").textContent=st?"Période de stage":"Début du contrat souhaité";$("#cg-debut").placeholder=st?"mai 2027 – juin 2027":"sept. 2026";
-  $("#cg-rythme").closest("label").hidden=st;$("#cg-poste").placeholder=st?"Stagiaire en maintenance aéronautique":"Apprenti mécanicien aéronautique";}
+/* Version 65 : le diplôme du CV guidé décide partout. « stage » reste la valeur enregistrée pour les deux diplômes ; seul le mot affiché change. */
+const stgNiv=()=>{const d=String(cgF().dip||"");return d==="bts"?"bts":CG_DIP[d]?"bp":"";};
+const STG_M={bts:{mot:"stage",un:"un stage",ton:"ton stage",du:"du stage",de:"de stage",pl:"stages",gens:"stagiaires",dip:"BTS",met:"Métiers de BTS relevés"},
+  bp:{mot:"PFMP",un:"une PFMP",ton:"ta PFMP",du:"de la PFMP",de:"de PFMP",pl:"PFMP",gens:"élèves en PFMP",dip:"Bac pro",met:"Métiers de Bac pro relevés"},
+  "":{mot:"stage ou PFMP",un:"un stage ou une PFMP",ton:"ton stage ou ta PFMP",du:"du stage ou de la PFMP",de:"de stage ou de PFMP",pl:"stages et les PFMP",gens:"stagiaires",dip:"BTS ou Bac pro",met:"Métiers relevés"}};
+const stgM=()=>STG_M[stgNiv()],PFMP_L="période de formation en milieu professionnel (PFMP)";
+const cgStage=f=>!!CG_DIP[f.dip]&&f.objet==="stage";
+function cgObjet(){const f=cgF(),st=cgStage(f),bp=stgNiv()==="bp";$("#cg-objetL").hidden=!CG_DIP[f.dip];$("#cg-objetS").textContent=stgM().un;
+  $("#cg-debutT").textContent=st?"Période "+stgM().de:"Début du contrat souhaité";$("#cg-debut").placeholder=st?"mai 2027 – juin 2027":"sept. 2026";
+  $("#cg-rythme").closest("label").hidden=st;$("#cg-poste").placeholder=st?(bp?"PFMP en maintenance aéronautique":"Stagiaire en maintenance aéronautique"):"Apprenti mécanicien aéronautique";}
 /* ---------- CV adapté à une cible et marqueurs d'écriture automatique (version 18) ---------- */
 const CG_MOTS=[["Câblage et faisceaux électriques",/cabl|faisceau/],["Sertissage",/sertiss/],["Avionique",/avioniq/],["Électricité, mesures électriques",/electri|multimetre|megohm/],["Essais fonctionnels",/essai/],["Diagnostic, recherche de panne",/diagnost|panne/],
   ["Structure, cellule",/structur|cellule/],["Composites",/composite|stratifi/],["Rivetage",/rivet/],["Perçage, ajustage",/percage|ajust|alesage/],["Chaudronnerie, tôlerie",/chaudronn|\btoles?\b|tolerie/],["Peinture",/peint/],["Traitement de surface, anticorrosion",/traitements? de surface|corrosion/],["Étanchéité, mastics",/etanch|mastic/],
@@ -7220,7 +7275,7 @@ function cgBlocks(f,anon){
   const B=[],dip=CG_DIP[f.dip]||"",debut=cgPeriode(f.debut).txt,rel=cgRel(f);
   const nom=cgNomComplet(f);if(anon)B.push({t:"nom",s:"(nom retiré)"});else if(nom)B.push({t:"nom",s:nom});
   const stage=cgStage(f);
-  const titre=(stage?[cgT(f.poste)||"Stage en entreprise",dip,debut?"stage "+debut:""]:[cgT(f.poste),dip,debut?"à partir de "+debut:"",cgT(f.rythme)]).filter(Boolean).join(" – ");if(titre)B.push({t:"titre",s:titre});
+  const titre=(stage?[cgT(f.poste)||(f.dip==="bts"?"Stage en entreprise":"Période de formation en milieu professionnel"),dip,debut?(f.dip==="bts"?"stage ":"PFMP ")+debut:""]:[cgT(f.poste),dip,debut?"à partir de "+debut:"",cgT(f.rythme)]).filter(Boolean).join(" – ");if(titre)B.push({t:"titre",s:titre});
   if(!anon){const mob=CG_MOB[f.mob]||"";const lieu=cgT(f.ville)?cgT(f.ville)+(mob?" ("+mob+")":""):(mob?mob.charAt(0).toUpperCase()+mob.slice(1):"");
     const l=[lieu,cgTel(f.tel).txt,cgT(f.email),CG_PERMIS[f.permis]||""].filter(Boolean).join(" · ");if(l)B.push({t:"ligne",s:l});}
   else if(f.permis||f.mob)B.push({t:"ligne",s:[CG_MOB[f.mob]||"",CG_PERMIS[f.permis]||""].filter(Boolean).join(" · ")});
@@ -7280,7 +7335,7 @@ function cgReview(f,B,L){
   const tel=cgTel(f.tel),miss=[];if(!cgT(f.ville))miss.push("ta ville");if(!tel.ok)miss.push(cgT(f.tel)?"un numéro de téléphone valide (10 chiffres)":"ton téléphone");if(!cgMailOk(f.email))miss.push(cgT(f.email)?"une adresse e-mail valide":"ton e-mail");
   add(!miss.length,"Coordonnées complètes","Il manque "+miss.join(", ")+".");
   const deb=cgPeriode(f.debut),stage=cgStage(f);
-  if(stage)add(!!(cgT(f.debut)&&deb.ok),"Le titre cite ton diplôme et ta période de stage",!cgT(f.debut)?"Indique la période du stage, comme « mai 2027 – juin 2027 ».":"Écris la période comme « mai 2027 – juin 2027 ».");
+  if(stage)add(!!(cgT(f.debut)&&deb.ok),"Le titre cite ton diplôme et ta période "+stgM().de,!cgT(f.debut)?"Indique la période "+stgM().du+", comme « mai 2027 – juin 2027 ».":"Écris la période comme « mai 2027 – juin 2027 ».");
   else add(!!(CG_DIP[f.dip]&&cgT(f.debut)&&deb.ok),"Le titre cite ton diplôme et ta date de début",!CG_DIP[f.dip]?"Choisis ton diplôme.":!cgT(f.debut)?"Indique quand ton contrat peut commencer.":"Écris la date de début comme « sept. 2026 ».");
   if(!stage)add(!!cgT(f.rythme),"Rythme de l'alternance indiqué","Demande ton rythme au CFA : le recruteur le regarde en premier.");
   const all=B.map(b=>b.s+" "+(b.d||"")).join(" ");
@@ -7502,7 +7557,7 @@ function lmKeys(s){return [...new Set((norm(s).match(/[a-z]{5,}|\d{2,}/g)||[]).f
 function lmCite(fact,txt){const W=norm(txt).match(/[a-z]{4,}|\d{2,}/g)||[],K=lmKeys(fact),F=K.filter(k=>!/^(qualite|methode)/.test(k));return (F.length?F:K).some(k=>W.some(w=>/^\d/.test(k)?w===k:w.startsWith(k.slice(0,/^equipement/.test(k)?9:6))));}
 function lmDate(){return new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"}).replace(/^1 /,"1er ");}
 function lmParas(f){const P=f.ordre==="moi"?[f.p2,f.p1,f.p3]:[f.p1,f.p2,f.p3];return P.flatMap(p=>String(p||"").split(/\n+/).map(cgT).filter(Boolean));}
-function lmObjet(f){const p=cgT(f.poste);return "Objet : "+(cgStage(cgF())?"Demande de stage":"Candidature en alternance")+(p?" – "+p:"");}
+function lmObjet(f){const p=cgT(f.poste);return "Objet : "+(cgStage(cgF())?"Demande "+stgM().de:"Candidature en alternance")+(p?" – "+p:"");}
 function lmBlocks(f){
   const cv=cgF(),i=lmCible(f)||{},B=[],e=i.e,ville=cgT(cv.ville);
   B.push({t:"l",s:cgNomComplet(cv)||"Prénom NOM",b:true});
@@ -7555,7 +7610,7 @@ function lmReview(f,L){
   add(n>=180&&n<=280,"Entre 180 et 280 mots",n?(n<180?"Ta lettre fait "+n+" mots : développe ton exemple ou ce que tu veux apprendre.":"Ta lettre fait "+n+" mots : garde l'essentiel, une page se lit en une minute."):"Écris tes trois parties : la page compte les mots.");
   add(/\b(bts|bac(calaureat)? pro)/.test(d)&&/aeronautique/.test(d),"Ton diplôme est cité","Écris ce que tu prépares : « "+(CG_DIP[cv.dip]||"Bac pro ou BTS Aéronautique")+" ».");
   const deb=cgPeriode(cv.debut).txt;
-  add(/\b20\d\d\b/.test(all)||/\b(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)\b/.test(d),stage?"Période du stage indiquée":"Date de début indiquée",(stage?"Donne la période de ton stage":"Dis à partir de quand tu peux commencer")+(deb?" (ton CV indique « "+deb+" »)":"")+".");
+  add(/\b20\d\d\b/.test(all)||/\b(janvier|fevrier|mars|avril|mai|juin|juillet|aout|septembre|octobre|novembre|decembre)\b/.test(d),stage?"Période "+stgM().du+" indiquée":"Date de début indiquée",(stage?"Donne la période "+stgM().du:"Dis à partir de quand tu peux commencer")+(deb?" (ton CV indique « "+deb+" »)":"")+".");
   if(!stage)add(/semaine|rythme|\bjours?\b|\bmois\b/.test(d),"Rythme de l'alternance indiqué","Donne ton rythme"+(cgT(cv.rythme)?" (ton CV indique « "+cgT(cv.rythme)+" »)":" : demande-le à ton CFA")+".");
   const FA=lmFacts(f);
   if(FA.length){const F=FA.filter(x=>(f.faits||[]).includes(x[0])),nc=F.filter(x=>!lmCite(x[2],all));
@@ -7577,7 +7632,7 @@ function lmReview(f,L){
   return R;}
 function lmMessage(f){
   const cv=cgF(),p=cgT(f.poste),qui=cgNomComplet(cv),tel=cgTel(cv.tel),st=cgStage(cv);
-  return "Objet : "+(st?"Demande de stage":"Candidature alternance")+(p?" "+p:"")+(qui?" – "+qui:"")+"\n\nMadame, Monsieur,\n\nJe vous adresse ma candidature "+(st?"pour un stage":"pour un contrat en alternance")+(p?", pour le poste « "+p+" »":"")+". Mon CV et ma lettre de motivation sont en pièces jointes.\n\nJe suis disponible pour un entretien.\n\nCordialement,\n"+(qui||"Prénom NOM")+(tel.ok?"\n"+tel.txt:"");}
+  return "Objet : "+(st?"Demande "+stgM().de:"Candidature alternance")+(p?" "+p:"")+(qui?" – "+qui:"")+"\n\nMadame, Monsieur,\n\nJe vous adresse ma candidature "+(st?(stgNiv()==="bp"?"pour une "+PFMP_L:"pour un stage"):"pour un contrat en alternance")+(p?", pour le poste « "+p+" »":"")+". Mon CV et ma lettre de motivation sont en pièces jointes.\n\nJe suis disponible pour un entretien.\n\nCordialement,\n"+(qui||"Prénom NOM")+(tel.ok?"\n"+tel.txt:"");}
 let lmSig="",lmFSig="",lmLast=null;
 function lmCibleOpts(){const sig=(S.off||[]).map(o=>o.id).join()+"|"+(S.ent||[]).length+"|"+(S.offLoaded?1:0);if(sig===lmSig)return;lmSig=sig;
   const offs=S.offLoaded?openOffers():(S.off||[]);
@@ -7602,7 +7657,7 @@ function lmRender(){
   $("#lm-expZ").hidden=!EX.length;
   $("#lm-exp").innerHTML=EX.map(x=>{const t=String(x.taches||"").split(/\n+/).map(cgT).filter(Boolean);return `<li><b>${esc([(CG_TYPES.find(y=>y[0]===x.type)||[])[1],cgT(x.entreprise)].filter(Boolean).join(" · "))}</b>${t.length?"&nbsp;: "+esc(t.join(" ; ")):""}</li>`;}).join("");
   const dip=CG_DIP[cv.dip]||"",deb=cgPeriode(cv.debut).txt,ry=cgT(cv.rythme);
-  $("#lm-cvN").textContent=dip||deb||ry?"Ton CV guidé indique : "+[dip,ry?"rythme « "+ry+" »":"",deb?(cgStage(cv)?"stage ":"début ")+"« "+deb+" »":""].filter(Boolean).join(", ")+".":"Ton CV guidé est vide : remplis-le pour retrouver ici ton diplôme, ton rythme et ta date de début.";
+  $("#lm-cvN").textContent=dip||deb||ry?"Ton CV guidé indique : "+[dip,ry?"rythme « "+ry+" »":"",deb?(cgStage(cv)?stgM().mot+" ":"début ")+"« "+deb+" »":""].filter(Boolean).join(", ")+".":"Ton CV guidé est vide : remplis-le pour retrouver ici ton diplôme, ton rythme et ta date de début.";
   ["p1","p2","p3"].forEach(k=>{const n=lmWords(f[k]);$("#lm-"+k+"N").textContent=n?n+" mot"+(n>1?"s":""):"";});
   const B=lmBlocks(f),L=lmFit(B,cgMeasure),vide=lmEmpty(f);lmLast={B,L};
   $("#lm-prev").innerHTML=lmSvg(L,vide);
@@ -7985,17 +8040,27 @@ $("#lx-cats").addEventListener("click",e=>{const b=e.target.closest("[data-lxc]"
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-lxgo]");if(!b)return;lxS.c=b.dataset.lxgo;lxS.q="";$("#lx-q").value="";lxRender();});
 lxRender();
 
-/* ---------- Stage de BTS (version 17) ---------- */
-const STG_KIT=[["dates","Dates et durée du stage vérifiées avec mon formateur"],["convention","Entreprise validée par mon formateur (la convention vient après l'accord de l'entreprise)"],["cv","CV en version stage (CV guidé, « un stage »)"],["mail","Adresse e-mail sérieuse, du type prénom.nom"],["suivi","Je sais où noter mes envois : « Mon suivi »"]];
-function stgKit(){const k=keep.get("cap.stage")||{};
+/* ---------- Stage et PFMP (version 17, ouverte au Bac pro en version 65) ---------- */
+const stgKitL=()=>[["dates","Dates et durée "+stgM().du+" vérifiées avec mon formateur"],["convention","Entreprise validée par mon formateur (la convention vient après l'accord de l'entreprise)"],["cv","CV en version "+stgM().mot+" (CV guidé, « "+stgM().un+" »)"],["mail","Adresse e-mail sérieuse, du type prénom.nom"],["suivi","Je sais où noter mes envois : « Mon suivi »"]];
+function stgKit(){const k=keep.get("cap.stage")||{},STG_KIT=stgKitL();
   $("#stgKit").innerHTML=STG_KIT.map(([id,l])=>`<label for="stg-${id}"><input type="checkbox" id="stg-${id}" data-stg="${id}" ${k[id]?"checked":""}><span>${esc(l)}</span></label>`).join("");
   const n=STG_KIT.filter(([id])=>k[id]).length;$("#stgKitMsg").textContent=n===STG_KIT.length?"Tout est prêt : tu peux écrire.":n+" sur "+STG_KIT.length+" prêts.";}
 $("#stgKit").addEventListener("change",e=>{const id=e.target.dataset.stg;if(!id)return;const k=keep.get("cap.stage")||{};k[id]=e.target.checked;keep.set("cap.stage",k);stgKit();const c=$("#stg-"+id);if(c)c.focus();});
 const stgJour=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||"");return m?(+m[3]===1?"1er":+m[3])+" "+["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"][+m[2]-1]+" "+m[1]:"";};
 function stgSemaines(a,b){const x=Date.parse(a),y=Date.parse(b);if(!x||!y||y<=x)return 0;return Math.round((y-x)/864e5/7);}
 /* Version 30. Le brouillon vit dans cap.stage.f, à côté des cases cochées : {type,ent,dom,du,au,why,txt,edit,copie} */
-const STG_CH=[["type","stgType"],["ent","stgEnt"],["dom","stgDom"],["du","stgDu"],["au","stgAu"],["why","stgWhy"],["vecu","stgVecu"]];
-const STG_EN={"la maintenance aéronautique":"en maintenance aéronautique","les méthodes de maintenance ou de production":"au service méthodes","la production aéronautique":"en production aéronautique","le contrôle qualité":"au contrôle qualité"};
+const STG_CH=[["type","stgType"],["ent","stgEnt"],["dom","stgDom"],["du","stgDu"],["au","stgAu"],["du2","stgDu2"],["au2","stgAu2"],["why","stgWhy"],["vecu","stgVecu"]];
+const STG_EN={"la maintenance aéronautique":"en maintenance aéronautique","les méthodes de maintenance ou de production":"au service méthodes","la production aéronautique":"en production aéronautique","le contrôle qualité":"au contrôle qualité","le câblage et l'avionique":"en câblage et avionique","la mécanique et les systèmes":"en mécanique et systèmes","la structure et les composites":"en structure et composites"};
+/* Domaines proposés : ceux du BTS, ou deux communs au Bac pro et celui de l'option */
+const STG_DOM={bts:[["la maintenance aéronautique","Maintenance"],["les méthodes de maintenance ou de production","Méthodes"],["la production aéronautique","Production"],["le contrôle qualité","Qualité"]],
+  bp:[["la maintenance aéronautique","Maintenance"],["la production aéronautique","Production"]],
+  "bp-avionique":["le câblage et l'avionique","Câblage et avionique"],"bp-systemes":["la mécanique et les systèmes","Mécanique et systèmes"],"bp-structure":["la structure et les composites","Structure et composites"]};
+/* stgDomAttente : domaine de l'autre diplôme, gardé tant que rien n'est choisi ici. stgDeux : deuxième période ouverte. */
+let stgDomAttente="",stgDeux=false,stgChange=false,stgVuAg=null;
+const stgDec=()=>stgNiv()==="bts"&&$("#stgType").value==="decouverte";
+function stgDoms(){const n=stgNiv(),L=n==="bp"?STG_DOM.bp.concat([STG_DOM[cgF().dip]]):STG_DOM.bts,s=$("#stgDom"),h=L.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join("");
+  if(s.dataset.niv===cgF().dip)return;s.dataset.niv=cgF().dip||"";const v=stgDomAttente||s.value;s.innerHTML=h;
+  if(L.some(x=>x[0]===v)){s.value=v;stgDomAttente="";}else{s.value=L[0][0];stgDomAttente=v;}}
 /* whyEnt : entreprise pour laquelle la phrase a été écrite ; editEnt : entreprise au moment de la retouche ; stgMem : brouillon quand le navigateur ne garde rien */
 let stgEdit=false,stgCopie=false,stgWhyE="",stgEditE="",stgMem=null,stgAvant="",stgVuAvis="";
 function stgF(){if(stgMem)return stgMem;const k=keep.get("cap.stage"),f=k&&typeof k==="object"?k.f:null;return f&&typeof f==="object"?f:{};}
@@ -8003,15 +8068,17 @@ function stgF(){if(stgMem)return stgMem;const k=keep.get("cap.stage"),f=k&&typeo
 const stgPlein=f=>!!f&&typeof f==="object"&&["ent","du","au","why","vecu"].some(k=>cgT(f[k]))||!!(f&&f.edit&&cgT(f.txt));
 function stgPropre(j){const o={};if(!j||typeof j!=="object")return o;
   for(const [k] of STG_CH)if(typeof j[k]==="string")o[k]=j[k].slice(0,300);
-  for(const k of ["du","au"])if(!dateOk(o[k]))o[k]="";
+  for(const k of ["du","au","du2","au2"])if(!dateOk(o[k]))o[k]="";
   for(const k of ["whyEnt","editEnt"])o[k]=typeof j[k]==="string"?j[k].slice(0,300):"";
   if(typeof j.txt==="string")o.txt=j.txt.slice(0,6000);o.edit=!!j.edit;o.copie=!!j.copie;return o;}
 /* Une valeur hors liste laisserait le choix vide */
 function stgRemplir(){const f=stgPropre(stgF());
-  for(const [k,id] of STG_CH){const e=$("#"+id);let v=f[k]||"";if(e.tagName==="SELECT"&&![...e.options].some(o=>o.value===v))v=e.options[0].value;if(e.value!==v)e.value=v;}
+  for(const [k,id] of STG_CH){const e=$("#"+id);let v=f[k]||"";if(e.tagName==="SELECT"&&![...e.options].some(o=>o.value===v)){if(k==="dom"&&STG_EN[v])stgDomAttente=v;v=e.options[0].value;}if(e.value!==v)e.value=v;}
+  stgDeux=!!(f.du2||f.au2);
   stgEdit=!!f.edit&&!!cgT(f.txt);stgCopie=!!f.copie;stgWhyE=f.whyEnt||"";stgEditE=f.editEnt||"";if(stgEdit&&$("#stgTxt").value!==f.txt)$("#stgTxt").value=f.txt;}
 function stgSauve(){const k={...(keep.get("cap.stage")||{})},f={edit:stgEdit,copie:stgCopie,whyEnt:stgWhyE,editEnt:stgEditE};stgMem=null;
   for(const [c,id] of STG_CH)f[c]=$("#"+id).value;
+  if(stgDomAttente)f.dom=stgDomAttente;
   if(stgEdit)f.txt=$("#stgTxt").value;
   k.f=f;keep.set("cap.stage",k);
   if(JSON.stringify(stgF())!==JSON.stringify(f)){stgMem=f;const m=$("#stgMsg");m.className="msg bad";m.textContent="Ce navigateur ne garde pas ton brouillon : copie ton message avant de fermer la page.";}}
@@ -8026,28 +8093,50 @@ function stgNom(v=stgEntV()){const e=stgFiche(v);return e?cgT(e.nom).replace(/ (
 function stgChez(){const v=cgT($("#stgEnt").value),n=stgNom();if(!n)return "";
   if(/^(base (aérienne|navale|aéronavale)|aéroport|aérodrome|lycée|gendarmerie|régiment|armée|marine nationale|aéro-?club)/i.test(n))return " dans votre établissement ("+n+")";
   return /^(base|atelier|groupement|école|centre|section|direction|service|escadr)/i.test(n)&&stgFiche(v)?" dans votre établissement ("+n+")":" chez "+n;}
-function stgDates(){const a=$("#stgDu"),b=$("#stgAu"),du=a.value,au=b.value,bad=t=>({ok:false,t}),dec=$("#stgType").value==="decouverte";
-  if((a.validity&&a.validity.badInput)||(b.validity&&b.validity.badInput)||(du&&!dateOk(du))||(au&&!dateOk(au)))return bad("Cette date n'est pas valable : vérifie le jour, le mois et l'année.");
-  if(!du&&!au)return {ok:true,vide:true,t:"Sans dates, l'entreprise devra te les demander : vois-les avec ton centre avant d'écrire."};
-  if(!du||!au)return bad("Il manque une date : remplis le début et la fin.");
-  if(au<=du)return bad("La fin du stage doit venir après le début.");
-  if(du<today())return bad("Ce début est déjà passé : vérifie l'année.");
-  if(stgSemaines(du,au)<1)return bad("Moins d'une semaine : vérifie tes dates.");
-  const n=stgSemaines(du,au),d=n+" semaine"+(n>1?"s":"");
-  if(dec)return {ok:true,n,t:n===2?"2 semaines : c'est la durée du stage de découverte.":d+" : le stage de découverte dure 2 semaines. Vérifie avec ton formateur."};
-  return {ok:true,n,t:n<8?d+" : le stage métier dure 8 à 12 semaines au total. S'il est prévu en plusieurs fois, c'est normal ; sinon, vois ton formateur.":n>12?d+" : le stage métier dure 8 à 12 semaines. Vois ton formateur avant d'écrire.":d+" : c'est bien la durée du stage métier."};}
+function stgDates(){const dec=stgDec(),bp=stgNiv()==="bp",bad=t=>({ok:false,t,P:[]}),P=[],V=[["#stgDu","#stgAu"]].concat(stgDeux&&!dec?[["#stgDu2","#stgAu2"]]:[]).map(x=>x.map(s=>$(s)));
+  if(V.every(([a,b])=>!a.value&&!b.value&&!(a.validity&&a.validity.badInput)&&!(b.validity&&b.validity.badInput)))return {ok:true,vide:true,P,t:"Sans dates, l'entreprise devra te les demander : vois-les avec ton centre avant d'écrire."};
+  for(const [i,[a,b]] of V.entries()){const du=a.value,au=b.value,ou=i?"Deuxième période : ":"",B=t=>bad(ou?ou+t.charAt(0).toLowerCase()+t.slice(1):t);
+    if((a.validity&&a.validity.badInput)||(b.validity&&b.validity.badInput)||(du&&!dateOk(du))||(au&&!dateOk(au)))return B("Cette date n'est pas valable : vérifie le jour, le mois et l'année.");
+    if(i&&!du&&!au)continue;
+    if(!i&&!du&&!au)return bad("Remplis d'abord les dates de la première période.");
+    if(!du||!au)return B("Il manque une date : remplis le début et la fin.");
+    if(au<=du)return B("La fin "+stgM().du+" doit venir après le début.");
+    if(du<today())return B("Ce début est déjà passé : vérifie l'année.");
+    if(i&&du<=P[0].au)return bad("La deuxième période doit commencer après la fin de la première.");
+    if(stgSemaines(du,au)<1)return B("Moins d'une semaine : vérifie tes dates.");
+    P.push({du,au,n:stgSemaines(du,au)});}
+  const n=P.reduce((s,x)=>s+x.n,0),d=n+" semaine"+(n>1?"s":"")+(P.length>1?" en deux périodes":""),r={ok:true,n,P,txt:P.map(x=>"du "+stgJour(x.du)+" au "+stgJour(x.au)).join(", puis ")};
+  if(bp)r.t=d+". Ton établissement fixe les dates et la durée : vérifie-les avec ton formateur.";
+  else if(dec)r.t=n===2?"2 semaines : c'est la durée du stage de découverte.":d+" : le stage de découverte dure 2 semaines. Vérifie avec ton formateur.";
+  else r.t=n<8?d+" : le stage métier dure 8 à 12 semaines au total. S'il est prévu en plusieurs fois, c'est normal ; sinon, vois ton formateur.":n>12?d+" : le stage métier dure 8 à 12 semaines. Vois ton formateur avant d'écrire.":d+" : c'est bien la durée du stage métier.";
+  if(stgDeux&&!dec&&P.length<2)r.t+=" La deuxième période n'a pas encore de dates.";
+  return r;}
+/* « du … au … » dans une phrase, avec la durée ; une ou deux périodes */
+const stgDuree=D=>D.ok&&!D.vide?" de "+D.n+" semaine"+(D.n>1?"s":""):"",stgQuand=D=>D.ok&&!D.vide?(D.P.length>1?", en deux périodes : ":", ")+D.txt:"";
 function stgTexte(){
-  const f=cgF(),D=stgDates(),per=D.ok&&!D.vide,du=per?stgJour($("#stgDu").value):"",au=per?stgJour($("#stgAu").value):"",why=cgT($("#stgWhy").value),dec=$("#stgType").value==="decouverte",dom=$("#stgDom").value;
+  const f=cgF(),D=stgDates(),bp=stgNiv()==="bp",dip=CG_DIP[f.dip]||"BTS Aéronautique",why=cgT($("#stgWhy").value),dom=$("#stgDom").value;
   const qui=cgNomComplet(f)||"Prénom NOM",ecole=cgT(f.ecole)?[cgT(f.ecole),cgT(f.ecoleVille)].filter(Boolean).join(", "):"";
-  const L=["Objet : demande de stage – BTS Aéronautique"+(per?" – du "+du+" au "+au:""),"","Madame, Monsieur,","",
-    "Je prépare le BTS Aéronautique"+(ecole?" ("+ecole+")":"")+". Je cherche un stage"+(dec?" de découverte":"")+(per?" de "+D.n+" semaine"+(D.n>1?"s":""):"")+" "+(STG_EN[dom]||"en maintenance aéronautique")+stgChez()+(per?", du "+du+" au "+au:"")+"."];
+  const L=["Objet : demande de "+(bp?"PFMP (stage de Bac pro)":"stage")+" – "+dip+(D.ok&&!D.vide?" – "+D.txt:""),"","Madame, Monsieur,","",
+    "Je prépare le "+dip+(ecole?" ("+ecole+")":"")+". Je cherche "+(bp?"une "+PFMP_L:"un stage"+(stgDec()?" de découverte":""))+stgDuree(D)+" "+(STG_EN[dom]||"en maintenance aéronautique")+stgChez()+stgQuand(D)+"."];
   const net=x=>{const p=x.replace(/[\s.!…]+$/,"").replace(/^\p{Ll}/u,c=>c.toUpperCase());return p?(/\?$/.test(p)?p:p+"."):"";},perso=[why,cgT($("#stgVecu").value)].map(net).filter(Boolean);
   if(perso.length)L.push("",perso.join(" "));
-  L.push("","Vous trouverez mon CV en pièce jointe. La convention de stage est établie par mon centre de formation.","","Je peux vous rencontrer ou vous appeler au moment qui vous convient.","","Je vous remercie de votre attention.","",qui+(cgTel(f.tel).ok?"\n"+cgTel(f.tel).txt:"")+(cgMailOk(f.email)?"\n"+cgT(f.email):""));
+  L.push("","Vous trouverez mon CV en pièce jointe. La convention"+(bp?"":" de stage")+" est établie par mon "+(bp?"établissement":"centre de formation")+".","","Je peux vous rencontrer ou vous appeler au moment qui vous convient.","","Je vous remercie de votre attention.","",qui+(cgTel(f.tel).ok?"\n"+cgTel(f.tel).txt:"")+(cgMailOk(f.email)?"\n"+cgT(f.email):""));
   return L.join("\n");}
+/* Un message retouché peut annoncer l'ancien diplôme : on le dit, sans rien réécrire */
+function stgAutreDip(t){const n=stgNiv(),x=norm(t);if(!stgEdit||!n)return "";
+  if(n==="bp"&&/prepare (le|un) bts|demande de stage – bts/.test(x))return "Ton message annonce le BTS, et ton CV guidé dit Bac pro.";
+  if(n==="bts"&&/prepare (le|un) bac pro|demande de pfmp/.test(x))return "Ton message annonce le Bac pro, et ton CV guidé dit BTS.";
+  const o=n==="bp"&&/option (avionique|systemes|structure)/.exec(x);return o&&!norm(CG_DIP[cgF().dip]).endsWith(o[1])?"Ton message n'annonce pas la même option que ton CV guidé.":"";}
+/* Une période acceptée dans l'agenda : même fichier que les relances, avec une date de fin */
+function stgAgenda(D){const v=stgEntV(),h=v&&D.ok&&!D.vide?D.P.map((x,i)=>`<button class="btn" type="button" id="stgAg${i}" data-stg-ag="${i}">${agSite()?"Ajouter à mon agenda":"Copier pour mon agenda"}&nbsp;: du ${esc(stgJour(x.du))} au ${esc(stgJour(x.au))}</button>`).join(""):`<p class="msg m-0">Choisis l'entreprise et des dates valables dans <button class="linkbtn" type="button" id="stgAgV" data-stg-va="stgMailT">ta demande</button>&nbsp;: elles s'ajoutent ici.</p>`;
+  if(stgVuAg!==h){stgVuAg=h;$("#stgAg").innerHTML=h;$("#stgAgMsg").textContent="";}}
+$("#stgAg").addEventListener("click",ev=>{const b=ev.target.closest("[data-stg-ag]");if(!b||ev.detail>1)return;const D=stgDates(),x=D.P[+b.dataset.stgAg];if(!x)return;
+  const nom=stgNom(),m=liMaj(stgM().mot);
+  agFaire({id:"periode-"+stgClef(stgEntV()),entreprise:nom},{k:(stgNiv()==="bp"?"pfmp":"stage")+(+b.dataset.stgAg+1),j:x.du,fin:x.au,titre:m+" : "+nom,txt:"Demande l'heure et l'adresse du premier jour. Emporte ta convention.\nSi les dates changent, corrige aussi cet événement : il ne se met pas à jour tout seul."},t=>{$("#stgAgMsg").textContent=t;});});
 function stgMaj(){
   if(!stgEdit){const t=stgTexte();if($("#stgTxt").value!==t)$("#stgTxt").value=t;}
-  const v=stgEntV(),D=stgDates(),m=$("#stgDatesMsg"),e=$("#stgEditMsg"),t=!stgEdit?"":stgEditE&&!memeEnt(stgEditE,v)?"Tu as écrit ce message pour "+stgEditE+". « Refaire à partir des champs » en prépare un autre.":"Tu as modifié ce message : il ne suit plus les champs du dessus.";
+  const v=stgEntV(),D=stgDates(),m=$("#stgDatesMsg"),e=$("#stgEditMsg"),t=!stgEdit?"":stgEditE&&!memeEnt(stgEditE,v)?"Tu as écrit ce message pour "+stgEditE+". « Refaire à partir des champs » en prépare un autre.":"Tu as modifié ce message : il ne suit plus les champs du dessus."+(x=>x?" "+x:"")(stgAutreDip($("#stgTxt").value));
+  const dec=stgDec();$("#stgP2").hidden=!stgDeux||dec;$("#stgP2Z").hidden=dec;$("#stgP2B").textContent=stgDeux?"Retirer la deuxième période":"Ajouter une deuxième période";$("#stgP2B").setAttribute("aria-expanded",String(stgDeux));stgAgenda(D);
   if(m.textContent!==D.t)m.textContent=D.t;m.className="msg m-0"+(D.ok?"":" bad");
   if(e.textContent!==t)e.textContent=t;$("#stgRefaire").hidden=!stgEdit;$("#stgReprendre").hidden=stgEdit||!stgAvant;stgAides(D);}
 const dit=(id,t,c)=>{const z=$("#"+id);if(z.textContent!==t)z.textContent=t;if(c!==undefined)z.className="msg m-0"+(c?" bad":"");};
@@ -8061,8 +8150,8 @@ function stgAides(D){const v=stgEntV(),fiche=stgFiche(),f=cgF(),why=cgT($("#stgW
   const X=CG_FORMULES.filter(x=>[" ",",","."].some(p=>low.includes(" "+norm(x)+p))).map(x=>"« "+x+" »").concat(lmIA([txt]));
   dit("stgPerso",(stgEdit?([why,vecu].some(x=>x&&!norm(cgT(txt)).includes(norm(x).replace(/[\s.!…]+$/,"")))?"Le message ne reprend pas mot pour mot tes phrases du dessus : vérifie qu'il te convient.":""):n===2?"Tes deux phrases sont dans le message.":n?"Une phrase sur deux dans le message.":"Aucune phrase à toi pour l'instant : ton message ressemblera à tous les autres.")+(X.length?" À reprendre avec tes mots : "+X.join(" ; ")+".":""),X.length>0);
   const c=stgContact(fiche,v),z=$("#stgCt");if(stgVuC!==c){stgVuC=c;z.innerHTML=c;}
-  const nom=cgNomComplet(f),per=D.ok&&!D.vide;
-  dit("stgDire","« Bonjour, "+(nom?"je m'appelle "+nom+" et je prépare":"je prépare")+" le BTS Aéronautique. "+(cgT(f.ecole)?"Mon centre de formation est "+cgT(f.ecole)+". ":"")+"Je cherche un stage"+($("#stgType").value==="decouverte"?" de découverte":"")+(per?" de "+D.n+" semaine"+(D.n>1?"s":""):"")+" "+(STG_EN[$("#stgDom").value]||"en maintenance aéronautique")+(per?", du "+stgJour($("#stgDu").value)+" au "+stgJour($("#stgAu").value):"")+". À qui puis-je envoyer ma demande ? »"+(per?"":" Prépare aussi tes dates : on te les demandera."));}
+  const nom=cgNomComplet(f),per=D.ok&&!D.vide,bp=stgNiv()==="bp";
+  dit("stgDire","« Bonjour, "+(nom?"je m'appelle "+nom+" et je prépare":"je prépare")+" le "+(CG_DIP[f.dip]||"BTS Aéronautique")+". "+(cgT(f.ecole)?(bp?"Mon établissement est ":"Mon centre de formation est ")+cgT(f.ecole)+". ":"")+"Je cherche "+(bp?"un stage de Bac pro, une PFMP,":"un stage"+(stgDec()?" de découverte":""))+stgDuree(D)+" "+(STG_EN[$("#stgDom").value]||"en maintenance aéronautique")+stgQuand(D)+". À qui puis-je envoyer ma demande ? »"+(per?"":" Prépare aussi tes dates : on te les demandera."));}
 /* Moyens de contact publiés, tels qu'ils sont dans la fiche : rien n'est deviné */
 function stgContact(e,v){if(!v)return `<p class="msg m-0">Choisis d'abord une entreprise&nbsp;: son numéro s'affiche ici quand la fiche le donne.</p>`;
   if(!e&&stgSites(v).length>1)return `<p class="msg m-0">Plusieurs sites portent ce nom&nbsp;: choisis la ville dans la liste du champ « Entreprise ».</p>`;
@@ -8071,12 +8160,28 @@ function stgContact(e,v){if(!v)return `<p class="msg m-0">Choisis d'abord une en
   return L.map(([l,x,m])=>`<span class="copy">${l}&nbsp;: <span>${esc(x)}</span><button class="mini" type="button" data-copy="${esc(x)}" data-copy-msg="${m}" aria-label="Copier ${esc(x)}">Copier</button></span>`).join("")
     +(site?`<div class="links"><a href="${esc(site.url)}" target="_blank" rel="noopener">${site.groupe?"Site du groupe "+esc(site.groupe):(site.doute?"Site à vérifier&nbsp;: ":"Site officiel de ")+esc(e.nom)}</a></div>${site.doute?`<p class="msg m-0">${SITE_DOUTE}</p>`:""}`:"")
     +(L.length?"":`<p class="msg m-0">${site?"Pas de numéro dans la fiche&nbsp;: cherche «&nbsp;contact&nbsp;» sur ce site.":"Aucun contact dans la fiche&nbsp;: vois avec ton formateur."}</p>`);}
-/* Page réservée au BTS : avec un autre diplôme dans le CV guidé, aucune demande n'est écrite */
-const stgHors=()=>!!(S.cvForm&&S.cvForm.dip&&S.cvForm.dip!=="bts");
-function stgVue(){const hors=stgHors(),f=cgF(),c=$("#stgCv");
-  $("#stgDip").hidden=!hors;$("#stgCorps").hidden=hors;
-  if(hors)$("#stgDipT").textContent="Ton CV guidé indique : "+(CG_DIP[f.dip]||"un autre diplôme")+". Pour tes périodes en entreprise, vois ton formateur.";
-  c.hidden=!(f.dip==="bts"&&!cgStage(f));if(!c.hidden&&!c.firstChild)c.innerHTML="Ton CV guidé est en version alternance&nbsp;: choisis «&nbsp;Ce CV est pour un stage&nbsp;» dans <a class=\"lien\" href=\"#cv\" id=\"stgCvA\">ton CV guidé</a> avant de le joindre.";}
+/* Sans diplôme choisi, la page le demande : aucune règle ni aucun message n'est affiché avant */
+const stgHors=()=>!stgNiv();
+function stgVue(){const n=stgNiv(),ask=!n||stgChange,f=cgF(),c=$("#stgCv"),M=stgM(),W=stgF();
+  $("#stgAsk").hidden=!ask;$("#stgCorps").hidden=ask;
+  $$("#v-stages [data-dip]").forEach(e=>{e.hidden=e.dataset.dip!==n;});
+  $$("#v-stages [data-sm]").forEach(e=>{const t=M[e.dataset.sm];if(e.textContent!==t)e.textContent=t;});
+  $$("#stgAskB [data-stg-dip]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.stgDip===f.dip)));
+  $("#stgNivN").textContent=CG_DIP[f.dip]||"";
+  const old=ask&&!n&&stgPlein(W),z=$("#stgOld");z.hidden=!old;
+  z.innerHTML=old?`<p class="m-0">Ta demande déjà commencée est gardée. Choisis ton diplôme pour la rouvrir.</p><ul class="stg-q">${[["Entreprise",W.ent],["Dates",dateOk(W.du)&&dateOk(W.au)?"du "+stgJour(W.du)+" au "+stgJour(W.au):""],["Pourquoi cette entreprise",W.why],["En atelier",W.vecu],["Ton message",W.edit?W.txt:""]].filter(x=>cgT(x[1])).map(x=>`<li><b>${x[0]}</b>&nbsp;: ${esc(cgT(x[1]))}</li>`).join("")}</ul>`:"";
+  if(n){stgDoms();stgKit();stgNivN();}
+  c.hidden=!(n&&!cgStage(f));if(!c.hidden)c.innerHTML="Ton CV guidé est en version alternance&nbsp;: choisis «&nbsp;Ce CV est pour "+M.un+"&nbsp;» dans <a class=\"lien\" href=\"#cv\" id=\"stgCvA\">ton CV guidé</a> avant de le joindre.";}
+$("#stgNivB").addEventListener("click",()=>{stgChange=true;stgVue();$("#stgAskT").focus({preventScroll:true});$("#stgAsk").scrollIntoView({block:"center"});});
+/* Un seul diplôme pour toute la page : le choix passe par le champ du CV guidé, qui l'enregistre */
+$("#stgAskB").addEventListener("click",ev=>{const b=ev.target.closest("[data-stg-dip]");if(!b)return;const s=$("#cg-dip"),v=b.dataset.stgDip;stgChange=false;
+  if(cgF().dip!==v){s.value=v;s.dispatchEvent(new Event("change",{bubbles:true}));STV.bts=false;stgVuAvis="";$("#stgMsg").textContent="";}
+  stgInit();const h=$("#v-stages h1");h.focus({preventScroll:true});scrollTo(0,0);});
+$("#stgP2B").addEventListener("click",()=>{stgDeux=!stgDeux;if(!stgDeux)$("#stgDu2").value=$("#stgAu2").value="";stgCopie=false;stgVuAvis="";stgMaj();stgSauve();(stgDeux?$("#stgDu2"):$("#stgP2B")).focus();});
+/* Depuis le suivi : tout droit aux étapes après l'accord */
+function stgAller(){versVue("stages");setTimeout(()=>{const t=stgNiv()?$("#stgOuiT"):$("#stgAskT");t.closest(".card").scrollIntoView({block:"start"});t.focus({preventScroll:true});},60);}
+/* Métiers relevés au niveau du diplôme choisi */
+const stgMet=e=>(stgNiv()==="bp"?e.metiers_bac_pro:e.metiers_bts)||[],stgMetX=e=>(stgNiv()==="bp"?e.metiers_bts:e.metiers_bac_pro)||[];
 let stgVu="",stgVuA="",stgVuH="",stgVuC=null,stgVuP=null,stgVuM=null,stgNb=0,stgCle="",stgTimer=0;
 /* Version 63 : liste de la page Stage. vue : "", "neuf" ou "gard" ; bts et tel : filtres rapides. Rien n'est gardé, sauf le cœur, commun aux entreprises (cap.entreprises). */
 const STV={vue:"",bts:false,tel:false},stgLot=()=>matchMedia("(min-width:640px)").matches?12:6;
@@ -8086,14 +8191,14 @@ const stgTelDe=e=>{const c=canalDe(e);return !!(cgT(e.telephone)||(c&&c.standard
 const stgMine=e=>S.cands.filter(c=>c.entreprise_id===e.id&&candStage(c)).sort((a,b)=>(a.statut==="refus")-(b.statut==="refus"))[0];
 /* Moyen de contact présent dans la fiche : rien n'est deviné */
 function stgJoindre(e){const s=siteDe(e);return stgTelDe(e)?"Téléphone dans la fiche":cgT(e.email_rh)?"Adresse e-mail dans la fiche":s?(s.groupe?"Site du groupe dans la fiche":s.doute?"Site à vérifier dans la fiche":"Site officiel dans la fiche"):"Aucun contact dans la fiche";}
-function stgBande(droite){return `<div class="emb"><svg class="eic" aria-hidden="true"><use href="#i-demande"/></svg><b>Stage&nbsp;: à demander</b>${droite||""}</div>`;}
-function stgTags(e,mine){const t=(epNeuf(e)?'<span class="tag act">Nouveau</span>':"")+(mine?`<span class="tag mine">Stage dans mon suivi&nbsp;: ${esc(STL[mine.statut]||"")}</span>`:"")+((e.metiers_bts||[]).length?'<span class="tag bts">Métiers de BTS relevés</span>':"");return t?`<div class="tags">${t}</div>`:"";}
+function stgBande(droite){return `<div class="emb"><svg class="eic" aria-hidden="true"><use href="#i-demande"/></svg><b>${liMaj(stgM().mot)}&nbsp;: à demander</b>${droite||""}</div>`;}
+function stgTags(e,mine){const t=(epNeuf(e)?'<span class="tag act">Nouveau</span>':"")+(mine?`<span class="tag mine">${liMaj(stgM().mot)} dans mon suivi&nbsp;: ${esc(STL[mine.statut]||"")}</span>`:"")+(stgMet(e).length?`<span class="tag bts">Métiers de ${stgM().dip} relevés</span>`:"");return t?`<div class="tags">${t}</div>`:"";}
 /* Mêmes règles que ofRaisons et epRaisons : une information absente devient une question, jamais de score */
-function stgRaisons(e){const R=[[0,"Stage.","Aucune fiche ne dit si l'entreprise prend des stagiaires : pose la question."]],s=siteDe(e),D=stgDates();
-  R.push([0,"Niveau.",(e.metiers_bts||[]).length?"Des métiers de niveau BTS sont relevés. Demande s'ils prennent un BTS en stage.":metNb(e)||(e.metiers_bac_pro||[]).length?"Des métiers sont indiqués, sans le niveau BTS : demande si ton diplôme convient.":"La fiche ne donne pas de métier de niveau BTS : demande si ton diplôme convient."]);
+function stgRaisons(e){const N=stgM().dip,R=[[0,liMaj(stgM().mot)+".","Aucune fiche ne dit si l'entreprise prend des "+stgM().gens+" : pose la question."]],s=siteDe(e),D=stgDates();
+  R.push([0,"Niveau.",stgMet(e).length?"Des métiers de niveau "+N+" sont relevés. Demande s'ils prennent un "+N+" en stage.":metNb(e)||stgMetX(e).length?"Des métiers sont indiqués, sans le niveau "+N+" : demande si ton diplôme convient.":"La fiche ne donne pas de métier de niveau "+N+" : demande si ton diplôme convient."]);
   R.push(ofDist(e));
   R.push(stgTelDe(e)?[1,"Contact.","Un téléphone est publié : il est plus bas."]:cgT(e.email_rh)?[1,"Contact.","Une adresse e-mail est publiée : elle est plus bas."]:s&&!s.groupe&&!s.doute?[1,"Contact.","Pas de téléphone dans la fiche, mais le site officiel est plus bas."]:s?[0,"Contact.",s.groupe?"Seul le site du groupe est connu : cherche-y cet établissement.":"Le site reste à vérifier : contrôle qu'il s'agit bien de cette entreprise."]:[0,"Contact.","Aucun contact dans la fiche : vois avec ton formateur."]);
-  R.push(D.ok&&!D.vide?[1,"Dates.","Du "+stgJour($("#stgDu").value)+" au "+stgJour($("#stgAu").value)+", d'après ta demande."]:[0,"Dates.",D.ok?"Elles ne sont pas encore dans ta demande : vois-les avec ton centre.":"Celles de ta demande sont à corriger."]);
+  R.push(D.ok&&!D.vide?[1,"Dates.",liMaj(D.txt)+", d'après ta demande."]:[0,"Dates.",D.ok?"Elles ne sont pas encore dans ta demande : vois-les avec ton centre.":"Celles de ta demande sont à corriger."]);
   return R;}
 /* Liste : recherche, filtres, puis la distance quand une commune est choisie */
 function stgPres(){if($("#v-stages").hidden||stgHors())return;
@@ -8109,7 +8214,7 @@ function stgPres(){if($("#v-stages").hidden||stgHors())return;
   if(!S.ent.length){ecrit("#stgN","");vide("Liste en cours de lecture","Si rien ne s'affiche, ouvre « Entreprises » pour relancer la lecture.");stgPresMsg(moi?"":"Ta commune reste sur cet appareil.");return;}
   const geo=moi&&geoOk();
   if(moi&&!geo){stgPresMsg("Chargement des distances…");loadLieux().then(()=>{if(geoOk())stgPres();}).catch(()=>stgPresMsg("Les distances n'ont pas pu se charger. Recharge la page pour réessayer.",true));}
-  const bts=e=>(e.metiers_bts||[]).length>0,alpha=(a,b)=>String(a.e.nom).localeCompare(String(b.e.nom),"fr");
+  const bts=e=>stgMet(e).length>0,alpha=(a,b)=>String(a.e.nom).localeCompare(String(b.e.nom),"fr");
   const L=S.ent.filter(e=>(!STV.vue||(STV.vue==="neuf"?epNeuf(e):st.g.includes(e.id)))&&(!act||e.activite===act)&&(!reg||regionOf(e)===reg)&&(!STV.bts||bts(e))&&(!STV.tel||stgTelDe(e))&&(!mots.length||(t=>mots.every(m=>t.includes(m)))(entTexte(e))))
     .map(e=>({e,d:geo?distOf(e):null})).sort((a,b)=>(a.d==null)-(b.d==null)||Math.round(a.d||0)-Math.round(b.d||0)||bts(b.e)-bts(a.e)||stgTelDe(b.e)-stgTelDe(a.e)||alpha(a,b));
   if(!moi)stgPresMsg("Ta commune reste sur cet appareil.");
@@ -8120,7 +8225,7 @@ function stgPres(){if($("#v-stages").hidden||stgHors())return;
     if(STV.vue==="gard"&&!ng)return vide("Aucune entreprise gardée","Appuie sur le cœur d'une entreprise pour la retrouver ici. Elle reste sur cet appareil.",1);
     if(STV.vue==="neuf"&&!nn)return vide("Aucune entreprise ajoutée depuis sept jours","La liste est complétée le mardi et le jeudi.",1);
     return vide("Aucune entreprise ne correspond","Essaie un autre mot ou retire un filtre.",1);}
-  ecrit("#stgOrdre",geo?`Les plus proches de ${moi.nom} d'abord.`:"D'abord celles qui ont des métiers de BTS relevés et un téléphone.");
+  ecrit("#stgOrdre",geo?`Les plus proches de ${moi.nom} d'abord.`:"D'abord celles qui ont des métiers de "+stgM().dip+" relevés et un téléphone.");
   const vus=L.slice(0,stgNb),reste=L.length-vus.length,n=Math.min(stgLot(),reste);
   $("#stgPlusZ").hidden=!reste;if(reste){ecrit("#stgPlus",n>1?`Afficher ${n} entreprises de plus`:"Afficher la dernière entreprise");ecrit("#stgPlusN",`${vus.length} affichées sur ${L.length}`);}
   met(vus.map(({e})=>{const id=esc(e.id),r=regionOf(e);
@@ -8133,12 +8238,12 @@ function stgPres(){if($("#v-stages").hidden||stgHors())return;
       ${ofTrajet(e)}
       <p class="loc"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>${esc(e.ville||"")}${e.departement?` (${esc(e.departement)})`:""}${e.ville&&r?", ":""}${esc(r||"")}</span>${distHtml(e)}</p>
       <p class="msg m-0">${stgJoindre(e)}</p>
-      <div class="foot"><button class="btn primary" type="button" id="svoir-${id}" data-stg-voir="${id}" aria-haspopup="dialog" aria-label="Voir l'entreprise pour un stage : ${esc(e.nom)}, ${esc(e.ville||"")}">Voir l'entreprise</button></div>
+      <div class="foot"><button class="btn primary" type="button" id="svoir-${id}" data-stg-voir="${id}" aria-haspopup="dialog" aria-label="Voir l'entreprise pour ${stgM().un} : ${esc(e.nom)}, ${esc(e.ville||"")}">Voir l'entreprise</button></div>
     </article>`;}).join(""));}
 /* Fiche vue sous l'angle du stage. La fiche complète, faite pour l'alternance, reste à un appui. */
 function openStage(e){
   if(!$("#layer").firstChild)S.back=document.activeElement&&document.activeElement.id;
-  const id=esc(e.id),mine=stgMine(e),M=e.metiers_bts||[];
+  const id=esc(e.id),mine=stgMine(e),M=stgMet(e);
   $("#layer").innerHTML=`<div class="scrim" data-close></div>
   <div class="sheet detail" id="sdetail" role="dialog" aria-modal="true" aria-labelledby="sdT">
     <header role="none"><span class="logo">${logoHtml(e.nom,true)}</span><div class="dnom"><h2 id="sdT">${esc(e.nom)}</h2>${e.etablissement?`<p>${esc(e.etablissement)}</p>`:""}</div><button class="x" id="sdClose" type="button" data-close aria-label="Fermer">×</button></header>
@@ -8149,15 +8254,15 @@ function openStage(e){
       <p class="desc">${typo(descOf(e))}</p>
       <div class="dbloc"><h3>Check-list&nbsp;: ce qu'on sait, ce qu'il faut demander</h3>${raisonsHtml(stgRaisons(e))}</div>
       ${verifEnt(e).attente?`<p class="verif wait">${esc(verifEnt(e).court)}. À ne pas reprendre sans vérifier&nbsp;: ${esc(verifEnt(e).points.join(", "))}.</p>`:""}
-      ${M.length?`<div><h3>Métiers BTS</h3><p class="metiers">${esc(M.join(", "))}</p></div>`:""}
+      ${M.length?`<div><h3>Métiers de ${stgM().dip}</h3><p class="metiers">${esc(M.join(", "))}</p></div>`:""}
       ${metHtml(e)}
       <div class="dbloc"><h3>Contacter l'entreprise</h3><div class="grid gap-1">${stgContact(e,e.nom)}</div><p class="msg m-0">Appelle pour savoir à qui envoyer ta demande. Ne te déplace pas sans rendez-vous.</p></div>
-      <div class="dbloc"><h3>Prépare ton dossier</h3><div class="dbtn"><button class="btn" type="button" id="sadapt-${id}" data-adapt-ent="${id}">Adapter mon CV</button><button class="btn" type="button" id="slm-${id}" data-lm-ent="${id}">Écrire ma lettre</button></div>${cgStage(cgF())?"":'<p class="msg m-0">Ton CV et ta lettre parlent d&#39;alternance tant que tu n&#39;as pas choisi «&nbsp;un stage&nbsp;» dans ton <button class="linkbtn" type="button" id="sdCv" data-stg-cv>CV guidé</button>.</p>'}</div>
+      <div class="dbloc"><h3>Prépare ton dossier</h3><div class="dbtn"><button class="btn" type="button" id="sadapt-${id}" data-adapt-ent="${id}">Adapter mon CV</button><button class="btn" type="button" id="slm-${id}" data-lm-ent="${id}">Écrire ma lettre</button></div>${cgStage(cgF())?"":`<p class="msg m-0">Ton CV et ta lettre parlent d'alternance tant que tu n'as pas choisi «&nbsp;${stgM().un}&nbsp;» dans ton <button class="linkbtn" type="button" id="sdCv" data-stg-cv>CV guidé</button>.</p>`}</div>
       <p class="avert">Informations tirées de sources publiques, à vérifier auprès de l'entreprise. Elles n'engagent pas l'entreprise citée.</p>
       <div class="verifline"><p class="verif">Garder cette entreprise sur cet appareil</p>${epCoeur(e,"sdgard",epS().g)}</div>
       <div class="flex flex-wrap gap-2"><button class="btn ghost" type="button" id="sfiche-${id}" data-detail="${id}">Voir la fiche complète (alternance)</button><button class="btn ghost" type="button" id="srep-${id}" data-report="${id}">Signaler une erreur sur cette fiche</button></div>
     </div>
-    <footer role="none">${mine?`<button class="btn" type="button" id="sdEdit" data-edit="${esc(mine.id)}">Modifier le suivi</button>`:`<button class="btn" type="button" id="sdSuivi" data-stg-suivi="${id}" ${S.mode==="none"?"disabled":""}><svg aria-hidden="true"><use href="#i-plus"/></svg>Ajouter au suivi</button>`}<button class="btn primary" type="button" id="sdGo" data-stg-ent="${id}" aria-label="Demander un stage ici">Demander un stage</button></footer>
+    <footer role="none">${mine?`<button class="btn" type="button" id="sdEdit" data-edit="${esc(mine.id)}">Modifier le suivi</button>`:`<button class="btn" type="button" id="sdSuivi" data-stg-suivi="${id}" ${S.mode==="none"?"disabled":""}><svg aria-hidden="true"><use href="#i-plus"/></svg>Ajouter au suivi</button>`}<button class="btn primary" type="button" id="sdGo" data-stg-ent="${id}" aria-label="Demander ${stgM().un} ici">Demander ${stgM().un}</button></footer>
   </div>`;
   document.body.style.overflow="hidden";histOuvre();$("#sdClose").focus();}
 document.addEventListener("click",ev=>{
@@ -8181,15 +8286,15 @@ $("#sForm").addEventListener("submit",async ev=>{ev.preventDefault();clearTimeou
 function stgStart(e){const v=cgEntLib(e);
   const autre=!memeEnt(stgEntV(),v);$("#stgEnt").value=v;if(autre){stgCopie=false;stgVuAvis="";$("#stgMsg").textContent="";$("#stgNoteMsg").textContent="";}
   stgMaj();stgSauve();versVue("stages");
-  setTimeout(()=>{$("#stgMail").scrollIntoView({block:"start"});$("#stgMailT").focus({preventScroll:true});},60);}
-document.addEventListener("click",ev=>{const b=ev.target.closest("[data-stg-ent]");if(!b||stgHors())return;const e=S.ent.find(x=>x.id===b.dataset.stgEnt);if(e)stgStart(e);});
+  setTimeout(()=>{const h=stgHors(),z=h?$("#stgAsk"):$("#stgMail");z.scrollIntoView({block:h?"center":"start"});(h?$("#stgAskT"):$("#stgMailT")).focus({preventScroll:true});},60);}
+document.addEventListener("click",ev=>{const b=ev.target.closest("[data-stg-ent]");if(!b)return;const e=S.ent.find(x=>x.id===b.dataset.stgEnt);if(e)stgStart(e);});
 /* De la demande au suivi : la période va dans les notes */
 $$("[data-stg-note]").forEach(b=>b.addEventListener("click",()=>{const m=$("#"+b.dataset.stgNote),v=stgEntV(),e=stgFiche(),D=stgDates(),non=(t,x)=>{m.className="msg m-0"+(x?"":" bad");m.textContent=t;};
   if(!v)return non("Choisis d'abord l'entreprise.");
   if(pasPret())return non("Ton espace s'ouvre encore. Réessaie dans un instant.",true);
   if(S.mode==="none")return non("Ton navigateur n'enregistre rien ici : ouvre la page hors navigation privée pour tenir ton suivi.");
   m.textContent="";
-  const nom=e?e.nom:v,ville=e?e.ville||"":"",per=D.ok&&!D.vide?"Stage du "+stgJour($("#stgDu").value)+" au "+stgJour($("#stgAu").value)+".":"",RP=/Stage du (?:1er|\d{1,2}) \p{L}+ \d{4} au (?:1er|\d{1,2}) \p{L}+ \d{4}\./u;
+  const nom=e?e.nom:v,ville=e?e.ville||"":"",per=D.ok&&!D.vide?liMaj(stgM().mot)+" "+D.txt+".":"",RJ="(?:1er|\\d{1,2}) \\p{L}+ \\d{4}",RP=new RegExp("(?:Stage|PFMP) du "+RJ+" au "+RJ+"(?:, puis du "+RJ+" au "+RJ+")?\\.","u");
   /* Une alternance, un stage accepté ou refusé restent tels quels : une nouvelle demande s'ajoute. Une candidature ancienne sans « stage » ni « alternance » s'ouvre sans rien y changer. */
   const va=S.cands.filter(c=>!["refus","acceptee"].includes(c.statut)&&(c.objet==="stage"||(!c.objet&&!c.offre_id))&&((e&&c.entreprise_id===e.id)||(!c.entreprise_id&&norm(c.entreprise)===norm(nom)&&(!c.ville||!ville||norm(c.ville)===norm(ville)))));
   const st=va.filter(c=>c.objet==="stage"),deja=st.find(c=>c.statut==="a_envoyer")||st[0]||va[0];
@@ -8203,11 +8308,11 @@ function stgListe(){
   const a=$("#stgAct"),o=`<option value="">Toutes les activités</option>`+Object.keys(A).sort((x,y)=>x.localeCompare(y,"fr")).map(x=>`<option value="${esc(x)}">${esc(x)} (${A[x]})</option>`).join("");
   if(document.activeElement!==$("#sReg"))fillRegions($("#sReg"),S.ent);
   if(stgVuA!==o&&document.activeElement!==a){const v=a.value;stgVuA=o;a.innerHTML=o;a.value=v;if(a.selectedIndex<0)a.value="";}
-  const n=L.filter(e=>(e.metiers_bts||[]).length).length;
-  $("#stgBtsN").textContent=L.length?"Métiers de niveau BTS relevés sur "+n+" fiches sur "+L.length+"."+(k=>k?" Sur "+k+" autres, des métiers sont indiqués sans le niveau : ouvre la fiche et demande.":"")(L.filter(e=>!(e.metiers_bts||[]).length&&metNb(e)).length)+" Les autres peuvent aussi convenir : on n'a pas trouvé leurs métiers de niveau BTS.":"";
-  stgPres();}
-function stgInit(){stgKit();stgListe();stgRemplir();stgVue();stgMaj();}
-STG_CH.forEach(([,id])=>$("#"+id).addEventListener("input",()=>{stgCopie=false;stgVuAvis="";if(id==="stgWhy")stgWhyE=stgEntV();$("#stgMsg").textContent="";stgMaj();stgSauve();}));
+  stgNivN();stgPres();}
+function stgNivN(){const L=S.ent,N=stgM().dip,n=L.filter(e=>stgMet(e).length).length;
+  $("#stgBtsN").textContent=L.length?"Métiers de niveau "+N+" relevés sur "+n+" fiches sur "+L.length+"."+(k=>k?" Sur "+k+" autres, des métiers sont indiqués sans le niveau : ouvre la fiche et demande.":"")(L.filter(e=>!stgMet(e).length&&metNb(e)).length)+" Les autres peuvent aussi convenir : on n'a pas trouvé leurs métiers de niveau "+N+".":"";}
+function stgInit(){stgVue();stgRemplir();stgListe();stgMaj();}
+STG_CH.forEach(([,id])=>$("#"+id).addEventListener("input",()=>{stgCopie=false;stgVuAvis="";if(id==="stgDom")stgDomAttente="";if(id==="stgWhy")stgWhyE=stgEntV();$("#stgMsg").textContent="";stgMaj();stgSauve();}));
 /* L'entreprise d'avant reste notée tant que le message la cite encore, ou que seul le site a changé */
 function stgReste(){const v=stgEntV();if(!stgEditE||stgEditE===v)return false;
   const a=norm(stgNom(stgEditE)),b=norm(stgNom(v)),t=norm($("#stgTxt").value);return a===b||(b?t.split(b).join(" "):t).includes(a);}
@@ -8229,7 +8334,7 @@ $("#stgRefaire").addEventListener("click",()=>{stgAvant=$("#stgTxt").value;stgVu
 function stgAvis(t){const v=stgEntV(),f=cgF(),plat=x=>norm(cgT(x)),ch=x=>String(x).replace(/\D/g,"").slice(-9),qui=cgNomComplet(f),L=[];
   if(stgEdit&&!memeEnt(stgEditE,v))L.push(stgEditE?"Tu as écrit ce message pour "+stgEditE+(v?", et le champ dit "+v:"")+".":"Tu as écrit ce message avant de choisir "+v+".");
   else if(stgWhyE&&!memeEnt(stgWhyE,v)&&stgWhyLa(t))L.push("Ta phrase personnelle a été écrite pour "+stgWhyE+".");
-  if(stgEdit){
+  if(stgEdit){const x=stgAutreDip(t);if(x)L.push(x);
     if(qui&&!plat(t).includes(plat(qui)))L.push("Ce message n'est pas signé du nom de ton CV guidé ("+qui+").");
     if(cgTel(f.tel).ok&&!String(t).replace(/\D/g,"").includes(ch(cgTel(f.tel).txt)))L.push("Le téléphone de ton CV guidé n'est pas dans ce message.");
     if(cgMailOk(f.email)&&!plat(t).includes(plat(f.email)))L.push("L'e-mail de ton CV guidé n'est pas dans ce message.");}
@@ -8250,9 +8355,9 @@ $("#stgCopy").addEventListener("click",async()=>{const ta=$("#stgTxt"),m=$("#stg
 addEventListener("storage",e=>{if(e.key==="cap.stage"&&!stgMem&&!(document.hasFocus()&&$("#stgMail").contains(document.activeElement)))stgInit();});
 /* Les filtres d'une recherche précédente sont retirés, sinon la liste peut être vide sans raison visible */
 const stgFiltre=(alt,act)=>{["#q","#fReg","#fDep","#nRay"].forEach(s=>$(s).value="");S.grp=ENV.vue="";syncGroups();$("#fAlt").value=alt;$("#fAct").value=act;$("#fAlt").dispatchEvent(new Event("input",{bubbles:true}));location.hash="entreprises";};
-$("#stgActVoir").addEventListener("click",()=>{const q=$("#sQ").value,r=$("#sReg").value,v=STV.vue;stgFiltre(STV.bts?"btsmet":"",$("#stgAct").value);$("#q").value=q;$("#fReg").value=r;ENV.vue=v;renderEnt();});
+$("#stgActVoir").addEventListener("click",()=>{const q=$("#sQ").value,r=$("#sReg").value,v=STV.vue;stgFiltre(STV.bts?(stgNiv()==="bp"?"bpmet":"btsmet"):"",$("#stgAct").value);$("#q").value=q;$("#fReg").value=r;ENV.vue=v;renderEnt();});
 stgInit();
-addEventListener("hashchange",()=>{if(location.hash==="#stages")stgInit();});
+addEventListener("hashchange",()=>{if(location.hash==="#stages"){stgChange=false;stgInit();}});
 
 /* ---------- LinkedIn : liens et textes préparés, aucune connexion ni lecture de LinkedIn ---------- */
 const LI_JOBS=["mécanicien aéronautique","maintenance aéronautique","technicien avionique","monteur câbleur aéronautique","ajusteur monteur aéronautique","chaudronnier aéronautique","technicien composites aéronautique","mécanicien moteurs avion","méthodes maintenance aéronautique","contrôle qualité aéronautique"];
@@ -8320,7 +8425,7 @@ function liDuCv(){const s=liS(),c=liCv(),dip=s.dip||c.dip||LI_DIP[0],spe=s.dip?(
   $("#liDip").value=dip;liSpeListe();$("#liSpe").value=spe;
   if(document.activeElement!==$("#liStart"))$("#liStart").value=s.debut!=null?s.debut:c.debut;
   const change=!!(c.dip&&s.dip&&(s.dip!==c.dip||(c.spe&&(s.spe||"")!==c.spe)))||!!(c.debut&&s.debut!=null&&s.debut!==c.debut);
-  $("#liCvN").textContent=cgStage(cgF())?"Ton CV guidé demande un stage : les textes d'ici parlent d'alternance. Pour un stage, passe par « Stage de BTS ».":change?"Différent de ton CV guidé : un recruteur compare les deux.":c.dip?"Repris de ton CV guidé.":"Choisis ton diplôme. Si tu remplis ton CV guidé, il se reprend ici tout seul.";
+  $("#liCvN").textContent=cgStage(cgF())?"Ton CV guidé demande "+stgM().un+" : les textes d'ici parlent d'alternance. Pour "+stgM().un+", passe par « Stage et PFMP ».":change?"Différent de ton CV guidé : un recruteur compare les deux.":c.dip?"Repris de ton CV guidé.":"Choisis ton diplôme. Si tu remplis ton CV guidé, il se reprend ici tout seul.";
   $("#liCvBack").hidden=!change;const q=$("#liStart").value.trim();
   $("#liStartN").textContent=q&&!liQuand(q)?"Cette date n'est pas reprise dans tes messages. Écris un mois et une année, comme « septembre 2027 ».":"";
   renderLinkedIn();}
