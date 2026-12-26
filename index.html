@@ -1117,6 +1117,44 @@ img[data-clair]{
   font-size:14px;
   font-weight:600; color:var(--warn);
 }
+/* « Quoi dire au téléphone » (version 64) */
+.appel{
+  width:100%;
+  min-width:0px;
+  justify-self:stretch;
+  border-radius:0.5rem;
+  border-width:1px;
+  border-style:solid; background:var(--surface); border-color:var(--line);
+}
+.appel summary{
+  display:flex;
+  min-height:44px;
+  cursor:pointer;
+  list-style-type:none;
+  align-items:center;
+  justify-content:space-between;
+  gap:0.75rem;
+  border-radius:0.5rem;
+  padding-left:0.75rem;
+  padding-right:0.75rem;
+  font-size:14px;
+  font-weight:600; color:var(--fg);
+}
+.appel summary::-webkit-details-marker{display:none}
+.appel summary::after{content:"";height:0.5rem;width:0.75rem;flex:none; background:var(--chev) center/12px 8px no-repeat}
+.appel[open] summary::after{transform:rotate(180deg)}
+.appel>div{
+  display:grid;
+  justify-items:start;
+  gap:0.5rem;
+  padding-left:0.75rem;
+  padding-right:0.75rem;
+  padding-bottom:0.75rem;
+}
+.appel p{
+  margin:0px;
+  font-size:15px; overflow-wrap:anywhere;
+}
 .metiers{
   margin:0px;
   font-size:13.5px; color:var(--muted);
@@ -4974,7 +5012,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <p>Service pédagogique indépendant, sans affiliation ni partenariat avec les entreprises citées, le ministère des Armées, l'Armée de l'Air et de l'Espace, la Patrouille de France ou les unités dont l'insigne figure ici pour les identifier. Les noms, marques et logos appartiennent à leurs propriétaires.</p>
     <p class="credits" id="credits">Photos de la Patrouille de France, Wikimedia Commons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Patrouille_de_France_at_Paris_Air_Show_2019_(2).jpg" target="_blank" rel="noopener">Salon du Bourget 2019</a>, Ibex73, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:Dassault-Dornier_Alpha_Jets_-_Duxford_Air_Festival_2018_-_2.jpg" target="_blank" rel="noopener">Duxford 2018</a>, Colin, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:AirExpo_2014_-_PAF_09.jpg" target="_blank" rel="noopener">AirExpo 2014</a>, Don-vip, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:RIAS_2014_Patrouille_de_France_01.jpg" target="_blank" rel="noopener">RIAS 2014</a>, Oren Rozen, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Photo du Rafale Solo Display&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Dassault_Rafale_del_Rafale_Solo_Display_del_1-7_Escadron_de_Chasse_Provence_del_Arm%C3%A9e_de_l%E2%80%99Air_de_Francia_(14542229728).jpg" target="_blank" rel="noopener">La Corogne 2014</a>, Contando Estrelas, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 2.0</a>. Photos recadrées, réduites et assombries pour la page, diffusées sous la même licence que l'original.</p>
     <p class="credits" id="geoSrc">Communes (noms, codes postaux, coordonnées, population)&nbsp;: <a href="https://geo.api.gouv.fr/decoupage-administratif" target="_blank" rel="noopener">API Découpage administratif</a> (geo.api.gouv.fr), données de l'INSEE et de La Poste, coordonnées fournies par l'API, téléchargées le 29/11/2026. Contours des régions&nbsp;: <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>, d'après IGN Admin Express COG, édition 2018, téléchargés le 29/11/2026 puis simplifiés. Données sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence" target="_blank" rel="noopener">Licence Ouverte</a> (Etalab).</p>
-    <p class="ver" id="pageVer">Cap Alternance Aéro · version 63 du 26/12/2026 · la même page pour tous les apprenants</p>
+    <p class="ver" id="pageVer">Cap Alternance Aéro · version 64 du 26/12/2026 · la même page pour tous les apprenants</p>
   </footer>
 </main>
 
@@ -5185,6 +5223,18 @@ function canalNom(c){
   return "Candidature spontanée sur le site officiel";
 }
 function canalTel(c){return String(c.standard||"").replace(/(\d\d)(?=\d)/g,"$1 ");}
+/* « Quoi dire au téléphone » (version 64) : quand appeler est le seul moyen vérifié de se présenter sans offre. Rien n'est deviné :
+   un numéro publié, et aucun dépôt spontané connu (canal « aucun », « offres seulement », « page de contact », ou aucun contact écrit). */
+function appelVu(e){const c=canalDe(e);
+  if(!(cgT(e.telephone)||(c&&c.standard)))return false;
+  return c?c.canal==="aucun"||c.depot==="offres seulement"||c.depot==="page de contact":!e.page_carrieres&&!e.email_rh;}
+/* Nom, diplôme et mois viennent du CV guidé ; ce qui manque reste entre crochets, y compris dans le texte copié. Une période de stage n'est pas un début d'alternance. */
+function appelTexte(){const f=cgF(),d=String(f.dip||""),p=cgStage(f)?{ok:false}:cgPeriode(f.debut),m=p.ok?liLong(p.txt.split(" – ")[0]):"",mois=LI_MOISL.some(x=>m.startsWith(x+" "))?m:"";
+  return "Bonjour, je m'appelle "+(cgNomComplet(f)||"[prénom et nom]")+". Je prépare un "+(d==="bts"?"BTS":/^bp-/.test(d)?"bac pro":"[bac pro ou BTS]")+" Aéronautique et je cherche une alternance à partir "+(/^[ao]/.test(mois)?"d'":"de ")+(mois||"[mois]")+". Est-ce que vous prenez des alternants sur ce site ? À qui et comment envoyer mon CV ?";}
+/* Sous le numéro. Sans standard relevé, le numéro de la fiche vient ici au lieu de « Contact publié ». */
+function appelHtml(e){if(!appelVu(e))return "";const c=canalDe(e),id=esc(e.id),t=appelTexte();
+  return (c&&c.standard?"":`<span class="copy"><span>Téléphone&nbsp;: ${esc(e.telephone)}</span><button class="mini" id="atel-${id}" type="button" data-copy="${esc(e.telephone)}" data-copy-msg="Numéro copié" aria-label="Copier le numéro">Copier</button></span>`)
+    +`<details class="appel" id="appel-${id}"><summary id="apps-${id}">Quoi dire au téléphone</summary><div><p id="appt-${id}">${typo(t)}</p><button class="btn" id="appc-${id}" type="button" data-copy="${esc(t)}" data-copy-msg="Texte copié" aria-label="Copier le texte d'appel">Copier</button></div></details>`;}
 function canalHtml(e){
   const c=canalDe(e);if(!c)return "";
   const u=safeUrl(c.url),s=c.secours&&safeUrl(c.secours.url);
@@ -5194,7 +5244,7 @@ function canalHtml(e){
         ${u&&c.depot==="page de contact"?`<p class="msg m-0">Ce n'est pas un dépôt de candidature : sers-t'en pour demander si l'entreprise prend des alternants et où envoyer ton CV.</p>`:""}
         ${s?`<div class="links"><a id="calt-${esc(e.id)}" href="${esc(s)}" target="_blank" rel="noopener">Autre moyen&nbsp;: ${esc(canalNom(c.secours).replace(/^./,m=>m.toLowerCase()))}</a></div>`:""}
         ${c.note?`<p class="msg m-0">${typo(c.note)}</p>`:""}
-        ${c.standard?`<span class="copy"><span>Standard&nbsp;: ${esc(canalTel(c))}</span><button class="mini" id="ctel-${esc(e.id)}" type="button" data-copy="${esc(c.standard)}" data-copy-msg="Numéro copié">Copier</button></span>`:""}
+        ${c.standard?`<span class="copy"><span>Standard&nbsp;: ${esc(canalTel(c))}</span><button class="mini" id="ctel-${esc(e.id)}" type="button" data-copy="${esc(c.standard)}" data-copy-msg="Numéro copié">Copier</button></span>`:""}${appelHtml(e)}
         <p class="verif">${u?"Canal vu":"Recherche faite"} le ${esc(fmtDate(c.vu_le))}.${u&&c.depot!=="page de contact"?" C'est toi qui déposes, avec ton CV et la lettre faits pour cette entreprise.":""}</p>
       </div>`;
 }
@@ -5956,7 +6006,7 @@ $("#mapBox").addEventListener("keydown",e=>{const b=e.target.closest("path[data-
 function openDetail(e){
   if(!$("#layer").firstChild)S.back=document.activeElement&&document.activeElement.id;
   const mine=myCandFor(e.id),g=groupOf(e.nom),id=esc(e.id),reg=regionOf(e);
-  const site=siteDe(e),car=safeUrl(e.page_carrieres),li=liPage(e),src=safeUrl(e.source);
+  const site=siteDe(e),car=safeUrl(e.page_carrieres),li=liPage(e),src=safeUrl(e.source),telBas=e.telephone&&!(appelVu(e)&&!(canalDe(e)||{}).standard);
   const dep=e.departement?`${DEPS[e.departement]||""} (${e.departement})`:"";
   const faits=[["Adresse",[[e.cp,e.ville].filter(Boolean).join(" "),dep].filter(Boolean).join(", ")],["Région",reg],["Site proche",e.site_proche],["Activité",e.activite],["Groupe",e.groupe],["Siège du groupe",g?g.siege:""]].filter(x=>x[1]);
   $("#layer").innerHTML=`<div class="scrim" data-close></div>
@@ -5975,8 +6025,8 @@ function openDetail(e){
       ${(e.metiers_bac_pro||[]).length?`<div><h3>Métiers bac pro</h3><p class="metiers">${esc(e.metiers_bac_pro.join(", "))}</p></div>`:""}
       ${metHtml(e)}
       <div class="dbloc"><h3>Prépare ton dossier</h3><div class="dbtn"><button class="btn" id="adapt-${id}" type="button" data-adapt-ent="${id}">Adapter mon CV</button><button class="btn" id="lm-${id}" type="button" data-lm-ent="${id}">Écrire ma lettre</button>${stgHors()?"":`<button class="btn" id="dstg-${id}" type="button" data-stg-ent="${id}">Demander un stage ici${cgF().dip==="bts"?"":" (BTS)"}</button>`}<button class="btn" id="li-${id}" type="button" data-li-ent="${id}">Préparer une approche LinkedIn</button></div></div>
-      <div class="dbloc" id="dcand"><h3 id="dcandT" tabindex="-1">Pour candidater</h3>${canalHtml(e)}${car||site||li||g?`<div class="links">${car?`<a href="${esc(car)}" target="_blank" rel="noopener">Page recrutement</a>`:""}${site?`<a href="${esc(site.url)}" target="_blank" rel="noopener">${site.groupe?"Site du groupe "+esc(site.groupe):site.doute?"Site à vérifier":"Site officiel"}</a>`:""}${li?`<a href="${esc(li.url)}" target="_blank" rel="noopener">${li.groupe?"LinkedIn du groupe "+esc(li.groupe):"LinkedIn"}</a>`:""}${g&&!(site&&site.groupe)?`<a href="https://${esc(g.domaine)}" target="_blank" rel="noopener">Site du groupe</a>`:""}</div>`:""}${site&&site.doute?`<p class="msg m-0">${SITE_DOUTE}</p>`:""}${canalDe(e)||car||e.email_rh?"":`<p class="msg m-0">Aucun canal de candidature vérifié pour l'instant. Vois avec ton formateur.</p>`}</div>
-      ${(e.email_rh||e.telephone)?`<div><h3>Contact publié</h3><div class="contact">${e.email_rh?`<span class="copy"><span>${esc(e.email_rh)}</span><button class="mini" type="button" id="copy-${id}" data-copy="${esc(e.email_rh)}">Copier</button></span>`:""}${e.telephone?`<span class="copy"><span>${esc(e.telephone)}</span></span>`:""}</div></div>`:""}
+      <div class="dbloc" id="dcand"><h3 id="dcandT" tabindex="-1">Pour candidater</h3>${canalHtml(e)}${car||site||li||g?`<div class="links">${car?`<a href="${esc(car)}" target="_blank" rel="noopener">Page recrutement</a>`:""}${site?`<a href="${esc(site.url)}" target="_blank" rel="noopener">${site.groupe?"Site du groupe "+esc(site.groupe):site.doute?"Site à vérifier":"Site officiel"}</a>`:""}${li?`<a href="${esc(li.url)}" target="_blank" rel="noopener">${li.groupe?"LinkedIn du groupe "+esc(li.groupe):"LinkedIn"}</a>`:""}${g&&!(site&&site.groupe)?`<a href="https://${esc(g.domaine)}" target="_blank" rel="noopener">Site du groupe</a>`:""}</div>`:""}${site&&site.doute?`<p class="msg m-0">${SITE_DOUTE}</p>`:""}${canalDe(e)||car||e.email_rh?"":`<p class="msg m-0">Aucun canal de candidature vérifié pour l'instant. Vois avec ton formateur.</p>`}${canalDe(e)?"":appelHtml(e)}</div>
+      ${(e.email_rh||telBas)?`<div><h3>Contact publié</h3><div class="contact">${e.email_rh?`<span class="copy"><span>${esc(e.email_rh)}</span><button class="mini" type="button" id="copy-${id}" data-copy="${esc(e.email_rh)}">Copier</button></span>`:""}${telBas?`<span class="copy"><span>${esc(e.telephone)}</span></span>`:""}</div></div>`:""}
       <div class="dbloc"><h3>Informations</h3><dl class="facts">${faits.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>
       <details class="proof"><summary id="why-${id}">Pourquoi cette fiche</summary>${e.preuve_alternance?`<p>${typo(e.preuve_alternance)}</p>`:""}${e.notes?`<p>${typo(sansSite(e,e.notes))}</p>`:""}${verifEnt(e).attente?"":`<p>${esc(verifEnt(e).court)}.</p>`}${e.siren?`<p>SIREN&nbsp;: ${esc(e.siren)}</p>`:""}${src?`<p><a class="lien" href="${esc(src)}" target="_blank" rel="noopener">Source de la fiche</a></p>`:""}</details>
       <div class="verifline"><p class="verif">Garder cette entreprise sur cet appareil</p>${epCoeur(e,"edgard",epS().g)}</div>
