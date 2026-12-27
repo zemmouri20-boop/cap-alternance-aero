@@ -7278,6 +7278,8 @@ function cgFautes(raw){
   return R;}
 /* Espaces insécables à l'affichage : un guillemet ne reste pas seul en bout de ligne */
 const cgInsec=s=>String(s||"").replace(/« /g,"«\u00a0").replace(/ ([»;:?])/g,"\u00a0$1");
+/* « À revoir » d'abord : sur téléphone, la liste est longue */
+const cgRevTri=R=>R.filter(x=>!x.ok).concat(R.filter(x=>x.ok));
 const cgMaj1=s=>/^\s*[«"(]?\s*\p{Ll}/u.test(String(s||""));
 function cgFautesTip(F){return F.slice(0,6).join(" ; ")+(F.length>6?" ; et "+(F.length-6)+" autre"+(F.length>7?"s":""):"")+".";}
 /* Phrases qui ne disent rien de précis : [ce qu'on montre, motif sur le texte sans accents] */
@@ -7456,8 +7458,9 @@ function cgReview(f,B,L){
   if(cgT(f.debut)||cgT(f.annees)){const pas=[];if(cgPassee(f.debut))pas.push((stage?"ta période "+stgM().de:"ton début de contrat")+" (« "+cgPeriode(f.debut).txt+" »)");if(cgPassee(f.annees))pas.push("la fin de ta formation (« "+cgPeriode(f.annees).txt+" »)");
     add(!pas.length,pas.length?"Une date déjà passée":"Aucune date déjà passée","C'est déjà passé : "+pas.join(" et ")+". Le recruteur croira que ton CV est ancien.");}
   const pl=cgT(f.profil).length;add(pl>=100&&pl<=330,"Profil de deux ou trois lignes",pl?(pl<100?"Ton profil est un peu court : ajoute ce que tu cherches et à partir de quand.":"Ton profil est long : garde deux ou trois lignes."):"Écris deux ou trois lignes : ce que tu prépares, ce que tu cherches, à partir de quand.");
-  const ex=cgVecu(f).filter(x=>cgT(x.entreprise)||cgT(x.poste)||cgT(x.taches));add(ex.length>0&&ex.every(x=>cgT(x.taches)),"Expériences avec les tâches que tu as faites",ex.length?"Ajoute au moins une tâche à chaque expérience et à chaque travail d'atelier.":"Ajoute ta PFMP, ton stage, un job ou un travail d'atelier, même court.");
-  const flou=[...new Set(ex.flatMap(cgTaches).filter(cgTacheFloue))];if(ex.some(x=>cgT(x.taches)))add(!flou.length,flou.length?"Une tâche à préciser":"Des tâches précises","Trop vague : "+flou.map(x=>"« "+x+" »").join(", ")+". Dis ce que tu as fait et sur quoi. Les questions sous l'expérience t'aident à trouver.");
+  const ex=cgVecu(f).filter(x=>cgT(x.entreprise)||cgT(x.poste)||cgT(x.taches));const flou=[...new Set(ex.flatMap(cgTaches).filter(cgTacheFloue))];
+  if(!flou.length||!ex.every(x=>cgT(x.taches)))add(ex.length>0&&ex.every(x=>cgT(x.taches)),"Expériences avec les tâches que tu as faites",ex.length?"Ajoute au moins une tâche à chaque expérience et à chaque travail d'atelier.":"Ajoute ta PFMP, ton stage, un job ou un travail d'atelier, même court.");
+  if(ex.some(x=>cgT(x.taches)))add(!flou.length,flou.length?"Une tâche à préciser":"Des tâches précises","Trop vague : "+flou.map(x=>"« "+x+" »").join(", ")+". Dis ce que tu as fait et sur quoi. Les questions sous l'expérience t'aident à trouver.");
   const vag=cgVagues(f.profil);if(cgT(f.profil))add(!vag.length,vag.length?"Un profil à préciser":"Un profil qui dit des faits","À préciser : "+vag.map(x=>"« "+x+" »").join(", ")+". Remplace par un fait : un appareil, une tâche, un lieu.");
   const fau=cgFautes([f.profil,f.autres,f.langues,f.interets,f.poste].concat(cgVecu(f).flatMap(x=>[x.poste,x.type==="atelier"?x.intitule:"",x.taches])).map(x=>cgT(x)?String(x):"").filter(Boolean).join(" . "));if(cgMaj1(f.profil))fau.push("ton profil commence par une majuscule");
   add(!fau.length,fau.length?"Des fautes à corriger":"Aucune faute fréquente repérée","À corriger : "+cgFautesTip(fau));
@@ -7467,7 +7470,7 @@ function cgReview(f,B,L){
   add(!fx.length&&!sym.length,"Aucune formule toute faite","À reformuler avec tes mots : "+fx.concat(sym).map(x=>/^«|^des/.test(x)?x:"« "+x+" »").join(", ")+".");
   const ia=cgIA(f);add(!ia.length,"Aucune trace d'écriture automatique","À reprendre avec tes mots : "+ia.join(" ; ")+".");
   add(L.pages===1,"Tient sur une page","Le CV dépasse une page : raccourcis les tâches ou retire une ancienne expérience.");
-  return R;}
+  return cgRevTri(R);}
 
 function cgEmpty(f){return !["prenom","nom","dip","poste","profil","ville"].some(k=>cgT(f[k]))&&!cgVecu(f).length&&!(f.comp||[]).length;}
 /* Un formulaire touché puis vidé garde des clés (date, cible) : seul le contenu réel compte */
@@ -7778,7 +7781,7 @@ function lmReview(f,L){
   if(reste.length)add(false,"Le nom d'une autre entreprise","Ta lettre parle encore de "+reste.map(x=>"« "+x+" »").join(", ")+".");
   add(!acc||!deja,"Une première phrase écrite pour cette entreprise","Ta première phrase a déjà servi dans une autre lettre : commence autrement, par un fait sur cette entreprise.");
   add(L.pages===1,"Tient sur une page","La lettre dépasse une page : raccourcis.");
-  return R;}
+  return cgRevTri(R.filter(x=>!(x.ok&&((cop.length&&x.txt==="Un fait de la fiche est cité")||(x.txt==="Date de début indiquée"&&R.some(y=>!y.ok&&y.txt==="Une date déjà passée"))))));}
 function lmMessage(f){
   const cv=cgF(),p=cgT(f.poste),qui=cgNomComplet(cv),tel=cgTel(cv.tel),st=cgStage(cv);
   return "Objet : "+(st?"Demande "+stgM().de:"Candidature alternance")+(p?" "+p:"")+(qui?" – "+qui:"")+"\n\nMadame, Monsieur,\n\nJe vous adresse ma candidature "+(st?(stgNiv()==="bp"?"pour une "+PFMP_L:"pour un stage"):"pour un contrat en alternance")+(p?", pour le poste « "+p+" »":"")+". Mon CV et ma lettre de motivation sont en pièces jointes.\n\nJe suis disponible pour un entretien.\n\nCordialement,\n"+(qui||"Prénom NOM")+(tel.ok?"\n"+tel.txt:"");}
