@@ -2765,6 +2765,7 @@ textarea.fld{resize:vertical}
 .dx-t>div,.dx-t>label{min-width:0; margin:0}
 .dx-t .sublabel{margin:0 0 0.375rem}
 @media (min-width: 768px){.dx-t{grid-template-columns:auto minmax(0, 18rem)}}
+.lx .dx-v{display:block; margin:0.125rem 0 0.25rem; font-size:13px; font-weight:600; color:var(--warn)}
 .lx .dx-r{display:block; margin-top:0.125rem; font-size:15px; font-weight:600; color:var(--accent)}
 .lx dd small{display:block; margin-top:0.25rem; font-size:13px; color:var(--muted)}
 
@@ -4878,6 +4879,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
             <select class="fld" id="dx-th"></select>
           </label>
         </div>
+        <p class="m-0">Ce dictionnaire n'a pas encore été relu par un professionnel. Si un mot porte la mention «&nbsp;À vérifier avec ton formateur&nbsp;», demande-lui avant de t'en servir.</p>
         <p class="msg m-0" id="dx-n" role="status"></p>
         <dl class="lx" id="dx-list"></dl>
         <button class="btn" type="button" id="dx-plus" hidden>Afficher plus de mots</button>
@@ -8625,7 +8627,7 @@ open circuit|circuit ouvert|
 contamination|contamination, pollution|
 clogged|bouché, colmaté|
 seizure|grippage|
-stiffness|point dur, raideur|
+stiffness|rigidité, raideur|
 play, backlash|jeu|« Backlash » : jeu entre dents d'engrenage.
 vibration|vibration|
 noise|bruit|
@@ -8751,11 +8753,11 @@ thread|filetage|
 threaded|fileté|
 pitch|pas|Le pas d'un filetage, d'une hélice ou d'un rang de rivets. En vol, « pitch » est le tangage.
 self-locking nut|écrou autofreiné|
-anchor nut|écrou à river|Fixé à demeure sur la structure.
+anchor nut|écrou prisonnier, écrou à river|Fixé à demeure sur la structure.
 castellated nut, castle nut|écrou à créneaux|Se freine avec une goupille fendue.
 wing nut|écrou papillon|
 locknut|contre-écrou|
-lock washer|rondelle frein|
+lock washer|rondelle frein, rondelle de blocage|Nom général : elle peut être fendue, à dents ou à languette. Vérifie la référence de la pièce.
 tab washer|rondelle frein à languette|
 spring washer|rondelle élastique|
 shim|cale d'épaisseur|
@@ -8782,7 +8784,7 @@ spring|ressort|
 seal|joint d'étanchéité|
 O-ring|joint torique|
 gasket|joint plat|
-packing|garniture|
+packing|joint, garniture d'étanchéité|Dans les manuels américains, souvent un joint torique : « O-ring packing ».
 grommet|passe-fil|
 clip|attache, clip|
 cable tie|collier de câblage|
@@ -9484,15 +9486,18 @@ I'm looking for an apprenticeship.|Je cherche un contrat d'apprentissage.|
 I'm available from September.|Je suis disponible à partir de septembre.|
 Please find attached my CV.|Veuillez trouver ci-joint mon CV.|
 Thank you for your time.|Merci du temps que vous m'avez accordé.|
-Yours sincerely,|Cordialement,|Formule de fin d'une lettre à une personne dont tu connais le nom.`;
+Yours sincerely,|Je vous prie d'agréer mes salutations distinguées.|Formule de fin d'une lettre à une personne dont tu connais le nom. Dans un e-mail, « Kind regards » correspond à « Cordialement ».`;
 const DX_LX={"remove, removal":"maint","install, installation":"maint","inspect, inspection":"maint","replace":"maint","tighten":"maint","torque":"maint","deburr":"maint","crimp, crimping":"maint","disassembly":"maint","troubleshooting":"maint","jacking":"maint","towing":"sol","chock":"sol","bonding":"elec","calibration":"out","torque wrench":"out","feeler gauge":"out","borescope":"out","drill, drilling":"out","WARNING":"doc","CAUTION":"doc","NOTE":"doc","work card, task card":"doc","work order":"doc","logbook":"doc","frame":"struct","stringer":"struct","bulkhead":"struct","skin":"struct","spar":"struct","wing":"struct","firewall":"struct","flap":"vol","flight controls":"vol","aileron":"vol","rudder":"vol","elevator":"vol","landing gear":"sys","shock absorber":"sys","hose":"sys","cowling, engine cowl":"mot","bearing":"mot","defect":"def","crack":"def","dent":"def","scratch":"def","leak":"def","wear":"def","clearance":"def","chafing":"def","delamination":"def","unserviceable":"def","sealant":"mat"};
+/* Mots pour lesquels une erreur aurait des conséquences, en atelier ou dans une candidature. Retirer un mot d'ici quand un professionnel l'a validé. */
+const DX_V=new Set(`critical maintenance task|independent inspection|deferred defect|life-limited part|certificate of release to service (CRS)|support staff|effectivity|approved data|technical log|servicing|functional test|operational check|leak test|to adjust|rigging|to drain|to bleed|to lock|to safety|to secure|to release|hand tight|to energize|to de-energize|to discard|to scrap|close-up|general visual inspection (GVI)|detailed inspection (DET)|dye penetrant inspection|eddy current inspection|ultrasonic inspection|magnetic particle inspection|line replaceable unit (LRU)|serviceable|overhaul|nick|gouge|burr|pitting|stress corrosion|galvanic corrosion|creep|seizure|stiffness|play, backlash|debonding|disbonded|blister|distortion|within limits|out of limits|out of tolerance|allowable damage|wear limit|seepage|lockwire pliers|punch|reamer|to ream|countersink|to countersink|tap|to tap|die|clamp|bucking bar|Cleco fastener|dial indicator, dial gauge|jig|jack|tolerance|fit|pound-inch (lb.in)|psi (pounds per square inch)|machine screw|self-locking nut|anchor nut|castellated nut, castle nut|locknut|lock washer|tab washer|spring washer|shim|spacer|bushing|pin|dowel|clevis pin|clevis|key|quick-release fastener|fitting|seal|gasket|packing|grommet|rod|turnbuckle|end fitting|lay-up|curing|vacuum bag|grinding|brazing|soldering|heat treatment|plating|shot peening|primer|coating|paint stripping|corrosion inhibitor|solvent|strength|stress|strain|tension|expiry date, shelf life|former|longeron|strut|doubler|splice|pressure bulkhead|pylon|station|floor beam|wing box|fail-safe|damage tolerance|inboard|outboard|fin, vertical stabilizer|horizontal stabilizer, tailplane|trim|trim tab|spoiler|gust lock|angle of attack (AOA)|reservoir|valve|check valve|relief valve|shut-off valve|outflow valve|actuator|servo-control|union|manifold|cross-feed|vent|water drain|bleed air|oxygen system|anti-icing|de-icing|axle|safety pin|downlock|uplock|vane|casing, case|accessory gearbox (AGB)|compressor stall|surge|magnetic chip detector|engine run-up|feathering|hot section|swashplate|blade tracking|ground resonance|rotor head|power|inverter|external power, ground power|busbar, bus|circuit breaker (CB)|switch|plug|terminal, lug|heat-shrink sleeve|insulation resistance test|continuity test|ground, earth|grounding, earthing|bonding strap, bonding jumper|static discharger|ground power unit (GPU)|danger area|jet blast|ingestion|lockout-tagout (LOTO)|foreign object damage (FOD)|flammable|to moor, mooring|The part is unserviceable.|Do not operate.|work-study programme|background check|torque|lockwire, safety wire|jacking|bonding|calibration|WARNING|CAUTION|work card, task card|bearing|clearance|chafing|delamination|unserviceable|feeler gauge|cotter pin, split pin|bolt|stud|sealant`.split("|"));
+const DX_AV="À vérifier avec ton formateur";
 const DX_C=[],DX=[];
 const dxN=s=>norm(String(s).replace(/œ/gi,"oe")).replace(/[^a-z0-9]+/g," ").trim();
 /* Les formes cherchées d'une entrée : chaque variante, sans parenthèse ni « to », et ce que contient la parenthèse (un sigle) */
 const dxF=s=>{const P=[];const a=String(s).replace(/\(([^)]*)\)/g,(m,x)=>{P.push(x);return "";});return [...new Set(a.split(",").concat(P).map(x=>dxN(x).replace(/^to /,"")).filter(Boolean))];};
 {let t="";for(const l of DX_T.trim().split("\n")){const p=l.split("|");if(l[0]==="#"){t=p[0].slice(1);DX_C.push([t,p[1]]);}else DX.push({e:p[0],f:p[1],n:p[2]||"",t});}
  for(const x of LX)if(x[3]==="en")DX.push({e:x[0],f:x[1],n:x[2],t:DX_LX[x[0]]||"vis"});
- for(const x of DX){x.E=dxF(x.e);x.F=dxF(x.f);}}
+ for(const x of DX){x.E=dxF(x.e);x.F=dxF(x.f);x.v=DX_V.has(x.e);}}
 const dxS={q:"",d:"",t:"",max:40};
 const dxArt=/^(?:(?:to|the|an?|le|la|les|l|un|une|des|du|de|d) )+(?=.)/;
 /* Pluriel simple : « rivets », « wrenches », « tuyaux » */
@@ -9515,7 +9520,7 @@ function dxRender(){
   const v=Math.min(L.length,dxS.max),th=t?" dans ce thème":"";
   $("#dx-n").textContent=mot?"Cette expression n'y est pas en entier. Voici les mots connus qu'elle contient.":!L.length?(dxS.q.trim()&&!q?"Écris un mot, en anglais ou en français.":"Aucun mot trouvé"+th+". "+(t||d?"Essaie avec tous les thèmes et les deux sens.":"Essaie un mot plus court, ou demande à ton formateur.")):L.length+(q?" résultat":" mot")+(L.length>1?"s":"")+th+(v<L.length?", les "+v+" premiers sont affichés.":".");
   const en=x=>`<span lang="en">${esc(x.e)}</span>`,fr=x=>`<span>${esc(x.f)}</span>`,T=Object.fromEntries(DX_C);
-  $("#dx-list").innerHTML=L.slice(0,v).map(x=>`<div class="lx-i"><dt>${d==="fr"?fr(x):en(x)}</dt><dd><span class="dx-r">${d==="fr"?en(x):fr(x)}</span>${x.n?esc(x.n):""}${t?"":`<small>${esc(T[x.t])}</small>`}</dd></div>`).join("");
+  $("#dx-list").innerHTML=L.slice(0,v).map(x=>`<div class="lx-i"><dt>${d==="fr"?fr(x):en(x)}</dt><dd><span class="dx-r">${d==="fr"?en(x):fr(x)}</span>${x.v?`<span class="dx-v">${DX_AV}</span>`:""}${x.n?esc(x.n):""}${t?"":`<small>${esc(T[x.t])}</small>`}</dd></div>`).join("");
   $("#dx-plus").hidden=v>=L.length;}
 $("#dx-th").innerHTML=`<option value="">Tous les thèmes</option>`+DX_C.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join("");
 $("#dx-q").addEventListener("input",e=>{dxS.q=e.target.value;dxS.max=40;dxRender();});
@@ -9532,7 +9537,7 @@ function kDico(q,large){const s=" "+dxN(q)+" ";let d="",m=null;
   if(!m)return null;
   const mot=m[1].replace(/ en (anglais|francais)$/,"").replace(/^(?:le mot |mot )/,""),L=dxExact(mot,large?"en":d).slice(0,4);
   if(!L.length)return d&&!large&&mot.split(" ").length<4?"Je n'ai pas ce mot dans le dictionnaire de la page. Essaie un mot plus court dans « Kéro », puis « Dictionnaire », ou demande à ton formateur.":null;
-  return L.map(x=>(d==="fr"?x.f+" : "+x.e:x.e+" : "+x.f)+(x.n?". "+x.n:"")).join("\n")+"\n\nD'autres mots sont dans « Kéro », puis « Dictionnaire ».";}
+  return L.map(x=>(d==="fr"?x.f+" : "+x.e:x.e+" : "+x.f)+(x.n?(/[.?!]$/.test(d==="fr"?x.e:x.f)?" ":". ")+x.n:"")+(x.v?" ("+DX_AV.toLowerCase()+")":"")).join("\n")+"\n\nD'autres mots sont dans « Kéro », puis « Dictionnaire ».";}
 
 /* ---------- Stage et PFMP (version 17, ouverte au Bac pro en version 65) ---------- */
 const stgKitL=()=>[["dates","Dates et durée "+stgM().du+" vérifiées avec mon formateur"],["convention","Entreprise validée par mon formateur (la convention vient après l'accord de l'entreprise)"],["cv","CV en version "+stgM().mot+" (CV guidé, « "+stgM().un+" »)"],["mail","Adresse e-mail sérieuse, du type prénom.nom"],["suivi","Je sais où noter mes envois : « Mon suivi »"]];
