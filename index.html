@@ -5667,7 +5667,7 @@ function renderMode(){
   const box=$("#modeBox");$("#localTools").hidden=S.mode==="loading";["importBtn","collerBtn"].forEach(i=>{$("#"+i).hidden=S.mode==="none";});
   const note=(cls,t)=>`<div class="mode${cls}"><svg aria-hidden="true"><use href="#i-${cls.includes("local")?"device":"lock"}"/></svg><div>${t}</div></div>`;
   const quand=S.copie?` du ${fmtDate(S.copie)}`:"",copie=S.copie!==undefined&&S.copie!==null,sans=copie&&S.copieRaison==="sans compte";
-  const repTxt=`<p id="copieNote">Tu vois le répertoire complet, copie publique${esc(quand)}. Ici, tout se fait sans compte : recherche, CV, lettre, entretien, lexique, dictionnaire, Kéro et suivi, fichiers PDF compris.</p>`;
+  const repTxt=`<p id="copieNote">Tu vois le répertoire complet, copie publique${esc(quand)}. Ici, tout se fait sans compte : recherche, CV, lettre, entretien, lexique, Kéro et suivi, fichiers PDF compris.</p>`;
   const act=document.activeElement,foc=act&&box.contains(act)?act.id:"";
   /* Version 63 : sur téléphone, replié dès la première visite ; « ouvert » = choix de l'apprenant, gardé */
   if(S.modeO===undefined){const g=keep.get("cap.mode");S.modeO=g==="ouvert"||(g!=="vu"&&!modeTel());}
