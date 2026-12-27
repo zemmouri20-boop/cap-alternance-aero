@@ -2766,6 +2766,8 @@ textarea.fld{resize:vertical}
 .dx-t .sublabel{margin:0 0 0.375rem}
 @media (min-width: 768px){.dx-t{grid-template-columns:auto minmax(0, 18rem)}}
 .lx .dx-v{display:block; margin:0.125rem 0 0.25rem; font-size:13px; font-weight:600; color:var(--warn)}
+#dx-dir{display:grid; grid-template-columns:auto auto auto; justify-content:stretch}
+#dx-dir button{padding-inline:0.375rem; white-space:nowrap}
 .lx .dx-r{display:block; margin-top:0.125rem; font-size:15px; font-weight:600; color:var(--accent)}
 .lx dd small{display:block; margin-top:0.25rem; font-size:13px; color:var(--muted)}
 
@@ -4874,12 +4876,12 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         </label>
         <div class="dx-t">
           <div><p class="sublabel" id="dx-dT">Sens de la traduction</p>
-          <div class="seg" id="dx-dir" role="group" aria-labelledby="dx-dT"><button type="button" id="dx-d-tout" data-dxd="" aria-pressed="true">Les deux</button><button type="button" id="dx-d-en" data-dxd="en" aria-pressed="false">Anglais vers français</button><button type="button" id="dx-d-fr" data-dxd="fr" aria-pressed="false">Français vers anglais</button></div></div>
+          <div class="seg" id="dx-dir" role="group" aria-labelledby="dx-dT"><button type="button" id="dx-d-tout" data-dxd="" aria-pressed="true">Les deux</button><button type="button" id="dx-d-en" data-dxd="en" aria-pressed="false">Vers le français</button><button type="button" id="dx-d-fr" data-dxd="fr" aria-pressed="false">Vers l'anglais</button></div></div>
           <label class="f" for="dx-th">Thème
             <select class="fld" id="dx-th"></select>
           </label>
         </div>
-        <p class="m-0">Ce dictionnaire n'a pas encore été relu par un professionnel. Si un mot porte la mention «&nbsp;À vérifier avec ton formateur&nbsp;», demande-lui avant de t'en servir.</p>
+        <p class="m-0">Pas encore relu par un professionnel. Demande à ton formateur avant de te servir d'un mot marqué «&nbsp;À vérifier&nbsp;».</p>
         <p class="msg m-0" id="dx-n" role="status"></p>
         <dl class="lx" id="dx-list"></dl>
         <button class="btn" type="button" id="dx-plus" hidden>Afficher plus de mots</button>
@@ -8490,7 +8492,7 @@ refer to|se reporter à|
 as required|selon le besoin|
 if necessary|si nécessaire|
 unless otherwise specified|sauf indication contraire|
-approved data|données approuvées|
+approved data|données approuvées|Les documents acceptés par l'autorité ou le titulaire de la conception, sur lesquels s'appuie une réparation.
 illustration|illustration|
 index|index|
 table of contents|table des matières|
@@ -8500,45 +8502,45 @@ data sheet|fiche technique|
 safety data sheet (SDS)|fiche de données de sécurité (FDS)|À lire avant d'utiliser un produit chimique.
 #maint|Gestes de maintenance
 maintenance|maintenance, entretien|
-line maintenance|maintenance en ligne|
-base maintenance|maintenance en base|
+line maintenance|maintenance en ligne|Les petits travaux entre deux vols ou la nuit.
+base maintenance|maintenance en base|Les gros travaux, avec l'avion arrêté au hangar.
 scheduled maintenance|maintenance programmée|
 unscheduled maintenance|maintenance non programmée|
-overhaul|révision générale|
+overhaul|révision générale|Démontage, contrôle et remise en état complète d'un équipement.
 repair|réparation, réparer|
 modification|modification|
 upgrade|mise à niveau|
 servicing|entretien courant|Les pleins, les niveaux, les pressions.
 to check|vérifier|
 to test|essayer, tester|
-functional test|essai fonctionnel|
-operational check|vérification du fonctionnement|
-leak test|essai d'étanchéité|
-to adjust|régler, ajuster|
+functional test|essai fonctionnel|Vérifie, avec des mesures, que l'équipement fonctionne dans les limites demandées.
+operational check|vérification du fonctionnement|Vérifie seulement que l'équipement marche, sans mesurer.
+leak test|essai d'étanchéité|Cherche une fuite, souvent en mettant le circuit sous pression.
+to adjust|régler, ajuster|Amener une pièce à la valeur ou à la position demandée.
 rigging|réglage|Réglage des commandes de vol, des câbles et des portes.
 to clean|nettoyer|
 to lubricate, to grease|lubrifier, graisser|
-to drain|vidanger, purger|
+to drain|vidanger, purger|Laisser couler un liquide hors d'un réservoir ou d'un circuit.
 to bleed|purger|Purger l'air d'un circuit hydraulique. « Bleed air » désigne l'air prélevé sur le moteur.
 to flush|rincer|Comme adjectif, « flush » veut dire affleurant.
 to fill|remplir|
 to top up|compléter le niveau|
 to inflate|gonfler|
 to deflate|dégonfler|
-to disconnect|débrancher|
+to disconnect|débrancher|Séparer un câble, un tuyau ou un connecteur.
 to connect|brancher, raccorder|
 to loosen|desserrer|
 to unscrew|dévisser|
 to screw|visser|
-to lock|verrouiller, freiner|
+to lock|verrouiller, freiner|Bloquer une pièce pour qu'elle ne bouge plus. Pour une vis ou un écrou, on dit freiner.
 to unlock|déverrouiller|
-to secure|fixer, attacher|
-to safety|freiner, sécuriser|
-to release|relâcher, libérer|
+to secure|fixer, attacher|Attacher une pièce ou la bloquer pour qu'elle ne bouge pas.
+to safety|freiner, sécuriser|Empêcher une vis ou un écrou de se desserrer, par exemple avec du fil à freiner.
+to release|relâcher, libérer|Libérer une pièce ou une pression. Pour un avion ou une pièce, peut aussi vouloir dire remettre en service.
 to align|aligner|
-alignment|alignement|
+alignment|alignement|La bonne position des pièces les unes par rapport aux autres.
 to balance|équilibrer|
-balancing|équilibrage|
+balancing|équilibrage|Répartir les masses pour qu'une pièce tourne sans vibrer.
 to assemble|assembler, monter|
 assembly|ensemble, assemblage|Sur un plan, souvent abrégé « ASSY ».
 reassembly|remontage|
@@ -8554,13 +8556,13 @@ to push|pousser|
 to turn|tourner|
 clockwise (CW)|dans le sens horaire|
 counterclockwise (CCW), anticlockwise|dans le sens antihoraire|« Counterclockwise » en anglais américain, « anticlockwise » en anglais britannique.
-hand tight|serré à la main|
-to energize|mettre sous tension|
-to de-energize|mettre hors tension|
+hand tight|serré à la main|Serré avec les doigts, avant le serrage au couple.
+to energize|mettre sous tension|Alimenter un circuit, électrique ou hydraulique.
+to de-energize|mettre hors tension|Couper l'alimentation d'un circuit.
 to turn on, to switch on|allumer, mettre en marche|
 to turn off, to switch off|éteindre, arrêter|
-to discard|mettre au rebut|
-to scrap|rebuter|
+to discard|mettre au rebut|Jeter une pièce qui ne doit pas être remontée, comme un joint usagé.
+to scrap|rebuter|Déclarer une pièce inutilisable et l'écarter pour de bon.
 to keep, to retain|conserver|
 to store|stocker|
 storage|stockage|
@@ -8570,7 +8572,7 @@ to cover|couvrir|
 to remove dirt|enlever la saleté|
 to measure|mesurer|
 to mark|repérer, marquer|
-marking out|traçage|
+marking out|traçage|Tracer sur la pièce les repères de perçage ou de découpe.
 to monitor|surveiller|
 to replace a seal|remplacer un joint|
 to perform, to carry out|effectuer, réaliser|
@@ -8581,22 +8583,22 @@ access|accès|
 access panel|panneau d'accès|
 close-up|remise en état, fermeture|La fin de la tâche : remettre les panneaux et ranger la zone.
 job set-up|préparation du travail|
-general visual inspection (GVI)|inspection visuelle générale|
-detailed inspection (DET)|inspection détaillée|
-walk-around inspection|tour avion|
-non-destructive testing (NDT)|contrôle non destructif (CND)|
-dye penetrant inspection|ressuage|
-eddy current inspection|contrôle par courants de Foucault|
-ultrasonic inspection|contrôle par ultrasons|
-magnetic particle inspection|magnétoscopie|
-X-ray inspection|radiographie|
+general visual inspection (GVI)|inspection visuelle générale|Inspection à l'œil, de près mais sans outil spécial, pour repérer un défaut évident.
+detailed inspection (DET)|inspection détaillée|Inspection poussée d'une pièce précise, avec un bon éclairage et parfois une loupe ou un miroir.
+walk-around inspection|tour avion|On fait le tour de l'avion pour repérer ce qui est anormal.
+non-destructive testing (NDT)|contrôle non destructif (CND)|Cherche un défaut sans abîmer la pièce.
+dye penetrant inspection|ressuage|Un liquide coloré entre dans les fissures ouvertes en surface et les rend visibles.
+eddy current inspection|contrôle par courants de Foucault|Repère une fissure dans un métal conducteur grâce à un courant créé par une sonde.
+ultrasonic inspection|contrôle par ultrasons|Des ondes sonores traversent la pièce et révèlent un défaut à l'intérieur.
+magnetic particle inspection|magnétoscopie|Réservée aux métaux magnétiques, comme beaucoup d'aciers : une poudre se rassemble sur la fissure.
+X-ray inspection|radiographie|Montre l'intérieur d'une pièce, comme une radio à l'hôpital.
 weighing|pesée|
 weight and balance|masse et centrage|
-aircraft on ground (AOG)|avion immobilisé au sol|
+aircraft on ground (AOG)|avion immobilisé au sol|L'avion ne peut pas repartir : la pièce ou la réparation est urgente.
 spare part|pièce de rechange|
-line replaceable unit (LRU)|équipement remplaçable en ligne|
-consumable|produit consommable|
-serviceable|en état de service|
+line replaceable unit (LRU)|équipement remplaçable en ligne|Un équipement prévu pour être changé vite, sur l'avion.
+consumable|produit consommable|S'use ou disparaît à l'usage : colle, chiffon, graisse.
+serviceable|en état de service|La pièce peut être montée et utilisée. Le contraire est « unserviceable ».
 #def|Défauts et dommages
 damage|dommage, endommagement|Toujours au singulier dans ce sens.
 failure|panne, défaillance|
@@ -8612,51 +8614,51 @@ corroded|corrodé|
 corrosion|corrosion|
 rust|rouille|
 pitting|piqûres|Petits trous laissés par la corrosion.
-stress corrosion|corrosion sous contrainte|
+stress corrosion|corrosion sous contrainte|Fissure due à la corrosion sur une pièce qui supporte un effort.
 galvanic corrosion|corrosion galvanique|Entre deux métaux différents en contact.
 fatigue|fatigue|
 creep|fluage|Déformation lente d'une pièce chaude et chargée.
-nick|entaille|
-gouge|rainure, arrachement|
-burr|bavure|
+nick|entaille|Petite marque creuse sur un bord, souvent due à un choc.
+gouge|rainure, arrachement|Creux large et profond, avec du métal arraché. Plus grave qu'une rayure.
+burr|bavure|Petit bord coupant laissé par un perçage ou une coupe.
 burn, burning|brûlure|
 overheating|surchauffe|
-arcing|arc électrique|
-short circuit|court-circuit|
-open circuit|circuit ouvert|
+arcing|arc électrique|Étincelle entre deux parties sous tension.
+short circuit|court-circuit|Le courant prend un chemin anormal et direct, avec un risque d'échauffement.
+open circuit|circuit ouvert|Le courant ne passe plus : fil coupé ou contact ouvert.
 contamination|contamination, pollution|
-clogged|bouché, colmaté|
-seizure|grippage|
-stiffness|rigidité, raideur|
+clogged|bouché, colmaté|Rien ne passe, ou presque : filtre, tuyau, trou.
+seizure|grippage|Deux pièces qui frottent finissent par se bloquer.
+stiffness|rigidité, raideur|Une commande ou une articulation difficile à bouger. Désigne aussi la résistance d'une pièce à la déformation.
 play, backlash|jeu|« Backlash » : jeu entre dents d'engrenage.
 vibration|vibration|
 noise|bruit|
 debonding|décollement|Une couche collée qui se sépare.
-disbonded|décollé|
-blister|cloque|
+disbonded|décollé|Se dit d'une couche collée qui s'est séparée.
+blister|cloque|Petite bosse sous une peinture ou un revêtement.
 dirt|saleté|
-debris|débris|
-distortion|déformation|
+debris|débris|Morceaux de matière qui ne devraient pas être là.
+distortion|déformation|La pièce n'a plus sa forme d'origine, par exemple après un choc ou une forte chaleur.
 deformation|déformation|
 rupture|rupture|
 bird strike|impact d'oiseau|
-lightning strike|foudroiement|
+lightning strike|foudroiement|L'avion a été touché par la foudre.
 hard landing, heavy landing|atterrissage dur|Impose une inspection avant de revoler.
 tail strike|contact de la queue avec la piste|
-within limits|dans les limites|
-out of limits|hors limites|
-out of tolerance|hors tolérance|
-allowable damage|dommage admissible|
-wear limit|limite d'usure|
-intermittent fault|panne intermittente|
-seepage|suintement|
+within limits|dans les limites|La valeur mesurée est acceptée par la documentation.
+out of limits|hors limites|La valeur mesurée n'est pas acceptée par la documentation.
+out of tolerance|hors tolérance|La cote mesurée sort de l'écart permis.
+allowable damage|dommage admissible|Dommage assez petit pour être accepté par la documentation, parfois sous conditions.
+wear limit|limite d'usure|La valeur à partir de laquelle une pièce usée doit être changée ou réparée.
+intermittent fault|panne intermittente|La panne apparaît, puis disparaît.
+seepage|suintement|Un liquide apparaît très lentement en surface, moins vite qu'une fuite.
 stain|tache|
-misalignment|défaut d'alignement|
+misalignment|défaut d'alignement|Deux pièces ne sont pas dans le même axe.
 #out|Outils et mesures
 tool|outil|
 hand tool|outil à main|
 power tool|outil électrique ou pneumatique|
-special tool|outillage spécial|
+special tool|outillage spécial|Outil prévu pour une tâche précise et demandé par la documentation.
 toolbox|caisse à outils|
 tool control|contrôle des outils|On compte ses outils avant et après.
 wrench, spanner|clé|« Wrench » en anglais américain, « spanner » en anglais britannique.
@@ -8665,33 +8667,33 @@ ring spanner, box-end wrench|clé polygonale|
 combination wrench|clé mixte|
 adjustable wrench|clé à molette|
 Allen key, hex key|clé Allen, clé six pans|
-socket|douille|
-ratchet|cliquet|
+socket|douille|Se monte sur un cliquet pour serrer ou desserrer.
+ratchet|cliquet|Poignée qui serre dans un sens et tourne à vide dans l'autre.
 extension bar|rallonge|
 screwdriver|tournevis|
 Phillips screwdriver|tournevis cruciforme|
 pliers|pince|
 long-nose pliers|pince à bec long|
 cutting pliers|pince coupante|
-crimping tool|pince à sertir|
-wire stripper|pince à dénuder|
-lockwire pliers|pince à freiner|
+crimping tool|pince à sertir|Écrase une cosse ou un contact sur un fil pour les relier.
+wire stripper|pince à dénuder|Retire l'isolant au bout d'un fil sans couper le métal.
+lockwire pliers|pince à freiner|Pour tordre le fil à freiner de façon régulière.
 hammer|marteau|
-mallet|maillet|
-punch|chasse-goupille, pointeau|
+mallet|maillet|Marteau à tête souple, pour frapper sans marquer.
+punch|chasse-goupille, pointeau|Le chasse-goupille pousse une goupille hors de son trou. Le pointeau marque un point avant perçage.
 chisel|burin|
 file|lime|Désigne aussi un fichier ou un dossier.
-hacksaw|scie à métaux|
+hacksaw|scie à métaux|Scie à main pour couper le métal.
 drill bit|foret|
-reamer|alésoir|
-to ream|aléser|
-countersink|fraise, fraisage|
-to countersink|fraiser|
-tap|taraud|
-to tap|tarauder|
-die|filière|
+reamer|alésoir|Outil coupant qui finit un trou au diamètre exact.
+to ream|aléser|Finir un trou déjà percé pour obtenir le diamètre exact.
+countersink|fraise, fraisage|Creux en cône au bord d'un trou, pour qu'une tête fraisée ne dépasse pas. Désigne aussi l'outil.
+to countersink|fraiser|Creuser en cône le bord d'un trou pour y loger une tête fraisée.
+tap|taraud|Outil qui taille un filetage dans un trou.
+to tap|tarauder|Tailler un filetage dans un trou.
+die|filière|Outil qui taille un filetage sur une tige.
 vise, vice|étau|
-clamp|collier, serre-joint|
+clamp|collier, serre-joint|Le collier tient un tuyau ou des fils. Le serre-joint maintient des pièces pendant le travail.
 rivet gun|pistolet à riveter|
 bucking bar|tas à river|La masse tenue derrière le rivet pendant la frappe.
 Cleco fastener|agrafe d'épinglage|Tient les tôles en place avant le rivetage.
@@ -8706,21 +8708,21 @@ magnifying glass|loupe|
 gauge, gage|jauge, calibre|« Gage » est l'orthographe américaine.
 ruler|règle, réglet|
 tape measure|mètre ruban|
-caliper, vernier caliper|pied à coulisse|
-micrometer|micromètre, palmer|
-dial indicator, dial gauge|comparateur|
+caliper, vernier caliper|pied à coulisse|Mesure une longueur, un diamètre ou une profondeur.
+micrometer|micromètre, palmer|Mesure une épaisseur ou un diamètre au centième de millimètre.
+dial indicator, dial gauge|comparateur|Mesure un très petit déplacement avec une aiguille ou un écran.
 depth gauge|jauge de profondeur|
-pressure gauge|manomètre|
-multimeter|multimètre|
-hoist|palan|
+pressure gauge|manomètre|Affiche la pression d'un circuit ou d'un pneu.
+multimeter|multimètre|Mesure une tension, un courant ou une résistance.
+hoist|palan|Appareil de levage à chaîne ou à câble.
 crane|grue|
-sling|élingue|
-jack|vérin, cric|
+sling|élingue|Sangle, câble ou chaîne placé autour d'une charge à lever.
+jack|vérin, cric|Appareil qui sert à lever l'avion ou une roue. En électricité, « jack » désigne aussi une prise.
 maintenance stand|plateforme d'accès|
 ladder|échelle|
 stepladder|escabeau|
 workbench|établi|
-test bench|banc d'essai|
+test bench|banc d'essai|Installation qui essaie un équipement déposé de l'avion.
 jig|gabarit, bâti|Maintient les pièces pendant l'assemblage.
 length|longueur|
 width|largeur|
@@ -8731,9 +8733,9 @@ diameter|diamètre|
 radius|rayon|
 weight|masse, poids|
 size|taille, dimension|
-accuracy|précision|
-tolerance|tolérance|
-fit|ajustement|
+accuracy|précision|Dit si la mesure est proche de la vraie valeur.
+tolerance|tolérance|L'écart permis autour de la cote demandée.
+fit|ajustement|La façon dont deux pièces entrent l'une dans l'autre : avec du jeu ou serrées.
 inch (in)|pouce|2,54 cm.
 foot, feet (ft)|pied, pieds|30,48 cm.
 pound (lb)|livre|Environ 0,454 kg.
@@ -8744,117 +8746,117 @@ gallon (US gallon)|gallon américain|Environ 3,785 litres.
 fastener|fixation|
 hardware|visserie, quincaillerie|En informatique : le matériel.
 screw|vis|
-machine screw|vis à métaux|
-self-tapping screw|vis autotaraudeuse|
-countersunk screw|vis à tête fraisée|
+machine screw|vis à métaux|Se visse dans un trou déjà fileté ou dans un écrou.
+self-tapping screw|vis autotaraudeuse|Taille elle-même son filetage en entrant dans la matière.
+countersunk screw|vis à tête fraisée|Sa tête conique entre dans la pièce et ne dépasse pas.
 head|tête|
 hexagonal head|tête hexagonale|
-thread|filetage|
+thread|filetage|Le relief en hélice d'une vis ou d'un trou fileté.
 threaded|fileté|
 pitch|pas|Le pas d'un filetage, d'une hélice ou d'un rang de rivets. En vol, « pitch » est le tangage.
-self-locking nut|écrou autofreiné|
+self-locking nut|écrou autofreiné|Résiste au desserrage sans fil ni goupille. Vérifie dans la documentation s'il peut être réutilisé.
 anchor nut|écrou prisonnier, écrou à river|Fixé à demeure sur la structure.
 castellated nut, castle nut|écrou à créneaux|Se freine avec une goupille fendue.
-wing nut|écrou papillon|
-locknut|contre-écrou|
+wing nut|écrou papillon|Se serre à la main grâce à ses deux ailettes.
+locknut|contre-écrou|Écrou serré contre un autre pour l'empêcher de tourner.
 lock washer|rondelle frein, rondelle de blocage|Nom général : elle peut être fendue, à dents ou à languette. Vérifie la référence de la pièce.
-tab washer|rondelle frein à languette|
-spring washer|rondelle élastique|
-shim|cale d'épaisseur|
-spacer|entretoise|
-bushing|bague, coussinet|
+tab washer|rondelle frein à languette|On replie sa languette contre l'écrou pour l'empêcher de tourner.
+spring washer|rondelle élastique|Fait ressort sous la tête de vis ou l'écrou.
+shim|cale d'épaisseur|Fine lame de métal qui rattrape un petit écart entre deux pièces.
+spacer|entretoise|Pièce qui garde une distance fixe entre deux autres.
+bushing|bague, coussinet|Bague montée dans un trou, où tourne ou glisse un axe.
 pin|goupille, axe, broche|Dans un connecteur électrique : une broche.
-dowel|pion de centrage|
-clevis pin|axe de chape|
-clevis|chape|
-circlip, snap ring|circlip, anneau élastique|
-key|clavette|
-quick-release fastener|attache rapide|
+dowel|pion de centrage|Petite tige qui place deux pièces exactement l'une sur l'autre.
+clevis pin|axe de chape|Axe lisse qui traverse une chape pour faire une articulation.
+clevis|chape|Pièce en forme de U, traversée par un axe.
+circlip, snap ring|circlip, anneau élastique|Anneau ouvert, logé dans une gorge, qui retient une pièce sur un arbre ou dans un trou.
+key|clavette|Petite pièce de métal qui empêche une roue ou une poulie de tourner sur son arbre. Hors mécanique : clé, touche.
+quick-release fastener|attache rapide|S'ouvre et se ferme vite, souvent d'un quart de tour, sur un panneau.
 latch|verrou, loquet|
 hinge|charnière|
-bracket|support, équerre|
+bracket|support, équerre|Petite pièce qui porte ou fixe un équipement.
 fitting|ferrure, raccord|Ferrure sur une structure, raccord sur une tuyauterie.
-flange|bride|
-solid rivet|rivet plein|
-blind rivet|rivet aveugle|
-rivet pitch|pas des rivets|
+flange|bride|Bord plat percé de trous, qui sert à assembler deux tuyaux ou deux pièces.
+solid rivet|rivet plein|On écrase son extrémité : il faut accéder aux deux côtés de la tôle.
+blind rivet|rivet aveugle|Se pose d'un seul côté de la tôle.
+rivet pitch|pas des rivets|La distance entre deux rivets d'une même rangée.
 row of rivets|rangée de rivets|
 hole|trou|
 spring|ressort|
-seal|joint d'étanchéité|
-O-ring|joint torique|
-gasket|joint plat|
+seal|joint d'étanchéité|Empêche un liquide ou un gaz de passer.
+O-ring|joint torique|Anneau souple qui empêche une fuite.
+gasket|joint plat|Joint mis à plat entre deux surfaces fixes.
 packing|joint, garniture d'étanchéité|Dans les manuels américains, souvent un joint torique : « O-ring packing ».
-grommet|passe-fil|
+grommet|passe-fil|Bague souple qui protège des fils au passage d'une cloison.
 clip|attache, clip|
 cable tie|collier de câblage|
 chain|chaîne|
 belt|courroie|
-pulley|poulie|
-gear|engrenage, pignon|
-sprocket|roue dentée|
-shaft|arbre|
-rod|bielle, tige|
+pulley|poulie|Roue à gorge qui guide un câble ou une courroie.
+gear|engrenage, pignon|Roue dentée. Attention : « gear » désigne souvent aussi le train d'atterrissage.
+sprocket|roue dentée|Roue à dents qui entraîne une chaîne.
+shaft|arbre|Pièce longue qui tourne et transmet un mouvement.
+rod|bielle, tige|La bielle transmet un mouvement entre deux pièces. Tige est le mot général.
 lever|levier|
 turnbuckle|tendeur|Règle la tension d'un câble.
-control cable|câble de commande|
-end fitting|embout|
+control cable|câble de commande|Relie la commande du pilote à la gouverne sur certains avions.
+end fitting|embout|Pièce fixée au bout d'un câble ou d'une bielle pour l'attacher.
 #mat|Matériaux et procédés
 material|matériau|
 steel|acier|
 stainless steel|acier inoxydable|
-alloy|alliage|
+alloy|alliage|Mélange de métaux, pour obtenir de meilleures propriétés.
 aluminium, aluminum|aluminium|« Aluminum » est l'orthographe américaine.
 titanium|titane|
 copper|cuivre|
 magnesium|magnésium|
 nickel|nickel|
-composite|composite|
+composite|composite|Des fibres tenues par une résine, par exemple.
 carbon fibre, carbon fiber|fibre de carbone|
 fibreglass, fiberglass|fibre de verre|
-honeycomb|nid d'abeille|
-resin|résine|
+honeycomb|nid d'abeille|Cœur léger en forme d'alvéoles, placé entre deux peaux.
+resin|résine|Le liquide qui durcit et tient les fibres d'un composite.
 epoxy|époxy|
 layer, ply|couche, pli|
-lay-up|drapage|
-curing|polymérisation|
-autoclave|autoclave|
+lay-up|drapage|Poser les plis de composite un par un dans le moule.
+curing|polymérisation|La résine durcit, souvent avec de la chaleur.
+autoclave|autoclave|Four sous pression, pour durcir des pièces composites.
 mould, mold|moule|
-vacuum bag|bâche à vide|
+vacuum bag|bâche à vide|Film étanche posé sur une pièce composite : on retire l'air pour presser les plis.
 adhesive|adhésif, colle|
 bonding agent|agent de collage|
 sheet metal|tôle|
 bending|pliage, cintrage|
 forming|formage|
-machining|usinage|
-milling|fraisage|
-turning|tournage|
-grinding|rectification, meulage|
+machining|usinage|Enlever de la matière avec une machine pour donner sa forme à une pièce.
+milling|fraisage|Usinage avec un outil qui tourne.
+turning|tournage|Usinage d'une pièce qui tourne.
+grinding|rectification, meulage|Enlever de la matière avec une meule ou un abrasif.
 polishing|polissage|
 cutting|découpe, coupe|
-welding|soudage|
-brazing|brasage fort|
+welding|soudage|Assembler deux pièces en faisant fondre leurs bords.
+brazing|brasage fort|Assembler deux métaux avec un métal d'apport fondu, à plus de 450 °C environ. Les pièces, elles, ne fondent pas.
 soldering|brasage tendre|La soudure à l'étain des fils et composants.
-heat treatment|traitement thermique|
+heat treatment|traitement thermique|Chauffer puis refroidir un métal pour changer sa dureté ou sa résistance.
 surface treatment|traitement de surface|
-anodizing, anodising|anodisation|
-plating|dépôt métallique, revêtement électrolytique|
-shot peening|grenaillage|
+anodizing, anodising|anodisation|Traitement qui forme une couche protectrice sur l'aluminium.
+plating|dépôt métallique, revêtement électrolytique|Fine couche de métal déposée sur une pièce, contre la corrosion ou l'usure.
+shot peening|grenaillage|On projette de petites billes sur le métal pour qu'il résiste mieux à la fatigue.
 painting|peinture|L'opération. Le produit se dit « paint ».
 paint|peinture|
 primer|primaire, apprêt|La première couche, avant la peinture.
 coating|revêtement|Une couche déposée en surface.
-paint stripping|décapage|
-masking|masquage|
+paint stripping|décapage|Enlever la peinture avec un produit ou un procédé autorisé.
+masking|masquage|Couvrir les zones qui ne doivent pas être peintes ou traitées.
 drying|séchage|
 hardness|dureté|
-strength|résistance|
-stress|contrainte|
+strength|résistance|L'effort qu'une pièce supporte avant de céder.
+stress|contrainte|En mécanique, la force répartie sur une surface de la pièce. Pour une personne : le stress.
 strain|déformation|Faux ami possible : en mécanique, « stress » est la contrainte, « strain » la déformation.
-tension|traction|
-compression|compression|
-shear|cisaillement|
-torsion|torsion|
+tension|traction|Effort qui tire sur la pièce. La tension électrique se dit « voltage ».
+compression|compression|Effort qui écrase la pièce.
+shear|cisaillement|Effort qui fait glisser une partie de la pièce sur l'autre, comme des ciseaux.
+torsion|torsion|Effort qui tord la pièce.
 load|charge|
 rubber|caoutchouc|
 plastic|plastique|
@@ -8864,18 +8866,18 @@ fabric|tissu, toile|
 foam|mousse|
 grease|graisse|
 oil|huile|
-solvent|solvant|
+solvent|solvant|Produit qui dissout la graisse, la colle ou la peinture. Lis sa fiche de sécurité avant usage.
 lubricant|lubrifiant|
-corrosion inhibitor|inhibiteur de corrosion|
+corrosion inhibitor|inhibiteur de corrosion|Produit appliqué pour ralentir ou empêcher la corrosion.
 additive manufacturing|fabrication additive|L'impression 3D.
 raw material|matière première|
-batch number|numéro de lot|
+batch number|numéro de lot|Permet de retrouver tous les produits fabriqués ensemble.
 expiry date, shelf life|date de péremption, durée de stockage|« Expiry date » est la date, « shelf life » la durée.
 #struct|Structure
 aircraft|aéronef, avion|Invariable : one aircraft, two aircraft.
-airframe|cellule|
+airframe|cellule|La structure de l'avion, sans les moteurs.
 structure|structure|
-primary structure|structure primaire|
+primary structure|structure primaire|Les parties qui portent les efforts du vol. Leur rupture mettrait l'avion en danger.
 fuselage|fuselage|
 nose|nez|
 tail|queue|
@@ -8893,31 +8895,31 @@ galley|office|La cuisine de bord.
 aisle|couloir, allée|
 floor|plancher|
 floor panel|panneau de plancher|
-floor beam|traverse de plancher|
-pressure bulkhead|cloison étanche|
-former|couple|
-longeron|longeron|
-rib|nervure|
+floor beam|traverse de plancher|Poutre en travers du fuselage, qui porte le plancher.
+pressure bulkhead|cloison étanche|Ferme la partie pressurisée du fuselage.
+former|couple|Élément qui donne sa forme au fuselage. À ne pas confondre avec le couple de serrage.
+longeron|longeron|Pièce longue et solide, dans le sens de la longueur du fuselage. Le longeron d'aile se dit « spar ».
+rib|nervure|Donne à l'aile son profil. Placée dans le sens de l'avant vers l'arrière.
 beam|poutre|
-strut|contrefiche, mât|
+strut|contrefiche, mât|Barre qui supporte un effort entre deux points. « Landing gear strut » : jambe de train.
 doubler|doubleur|Tôle ajoutée pour renforcer ou réparer.
-splice|éclisse, raccordement|
+splice|éclisse, raccordement|Pièce ou zone qui raccorde deux éléments. En électricité : raccord entre deux fils.
 reinforcement|renfort|
-stressed skin|revêtement travaillant|
+stressed skin|revêtement travaillant|Le revêtement participe à la résistance de la structure.
 panel|panneau|
-fairing|carénage|
+fairing|carénage|Pièce légère qui améliore l'écoulement de l'air.
 radome|radôme|Le nez qui protège l'antenne radar.
-wing root|emplanture de l'aile|
-leading edge|bord d'attaque|
-trailing edge|bord de fuite|
-wingspan|envergure|
+wing root|emplanture de l'aile|L'endroit où l'aile rejoint le fuselage.
+leading edge|bord d'attaque|Le bord avant de l'aile.
+trailing edge|bord de fuite|Le bord arrière de l'aile.
+wingspan|envergure|La distance d'un bout d'aile à l'autre.
 winglet|ailette de bout d'aile|
-wing box|caisson de voilure|
-fin, vertical stabilizer|dérive|
-horizontal stabilizer, tailplane|plan horizontal, stabilisateur|
-empennage|empennage|
-pylon|pylône, mât réacteur|
-nacelle|nacelle|
+wing box|caisson de voilure|La partie centrale et résistante de l'aile. Elle contient souvent du carburant.
+fin, vertical stabilizer|dérive|La partie fixe et verticale de la queue. La partie mobile est le « rudder ».
+horizontal stabilizer, tailplane|plan horizontal, stabilisateur|Le plan horizontal de la queue.
+empennage|empennage|L'ensemble de la queue : dérive et plan horizontal.
+pylon|pylône, mât réacteur|Pièce qui relie le moteur à l'aile ou au fuselage.
+nacelle|nacelle|L'enveloppe qui entoure le moteur.
 engine mount|support moteur, attache moteur|
 attachment|fixation|
 joint|assemblage, jonction|
@@ -8927,41 +8929,41 @@ left-hand side (LH)|côté gauche|Toujours vu depuis le poste de pilotage, vers 
 right-hand side (RH)|côté droit|
 forward (FWD)|avant, vers l'avant|
 aft|arrière, vers l'arrière|
-inboard|intérieur, côté fuselage|
-outboard|extérieur, côté bout d'aile|
+inboard|intérieur, côté fuselage|Du côté le plus proche du fuselage.
+outboard|extérieur, côté bout d'aile|Du côté le plus éloigné du fuselage.
 upper|supérieur|
 lower|inférieur|
-drain hole|trou de drainage|
+drain hole|trou de drainage|Laisse sortir l'eau. Il ne doit pas être bouché.
 fail-safe|à sécurité intégrée|Une défaillance ne met pas l'ensemble en danger.
-damage tolerance|tolérance aux dommages|
+damage tolerance|tolérance aux dommages|La structure supporte un défaut sans danger jusqu'à ce qu'une inspection le trouve.
 #vol|Aérodynamique et commandes de vol
-lift|portance|
-drag|traînée|
-thrust|poussée|
+lift|portance|La force qui porte l'avion. Le verbe « to lift » veut dire soulever.
+drag|traînée|La force de l'air qui freine l'avion.
+thrust|poussée|La force qui fait avancer l'avion.
 airflow|écoulement de l'air|
 airfoil, aerofoil|profil aérodynamique|
-angle of attack (AOA)|incidence|
-stall|décrochage|
+angle of attack (AOA)|incidence|L'angle entre l'aile et l'air qui arrive sur elle.
+stall|décrochage|L'aile perd de la portance quand l'incidence est trop grande.
 stall warning|avertisseur de décrochage|
 centre of gravity (CG)|centre de gravité|
-control surface|gouverne|
+control surface|gouverne|Surface mobile qui permet de diriger l'avion.
 primary flight controls|commandes de vol primaires|
 secondary flight controls|commandes de vol secondaires|
-slat|bec de bord d'attaque|
-spoiler|spoiler, destructeur de portance|
+slat|bec de bord d'attaque|Partie mobile à l'avant de l'aile, sortie à basse vitesse.
+spoiler|spoiler, destructeur de portance|Panneau qui se lève sur l'aile pour réduire la portance.
 speed brake, airbrake|aérofrein|
-high-lift devices|dispositifs hypersustentateurs|
-trim tab|compensateur|
-trim|compensation, trim|
-fly-by-wire (FBW)|commandes de vol électriques|
+high-lift devices|dispositifs hypersustentateurs|Becs et volets, qui augmentent la portance à basse vitesse.
+trim tab|compensateur|Petite surface au bord d'une gouverne, qui réduit l'effort du pilote.
+trim|compensation, trim|Réglage qui garde l'avion en équilibre sans effort continu sur les commandes.
+fly-by-wire (FBW)|commandes de vol électriques|Les ordres du pilote passent par des signaux électriques et des calculateurs.
 control column|manche|
 sidestick|mini-manche latéral|
-rudder pedals|palonnier|
+rudder pedals|palonnier|Les pédales qui commandent la gouverne de direction.
 yaw damper|amortisseur de lacet|
 autopilot|pilote automatique|
 pitch|tangage|
-roll|roulis|
-yaw|lacet|
+roll|roulis|L'avion s'incline à gauche ou à droite.
+yaw|lacet|Le nez tourne à gauche ou à droite.
 bank|inclinaison|
 take-off|décollage|
 climb|montée|
@@ -8969,7 +8971,7 @@ cruise|croisière|
 descent|descente|
 approach|approche|
 landing|atterrissage|
-go-around|remise de gaz|
+go-around|remise de gaz|Le pilote interrompt l'atterrissage et remonte.
 airspeed|vitesse par rapport à l'air|
 altitude|altitude|
 heading|cap|
@@ -8981,38 +8983,38 @@ hydraulic system|circuit hydraulique|
 hydraulic fluid|liquide hydraulique|
 hydraulic power|génération hydraulique|
 reservoir|bâche, réservoir|En hydraulique, on dit souvent « bâche ».
-accumulator|accumulateur|
+accumulator|accumulateur|Garde du liquide hydraulique sous pression, même sans pompe. Danger s'il n'est pas dépressurisé.
 pump|pompe|
 engine-driven pump|pompe entraînée par le moteur|
 electric pump|pompe électrique|
 hand pump|pompe à main|
-valve|vanne, clapet, soupape|
-check valve|clapet antiretour|
-relief valve|soupape de surpression|
-shut-off valve|vanne d'arrêt|
-actuator|vérin, actionneur|
-servo-control|servocommande|
+valve|vanne, clapet, soupape|Ouvre, ferme ou règle le passage d'un fluide.
+check valve|clapet antiretour|Laisse passer le fluide dans un seul sens.
+relief valve|soupape de surpression|S'ouvre quand la pression devient trop forte.
+shut-off valve|vanne d'arrêt|Coupe complètement l'arrivée du fluide.
+actuator|vérin, actionneur|Transforme une énergie en mouvement, par exemple pour sortir le train.
+servo-control|servocommande|Vérin qui déplace une gouverne à la place de la force du pilote.
 filter|filtre|
 line|tuyauterie, conduite|
-union|raccord|
-manifold|collecteur|
+union|raccord|Pièce qui relie deux tuyaux et se démonte.
+manifold|collecteur|Pièce où plusieurs tuyaux se rejoignent.
 pressure|pression|
 flow|débit|
 fuel|carburant|
 fuel system|circuit carburant|
 fuel tank|réservoir de carburant|
 fuel gauge|jauge de carburant|
-refuelling, refueling|avitaillement|
+refuelling, refueling|avitaillement|Remplir les réservoirs de l'avion.
 defuelling, defueling|reprise de carburant|
-cross-feed|intercommunication|
-jettison, fuel dumping|vidange en vol|
-vent|mise à l'air libre|
-water drain|purge d'eau|
+cross-feed|intercommunication|Permet d'alimenter un moteur avec le réservoir de l'autre côté.
+jettison, fuel dumping|vidange en vol|Vider du carburant en vol pour alléger l'avion.
+vent|mise à l'air libre|Laisse l'air entrer ou sortir d'un réservoir.
+water drain|purge d'eau|Retire l'eau tombée au fond d'un réservoir de carburant.
 pneumatic system|circuit pneumatique|
 bleed air|air de prélèvement|Air chaud sous pression, prélevé sur le moteur.
 air conditioning|conditionnement d'air|
 air conditioning pack|groupe de conditionnement d'air|
-heat exchanger|échangeur de chaleur|
+heat exchanger|échangeur de chaleur|Fait passer la chaleur d'un fluide à l'autre sans les mélanger.
 duct|conduit, gaine|
 fan|ventilateur, soufflante|
 cabin pressurization, pressurisation|pressurisation de la cabine|
@@ -9038,20 +9040,20 @@ tyre, tire|pneu, pneumatique|
 brake|frein|
 brake pad, brake disc|plaquette de frein, disque de frein|
 parking brake|frein de parc|
-anti-skid|antipatinage|
+anti-skid|antipatinage|Évite le blocage des roues au freinage.
 nose wheel steering|orientation du train avant|
-axle|essieu, fusée|
+axle|essieu, fusée|La pièce autour de laquelle tourne la roue.
 safety pin|goupille de sécurité|Avec une flamme rouge « Remove before flight ».
-downlock|verrouillage train sorti|
-uplock|verrouillage train rentré|
+downlock|verrouillage train sorti|Garde le train bloqué en position sortie.
+uplock|verrouillage train rentré|Garde le train bloqué en position rentrée.
 water and waste|eau et déchets|
 lavatory|toilettes|
 emergency equipment|équipement de secours|
 life vest, life jacket|gilet de sauvetage|
 escape slide|toboggan d'évacuation|
-auxiliary power unit (APU)|groupe auxiliaire de puissance|
+auxiliary power unit (APU)|groupe auxiliaire de puissance|Petit moteur, souvent dans la queue, qui fournit de l'électricité et de l'air au sol.
 warning light|voyant d'alarme|
-backup, standby|de secours|
+backup, standby|de secours|Prend le relais si l'équipement principal tombe en panne.
 overpressure|surpression|
 overspeed|survitesse|
 #mot|Moteur et hélice
@@ -9059,9 +9061,9 @@ engine|moteur|
 power plant, powerplant|groupe motopropulseur|
 gas turbine engine|turbine à gaz|
 turbojet|turboréacteur|
-turbofan|turboréacteur à double flux|
-turboprop|turbopropulseur|
-turboshaft|turbomoteur|
+turbofan|turboréacteur à double flux|Une grande soufflante à l'avant donne la plus grande partie de la poussée sur les avions de ligne.
+turboprop|turbopropulseur|Une turbine entraîne une hélice.
+turboshaft|turbomoteur|Une turbine entraîne un arbre, comme sur beaucoup d'hélicoptères.
 piston engine|moteur à pistons|
 electric motor|moteur électrique|« Engine » pour un moteur thermique, « motor » pour un moteur électrique ou hydraulique.
 air intake, inlet|entrée d'air|
@@ -9074,27 +9076,27 @@ high-pressure turbine (HPT)|turbine haute pression|
 low-pressure turbine (LPT)|turbine basse pression|
 exhaust|échappement|
 exhaust nozzle|tuyère d'éjection|
-thrust reverser|inverseur de poussée|
+thrust reverser|inverseur de poussée|Dirige la poussée vers l'avant pour aider à freiner à l'atterrissage.
 afterburner|postcombustion|
 fan blade|aube de soufflante|
 blade|aube, pale|Aube dans un moteur, pale sur une hélice ou un rotor.
-vane|aube fixe, aube directrice|
-stator|stator|
-rotor|rotor|
+vane|aube fixe, aube directrice|Petite aile fixe ou orientable qui guide l'air dans le moteur. Elle ne tourne pas avec le rotor.
+stator|stator|La partie qui ne tourne pas.
+rotor|rotor|La partie qui tourne.
 disk, disc|disque|
-casing, case|carter|
+casing, case|carter|L'enveloppe qui entoure et protège le moteur ou un mécanisme.
 gearbox|boîte d'engrenages, boîte de transmission|
-accessory gearbox (AGB)|boîtier d'entraînement des accessoires|
+accessory gearbox (AGB)|boîtier d'entraînement des accessoires|Entraîne les pompes et les génératrices avec la rotation du moteur.
 reduction gear|réducteur|
-bypass ratio|taux de dilution|
+bypass ratio|taux de dilution|Compare l'air qui contourne le cœur du moteur à l'air qui le traverse.
 engine pressure ratio (EPR)|rapport de pression moteur|
-exhaust gas temperature (EGT)|température des gaz d'échappement|
-compressor stall|décrochage du compresseur|
+exhaust gas temperature (EGT)|température des gaz d'échappement|Une valeur trop haute peut signaler un problème du moteur.
+compressor stall|décrochage du compresseur|L'air s'écoule mal sur les aubes du compresseur. Le moteur peut perdre de la puissance ou faire un bruit fort.
 surge|pompage|Le compresseur « pompe » : l'écoulement d'air s'inverse. En électricité : surtension.
 starter|démarreur|
 start|démarrage|
 ignition|allumage|
-igniter|allumeur|
+igniter|allumeur|Produit l'étincelle dans un moteur à turbine. Sur un moteur à pistons, on dit « spark plug ».
 spark plug|bougie|
 fuel nozzle|injecteur de carburant|
 fuel flow|débit de carburant|
@@ -9106,7 +9108,7 @@ oil pressure|pression d'huile|
 oil change|vidange d'huile|
 magnetic chip detector|bouchon magnétique|Retient les particules métalliques de l'huile. On l'inspecte pour repérer une usure.
 throttle, thrust lever|manette des gaz|
-idle|ralenti|
+idle|ralenti|Le moteur tourne à son régime le plus bas.
 full power|pleine puissance|
 engine run-up|point fixe|Essai du moteur au sol.
 engine shutdown|arrêt du moteur|
@@ -9118,51 +9120,51 @@ propeller|hélice|
 propeller blade|pale d'hélice|
 propeller pitch|pas de l'hélice|
 variable-pitch propeller|hélice à pas variable|
-feathering|mise en drapeau|
-hub|moyeu|
-spinner|casserole d'hélice|
+feathering|mise en drapeau|Les pales se placent dans le sens de l'air, pour freiner le moins possible quand le moteur est arrêté.
+hub|moyeu|La pièce centrale où sont fixées les pales.
+spinner|casserole d'hélice|Le cône qui couvre le centre de l'hélice.
 cylinder|cylindre|
 piston|piston|
-crankshaft|vilebrequin|
-camshaft|arbre à cames|
+crankshaft|vilebrequin|Transforme le va-et-vient des pistons en rotation.
+camshaft|arbre à cames|Commande l'ouverture des soupapes.
 connecting rod|bielle|
 crankcase|carter moteur|
 carburettor, carburetor|carburateur|
 turbocharger|turbocompresseur|
 cooling|refroidissement|
-hot section|partie chaude|
+hot section|partie chaude|La chambre de combustion et les turbines.
 #hel|Hélicoptère
 helicopter|hélicoptère|
 rotorcraft|giravion, aéronef à voilure tournante|
 main rotor|rotor principal|
-tail rotor|rotor de queue, rotor anticouple|
+tail rotor|rotor de queue, rotor anticouple|Empêche l'hélicoptère de tourner sur lui-même.
 rotor blade|pale de rotor|
-rotor head|tête de rotor|
+rotor head|tête de rotor|Relie les pales au mât du rotor.
 main gearbox (MGB)|boîte de transmission principale (BTP)|
 tail gearbox (TGB)|boîte de transmission arrière (BTA)|
 tail boom|poutre de queue|
 drive shaft|arbre de transmission|
-swashplate|plateau cyclique|
-cyclic control|commande de pas cyclique|
-collective control|commande de pas collectif|
-free wheel|roue libre|
+swashplate|plateau cyclique|Transmet les ordres du pilote aux pales qui tournent.
+cyclic control|commande de pas cyclique|Incline le rotor pour aller en avant, en arrière ou sur les côtés.
+collective control|commande de pas collectif|Change l'angle de toutes les pales en même temps, pour monter ou descendre.
+free wheel|roue libre|Laisse le rotor continuer de tourner si le moteur s'arrête.
 clutch|embrayage|
 rotor brake|frein de rotor|
 skid|patin|
 float|flotteur|
-hover|vol stationnaire|
-autorotation|autorotation|
+hover|vol stationnaire|L'hélicoptère reste en l'air sans avancer.
+autorotation|autorotation|L'air fait tourner le rotor sans le moteur, ce qui permet de se poser en cas de panne.
 ground effect|effet de sol|
-ground resonance|résonance au sol|
+ground resonance|résonance au sol|Vibration dangereuse de l'hélicoptère au sol, qui peut grandir très vite.
 blade tracking|alignement des pales|Vérifie que toutes les pales passent dans le même plan.
 winch, hoist|treuil|
 #elec|Électricité et avionique
 electricity|électricité|
 electrical power|génération électrique|
-current|courant|
-voltage|tension|
+current|courant|Se mesure en ampères.
+voltage|tension|Se mesure en volts.
 power supply|alimentation électrique|
-power|puissance, énergie|
+power|puissance, énergie|En watts, la puissance. « Power on » : sous tension.
 direct current (DC)|courant continu|
 alternating current (AC)|courant alternatif|
 resistance|résistance|La grandeur. Le composant se dit « resistor ».
@@ -9175,36 +9177,36 @@ inverter|onduleur, convertisseur statique|Du courant continu au courant alternat
 generator|génératrice, alternateur|
 battery|batterie|
 battery charger|chargeur de batterie|
-external power, ground power|alimentation de parc|
-busbar, bus|barre de distribution|
-circuit breaker (CB)|disjoncteur|
-fuse|fusible|
-relay|relais|
-switch|interrupteur, contacteur|
+external power, ground power|alimentation de parc|L'électricité fournie à l'avion au sol, moteurs arrêtés.
+busbar, bus|barre de distribution|Barre qui distribue le courant vers plusieurs circuits.
+circuit breaker (CB)|disjoncteur|Coupe le circuit si le courant est trop fort. Ne le réenclenche pas sans suivre la documentation.
+fuse|fusible|Fond et coupe le circuit si le courant est trop fort. Il faut ensuite le remplacer.
+relay|relais|Interrupteur commandé par un autre courant.
+switch|interrupteur, contacteur|Ouvre ou ferme un circuit.
 push-button|bouton-poussoir|
 knob|bouton rotatif|
 light bulb|ampoule|
 wire|fil|
 wiring|câblage|
 cable|câble|
-electrical harness, wiring loom|harnais électrique, faisceau|
+electrical harness, wiring loom|harnais électrique, faisceau|Un ensemble de fils attachés ensemble.
 connector|connecteur|
 plug|fiche, prise mâle|Désigne aussi un bouchon.
 receptacle|embase, prise femelle|
 contact|contact|
 terminal, lug|borne, cosse|« Terminal block » : bornier.
-heat-shrink sleeve|gaine thermorétractable|
-shielding|blindage|
+heat-shrink sleeve|gaine thermorétractable|Tube isolant qui se resserre sur le fil quand on le chauffe.
+shielding|blindage|Protège les fils contre les parasites.
 shielded cable|câble blindé|
 coaxial cable|câble coaxial|
 insulation|isolation|
-insulation resistance test|mesure d'isolement|
-continuity test|test de continuité|
+insulation resistance test|mesure d'isolement|Vérifie que le courant ne passe pas à travers l'isolant.
+continuity test|test de continuité|Vérifie que le courant passe d'un bout à l'autre du fil.
 ground, earth|masse, terre|« Ground » en anglais américain, « earth » en anglais britannique.
-grounding, earthing|mise à la masse, mise à la terre|
-bonding strap, bonding jumper|tresse de métallisation|
+grounding, earthing|mise à la masse, mise à la terre|Relier l'avion ou un équipement à la masse ou à la terre, pour évacuer les charges électriques.
+bonding strap, bonding jumper|tresse de métallisation|Tresse de métal qui relie deux pièces pour que le courant passe entre elles.
 static electricity|électricité statique|
-electrostatic discharge (ESD)|décharge électrostatique|
+electrostatic discharge (ESD)|décharge électrostatique|Petite décharge, parfois invisible, qui peut détruire un composant électronique.
 antistatic wrist strap|bracelet antistatique|
 static discharger|déperditeur de potentiel|Évacue l'électricité statique au bout des ailes et de la queue.
 soldering iron|fer à souder|
@@ -9218,13 +9220,13 @@ software|logiciel|
 fibre optics, fiber optics|fibre optique|
 sensor|capteur|
 probe|sonde|
-pitot probe|sonde Pitot|
-static port|prise statique|
+pitot probe|sonde Pitot|Mesure la pression de l'air qui arrive de face, pour calculer la vitesse.
+static port|prise statique|Petit trou qui mesure la pression de l'air autour de l'avion. Il ne doit pas être bouché.
 antenna|antenne|
 radio|radio|
 receiver|récepteur|
 transmitter|émetteur|
-transponder|transpondeur|
+transponder|transpondeur|Répond au radar et aide à identifier l'avion.
 radar|radar|
 navigation|navigation|
 gyroscope|gyroscope|
@@ -9237,10 +9239,10 @@ artificial horizon|horizon artificiel|
 compass|compas|
 flight data recorder (FDR)|enregistreur de paramètres|
 cockpit voice recorder (CVR)|enregistreur de conversations|
-emergency locator transmitter (ELT)|balise de détresse|
+emergency locator transmitter (ELT)|balise de détresse|Émet un signal pour aider les secours à trouver l'avion.
 flight management system (FMS)|système de gestion du vol|
 instrument landing system (ILS)|système d'atterrissage aux instruments|
-built-in test equipment (BITE)|équipement de test intégré|
+built-in test equipment (BITE)|équipement de test intégré|L'équipement contrôle lui-même son état et signale ses pannes.
 lights|éclairages, feux|
 navigation lights|feux de navigation|
 landing lights|phares d'atterrissage|
@@ -9251,26 +9253,26 @@ hangar|hangar|
 workshop, shop|atelier|
 store, stores|magasin|Où l'on retire les pièces et les outils.
 storekeeper|magasinier|
-apron, ramp|aire de stationnement|
+apron, ramp|aire de stationnement|La zone où l'avion se gare, charge et fait le plein.
 runway|piste|
 taxiway|voie de circulation|
-taxiing|roulage|
+taxiing|roulage|L'avion roule au sol avec ses moteurs.
 parking stand|poste de stationnement|
 ground handling|assistance en escale|
 ground support equipment (GSE)|matériel de servitude au sol|
-ground power unit (GPU)|groupe de parc, groupe électrogène de piste|
+ground power unit (GPU)|groupe de parc, groupe électrogène de piste|Fournit de l'électricité à l'avion au sol.
 tow bar|barre de tractage|
 tow tractor, tug|tracteur|
 pushback|refoulement|Pousser l'avion en arrière pour le départ.
 marshaller|placeur|Guide l'avion au sol avec des gestes.
 to park|garer, stationner|
-to moor, mooring|amarrer, amarrage|
+to moor, mooring|amarrer, amarrage|Attacher l'avion au sol pour que le vent ne le déplace pas.
 engine cover|cache moteur|
 pitot cover|cache Pitot|
 remove before flight|à retirer avant le vol|
-danger area|zone dangereuse|
-jet blast|souffle du réacteur|
-ingestion|ingestion, aspiration|
+danger area|zone dangereuse|N'y entre pas sans autorisation, par exemple devant ou derrière un moteur en marche.
+jet blast|souffle du réacteur|L'air très puissant qui sort du moteur. Il peut renverser une personne.
+ingestion|ingestion, aspiration|Un moteur en marche aspire ce qui est devant lui : objet, oiseau ou personne.
 no smoking|interdiction de fumer|
 hazard|danger|
 risk|risque|
@@ -9283,7 +9285,7 @@ first aid kit|trousse de premiers secours|
 emergency|urgence|
 emergency stop|arrêt d'urgence|
 evacuation|évacuation|
-assembly point|point de rassemblement|
+assembly point|point de rassemblement|L'endroit où tout le monde se retrouve après une évacuation.
 personal protective equipment (PPE)|équipement de protection individuelle (EPI)|
 gloves|gants|
 safety shoes|chaussures de sécurité|
@@ -9304,16 +9306,16 @@ flammable|inflammable|Attention : « inflammable » en anglais veut dire la mêm
 fumes|vapeurs, fumées|
 waste|déchets|
 housekeeping|rangement et propreté|
-foreign object damage (FOD)|dommage par corps étranger|
+foreign object damage (FOD)|dommage par corps étranger|Dommage causé par un objet oublié ou perdu, comme une vis ou un outil.
 to lift with your legs|soulever avec les jambes|
 badge, pass|badge|
-restricted area|zone à accès réglementé|
+restricted area|zone à accès réglementé|Il faut un badge ou une autorisation pour y entrer.
 #ent|Vie en entreprise
 company|entreprise, société|
 plant, factory|usine|
 site|site|
 head office|siège social|
-subsidiary|filiale|
+subsidiary|filiale|Une entreprise contrôlée par une autre.
 department|service|Le service qualité : « quality department ».
 management|direction|
 manager|responsable|
@@ -9338,14 +9340,14 @@ purchasing department|service achats|
 supply chain|chaîne d'approvisionnement|
 logistics|logistique|
 supplier, vendor|fournisseur|
-subcontractor|sous-traitant|
+subcontractor|sous-traitant|Une entreprise qui fait une partie du travail pour une autre.
 customer, client|client|
-original equipment manufacturer (OEM)|constructeur, équipementier d'origine|
+original equipment manufacturer (OEM)|constructeur, équipementier d'origine|L'entreprise qui a conçu et fabriqué l'équipement.
 manufacturer|constructeur, fabricant|
 airline|compagnie aérienne|
 fleet|flotte|
 order|commande|
-purchase order (PO)|bon de commande|
+purchase order (PO)|bon de commande|Le document qui confirme un achat.
 quote, quotation|devis|
 invoice|facture|
 delivery|livraison|
@@ -9354,7 +9356,7 @@ stock, inventory|stock, inventaire|
 out of stock|en rupture de stock|
 shipment|expédition|
 warehouse|entrepôt|
-lead time|délai|
+lead time|délai|Le temps entre la commande et la livraison.
 deadline|date limite|
 schedule|planning, calendrier|
 priority|priorité|
@@ -9366,21 +9368,21 @@ shift work|travail posté|
 break|pause|
 meeting|réunion|
 agenda|ordre du jour|Faux ami : ce n'est pas l'agenda où tu notes tes rendez-vous, qui se dit « diary » ou « planner ».
-minutes|compte rendu de réunion|
+minutes|compte rendu de réunion|Au pluriel et sans chiffre devant. Avec un chiffre, ce sont des minutes.
 briefing|point d'équipe, consignes|
 feedback|retour, avis|
 improvement|amélioration|
 continuous improvement|amélioration continue|
-lean manufacturing|production au plus juste|
+lean manufacturing|production au plus juste|Méthode qui cherche à supprimer les pertes de temps et de matière.
 quality|qualité|
-quality control (QC)|contrôle qualité|
-quality assurance (QA)|assurance qualité|
-non-conformity report|fiche de non-conformité|
-root cause|cause première|
+quality control (QC)|contrôle qualité|Vérifie les pièces ou le travail fait.
+quality assurance (QA)|assurance qualité|Vérifie que la façon de travailler permet d'obtenir la qualité.
+non-conformity report|fiche de non-conformité|Décrit une pièce ou un travail qui ne respecte pas l'exigence.
+root cause|cause première|La raison de départ d'un problème, pas seulement ce qu'on voit.
 defect rate|taux de défauts|
 on-time delivery (OTD)|livraison à l'heure|
 turnaround time (TAT)|délai d'exécution|Entre l'arrivée et la sortie d'un avion ou d'une pièce.
-downtime|temps d'immobilisation|
+downtime|temps d'immobilisation|Le temps où l'avion ou la machine ne peut pas servir.
 target, objective|objectif|
 performance indicator (KPI)|indicateur de performance|
 process|processus, procédé|
@@ -9415,10 +9417,10 @@ cover letter|lettre de motivation|
 job interview|entretien d'embauche|
 recruiter|recruteur|
 to hire|embaucher|
-work-study programme|formation en alternance|
+work-study programme|formation en alternance|Expression générale. Précise « apprenticeship » si tu as un contrat d'apprentissage.
 apprenticeship|apprentissage|
 apprenticeship contract|contrat d'apprentissage|
-internship, work placement|stage|
+internship, work placement|stage|« Work placement » s'emploie surtout au Royaume-Uni.
 vocational training|formation professionnelle|
 vocational high school|lycée professionnel|
 training centre|centre de formation|
@@ -9430,12 +9432,12 @@ fixed-term contract|CDD, contrat à durée déterminée|
 temporary work|intérim, travail temporaire|
 full-time|à temps plein|
 part-time|à temps partiel|
-probationary period|période d'essai|
+probationary period|période d'essai|Au début du contrat.
 employer|employeur|
 employee, worker|salarié, travailleur|
 wage, salary|salaire|
-gross salary|salaire brut|
-net salary|salaire net|
+gross salary|salaire brut|Avant de retirer les cotisations.
+net salary|salaire net|Ce qui reste après les cotisations.
 payslip|bulletin de paie|
 bonus|prime|
 overtime|heures supplémentaires|
@@ -9448,7 +9450,7 @@ night work|travail de nuit|
 trade union|syndicat|
 health and safety|santé et sécurité|
 driving licence|permis de conduire|
-background check|enquête administrative, vérification des antécédents|
+background check|enquête administrative, vérification des antécédents|Fréquent pour travailler en zone d'aéroport ou dans la défense.
 strengths|points forts|
 weaknesses|points faibles|
 work experience|expérience professionnelle|
@@ -9468,7 +9470,7 @@ Can you show me, please?|Pouvez-vous me montrer, s'il vous plaît ?|
 Where can I find this tool?|Où puis-je trouver cet outil ?|
 I need the maintenance manual.|J'ai besoin du manuel de maintenance.|
 Is this the latest revision?|Est-ce la dernière révision ?|
-The part is unserviceable.|La pièce est hors service.|
+The part is unserviceable.|La pièce est hors service.|Mets la pièce à part, avec une étiquette, pour que personne ne la monte.
 I found a crack.|J'ai trouvé une crique.|
 There is a leak.|Il y a une fuite.|
 A tool is missing.|Il manque un outil.|À dire tout de suite : un outil perdu peut être resté dans l'avion.
