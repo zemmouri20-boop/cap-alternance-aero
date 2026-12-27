@@ -3900,6 +3900,21 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     line-height:1.375;
   }
 }
+/* ---------- Version 66 : questions du CV, lettres gardées, annonce dans la lettre ---------- */
+.cvg-q{border-top:1px solid var(--line)}
+.cvg-q summary{display:flex;align-items:center;min-height:44px;font-size:14.5px;font-weight:600;color:var(--accent);cursor:pointer}
+.cvg-q summary::before{content:"+";flex:none;width:1.2em;font-weight:700}
+.cvg-q[open] summary::before{content:"–"}
+.cvg-qc{display:grid;gap:10px;padding-bottom:4px}
+.lm-lettres{display:grid;gap:8px;border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--surface-2)}
+.lm-lettres[hidden]{display:none}
+.lm-lettres h3{margin:0;font-size:1rem;font-weight:600}
+.lm-lettres ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.lm-lettres li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:8px;font-size:14px;line-height:1.4}
+.lm-lettres li>span{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+@media (max-width:639px){.lm-lettres li>span:first-child{flex-basis:100%}}
+.lm-lettres li b{font-weight:600;color:var(--fg)}
+.rev li.cv .rev-tag{color:var(--accent);border-color:var(--accent)}
 /*tailwind:fin*/
 </style>
 
@@ -4478,7 +4493,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
               </div>
               <div class="cvg-row">
                 <label class="f" for="cg-annees">Années de formation<input class="fld" id="cg-annees" data-cg="annees" placeholder="sept. 2025 – juin 2027"></label>
-                <label class="f" for="cg-debut"><span id="cg-debutT">Début du contrat souhaité</span><input class="fld" id="cg-debut" data-cg="debut" placeholder="sept. 2026"></label>
+                <label class="f" for="cg-debut"><span id="cg-debutT">Début du contrat souhaité</span><input class="fld" id="cg-debut" data-cg="debut" placeholder="sept. 2027"></label>
               </div>
               <label class="f" for="cg-objet" id="cg-objetL" hidden>Ce CV est pour
                 <select class="fld" id="cg-objet" data-cg="objet"><option value="">une alternance</option><option value="stage" id="cg-objetS">un stage</option></select>
@@ -4526,6 +4541,12 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
               <button class="btn" type="button" id="cg-addExp"><svg aria-hidden="true"><use href="#i-plus"/></svg>Ajouter une expérience</button>
             </fieldset>
             <fieldset>
+              <legend>Travaux d'atelier et projets</legend>
+              <p class="msg m-0">Travaux pratiques, maquette, projet au lycée ou au CFA&nbsp;: utile surtout si tu n'as pas encore travaillé sur un avion. Trois au plus. Le CV précise qu'ils ont été faits en formation.</p>
+              <div class="cvg-list" id="cg-travs"></div>
+              <button class="btn" type="button" id="cg-addTrav"><svg aria-hidden="true"><use href="#i-plus"/></svg>Ajouter un travail d'atelier</button>
+            </fieldset>
+            <fieldset>
               <legend>Formation avant ton diplôme</legend>
               <p class="msg m-0">Brevet, CAP, autre bac&nbsp;: deux lignes au plus.</p>
               <div class="cvg-list" id="cg-forms"></div>
@@ -4557,6 +4578,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
               <label class="f" for="cg-cibleEnt" id="cg-cibleEntL" hidden>Entreprise du répertoire<input class="fld" id="cg-cibleEnt" list="cg-cibleEnts" autocomplete="off" placeholder="Tape le nom"></label>
               <datalist id="cg-cibleEnts"></datalist>
               <label class="f" for="cg-cibleTxt" id="cg-cibleTxtL" hidden>Texte de l'annonce (copié depuis le site)<textarea class="fld" id="cg-cibleTxt" rows="6" maxlength="6000"></textarea></label>
+              <div><button class="btn" type="button" id="cg-annLm" hidden>Reprendre l'annonce de ma lettre</button></div>
               <div id="cg-cibleTitreZ" hidden><button class="btn" type="button" id="cg-cibleTitre">Reprendre l'intitulé de l'offre comme poste visé</button></div>
               <p class="msg m-0" id="cg-cibleN" role="status"></p>
               <ul class="rev" id="cg-cibleL"></ul>
@@ -4566,6 +4588,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
               <h3 class="sub" id="cg-revT">Relecture</h3>
               <p class="msg m-0" id="cg-revN" role="status"></p>
               <ul class="rev" id="cg-rev"></ul>
+              <p class="msg m-0">La page repère les fautes fréquentes, pas toutes. Fais aussi relire par quelqu'un.</p>
               <div class="grid gap-2" id="cg-keroZone" hidden>
                 <button class="btn" type="button" id="cg-kero">Demander l'avis de Kéro</button>
                 <p class="msg m-0">Le texte de ton CV guidé part vers Claude, sans ton nom, ta ville, ton téléphone ni ton e-mail. Ton école, tes entreprises et tes textes y restent. Kéro te répond avec ton compte Claude.</p>
@@ -4610,6 +4633,16 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <p class="msg m-0" id="lm-cleanMsg" role="status"></p>
         <div class="cvg-grid">
           <form class="cvg-form" id="lmForm" novalidate>
+            <div class="lm-lettres" id="lm-lettres" hidden>
+              <h3 id="lm-lettresT" tabindex="-1">Mes lettres</h3>
+              <p class="msg m-0" id="lm-lettresN"></p>
+              <ul id="lm-lettresL"></ul>
+              <div class="flex flex-wrap gap-2"><button class="btn" type="button" id="lm-neuve"><svg aria-hidden="true"><use href="#i-plus"/></svg>Nouvelle lettre</button><button class="btn" type="button" id="lm-repr" hidden></button></div>
+            </div>
+            <div class="cvg-steps" id="lm-steps" hidden>
+              <p class="cvg-stepT" id="lm-stepT" tabindex="-1"></p>
+              <div class="cvg-stepbar" aria-hidden="true"><span id="lm-stepBar"></span></div>
+            </div>
             <fieldset>
               <legend>Pour qui</legend>
               <label class="f" for="lm-cible">Entreprise visée<select class="fld" id="lm-cible"></select></label>
@@ -4622,6 +4655,10 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
               <label class="f" for="lm-poste">Poste visé<input class="fld" id="lm-poste" data-lm="poste" placeholder="Apprenti mécanicien aéronautique"></label>
               <div id="lm-titreZ" hidden><button class="btn" type="button" id="lm-titre">Reprendre l'intitulé de l'offre</button></div>
               <p class="msg m-0" id="lm-cibleN" role="status"></p>
+              <label class="f" for="lm-annonce">Texte de l'annonce, si tu en as une (facultatif)<textarea class="fld" id="lm-annonce" data-lm="annonce" rows="3" maxlength="6000" placeholder="Copie-le depuis le site et colle-le ici"></textarea></label>
+              <div><button class="btn" type="button" id="lm-annCv" hidden>Reprendre l'annonce collée dans mon CV</button></div>
+              <p class="msg m-0" id="lm-annN" role="status"></p>
+              <ul class="rev" id="lm-annL"></ul>
             </fieldset>
             <fieldset>
               <legend>Pourquoi cette entreprise</legend>
@@ -4670,6 +4707,10 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
                 </select>
               </label>
             </fieldset>
+            <div class="cvg-nav" id="lm-nav" hidden>
+              <button class="btn" type="button" id="lm-stPrev">Retour</button>
+              <button class="btn primary" type="button" id="lm-stNext">Continuer</button>
+            </div>
             <div class="flex flex-wrap gap-2" id="lm-clearZone"><button class="btn danger" type="button" id="lm-clear">Effacer cette lettre</button></div>
           </form>
           <div class="cvg-side">
@@ -4677,6 +4718,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
               <h3 class="sub" id="lm-revT">Relecture</h3>
               <p class="msg m-0" id="lm-revN" role="status"></p>
               <ul class="rev" id="lm-rev"></ul>
+              <p class="msg m-0">La page repère les fautes fréquentes, pas toutes. Fais aussi relire par quelqu'un.</p>
             </section>
             <section class="cvg-box" aria-labelledby="lm-prevT">
               <h3 class="sub" id="lm-prevT">Aperçu</h3>
@@ -5031,7 +5073,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <div class="card"><h2 class="sub">Qui s'en occupe</h2><ul><li>Ton formateur, pour ton centre de formation. C'est ton premier contact.</li><li>Ce site est hébergé par GitHub (GitHub Pages), qui reçoit comme tout hébergeur l'adresse IP de ta connexion internet. Aucun compte n'est demandé.</li><li>Cette page est un service pédagogique indépendant des entreprises citées.</li></ul></div>
         <div class="card" id="mentions"><h2 class="sub" id="mentionsT" tabindex="-1">Mentions légales</h2><ul><li>Éditeur de la page (nom, adresse, téléphone)&nbsp;: à compléter par le centre.</li><li>Directeur de la publication&nbsp;: à compléter par le centre.</li><li>Contact&nbsp;: à compléter par le centre. En attendant, passe par ton formateur.</li><li>Hébergeur de ce site&nbsp;: GitHub (GitHub Pages). GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis. En Europe&nbsp;: GitHub B.V., Prins Bernhardplein 200, Amsterdam 1097JB, Pays-Bas. Adresses lues le 20/12/2026 dans sa <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">déclaration de confidentialité</a>. Téléphone&nbsp;: à compléter.</li></ul></div>
         <div class="card"><h2 class="sub">Ce que la page enregistre</h2><ul><li>Rien de ce que tu écris n'est enregistré en ligne. Ton CV, ta lettre, tes textes LinkedIn, ta check-list et ton suivi restent dans le navigateur de cet appareil, et personne d'autre ne les voit, ton formateur compris.</li><li>La page n'a ni tableau public, ni liste d'apprenants, ni suivi lu par ton formateur.</li><li>Pour retrouver ton travail sur un autre appareil, télécharge ton fichier dans <a href="#donnees">Mes données</a>.</li></ul></div>
-        <div class="card" id="appCarte"><h2 class="sub">Sur cet appareil</h2><ul><li>Ce navigateur garde ta commune, tes offres et tes entreprises gardées, tes cartes d'entretien, tes textes LinkedIn, ta liste, ta demande de stage, ton CV guidé, ta lettre, ton fichier CV et ton suivi.</li><li>Ta commune, pour calculer les distances (cap.commune).</li><li>Les offres que tu gardes avec le cœur, et celles déjà affichées à ta dernière visite, pour signaler les nouvelles (cap.offres).</li><li>Les entreprises que tu gardes avec le cœur (cap.entreprises).</li><li>Tes cartes d'entretien&nbsp;: avancement, notes et liste de la veille (cap.entretien).</li><li>Tes textes LinkedIn&nbsp;: «&nbsp;À propos&nbsp;», phrases par entreprise, diplôme, spécialité et date choisis, cases cochées (cap.linkedin).</li><li>Ta liste «&nbsp;Avant d'envoyer&nbsp;» et ta demande de stage (cap.stage).</li><li>Des réglages d'affichage&nbsp;: encart «&nbsp;Par où commencer&nbsp;» fermé, notes déjà lues, étape en cours du CV guidé (cap.debut, cap.mode, cap.cvEtape).</li><li>Ton CV guidé, ta lettre, ton fichier CV et ton suivi sont dans la base du navigateur (IndexedDB «&nbsp;cap-alternance-aero&nbsp;»).</li><li>Une copie du répertoire public et des coordonnées des communes, pour afficher la liste sans attendre et sans réseau (cap.rep, cap.lieux). Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Un signal qui prévient tes autres onglets quand tu effaces tout (cap.efface.t, cap.efface).</li><li>Ce site garde une copie de la page, du répertoire et de l'outil PDF dans le cache du navigateur, pour marcher sans réseau. Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Sur un ordinateur du centre ou d'un ami, efface tout avant de partir&nbsp;: sinon la personne suivante les voit.</li><li>Pour télécharger tes données, les recharger ou tout effacer&nbsp;: <a href="#donnees">Mes données</a>.</li></ul></div>
+        <div class="card" id="appCarte"><h2 class="sub">Sur cet appareil</h2><ul><li>Ce navigateur garde ta commune, tes offres et tes entreprises gardées, tes cartes d'entretien, tes textes LinkedIn, ta liste, ta demande de stage, ton CV guidé, ta lettre, ton fichier CV et ton suivi.</li><li>Ta commune, pour calculer les distances (cap.commune).</li><li>Les offres que tu gardes avec le cœur, et celles déjà affichées à ta dernière visite, pour signaler les nouvelles (cap.offres).</li><li>Les entreprises que tu gardes avec le cœur (cap.entreprises).</li><li>Tes cartes d'entretien&nbsp;: avancement, notes et liste de la veille (cap.entretien).</li><li>Tes textes LinkedIn&nbsp;: «&nbsp;À propos&nbsp;», phrases par entreprise, diplôme, spécialité et date choisis, cases cochées (cap.linkedin).</li><li>Ta liste «&nbsp;Avant d'envoyer&nbsp;» et ta demande de stage (cap.stage).</li><li>Des réglages d'affichage&nbsp;: encart «&nbsp;Par où commencer&nbsp;» fermé, notes déjà lues, étape en cours du CV guidé et de la lettre (cap.debut, cap.mode, cap.cvEtape, cap.lmEtape).</li><li>Ton CV guidé, tes lettres et les annonces que tu y colles, ton fichier CV et ton suivi sont dans la base du navigateur (IndexedDB «&nbsp;cap-alternance-aero&nbsp;»).</li><li>Une copie du répertoire public et des coordonnées des communes, pour afficher la liste sans attendre et sans réseau (cap.rep, cap.lieux). Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Un signal qui prévient tes autres onglets quand tu effaces tout (cap.efface.t, cap.efface).</li><li>Ce site garde une copie de la page, du répertoire et de l'outil PDF dans le cache du navigateur, pour marcher sans réseau. Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Sur un ordinateur du centre ou d'un ami, efface tout avant de partir&nbsp;: sinon la personne suivante les voit.</li><li>Pour télécharger tes données, les recharger ou tout effacer&nbsp;: <a href="#donnees">Mes données</a>.</li></ul></div>
         <div class="card"><h2 class="sub">Qui voit quoi</h2><ul><li>Ton CV, ta lettre, tes textes LinkedIn et ton suivi&nbsp;: toi seul, sur ton appareil.</li><li>Ton formateur ne voit rien de ce que tu écris ici&nbsp;: c'est toi qui lui montres ce que tu veux.</li><li>Les autres apprenants ne voient rien de toi&nbsp;: la page n'affiche ni nom, ni classement.</li></ul></div>
         <div class="card"><h2 class="sub">Intelligence artificielle</h2><ul><li>Sur ce site, Kéro répond seulement avec les réponses de la page, sans IA. Aucune de tes questions n'est envoyée à une IA.</li><li>Kéro ne lit pas le fichier PDF ou Word que tu déposes. Depuis ce site, ton CV guidé et ta lettre ne sont envoyés à aucune IA.</li><li>Kéro peut se tromper&nbsp;: vérifie avec ton formateur.</li><li>Rien n'est envoyé à une entreprise par l'IA ni par ton formateur&nbsp;: c'est toi qui envoies chaque candidature.</li></ul></div>
         <div class="card"><h2 class="sub">À qui tes données sont transmises</h2><ul><li>Aux entreprises&nbsp;: uniquement les pièces de la candidature que tu envoies toi-même, depuis ta propre messagerie.</li><li>À GitHub (GitHub, Inc., États-Unis)&nbsp;: il héberge ce site et reçoit comme tout hébergeur l'adresse IP de ta connexion internet, pas ton nom ni ton e-mail.</li><li>GitHub a des serveurs hors de l'Union européenne.</li><li>À LinkedIn et aux autres sites&nbsp;: seulement si tu ouvres un lien. Leurs propres règles s'appliquent alors.</li><li>La page ne contient ni publicité ni outil de mesure d'audience ajouté par le formateur.</li></ul></div>
@@ -5048,7 +5090,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <p>Service pédagogique indépendant, sans affiliation ni partenariat avec les entreprises citées, le ministère des Armées, l'Armée de l'Air et de l'Espace, la Patrouille de France ou les unités dont l'insigne figure ici pour les identifier. Les noms, marques et logos appartiennent à leurs propriétaires.</p>
     <p class="credits" id="credits">Photos de la Patrouille de France, Wikimedia Commons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Patrouille_de_France_at_Paris_Air_Show_2019_(2).jpg" target="_blank" rel="noopener">Salon du Bourget 2019</a>, Ibex73, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:Dassault-Dornier_Alpha_Jets_-_Duxford_Air_Festival_2018_-_2.jpg" target="_blank" rel="noopener">Duxford 2018</a>, Colin, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:AirExpo_2014_-_PAF_09.jpg" target="_blank" rel="noopener">AirExpo 2014</a>, Don-vip, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:RIAS_2014_Patrouille_de_France_01.jpg" target="_blank" rel="noopener">RIAS 2014</a>, Oren Rozen, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Photo du Rafale Solo Display&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Dassault_Rafale_del_Rafale_Solo_Display_del_1-7_Escadron_de_Chasse_Provence_del_Arm%C3%A9e_de_l%E2%80%99Air_de_Francia_(14542229728).jpg" target="_blank" rel="noopener">La Corogne 2014</a>, Contando Estrelas, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 2.0</a>. Photos recadrées, réduites et assombries pour la page, diffusées sous la même licence que l'original.</p>
     <p class="credits" id="geoSrc">Communes (noms, codes postaux, coordonnées, population)&nbsp;: <a href="https://geo.api.gouv.fr/decoupage-administratif" target="_blank" rel="noopener">API Découpage administratif</a> (geo.api.gouv.fr), données de l'INSEE et de La Poste, coordonnées fournies par l'API, téléchargées le 29/11/2026. Contours des régions&nbsp;: <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>, d'après IGN Admin Express COG, édition 2018, téléchargés le 29/11/2026 puis simplifiés. Données sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence" target="_blank" rel="noopener">Licence Ouverte</a> (Etalab).</p>
-    <p class="ver" id="pageVer">Cap Alternance Aéro · version 65 du 26/12/2026 · la même page pour tous les apprenants</p>
+    <p class="ver" id="pageVer">Cap Alternance Aéro · version 66 du 27/12/2026 · la même page pour tous les apprenants</p>
   </footer>
 </main>
 
@@ -5510,10 +5552,12 @@ const UNSUB=[];
 /* Ce qui est tapé pendant l'ouverture complète ce qui était gardé : les listes s'ajoutent, un champ tapé passe devant */
 function fusion(garde,tape){const g=garde||{},t=tape||{},o={...g},plein=x=>Object.keys(x||{}).some(n=>n!=="type"&&String(x[n]||"").trim());
   const autre=t.cible&&(!g.cible||g.cible.type!==t.cible.type||g.cible.id!==t.cible.id);
+  /* Version 66 : une lettre tapée pour une autre entreprise pendant l'ouverture ne se mélange pas à la lettre gardée */
+  if(autre&&lmEcrit(g))return {...t,autres:[lmPart(g)].concat(g.autres||[],t.autres||[]).slice(0,LM_MAX-1),hist:g.hist||[]};
   for(const k of Object.keys(t)){const v=t[k];
     if(k==="comp")o[k]=[...new Set([...(g[k]||[]),...(v||[])])];
     else if(k==="faits")o[k]=autre?(v||[]):[...new Set([...(g[k]||[]),...(v||[])])];
-    else if(k==="exps"||k==="forms"){const vu=new Set();o[k]=(g[k]||[]).concat((v||[]).filter(plein)).filter(x=>{const c=JSON.stringify(x);if(vu.has(c))return false;vu.add(c);return true;});}
+    else if(k==="exps"||k==="forms"||k==="travaux"||k==="autres"){const vu=new Set();o[k]=(g[k]||[]).concat((v||[]).filter(plein)).filter(x=>{const c=JSON.stringify(x);if(vu.has(c))return false;vu.add(c);return true;});}
     else if(k==="hist"){const vu=new Set();o[k]=(v||[]).concat(g[k]||[]).filter(h=>{const c=h.a+"|"+h.e;if(vu.has(c))return false;vu.add(c);return true;}).slice(0,8);}
     else if(v!=null&&v!=="")o[k]=v;}
   return o;}
@@ -6890,13 +6934,10 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-ges]
   if(MSG_A[a]){openMsg(c,a);return;}
   if(a==="stgoui"){stgAller();return;}
   if(a==="stage"){stgStart(S.ent.find(x=>x.id===c.entreprise_id)||{nom:c.entreprise||"",ville:c.ville||""});return;}
-  if(a==="lettre"){const f=lmF(),o=f.cible||{};let cible={type:"autre"};
+  if(a==="lettre"){let cible={type:"autre"};
     if(c.offre_id&&S.off.some(x=>x.id===c.offre_id))cible={type:"offre",id:c.offre_id};
     else if(c.entreprise_id&&S.ent.some(x=>x.id===c.entreprise_id))cible={type:"ent",id:c.entreprise_id};
-    const autre=cible.type==="autre",change=o.type!==cible.type||o.id!==cible.id||(autre&&(norm(f.nom)!==norm(c.entreprise)||norm(f.ville)!==norm(c.ville)));
-    if(autre){if(change)f.faits=[];f.nom=c.entreprise||"";f.ville=c.ville||"";}
-    if(change||!cgT(f.poste))f.poste=posteNet(c);
-    lmStart(cible);if(change&&lmPlein(f))setTimeout(()=>toast("Entreprise changée : ton texte est gardé, reprends-le avant de l'envoyer"),90);return;}
+    lmStart(cible,{...(cible.type==="autre"?{nom:c.entreprise||"",ville:c.ville||""}:{}),poste:posteNet(c)});return;}
   if(a==="entretien"||a==="date"){openForm(a==="entretien"?{...c,statut:"entretien"}:c);S.back="cedit-"+c.id;setTimeout(()=>{const n=$(a==="entretien"?"#fEntr":"#fEnv");if(n)n.focus();},60);return;}
   if(!GES[a]||e.detail>1)return; /* second clic d'un double clic : la ligne a pu changer de place */
   if(gesCours.has(c.id))return toast("Enregistrement en cours");
@@ -7008,7 +7049,8 @@ async function reprendre(j){
   if(S.mode==="db"){try{await Store.saveProfil();}catch(e){if(e&&e.code==="invalid_argument")await basculer();else throw e;}}
   if(S.mode==="none")throw new Error("stockage");
   S.touche=true;
-  const ids=new Set(S.cands.map(c=>c.id)),add=j.candidatures.filter(c=>simple(c)&&typeof c.id==="string"&&/^[\w-]{1,80}$/.test(c.id)&&!ids.has(c.id)).map(c=>{const n={...c};["date_envoi","date_relance","date_entretien","merci_le"].forEach(k=>{if(k in n&&!dateOk(n[k]))n[k]="";});CAND_TXT.forEach(([k,N])=>{if(k in n)n[k]=String(n[k]||"").slice(0,N);});if(!Object.hasOwn(LI_ETAPES,n.li||"")){delete n.li;delete n.li_dem;}else if(!dateOk(n.li_dem))n.li_dem="";return n;}),r={n:add.length,cv:"",lm:""},cvf=formNet(j.cv_form,["exps","forms","comp"],["exps","forms"]),lmf=formNet(j.lm_form,["faits","hist"]);
+  const ids=new Set(S.cands.map(c=>c.id)),add=j.candidatures.filter(c=>simple(c)&&typeof c.id==="string"&&/^[\w-]{1,80}$/.test(c.id)&&!ids.has(c.id)).map(c=>{const n={...c};["date_envoi","date_relance","date_entretien","merci_le"].forEach(k=>{if(k in n&&!dateOk(n[k]))n[k]="";});CAND_TXT.forEach(([k,N])=>{if(k in n)n[k]=String(n[k]||"").slice(0,N);});if(!Object.hasOwn(LI_ETAPES,n.li||"")){delete n.li;delete n.li_dem;}else if(!dateOk(n.li_dem))n.li_dem="";return n;}),r={n:add.length,cv:"",lm:""},cvf=formNet(j.cv_form,["exps","forms","comp","travaux"],["exps","forms","travaux"]),lmf=formNet(j.lm_form,["faits","hist","autres"],["autres"]);
+  if(lmf&&lmf.autres)lmf.autres=lmf.autres.map(x=>formNet(lmPart(x),["faits"])).slice(0,LM_MAX-1);
   if(S.mode==="db"){for(const c of add)await Store.saveCand(c);}
   else if(add.length)await Store.surListe(L=>unirCands(L,add));
   if(S.mode==="local"&&simple(j.cv)&&typeof j.cv.b64==="string"&&j.cv.b64&&!S.cv){const v=j.cv;
@@ -7020,7 +7062,7 @@ async function reprendre(j){
   if(simple(j.kit))S.kit={...j.kit,...S.kit};
   if(typeof j.cv_lien==="string"&&!S.cvLink&&safeUrl(j.cv_lien))S.cvLink=j.cv_lien;
   if(cvf&&cgPlein(cvf)){if(cgPlein(S.cvForm))r.cv=JSON.stringify({...cvf,maj:0})===JSON.stringify({...S.cvForm,maj:0})?"":"garde";else{S.cvForm=cvf;r.cv="repris";}}
-  if(lmf&&lmPlein(lmf)){if(lmPlein(S.lmForm))r.lm=["p1","p2","p3"].every(k=>cgT(lmf[k])===cgT(S.lmForm[k]))?"":"garde";else{S.lmForm=lmf;r.lm="repris";}}
+  if(lmf&&lmPlein(lmf)){if(lmPlein(S.lmForm)){const u=lmReprend(lmf);r.lmN=u.n;r.lm=u.garde?"garde":"";}else{S.lmForm=lmf;r.lm="repris";}}
   await Store.saveProfil();
   if(simple(j.entretien)&&!keep.get("cap.entretien")){const en={...j.entretien};["etats","notes","kit"].forEach(k=>{if(k in en&&!simple(en[k]))delete en[k];});keep.set("cap.entretien",en);try{enRender();enKit();}catch(e){}}
   /* Textes LinkedIn (version 45) : champs connus et bornés, jamais par-dessus : ce qui est écrit ici reste, le reste revient */
@@ -7043,10 +7085,10 @@ async function reprendre(j){
       loadLieux().then(()=>{renderEnt();renderOff();stgPres();}).catch(()=>{});}}
   remplir();renderCands();renderCV();return r;
 }
-function repriseDit(r){return "Sauvegarde reprise : "+r.n+" candidature(s) ajoutée(s)."+(r.cv==="repris"?" Ton CV guidé est revenu.":"")+(r.lm==="repris"?" Ta lettre est revenue.":"")+(r.st==="repris"?" Ta demande de stage est revenue.":"")+(r.li==="repris"?" Tes textes LinkedIn sont revenus.":"")+(r.li==="mixte"?" Tes textes LinkedIn sont revenus, sauf ceux que tu avais déjà écrits ici.":"")+(r.com==="repris"?" Ta commune est revenue.":"")+(r.fichier==="ignore"?" Le fichier CV de la sauvegarde n'a pas été repris : il faut un PDF, Word, ODT, PNG ou JPG de moins de 2 Mo. Dépose ton fichier dans « Mon CV ».":r.fichier==="absent"?" Ton fichier CV n'est pas dans cette sauvegarde : dépose-le dans « Mon CV ».":"")+(r.st==="garde"?" La demande de stage d'ici n'est pas vide : elle n'a pas été remplacée. Pour prendre celle de la sauvegarde, vide d'abord les champs et le message de « Stage de BTS », puis recommence.":"")
+function repriseDit(r){return "Sauvegarde reprise : "+r.n+" candidature(s) ajoutée(s)."+(r.cv==="repris"?" Ton CV guidé est revenu.":"")+(r.lm==="repris"?" Tes lettres sont revenues.":"")+(r.lmN?" "+r.lmN+" lettre(s) ajoutée(s) dans « Ma lettre ».":"")+(r.st==="repris"?" Ta demande de stage est revenue.":"")+(r.li==="repris"?" Tes textes LinkedIn sont revenus.":"")+(r.li==="mixte"?" Tes textes LinkedIn sont revenus, sauf ceux que tu avais déjà écrits ici.":"")+(r.com==="repris"?" Ta commune est revenue.":"")+(r.fichier==="ignore"?" Le fichier CV de la sauvegarde n'a pas été repris : il faut un PDF, Word, ODT, PNG ou JPG de moins de 2 Mo. Dépose ton fichier dans « Mon CV ».":r.fichier==="absent"?" Ton fichier CV n'est pas dans cette sauvegarde : dépose-le dans « Mon CV ».":"")+(r.st==="garde"?" La demande de stage d'ici n'est pas vide : elle n'a pas été remplacée. Pour prendre celle de la sauvegarde, vide d'abord les champs et le message de « Stage de BTS », puis recommence.":"")
   +(r.cv==="garde"?" Le CV guidé d'ici n'est pas vide : il n'a pas été remplacé. Pour prendre celui de la sauvegarde, vide d'abord le formulaire de « Mon CV », puis recommence.":"")
   +(r.li==="garde"?" Les textes LinkedIn déjà écrits ici ont été gardés. Pour prendre ceux de la sauvegarde, utilise d'abord « Effacer mes textes LinkedIn » dans « LinkedIn », puis recommence.":"")
-  +(r.lm==="garde"?" La lettre d'ici n'est pas vide : elle n'a pas été remplacée. Pour prendre celle de la sauvegarde, efface d'abord celle de « Ma lettre », puis recommence.":"");}
+  +(r.lm==="garde"?" Une lettre d'ici existe déjà pour la même entreprise : elle n'a pas été remplacée. Pour prendre celle de la sauvegarde, supprime d'abord la tienne dans « Ma lettre », puis recommence.":"");}
 async function copieOuMontre(t,ta,m,okMsg){
   if(await copyText(t,"Copié")){ta.hidden=true;m.textContent=okMsg;return true;}
   ta.value=t;ta.hidden=false;ta.focus();ta.select();m.textContent="La copie automatique est bloquée ici : le texte est sélectionné, copie-le toi-même.";return false;
@@ -7193,16 +7235,76 @@ const STG_M={bts:{mot:"stage",un:"un stage",ton:"ton stage",du:"du stage",de:"de
   bp:{mot:"PFMP",un:"une PFMP",ton:"ta PFMP",du:"de la PFMP",de:"de PFMP",pl:"PFMP",gens:"élèves en PFMP",dip:"Bac pro",met:"Métiers de Bac pro relevés"},
   "":{mot:"stage ou PFMP",un:"un stage ou une PFMP",ton:"ton stage ou ta PFMP",du:"du stage ou de la PFMP",de:"de stage ou de PFMP",pl:"stages et les PFMP",gens:"stagiaires",dip:"BTS ou Bac pro",met:"Métiers relevés"}};
 const stgM=()=>STG_M[stgNiv()],PFMP_L="période de formation en milieu professionnel (PFMP)";
+/* ---------- Relecture du contenu (version 66) ----------
+   Fautes fréquentes, dates passées, tâches vides et phrases vagues, sans IA et sans rien envoyer. Ce n'est pas un correcteur complet :
+   une règle n'entre ici que si elle ne signale pas de français correct (essai sur les textes du répertoire et de la page). */
+const FR_AP={jai:"j'ai",jaime:"j'aime",jaimerais:"j'aimerais",javais:"j'avais",jaurai:"j'aurai",jaurais:"j'aurais",jeffectue:"j'effectue",japprends:"j'apprends",jespère:"j'espère",jespere:"j'espère",jétais:"j'étais",jetais:"j'étais",jhabite:"j'habite",jusqua:"jusqu'à",jusquà:"jusqu'à",cest:"c'est",cétait:"c'était",cetait:"c'était",sest:"s'est",quil:"qu'il",quils:"qu'ils",nai:"n'ai",daprès:"d'après",dapprendre:"d'apprendre",davoir:"d'avoir",dêtre:"d'être",detre:"d'être",dun:"d'un",dune:"d'une",lentreprise:"l'entreprise",lalternance:"l'alternance",latelier:"l'atelier",lavion:"l'avion",laéronautique:"l'aéronautique",laeronautique:"l'aéronautique",laviation:"l'aviation",lécole:"l'école",lecole:"l'école",léquipe:"l'équipe",lequipe:"l'équipe",lentretien:"l'entretien",lhélicoptère:"l'hélicoptère"};
+const FR_ORT={tres:"très",apres:"après",deja:"déjà",meme:"même",etre:"être",etais:"étais",etait:"était",grace:"grâce",metier:"métier",metiers:"métiers",experience:"expérience",experiences:"expériences",equipe:"équipe",equipes:"équipes",equipement:"équipement",equipements:"équipements",eleve:"élève",eleves:"élèves",éleve:"élève",éleves:"élèves",annee:"année",annees:"années",periode:"période",controle:"contrôle",controles:"contrôles",controler:"contrôler",securite:"sécurité",electrique:"électrique",electriques:"électriques",electricite:"électricité",mecanique:"mécanique",mecaniques:"mécaniques",mecanicien:"mécanicien",mecaniciens:"mécaniciens",systeme:"système",systemes:"systèmes",interessant:"intéressant",interessante:"intéressante",interesse:"intéressé",reussir:"réussir",interet:"intérêt",helicoptere:"hélicoptère",helicopteres:"hélicoptères",ecole:"école",lycee:"lycée",reparation:"réparation",reparations:"réparations",reparer:"réparer",verification:"vérification",verifications:"vérifications",verifier:"vérifier",piece:"pièce",pieces:"pièces",materiel:"matériel",necessaire:"nécessaire",competence:"compétence",competences:"compétences",preparer:"préparer",probleme:"problème",problemes:"problèmes",qualite:"qualité",diplome:"diplôme",diplomes:"diplômes",cablage:"câblage",cables:"câbles",schemas:"schémas",schema:"schéma",
+  maintenace:"maintenance",maintenence:"maintenance",maintenances:"maintenance",entreprize:"entreprise",entrprise:"entreprise",entreprice:"entreprise",alternence:"alternance",alternace:"alternance",apprentisage:"apprentissage",aprentissage:"apprentissage",aprenti:"apprenti",aprendre:"apprendre",mécanitien:"mécanicien",mecanitien:"mécanicien",proffessionnel:"professionnel",professionel:"professionnel",professionelle:"professionnelle",connaisance:"connaissance",connaisances:"connaissances",interressé:"intéressé",intérressé:"intéressé",interressant:"intéressant",intérressant:"intéressant",dévelloper:"développer",develloper:"développer",developper:"développer",malgrés:"malgré",parmis:"parmi",language:"langage",dipome:"diplôme",dîplome:"diplôme",avionnique:"avionique",hélicoptaire:"hélicoptère",helicoptaire:"hélicoptère",biensur:"bien sûr",voullez:"voulez",travaille:""};
+delete FR_ORT.travaille;
+const FR_JE={veut:"veux",peut:"peux",doit:"dois",fait:"fais",sait:"sais",prend:"prends",vient:"viens",met:"mets",est:"suis",a:"ai",suit:"suis",voit:"vois",finit:"finis",va:"vais",tient:"tiens",apprend:"apprends",connaît:"connais",connait:"connais",souhaites:"souhaite",cherches:"cherche",prépares:"prépare",travail:"travaille",travailles:"travaille",maîtrises:"maîtrise",recherches:"recherche",effectues:"effectue",pense:""};
+delete FR_JE.pense;
+const FR_ENTRE=new Set(["ne","le","la","les","me","vous","y","en"]);
+const FR_MA=new Set(["dit","plu","appris","montré","donné","permis","fait","expliqué","confié","aidé","beaucoup","demandé","laissé","parlé","parler","motivé","intéressé"]);
+const FR_CE=new Set(["métier","stage","poste","travail","contrat","diplôme","domaine","secteur","projet"]);
+const FR_CEST=new Set(["un","une","mon","très","pour","le","la","pourquoi"]);
+const FR_SA=new Set(["va","sera","serait","me","m'a","fait"]);
+const FR_PLUR=new Set(["des","mes","vos","nos","ces","plusieurs","quelques","aux"]);
+const FR_INV=new Set(["quatre","cinq","sept","huit","neuf","onze","douze","treize","quatorze","quinze","seize","vingt","trente","quarante","cinquante","soixante","cent","mille","leur","sont","font","vont","dont","quand","plus","super","check","tout","comme","avec","dans"]);
+const FR_NOER=/(ier|^(hier|cher|super|léger|étranger|boulanger|berger|danger|hiver|amer|leader|premier))$/;
+const FR_MODAL=new Set(["veux","peux","dois","vais","souhaite","voudrais","aimerais"]);
+function cgFautes(raw){
+  const vu=new Set(),R=[],own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),dit=(a,b)=>{const c=a.toLowerCase();if(!vu.has(c)){vu.add(c);R.push(`« ${a} » s'écrit « ${b} »`);}};
+  const s=String(raw||"").replace(/[’‘]/g,"'"),W=s.match(/[\p{L}\p{N}]+(?:['-][\p{L}\p{N}]+)*|[^\s\p{L}\p{N}]/gu)||[],L=W.map(w=>w.toLowerCase());
+  const mot=w=>/^\p{L}/u.test(w||"");
+  for(let i=0;i<W.length;i++){
+    const w=W[i],l=L[i],n=L[i+1]||"",N=W[i+1]||"";if(!mot(w)||(w.length>1&&w===w.toUpperCase()))continue;
+    if(own(FR_AP,l))dit(w,FR_AP[l]);
+    else{const k=l.lastIndexOf("'"),b=l.slice(k+1);if(own(FR_ORT,b)&&!(b==="language"&&l!=="language"))dit(w,w.slice(0,k+1)+FR_ORT[b]);}
+    if(l==="je"){let j=i+1;while(j<i+3&&FR_ENTRE.has(L[j]))j++;if(own(FR_JE,L[j]||""))dit(W.slice(i,j+1).join(" ").toLowerCase(),W.slice(i,j).join(" ").toLowerCase()+" "+FR_JE[L[j]]);}
+    if(l==="j'est"||l==="j'es")dit(w,"j'ai");
+    if((l==="j'ai"||l==="m'a"||l==="jai")&&/^\p{L}{2,}er$/u.test(n)&&!FR_NOER.test(n))dit(l+" "+n,(l==="jai"?"j'ai":l)+" "+n.slice(0,-2)+"é");
+    if(l==="suis"&&/^motiver$|^intéresser$|^passionner$/.test(n))dit("suis "+n,"suis "+n.slice(0,-2)+"é(e)");
+    if(FR_MODAL.has(l)&&L[i-1]==="je"&&/^\p{L}{3,}é$/u.test(n))dit(l+" "+n,l+" "+n.slice(0,-1)+"er");
+    if(l==="ma"&&FR_MA.has(n))dit("ma "+n,"m'a "+(n==="parler"?"parlé":n));
+    if(l==="sa"&&FR_SA.has(n))dit("sa "+n,"ça "+n);
+    if((l==="ces"||l==="ses")&&FR_CEST.has(n))dit(l+" "+n,"c'est "+n);
+    if(l==="se"&&FR_CE.has(n))dit("se "+n,"ce "+n);
+    if(l==="a"&&n==="partir")dit("a partir","à partir");
+    if(l==="jusqu'a")dit(w,"jusqu'à");
+    if(FR_PLUR.has(l)&&/^\p{Ll}{4,}$/u.test(N)&&!/[sxz]$/.test(N)&&!FR_INV.has(N)&&!/(aient|vent)$/.test(N))dit(l+" "+N,l+" "+(/al$/.test(N)?N.slice(0,-2)+"aux":/(eau|eu)$/.test(N)?N+"x":N+"s"));
+    if(l===n&&l.length>1&&!["nous","vous"].includes(l)&&/^\p{L}+$/u.test(l))dit(l+" "+l,l);
+  }
+  return R;}
+/* Espaces insécables à l'affichage : un guillemet ne reste pas seul en bout de ligne */
+const cgInsec=s=>String(s||"").replace(/« /g,"«\u00a0").replace(/ ([»;:?])/g,"\u00a0$1");
+const cgMaj1=s=>/^\s*[«"(]?\s*\p{Ll}/u.test(String(s||""));
+function cgFautesTip(F){return F.slice(0,6).join(" ; ")+(F.length>6?" ; et "+(F.length-6)+" autre"+(F.length>7?"s":""):"")+".";}
+/* Phrases qui ne disent rien de précis : [ce qu'on montre, motif sur le texte sans accents] */
+const CG_VAGUE=[["beaucoup de choses",/(beaucoup|plein|pleins|tas|pas mal) de (choses|trucs)/],["divers travaux, différentes tâches",/\b(divers|diverses|differents|differentes) (travaux|taches|missions|activites|choses)|\b(travaux|taches) (divers|diverses)\b/],["un peu de tout",/un peu de tout|un peu tout/],["bonne entreprise",/\b(bonne|belle|super|meilleure) (entreprise|societe|boite)\b/],["très connu",/\b(tres|bien) connue?s?\b/],["mon rêve",/\b(mon|un) reve\b|reve d'enfant/],["depuis toujours",/depuis (toujours|(tout |toute )?petite?\b|(l'|mon )enfance)/],["je ferai tout",/ferai?s? tout\b/],["m'a beaucoup plu",/beaucoup plu\b|plait beaucoup/],["j'aime les avions",/j'?aime (beaucoup |bien |trop )?(les avions|l'aeronautique|l'aviation|la mecanique)/],["très intéressant",/\b(tres|super|vraiment) (interessante?s?|enrichissante?s?)\b/],["très content",/\b(tres|super) contente?\b/],["c'est super",/(c'?est|etait) (trop |vraiment )?super\b/],["quand vous voulez",/quand vous voulez/]];
+function cgVagues(t){const n=norm(String(t||"").replace(/[’‘]/g,"'"));return CG_VAGUE.filter(([,r])=>r.test(n)).map(x=>x[0]);}
+/* Une tâche dit au moins une action et un objet : « divers » ou « mécanique » seuls ne disent rien */
+const cgTaches=x=>String((x||{}).taches||"").split(/\n+/).map(s=>cgT(s).replace(/^[-–—•*·]\s*/,"")).filter(Boolean);
+function cgTacheFloue(s){const n=(s.match(/[\p{L}\p{N}]{2,}/gu)||[]).length;return cgVagues(s).length>0||n<2||(n===2&&!CG_MOTS.some(([l,r])=>!CG_LARGE.has(l)&&r.test(norm(s))));}
+/* Mots trop larges pour prouver un exemple à eux seuls */
+const CG_LARGE=new Set(["Mécanique","Maintenance","Travail en équipe","Rangement, 5S","Sécurité, EPI","Permis B","Anglais","Bureautique","Essais fonctionnels","Moteurs"]);
+/* Dates : rang du mois (année × 12 + mois) ; une année seule vaut décembre */
+function cgRang(t){const m=/^(?:(\S+) )?(\d{4})$/.exec(cgT(t));if(!m)return null;const i=m[1]?CG_MOIS.indexOf(m[1]):11;return i<0?null:+m[2]*12+i;}
+const cgIci=()=>{const d=new Date();return d.getFullYear()*12+d.getMonth();};
+function cgPassee(s){const p=cgPeriode(s);if(!p.txt||!p.ok)return false;const r=cgRang(p.txt.split(" – ").pop());return r!==null&&r<cgIci();}
+const CG_RENTREE="sept. "+(new Date().getFullYear()+(new Date().getMonth()>7?1:0));
+/* Expériences et travaux d'atelier ensemble, pour les rappels de la lettre, de LinkedIn et du stage */
+const cgVecu=f=>((f||{}).exps||[]).concat(((f||{}).travaux||[]).map(x=>({...x,type:"atelier",entreprise:x.intitule})));
 const cgStage=f=>!!CG_DIP[f.dip]&&f.objet==="stage";
 function cgObjet(){const f=cgF(),st=cgStage(f),bp=stgNiv()==="bp";$("#cg-objetL").hidden=!CG_DIP[f.dip];$("#cg-objetS").textContent=stgM().un;
-  $("#cg-debutT").textContent=st?"Période "+stgM().de:"Début du contrat souhaité";$("#cg-debut").placeholder=st?"mai 2027 – juin 2027":"sept. 2026";
+  $("#cg-debutT").textContent=st?"Période "+stgM().de:"Début du contrat souhaité";$("#cg-debut").placeholder=st?"mai 2027 – juin 2027":CG_RENTREE;
   $("#cg-rythme").closest("label").hidden=st;$("#cg-poste").placeholder=st?(bp?"PFMP en maintenance aéronautique":"Stagiaire en maintenance aéronautique"):"Apprenti mécanicien aéronautique";}
 /* ---------- CV adapté à une cible et marqueurs d'écriture automatique (version 18) ---------- */
 const CG_MOTS=[["Câblage et faisceaux électriques",/cabl|faisceau/],["Sertissage",/sertiss/],["Avionique",/avioniq/],["Électricité, mesures électriques",/electri|multimetre|megohm/],["Essais fonctionnels",/essai/],["Diagnostic, recherche de panne",/diagnost|panne/],
   ["Structure, cellule",/structur|cellule/],["Composites",/composite|stratifi/],["Rivetage",/rivet/],["Perçage, ajustage",/percage|ajust|alesage/],["Chaudronnerie, tôlerie",/chaudronn|\btoles?\b|tolerie/],["Peinture",/peint/],["Traitement de surface, anticorrosion",/traitements? de surface|corrosion/],["Étanchéité, mastics",/etanch|mastic/],
   ["Mécanique",/mecani/],["Maintenance",/mainten/],["Moteurs",/moteur|turbin|propuls/],["Hydraulique",/hydraul/],["Trains, roues et freins",/atterriss|\bfreins?\b|\broues?\b/],["Commandes de vol",/commandes? de vol/],["Montage, assemblage",/montage|assembl|monteur/],["Inspection, contrôle visuel",/inspect|visite/],["Usinage",/usin/],["Soudure",/soud/],
   ["Documentation technique (AMM, IPC, SRM)",/\bamm\b|\bipc\b|\bsrm\b|documentation technique/],["Réglementation Part-145, Part-66",/part[ -]?(145|66)/],["Anglais",/anglais/],["Contrôle qualité, non-conformités",/qualite|non[- ]conformit/],["Méthodes, gammes",/methode|\bgammes?\b/],["Planification",/planifi|ordonnanc/],["GMAO",/gmao/],
-  ["Décharges électrostatiques (ESD)",/\besd\b|electrostati/],["Sécurité, EPI",/securite|\bepi\b/],["Rangement, 5S",/\b5s\b|rangement/],["Traçabilité",/tracab/],["Lecture de plans",/lecture de plans?|cotation|dessin technique/],["Habilitation électrique",/habilitation/],["Permis B",/permis/],["Travail en équipe",/\bequip(e|es|ier|iers)\b/],["Hélicoptères",/helicopt/],["Bureautique",/bureautique|excel/]];
+  ["Décharges électrostatiques (ESD)",/\besd\b|electrostati/],["Sécurité, EPI",/securite|\bepi\b/],["Rangement, 5S",/\b5s\b|rangement/],["Traçabilité",/tracab/],["Lecture de plans",/lecture de plans?|cotation|dessin technique/],["Habilitation électrique",/habilitation/],["Permis B",/permis/],["Dépose et pose d'équipements",/\bdeposes? (et|\/|de\b|des\b|d')|\bremplacements? d/],["Travail en équipe",/\bequip(e|es|ier|iers)\b/],["Hélicoptères",/helicopt/],["Bureautique",/bureautique|excel/]];
 const CG_IA=["en tant que","doté d'","dotée d'","doté de","dotée de","solide expérience","solides compétences","solides connaissances","véritable passion","passion pour","passionné","passionnée","proactif","proactive","synergie","écosystème","levier","booster","désireux","désireuse","soucieux du détail","soucieuse du détail","sens aigu","force de proposition","savoir-être","excellent relationnel","capacité d'adaptation","grande capacité","appétence","plus-value","hautement","au service de","fort intérêt","pleinement","parfaitement"];
 const CG_QUAL=/^(dynamiques?|motivee?s?|rigoureu(x|se|ses)|serieu(x|se|ses)|curieu(x|se|ses)|autonomes?|ponctuel(le)?s?|polyvalente?s?|organisee?s?|minutieu(x|se|ses)|perseverante?s?|determinee?s?|impliquee?s?|reacti(f|ve)s?|assidue?s?|consciencieu(x|se|ses)|investie?s?|souriante?s?|appliquee?s?|volontaires?)$/;
 function cgNettoie(v){const fix=[];let s=String(v);
@@ -7210,7 +7312,7 @@ function cgNettoie(v){const fix=[];let s=String(v);
   const q=s.replace(/“\s*([^”]*?)\s*”/g,"« $1 »").replace(/"\s*([^"\n]*?)\s*"/g,"« $1 »");if(q!==s){s=q;fix.push("guillemets mis à la française");}
   if(/\*\*|__/.test(s)){s=s.replace(/\*\*|__/g,"");fix.push("astérisques de mise en gras retirés");}
   return {v:s,fix};}
-function cgIA(f){const P=cgT(f.profil),T=(f.exps||[]).map(x=>String(x.taches||"")).join("\n"),A=[P,T,f.autres,f.langues,f.interets,f.poste].concat((f.exps||[]).map(x=>x.poste)).map(x=>String(x||"")).join("\n");
+function cgIA(f){const P=cgT(f.profil),T=cgVecu(f).map(x=>String(x.taches||"")).join("\n"),A=[P,T,f.autres,f.langues,f.interets,f.poste].concat((f.exps||[]).map(x=>x.poste)).map(x=>String(x||"")).join("\n");
   const r=[],low=" "+norm(A.replace(/’/g,"'")).replace(/[^a-z0-9'-]+/g," ")+" ";
   if(/—/.test(A))r.push("le tiret long « — » (mets une virgule ou un point)");
   if(/\p{Extended_Pictographic}/u.test(A))r.push("les émojis");
@@ -7248,6 +7350,7 @@ function cgCible(){
   $("#cg-cibleEntL").hidden=c.type!=="ent";$("#cg-cibleTxtL").hidden=c.type!=="texte";
   if(c.type==="ent"&&document.activeElement!==$("#cg-cibleEnt")){const e=(S.ent||[]).find(x=>x.id===c.id);$("#cg-cibleEnt").value=e?cgEntLib(e):"";}
   if(c.type==="texte"&&document.activeElement!==$("#cg-cibleTxt"))$("#cg-cibleTxt").value=c.texte||"";
+  {const l=S.lmForm||{},b=$("#cg-annLm");b.hidden=c.type!=="texte"||!cgT(l.annonce)||cgT(l.annonce)===cgT(c.texte);if(!b.hidden)b.textContent="Reprendre l'annonce de ma lettre pour "+lmNom(l);}
   const i=cgCibleInfo(f),N=$("#cg-cibleN"),UL=$("#cg-cibleL");
   $("#cg-cibleTitreZ").hidden=!(i&&i.o);$("#cg-cibleTip").hidden=true;UL.innerHTML="";
   if(!i){N.textContent="";return;}
@@ -7290,6 +7393,11 @@ function cgBlocks(f,anon){
       const head=[cgT(x.poste)||ty[2],[cgT(x.entreprise),cgT(x.ville)].filter(Boolean).join(", ")].filter(Boolean).join(" – ");
       B.push({t:"intitule",s:head,d:cgPeriode(x.periode).txt});if(cgT(x.poste))B.push({t:"sous",s:ty[2]});
       cgOrdre(String(x.taches||"").split(/\n+/).map(s=>cgT(s).replace(/^[-–—•*·]\s*/,"")).filter(Boolean),rel).slice(0,4).forEach(s=>B.push({t:"puce",s}));});}
+  /* Version 66 : travaux faits en formation, sous leur propre titre, jamais présentés comme une expérience en entreprise */
+  const travs=(f.travaux||[]).filter(x=>cgT(x.intitule)||cgT(x.taches));
+  if(travs.length){B.push({t:"section",s:"Travaux d'atelier et projets"});
+    travs.forEach(x=>{B.push({t:"intitule",s:cgT(x.intitule)||"Travaux pratiques",d:cgPeriode(x.periode).txt});B.push({t:"sous",s:["Réalisé en formation",cgT(f.ecole)].filter(Boolean).join(" – ")});
+      cgOrdre(cgTaches(x),rel).slice(0,4).forEach(s=>B.push({t:"puce",s}));});}
   const c0=cgComps(f),c={...c0,opt:cgOrdre(c0.opt,rel),com:cgOrdre(c0.com,rel),autres:cgOrdre(c0.autres,rel)};
   if(c.opt.length||c.com.length||c.autres.length){B.push({t:"section",s:"Compétences"});
     if(c.opt.length)B.push({t:"para",s:"Techniques : "+c.opt.join(" ; ")});
@@ -7336,17 +7444,23 @@ function cgReview(f,B,L){
   add(!miss.length,"Coordonnées complètes","Il manque "+miss.join(", ")+".");
   const deb=cgPeriode(f.debut),stage=cgStage(f);
   if(stage)add(!!(cgT(f.debut)&&deb.ok),"Le titre cite ton diplôme et ta période "+stgM().de,!cgT(f.debut)?"Indique la période "+stgM().du+", comme « mai 2027 – juin 2027 ».":"Écris la période comme « mai 2027 – juin 2027 ».");
-  else add(!!(CG_DIP[f.dip]&&cgT(f.debut)&&deb.ok),"Le titre cite ton diplôme et ta date de début",!CG_DIP[f.dip]?"Choisis ton diplôme.":!cgT(f.debut)?"Indique quand ton contrat peut commencer.":"Écris la date de début comme « sept. 2026 ».");
+  else add(!!(CG_DIP[f.dip]&&cgT(f.debut)&&deb.ok),"Le titre cite ton diplôme et ta date de début",!CG_DIP[f.dip]?"Choisis ton diplôme.":!cgT(f.debut)?"Indique quand ton contrat peut commencer.":"Écris la date de début comme « "+CG_RENTREE+" ».");
   if(!stage)add(!!cgT(f.rythme),"Rythme de l'alternance indiqué","Demande ton rythme au CFA : le recruteur le regarde en premier.");
   const all=B.map(b=>b.s+" "+(b.d||"")).join(" ");
   const bad=[...new Set((all.match(/\p{L}+/gu)||[]).filter(w=>{const l=w.toLowerCase();const n=norm(l);
     if(/^a[eéèr]{1,3}[eéo]?n[oa]u?ti[cq]/.test(l)||/^aero?nauti/.test(n)||/^areonauti/.test(n)||/^aeronotiq/.test(n))return !/^aéronautiques?$/.test(l);
     if(/^aeronef/.test(l)||/^aéronéf/.test(l))return true;return false;}))];
   add(!bad.length,"« Aéronautique » bien écrit partout","À corriger : "+bad.map(w=>"« "+w+" »").join(", ")+". On écrit « aéronautique » et « aéronef ».");
-  const per=[f.annees,f.debut].concat((f.exps||[]).map(x=>x.periode),(f.forms||[]).map(x=>x.periode)).filter(x=>cgT(x)).map(cgPeriode).filter(x=>!x.ok).map(x=>x.txt);
+  const per=[f.annees,f.debut].concat(cgVecu(f).map(x=>x.periode),(f.forms||[]).map(x=>x.periode)).filter(x=>cgT(x)).map(cgPeriode).filter(x=>!x.ok).map(x=>x.txt);
   add(!per.length,"Dates au même format, comme « sept. 2025 – juin 2027 »","À revoir : "+per.map(x=>"« "+x+" »").join(", ")+".");
+  if(cgT(f.debut)||cgT(f.annees)){const pas=[];if(cgPassee(f.debut))pas.push((stage?"ta période "+stgM().de:"ton début de contrat")+" (« "+cgPeriode(f.debut).txt+" »)");if(cgPassee(f.annees))pas.push("la fin de ta formation (« "+cgPeriode(f.annees).txt+" »)");
+    add(!pas.length,pas.length?"Une date déjà passée":"Aucune date déjà passée","C'est déjà passé : "+pas.join(" et ")+". Le recruteur croira que ton CV est ancien.");}
   const pl=cgT(f.profil).length;add(pl>=100&&pl<=330,"Profil de deux ou trois lignes",pl?(pl<100?"Ton profil est un peu court : ajoute ce que tu cherches et à partir de quand.":"Ton profil est long : garde deux ou trois lignes."):"Écris deux ou trois lignes : ce que tu prépares, ce que tu cherches, à partir de quand.");
-  const ex=(f.exps||[]).filter(x=>cgT(x.entreprise)||cgT(x.poste));add(ex.length>0&&ex.every(x=>cgT(x.taches)),"Expériences avec les tâches que tu as faites",ex.length?"Ajoute au moins une tâche à chaque expérience.":"Ajoute ta PFMP, ton stage ou un job, même court.");
+  const ex=cgVecu(f).filter(x=>cgT(x.entreprise)||cgT(x.poste)||cgT(x.taches));add(ex.length>0&&ex.every(x=>cgT(x.taches)),"Expériences avec les tâches que tu as faites",ex.length?"Ajoute au moins une tâche à chaque expérience et à chaque travail d'atelier.":"Ajoute ta PFMP, ton stage, un job ou un travail d'atelier, même court.");
+  const flou=[...new Set(ex.flatMap(cgTaches).filter(cgTacheFloue))];if(ex.some(x=>cgT(x.taches)))add(!flou.length,flou.length?"Une tâche à préciser":"Des tâches précises","Trop vague : "+flou.map(x=>"« "+x+" »").join(", ")+". Dis ce que tu as fait et sur quoi. Les questions sous l'expérience t'aident à trouver.");
+  const vag=cgVagues(f.profil);if(cgT(f.profil))add(!vag.length,vag.length?"Un profil à préciser":"Un profil qui dit des faits","À préciser : "+vag.map(x=>"« "+x+" »").join(", ")+". Remplace par un fait : un appareil, une tâche, un lieu.");
+  const fau=cgFautes([f.profil,f.autres,f.langues,f.interets,f.poste].concat(cgVecu(f).flatMap(x=>[x.poste,x.type==="atelier"?x.intitule:"",x.taches])).map(x=>cgT(x)?String(x):"").filter(Boolean).join(" . "));if(cgMaj1(f.profil))fau.push("ton profil commence par une majuscule");
+  add(!fau.length,fau.length?"Des fautes à corriger":"Aucune faute fréquente repérée","À corriger : "+cgFautesTip(fau));
   const c=cgComps(f);add(c.n>=4&&c.n<=12,"Entre 4 et 12 compétences cochées",c.n<4?"Coche les compétences que tu as vraiment pratiquées en atelier, en PFMP ou en stage.":"Garde les 12 qui collent le mieux à ton option : une liste trop longue se lit mal.");
   const low=" "+norm(all.replace(/’/g,"'"))+" ";const fx=CG_FORMULES.filter(x=>low.includes(" "+norm(x)+" ")||low.includes(" "+norm(x)+",")||low.includes(" "+norm(x)+"."));
   const sym=[/\[|\]/.test(all)?"des crochets":"",/xxx/i.test(all)?"« XXX »":""].filter(Boolean);
@@ -7355,23 +7469,23 @@ function cgReview(f,B,L){
   add(L.pages===1,"Tient sur une page","Le CV dépasse une page : raccourcis les tâches ou retire une ancienne expérience.");
   return R;}
 
-function cgEmpty(f){return !["prenom","nom","dip","poste","profil","ville"].some(k=>cgT(f[k]))&&!(f.exps||[]).length&&!(f.comp||[]).length;}
+function cgEmpty(f){return !["prenom","nom","dip","poste","profil","ville"].some(k=>cgT(f[k]))&&!cgVecu(f).length&&!(f.comp||[]).length;}
 /* Un formulaire touché puis vidé garde des clés (date, cible) : seul le contenu réel compte */
 function cgPlein(f){f=f||{};return !cgEmpty(f)||!!(cgT(f.tel)||cgT(f.email)||(f.forms||[]).length);}
-function lmPlein(f){return ["p1","p2","p3"].some(k=>cgT((f||{})[k]));}
-function cgComplet(f){f=f||{};return !!(cgT(f.prenom)&&cgT(f.nom)&&f.dip&&(cgT(f.tel)||cgT(f.email))&&((f.exps||[]).length||(f.forms||[]).length)&&(f.comp||[]).length>=4);}
+function lmPlein(f){return [f].concat((f||{}).autres||[]).some(x=>["p1","p2","p3"].some(k=>cgT((x||{})[k])));}
+function cgComplet(f){f=f||{};return !!(cgT(f.prenom)&&cgT(f.nom)&&f.dip&&(cgT(f.tel)||cgT(f.email))&&(cgVecu(f).length||(f.forms||[]).length)&&(f.comp||[]).length>=4);}
 let cgLast=null;
 function cgRender(){
   const f=cgF(),B=cgBlocks(f),L=cgFit(B,cgMeasure);cgLast={B,L};if(S.liPret)liDuCv();
   $("#cg-prev").innerHTML=cgSvg(L,cgEmpty(f));
   const R=cgReview(f,B,L),ok=R.filter(r=>r.ok).length;
-  $("#cg-revN").textContent=cgEmpty(f)?"La relecture se fait au fur et à mesure.":ok===R.length?"Tout est bon. Relis encore une fois à voix haute.":`${ok} points sur ${R.length} sont bons.`;
-  $("#cg-rev").innerHTML=cgEmpty(f)?"":R.map(r=>`<li class="${r.ok?"ok":"ko"}"><span class="rev-tag">${r.ok?"Bon":"À revoir"}</span><span><b>${esc(r.txt)}</b>${r.tip?`<br><span class="rev-tip">${esc(r.tip)}</span>`:""}</span></li>`).join("");
+  $("#cg-revN").textContent=cgEmpty(f)?"La relecture se fait au fur et à mesure.":ok===R.length?"Rien à signaler. Relis encore une fois à voix haute.":`${ok} points sur ${R.length} sont bons.`;
+  $("#cg-rev").innerHTML=cgEmpty(f)?"":R.map(r=>`<li class="${r.ok?"ok":"ko"}"><span class="rev-tag">${r.ok?"Bon":"À revoir"}</span><span><b>${esc(r.txt)}</b>${r.tip?`<br><span class="rev-tip">${esc(cgInsec(r.tip))}</span>`:""}</span></li>`).join("");
   const pl=cgT(f.profil).length;$("#cg-profilN").textContent=pl?pl+" caractères (entre 100 et 330 pour deux ou trois lignes)":"";
   const c=cgComps(f);$("#cg-compN").textContent=CG_DIP[f.dip]?`${c.n} cochée${c.n>1?"s":""}. Coche seulement ce que tu as vraiment pratiqué : le recruteur peut te poser une question sur chaque ligne.`:"";
   $("#cg-keroZone").hidden=!S.sample||K.off;
   cgCible();
-  $("#cg-addExp").disabled=(f.exps||[]).length>=4;$("#cg-addForm").disabled=(f.forms||[]).length>=2;
+  $("#cg-addExp").disabled=(f.exps||[]).length>=4;$("#cg-addForm").disabled=(f.forms||[]).length>=2;$("#cg-addTrav").disabled=(f.travaux||[]).length>=3;
 }
 function cgComp(){
   const f=cgF(),box=$("#cg-comp");
@@ -7381,8 +7495,24 @@ function cgComp(){
   box.innerHTML=grp(f.dip==="bts"?"BTS Aéronautique":"Ton option : "+CG_DIP[f.dip].replace(/^Bac pro Aéronautique option /,""),CG_COMP[f.dip])+grp("En atelier, pour toutes les options",CG_COMP.commun);
 }
 function cgPostes(){$("#cg-postes").innerHTML=(CG_POSTES[cgF().dip]||[].concat(...Object.values(CG_POSTES))).map(x=>`<option value="${esc(x)}">`).join("");}
+/* Version 66 : des questions pour trouver quoi écrire. Les réponses sont les mots de l'apprenant ; le bouton les met bout à bout, sans rien ajouter. */
+const CG_Q=[["qFait","Qu'as-tu fait toi-même ?","Remplacement d'une roue"],["qSur","Sur quel appareil ou quelle pièce ?","train principal d'un ATR 72"],["qOutil","Avec quel outil ou quel document ?","clé dynamométrique, carte de travail"],["qCtrl","Comment était-ce contrôlé ?","couple vérifié par mon tuteur"]];
+function cgQuest(x,i,a){const id=`cg-${a==="tr"?"t":"e"}${i}-`,c=(k,l,p)=>`<label class="f" for="${id}${k}">${esc(l)}<input class="fld" id="${id}${k}" data-${a}="${i}" data-k="${k}" value="${esc(x[k]||"")}" placeholder="${esc(p)}"></label>`;
+  return `<details class="cvg-q"><summary>Des questions pour trouver quoi écrire</summary><div class="cvg-qc"><p class="msg m-0">Pense à une seule tâche. Réponds en quelques mots, puis laisse vide ce que tu ne sais pas.</p>${CG_Q.map(q=>c(...q)).join("")}<div><button class="btn" type="button" data-q-${a}="${i}">Mettre ces réponses dans mes tâches</button></div><p class="msg m-0" id="${id}qMsg" role="status"></p>${c("qAppris","Qu'as-tu appris ? (rappelé dans ta lettre, pas sur le CV)","Suivre l'ordre de serrage de la documentation")}</div></details>`;}
+function cgQuestMet(a,i){const x=(cgF()[a==="tr"?"travaux":"exps"]||[])[i],id=`#cg-${a==="tr"?"t":"e"}${i}-`,m=$(id+"qMsg");if(!x)return;
+  const s=CG_Q.map(q=>cgT(x[q[0]]).replace(/[.;,\s]+$/,"")).filter(Boolean).join(", "),L=cgTaches(x);m.className="msg m-0 bad";
+  if(!cgT(x.qFait)){m.textContent="Commence par la première question : ce que tu as fait toi-même.";$(id+"qFait").focus();return;}
+  if(L.length>=4){m.textContent="Tu as déjà quatre tâches : retires-en une d'abord.";return;}
+  x.taches=L.concat(s.charAt(0).toUpperCase()+s.slice(1)).join("\n");$(id+"taches").value=x.taches;CG_Q.forEach(q=>{x[q[0]]="";$(id+q[0]).value="";});
+  m.className="msg m-0 good";m.textContent="Ajouté à tes tâches. Relis la phrase et arrange-la avec tes mots.";cgRender();cgQueue();$(id+"taches").focus();}
 function cgLists(){
   const f=cgF();
+  $("#cg-travs").innerHTML=(f.travaux||[]).map((x,i)=>`<div class="cvg-item" role="group" aria-label="Travail d'atelier ${i+1}">
+    <div class="cvg-row"><label class="f" for="cg-t${i}-intitule">Travail ou projet<input class="fld" id="cg-t${i}-intitule" data-tr="${i}" data-k="intitule" value="${esc(x.intitule||"")}" placeholder="Faisceau électrique sur maquette"></label>
+    <label class="f" for="cg-t${i}-periode">Mois ou période<input class="fld" id="cg-t${i}-periode" data-tr="${i}" data-k="periode" value="${esc(x.periode||"")}" placeholder="nov. 2026"></label></div>
+    <label class="f" for="cg-t${i}-taches">Ce que tu as fait, une tâche par ligne (quatre au plus)<textarea class="fld" id="cg-t${i}-taches" data-tr="${i}" data-k="taches" rows="3">${esc(x.taches||"")}</textarea></label>
+    ${cgQuest(x,i,"tr")}
+    <div><button class="btn danger" type="button" data-del-tr="${i}">Retirer ce travail</button></div></div>`).join("");
   $("#cg-exps").innerHTML=(f.exps||[]).map((x,i)=>`<div class="cvg-item" role="group" aria-label="Expérience ${i+1}">
     <div class="cvg-row"><label class="f" for="cg-e${i}-type">Type<select class="fld" id="cg-e${i}-type" data-ex="${i}" data-k="type">${CG_TYPES.map(t=>`<option value="${t[0]}" ${x.type===t[0]?"selected":""}>${esc(t[1])}</option>`).join("")}</select></label>
     <label class="f" for="cg-e${i}-periode">Période<input class="fld" id="cg-e${i}-periode" data-ex="${i}" data-k="periode" value="${esc(x.periode||"")}" placeholder="mai 2026 – juin 2026"></label></div>
@@ -7390,6 +7520,7 @@ function cgLists(){
     <label class="f" for="cg-e${i}-ville">Ville<input class="fld" id="cg-e${i}-ville" data-ex="${i}" data-k="ville" value="${esc(x.ville||"")}"></label></div>
     <label class="f" for="cg-e${i}-poste">Poste occupé (facultatif)<input class="fld" id="cg-e${i}-poste" data-ex="${i}" data-k="poste" value="${esc(x.poste||"")}" placeholder="Aide-mécanicien"></label>
     <label class="f" for="cg-e${i}-taches">Tâches faites, une par ligne (quatre au plus)<textarea class="fld" id="cg-e${i}-taches" data-ex="${i}" data-k="taches" rows="3">${esc(x.taches||"")}</textarea></label>
+    ${cgQuest(x,i,"ex")}
     <div><button class="btn danger" type="button" data-del-ex="${i}">Retirer cette expérience</button></div></div>`).join("");
   $("#cg-forms").innerHTML=(f.forms||[]).map((x,i)=>`<div class="cvg-item" role="group" aria-label="Formation ${i+1}">
     <div class="cvg-row"><label class="f" for="cg-f${i}-intitule">Diplôme ou formation<input class="fld" id="cg-f${i}-intitule" data-fo="${i}" data-k="intitule" value="${esc(x.intitule||"")}" placeholder="Diplôme national du brevet"></label>
@@ -7443,6 +7574,7 @@ function cgInput(e){
   if(e.type==="change"&&t.matches("input:not([type=checkbox]),textarea")){const r=cgNettoie(t.value);if(r.fix.length){t.value=r.v;$("#cg-cleanMsg").textContent="Texte nettoyé : "+r.fix.join(", ")+".";}}
   if(t.dataset.cg){f[t.dataset.cg]=t.value;if(t.dataset.cg==="dip"&&e.type==="change"){cgComp();cgPostes();}if(t.dataset.cg==="dip"||t.dataset.cg==="objet")cgObjet();}
   else if(t.dataset.ex!=null){const x=(f.exps||[])[+t.dataset.ex];if(x)x[t.dataset.k]=t.value;}
+  else if(t.dataset.tr!=null){const x=(f.travaux||[])[+t.dataset.tr];if(x)x[t.dataset.k]=t.value;}
   else if(t.dataset.fo!=null){const x=(f.forms||[])[+t.dataset.fo];if(x)x[t.dataset.k]=t.value;}
   else if(t.dataset.comp){const L=new Set(f.comp||[]);if(t.checked)L.add(t.dataset.comp);else L.delete(t.dataset.comp);f.comp=[...L];}
   else return;
@@ -7452,12 +7584,15 @@ $("#cvgForm").addEventListener("input",cgInput);
 $("#cvgForm").addEventListener("change",cgInput);
 $("#cvgForm").addEventListener("submit",e=>e.preventDefault());
 $("#cvgForm").addEventListener("click",e=>{
-  const f=cgF(),a=e.target.closest("[data-del-ex],[data-del-fo]");
+  const f=cgF(),a=e.target.closest("[data-del-ex],[data-del-fo],[data-del-tr]"),q=e.target.closest("[data-q-ex],[data-q-tr]");
+  if(q){if(q.dataset.qEx!=null)cgQuestMet("ex",+q.dataset.qEx);else cgQuestMet("tr",+q.dataset.qTr);return;}
   if(!a)return;
+  if(a.dataset.delTr!=null){f.travaux.splice(+a.dataset.delTr,1);cgLists();cgRender();cgQueue();$("#cg-addTrav").focus();return;}
   if(a.dataset.delEx!=null){f.exps.splice(+a.dataset.delEx,1);cgLists();cgRender();cgQueue();$("#cg-addExp").focus();}
   else{f.forms.splice(+a.dataset.delFo,1);cgLists();cgRender();cgQueue();$("#cg-addForm").focus();}
 });
 $("#cg-addExp").addEventListener("click",()=>{const f=cgF();f.exps=f.exps||[];if(f.exps.length>=4)return;f.exps.push({type:String(f.dip||"").startsWith("bp")?"pfmp":"stage",periode:"",entreprise:"",ville:"",poste:"",taches:""});cgLists();cgRender();cgQueue();$("#cg-e"+(f.exps.length-1)+"-type").focus();});
+$("#cg-addTrav").addEventListener("click",()=>{const f=cgF();f.travaux=f.travaux||[];if(f.travaux.length>=3)return;f.travaux.push({intitule:"",periode:"",taches:""});cgLists();cgRender();cgQueue();$("#cg-t"+(f.travaux.length-1)+"-intitule").focus();});
 $("#cg-addForm").addEventListener("click",()=>{const f=cgF();f.forms=f.forms||[];if(f.forms.length>=2)return;f.forms.push({intitule:"",periode:"",ecole:"",ville:""});cgLists();cgRender();cgQueue();$("#cg-f"+(f.forms.length-1)+"-intitule").focus();});
 $("#cg-clear").addEventListener("click",cgClearAsk);
 function cgClearReset(){const z=$("#cg-clearZone");z.innerHTML=`<button class="btn danger" type="button" id="cg-clear">Tout effacer</button>`;$("#cg-clear").addEventListener("click",cgClearAsk);}
@@ -7616,8 +7751,12 @@ function lmReview(f,L){
   if(FA.length){const F=FA.filter(x=>(f.faits||[]).includes(x[0])),nc=F.filter(x=>!lmCite(x[2],all));
     add(F.length>0&&!nc.length,"Un fait de la fiche est cité",!F.length?"Coche au moins un fait de la fiche et cite-le avec tes mots.":"Coché mais pas retrouvé dans ton texte : "+nc.map(x=>"« "+x[1]+" »").join(", ")+".");}
   else add(lmWords(P[0])>=25,"Un fait précis sur l'entreprise","Cette entreprise n'a pas de fiche ici : cherche un fait sur son site officiel (activité, appareils, lieu) et cite-le.");
-  const n2=norm(P[1]),ex=(cv.exps||[]).map(x=>norm(cgT(x.entreprise))).filter(x=>x.length>2);
-  add(!!P[1]&&(CG_MOTS.some(([,r])=>r.test(n2))||ex.some(x=>n2.includes(x))||/\d/.test(P[1])),"Un exemple concret dans « Ce que tu as déjà fait »","Raconte une tâche que tu as faite toi-même : l'appareil ou la pièce, l'outil, le lieu.");
+  const cop=FA.filter(x=>(lmWords(x[2])>=6||/[\/;·]/.test(x[2]))&&norm(all).includes(norm(x[2])));
+  if(cop.length)add(false,"Un fait de la fiche recopié","Recopié mot pour mot : "+cop.map(x=>"« "+x[1]+" »").join(", ")+". Fais-en une phrase à toi.");
+  const an=lmAnnonce(f);if(an&&an.length){const pr=an.filter(x=>x.cv).map(x=>x.l);add(an.some(x=>x.lm),an.some(x=>x.lm)?"Ta lettre répond à l'annonce":"Ta lettre ne cite aucun point de l'annonce",pr.length?"Ton CV montre "+pr.slice(0,4).join(", ")+" : raconte-en un.":"Lis les points de l'annonce : cite celui que tu as pratiqué, ou celui que tu veux apprendre.");}
+  /* Un exemple concret : un mot technique précis, un appareil nommé, ou une vraie tâche du CV */
+  const n2=norm(P[1]),pre=cgVecu(cv).flatMap(cgTaches).filter(x=>!cgTacheFloue(x));
+  add(!!P[1]&&(CG_MOTS.some(([l,r])=>!CG_LARGE.has(l)&&r.test(n2))||/\ba ?[23]\d0\b|\batr\b|boeing|cessna|rafale|falcon|robin\b|\bdr ?400|ecureuil/.test(n2)||pre.some(x=>lmCite(x,P[1]))),"Un exemple concret dans « Ce que tu as déjà fait »","Raconte une tâche que tu as faite toi-même : l'appareil ou la pièce, l'outil, le lieu.");
   const bad=[...new Set((all.match(/\p{L}+/gu)||[]).filter(w=>{const l=w.toLowerCase(),nn=norm(l);
     if(/^a[eéèr]{1,3}[eéo]?n[oa]u?ti[cq]/.test(l)||/^aero?nauti/.test(nn)||/^areonauti/.test(nn)||/^aeronotiq/.test(nn))return !/^aéronautiques?$/.test(l);
     if(/^aeronef/.test(l)||/^aéronéf/.test(l))return true;return false;}))];
@@ -7626,7 +7765,17 @@ function lmReview(f,L){
   const sym=[/\[|\]/.test(all)?"des crochets":"",/xxx/i.test(all)?"« XXX »":""].filter(Boolean);
   add(!fx.length&&!sym.length,"Aucune formule toute faite","À reformuler avec tes mots : "+fx.concat(sym).map(x=>/^«|^des/.test(x)?x:"« "+x+" »").join(", ")+".");
   const ia=lmIA([f.p1,f.p2,f.p3]);add(!ia.length,"Aucune trace d'écriture automatique","À reprendre avec tes mots : "+ia.join(" ; ")+".");
-  const acc=lmAcc(f),nomN=norm(i&&i.nom||""),deja=(f.hist||[]).find(h=>h.a&&h.a===acc&&h.e!==nomN);
+  const vag=cgVagues(all);if(n)add(!vag.length,vag.length?"Des phrases trop vagues":"Des phrases qui disent des faits","À préciser : "+vag.map(x=>"« "+x+" »").join(", ")+". Dis quoi exactement : un appareil, une tâche, un lieu, un outil.");
+  const fau=cgFautes([f.p1,f.p2,f.p3].map(x=>String(x||"")).join(" . "));if([f.p1,f.p2,f.p3].some(cgMaj1))fau.push("chaque partie commence par une majuscule");
+  if(n)add(!fau.length,fau.length?"Des fautes à corriger":"Aucune faute fréquente repérée","À corriger : "+cgFautesTip(fau));
+  /* Dates de la troisième partie : à venir, et les mêmes que sur le CV */
+  const dt=[...norm(P[2]).matchAll(/\b([a-z]+)\.? (20\d\d)\b/g)].map(m=>[m[0],cgMois(m[1]),+m[2]]).filter(m=>m[1]>=0).map(m=>[m[0],m[2]*12+m[1]]),dcv=cgPeriode(cv.debut),rcv=dcv.ok?dcv.txt.split(" – ").map(cgRang).filter(x=>x!==null&&/ /.test(dcv.txt)):[];
+  if(dt.length){const vieux=dt.every(x=>x[1]<cgIci()),faux=!vieux&&rcv.length&&!dt.some(x=>rcv.includes(x[1]));
+    add(!vieux&&!faux,vieux?"Une date déjà passée":faux?"Une date différente de ton CV":"Des dates à venir, les mêmes que sur ton CV",vieux?"« "+dt[dt.length-1][0]+" » est déjà passé.":"Ta lettre dit « "+dt[dt.length-1][0]+" », ton CV « "+dcv.txt+" ».");}
+  const acc=lmAcc(f),nomN=norm(i&&i.nom||""),AU=(f.autres||[]).filter(x=>lmCle(x)!==lmCle(f)),deja=(f.hist||[]).find(h=>h.a&&h.a===acc&&h.e!==nomN)||AU.find(x=>lmAcc(x)===acc);
+  /* Nom d'une autre entreprise visée resté dans le texte (sauf si l'apprenant y a travaillé) */
+  const vecu=cgVecu(cv).map(x=>norm(x.entreprise)).join("|"),reste=[...new Set(AU.map(x=>cgT((lmCible(x)||{}).nom)).filter(x=>{const k=norm(x);return k.length>3&&!nomN.includes(k)&&!vecu.includes(k)&&(" "+d.replace(/[^a-z0-9]+/g," ")+" ").includes(" "+k.replace(/[^a-z0-9]+/g," ").trim()+" ");}))];
+  if(reste.length)add(false,"Le nom d'une autre entreprise","Ta lettre parle encore de "+reste.map(x=>"« "+x+" »").join(", ")+".");
   add(!acc||!deja,"Une première phrase écrite pour cette entreprise","Ta première phrase a déjà servi dans une autre lettre : commence autrement, par un fait sur cette entreprise.");
   add(L.pages===1,"Tient sur une page","La lettre dépasse une page : raccourcis.");
   return R;}
@@ -7634,15 +7783,85 @@ function lmMessage(f){
   const cv=cgF(),p=cgT(f.poste),qui=cgNomComplet(cv),tel=cgTel(cv.tel),st=cgStage(cv);
   return "Objet : "+(st?"Demande "+stgM().de:"Candidature alternance")+(p?" "+p:"")+(qui?" – "+qui:"")+"\n\nMadame, Monsieur,\n\nJe vous adresse ma candidature "+(st?(stgNiv()==="bp"?"pour une "+PFMP_L:"pour un stage"):"pour un contrat en alternance")+(p?", pour le poste « "+p+" »":"")+". Mon CV et ma lettre de motivation sont en pièces jointes.\n\nJe suis disponible pour un entretien.\n\nCordialement,\n"+(qui||"Prénom NOM")+(tel.ok?"\n"+tel.txt:"");}
 let lmSig="",lmFSig="",lmLast=null;
+/* ---------- Une lettre par entreprise (version 66) ----------
+   La lettre ouverte reste S.lmForm, au même format qu'avant ; les autres sont dans S.lmForm.autres. Un ancien brouillon s'ouvre donc tel quel.
+   Changer d'entreprise range la lettre écrite et ouvre celle de l'entreprise choisie, ou une page neuve. */
+const LM_CH=["cible","nom","ville","poste","p1","p2","p3","faits","ordre","fin","annonce","maj"],LM_MAX=20;
+const lmEcrit=f=>["p1","p2","p3","annonce"].some(k=>cgT((f||{})[k]));
+const lmPart=f=>{const o={};LM_CH.forEach(k=>{const v=(f||{})[k];if(v!=null&&v!=="")o[k]=v;});return o;};
+function lmCle(f){const c=(f||{}).cible||{};if(c.type==="offre"||c.type==="ent")return c.id?c.type+":"+c.id:"";const n=norm(cgT((f||{}).nom));return c.type==="autre"&&n?"autre:"+n+"|"+norm(cgT(f.ville)):"";}
+function lmNom(f){const i=lmCible(f);return i&&i.nom?cgT(i.nom)+(cgT(i.ville)?" ("+cgT(i.ville)+")":""):i&&i.absent?"Entreprise retirée du répertoire":"Entreprise à choisir";}
+function lmPleine(){const f=lmF();if(!lmEcrit(f)||(f.autres||[]).length<LM_MAX-1)return false;toast("Tu as déjà "+LM_MAX+" lettres : supprimes-en une dans « Mes lettres »");return true;}
+/* Range la lettre ouverte si elle contient du texte, puis ouvre n */
+function lmOuvre(n,sauf){const f=lmF(),A=(f.autres||[]).filter(x=>x!==sauf);if(lmEcrit(f))A.unshift(lmPart(f));S.lmForm={...n,autres:A,hist:f.hist||[]};lmFSig="";lmStep=0;keep.set("cap.lmEtape",0);}
+/* c : cible ; plus : nom, ville et poste quand on arrive du suivi. Rend false si rien n'a changé */
+function lmAller(c,plus){const f=lmF(),n={...(plus||{}),cible:c},k=lmCle(n);
+  if(k&&k===lmCle(f)){if(plus&&plus.poste&&!cgT(f.poste))f.poste=plus.poste;return false;}
+  const garde=k?(f.autres||[]).find(x=>lmCle(x)===k):null;
+  if(garde){const avant=lmEcrit(f);lmOuvre(garde,garde);toast((avant?"Lettre précédente gardée. ":"")+"Voici ta lettre pour "+lmNom(garde));return true;}
+  if(!c||!lmEcrit(f)||!lmCle(f)){const o=f.cible||{};if(!c||o.type!==c.type||o.id!==c.id)f.faits=[];Object.assign(f,plus||{});f.cible=c;return true;}
+  if(lmPleine())return false;
+  const nom=lmNom(f);lmOuvre({poste:f.poste||"",...n});toast("Ta lettre pour "+nom+" est gardée dans « Mes lettres »");return true;}
+function lmSupprime(x){const f=lmF();f.autres=(f.autres||[]).filter(y=>y!==x);}
+let lmSupIdx=-1;
+function lmListe(){const f=lmF(),A=f.autres||[],box=$("#lm-lettres");box.hidden=!A.length&&!lmEcrit(f);if(box.hidden)return;
+  const mots=x=>{const n=lmWords([x.p1,x.p2,x.p3].join(" "));return n+" mot"+(n>1?"s":"");},ligne=x=>`<b>${esc(lmNom(x))}</b><br>${esc([cgT(x.poste),mots(x)].filter(Boolean).join(" · "))}`;
+  $("#lm-lettresN").textContent=A.length?(A.length+1)+" lettres. Change d'entreprise sans crainte : chaque lettre est gardée.":"Change d'entreprise sans crainte : cette lettre sera gardée ici.";
+  const H=`<li><span>${ligne(f)}</span><span class="rev-tag" style="flex:none">Ouverte</span></li>`+A.map((x,i)=>`<li><span>${ligne(x)}</span>`+(lmSupIdx===i?`<button class="btn danger" type="button" data-lm-sup2="${i}">Oui, supprimer</button><button class="btn" type="button" data-lm-sup3="${i}">Garder</button>`:`<button class="btn" type="button" data-lm-ouvre="${i}" aria-label="Ouvrir la lettre pour ${esc(lmNom(x))}">Ouvrir</button><button class="btn danger" type="button" data-lm-sup="${i}" aria-label="Supprimer la lettre pour ${esc(lmNom(x))}">Supprimer</button>`)+`</li>`).join("");
+  const u=$("#lm-lettresL");if(u.dataset.h!==H){u.dataset.h=H;u.innerHTML=H;}
+  /* « Ce que tu as déjà fait » et « Ce que tu viens faire » peuvent resservir ; la partie sur l'entreprise se réécrit toujours */
+  const src=!cgT(f.p2)&&!cgT(f.p3)?A.find(x=>cgT(x.p2)||cgT(x.p3)):null,b=$("#lm-repr");b.hidden=!src;if(src)b.textContent="Repartir de mon exemple écrit pour "+lmNom(src);}
+$("#lm-lettres").addEventListener("click",e=>{const f=lmF(),A=f.autres||[],b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(b.id==="lm-neuve"){if(lmPleine())return;lmSupIdx=-1;lmOuvre({poste:f.poste||""});lmFill();lmQueue();$("#lm-cible").focus();return;}
+  if(b.id==="lm-repr"){const s=A.find(x=>cgT(x.p2)||cgT(x.p3));if(!s)return;["p2","p3","ordre","fin"].forEach(k=>{if(s[k])f[k]=s[k];});lmFill();lmQueue();$("#lm-lettresT").focus();toast("Repris. Adapte ces deux parties à cette entreprise");return;}
+  if(d.lmOuvre!=null){const x=A[+d.lmOuvre];if(!x)return;lmSupIdx=-1;lmOuvre(x,x);lmFill();lmQueue();$("#lm-lettresT").focus();toast("Lettre pour "+lmNom(x));return;}
+  if(d.lmSup!=null){lmSupIdx=+d.lmSup;lmListe();const g=$(`[data-lm-sup3="${lmSupIdx}"]`);if(g)g.focus();return;}
+  if(d.lmSup3!=null){const i=lmSupIdx;lmSupIdx=-1;lmListe();const g=$(`[data-lm-sup="${i}"]`);if(g)g.focus();return;}
+  if(d.lmSup2!=null){lmSupIdx=-1;lmSupprime(A[+d.lmSup2]);lmRender();lmQueue();(box=>box&&box.focus())($("#lm-lettres").hidden?$("#lm-cible"):$("#lm-lettresT"));toast("Lettre supprimée");}});
+/* Lettres d'une sauvegarde : celles qui manquent ici s'ajoutent, aucune n'est remplacée */
+function lmReprend(j){const f=lmF(),ici=[f].concat(f.autres||[]),txt=x=>["p1","p2","p3"].map(k=>cgT(x[k])).join("|");let n=0,garde=0;
+  [j].concat(j.autres||[]).filter(lmEcrit).forEach(x=>{const k=lmCle(x);if(ici.some(y=>lmCle(y)===k&&txt(y)===txt(x)))return;
+    if(ici.some(y=>k&&lmCle(y)===k&&lmEcrit(y))||(f.autres||[]).length>=LM_MAX-1){garde++;return;}
+    const p=lmPart(x);f.autres=(f.autres||[]).concat(p);ici.push(p);n++;});
+  return {n,garde};}
+
+/* Annonce collée (version 66) : une seule fois, dans la lettre ou dans le CV, chacun peut la reprendre à l'autre */
+function lmAnnonce(f){const t=cgT(f.annonce);if(!t)return null;const n=norm(f.annonce),T=CG_MOTS.filter(([,r])=>r.test(n)),d=norm([f.p1,f.p2,f.p3].join(" ")),cv=norm(cgText(cgBlocks(cgF()).filter(b=>b.t!=="nom"&&b.t!=="titre")));
+  return T.map(([l,r])=>({l,lm:r.test(d),cv:r.test(cv)}));}
+function lmAnnVue(){const f=lmF(),cv=cgF(),c=cv.cible||{},A=lmAnnonce(f),N=$("#lm-annN"),U=$("#lm-annL");
+  $("#lm-annCv").hidden=!(c.type==="texte"&&cgT(c.texte)&&cgT(c.texte)!==cgT(f.annonce));
+  if(!A){N.textContent="";U.innerHTML="";return;}
+  if(!A.length){N.textContent="Aucun point technique repéré dans cette annonce : lis-la toi-même et note ce qu'elle demande.";U.innerHTML="";return;}
+  const k=A.filter(x=>x.lm).length,v=A.filter(x=>x.cv&&!x.lm).length;
+  N.textContent="L'annonce parle de "+A.length+" point"+(A.length>1?"s":"")+" ; ta lettre en cite "+k+"."+(v?" Choisis un point « Sur ton CV » et raconte ce que tu as fait.":"")+(A.some(x=>!x.lm&&!x.cv)?" Un point « Absent » que tu n'as jamais fait ne s'invente pas : dis que tu veux l'apprendre.":"");
+  U.innerHTML=A.map(x=>`<li class="${x.lm?"ok":x.cv?"cv":"ko"}"><span class="rev-tag">${x.lm?"Dans ta lettre":x.cv?"Sur ton CV":"Absent"}</span><span><b>${esc(x.l)}</b></span></li>`).join("");}
+$("#lm-annCv").addEventListener("click",()=>{const c=cgF().cible||{};if(c.type!=="texte")return;lmF().annonce=c.texte;$("#lm-annonce").value=c.texte;lmRender();lmQueue();$("#lm-annonce").focus();toast("Annonce reprise de ton CV");});
+$("#cg-annLm").addEventListener("click",()=>{const t=lmF().annonce;if(!cgT(t))return;$("#cg-cibleTxt").value=t;cgCibleSet({type:"texte",texte:t});$("#cg-cibleTxt").focus();toast("Annonce reprise de ta lettre");});
+
+/* Téléphone : la lettre se remplit une partie à la fois, comme le CV (étape gardée sur l'appareil, clé cap.lmEtape) */
+let lmStep=Number(keep.get("cap.lmEtape"))||0;
+function lmSteps(){const fs=$$("#lmForm>fieldset"),on=cgMQ.matches,n=fs.length;lmStep=Math.max(0,Math.min(lmStep,n-1));
+  $("#lm-steps").hidden=!on;$("#lm-nav").hidden=!on;fs.forEach((x,i)=>x.classList.toggle("cg-off",on&&i!==lmStep));$("#lm-clearZone").classList.toggle("cg-off",on&&lmStep!==n-1);
+  if(!on)return;
+  $("#lm-stepT").textContent=`Étape ${lmStep+1} sur ${n} : ${fs[lmStep].querySelector("legend").textContent}`;
+  $("#lm-stepBar").style.width=Math.round((lmStep+1)/n*100)+"%";$("#lm-stPrev").disabled=lmStep===0;$("#lm-stNext").textContent=lmStep===n-1?"Relecture et aperçu":"Continuer";}
+function lmGo(d){const n=$$("#lmForm>fieldset").length;let t;
+  if(d>0&&lmStep===n-1){t=$("#lm-revT");t.setAttribute("tabindex","-1");}
+  else{lmStep+=d;keep.set("cap.lmEtape",lmStep);lmSteps();t=$("#lm-stepT");}
+  t.scrollIntoView({block:"start"});t.focus({preventScroll:true});}
+$("#lm-stPrev").addEventListener("click",()=>lmGo(-1));
+$("#lm-stNext").addEventListener("click",()=>lmGo(1));
+cgMQ.addEventListener("change",lmSteps);
+
 function lmCibleOpts(){const sig=(S.off||[]).map(o=>o.id).join()+"|"+(S.ent||[]).length+"|"+(S.offLoaded?1:0);if(sig===lmSig)return;lmSig=sig;
   const offs=S.offLoaded?openOffers():(S.off||[]);
   $("#lm-cible").innerHTML=`<option value="">Choisir</option>`+(offs.length?`<optgroup label="Offres d'alternance ouvertes">`+offs.map(o=>`<option value="o:${esc(o.id)}">${esc(o.titre+" – "+(o.entreprise||"")+(o.ville?", "+o.ville:""))}</option>`).join("")+"</optgroup>":"")+`<option value="ent">Une entreprise du répertoire</option><option value="autre">Une autre entreprise</option>`;
   $("#lm-ents").innerHTML=(S.ent||[]).slice().sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr")).map(e=>`<option value="${esc(cgEntLib(e))}">`).join("");}
 function lmRender(){
-  lmCibleOpts();
+  lmCibleOpts();lmListe();lmAnnVue();lmSteps();
   const f=lmF(),cv=cgF(),c=f.cible||{},sel=$("#lm-cible"),v=c.type==="offre"?"o:"+c.id:c.type||"";
   if(![...sel.options].some(o=>o.value===v)&&c.type==="offre")sel.insertAdjacentHTML("beforeend",`<option value="${esc(v)}">Offre retirée du répertoire</option>`);
-  if(document.activeElement!==sel)sel.value=v;
+  sel.value=v;
   $("#lm-entL").hidden=c.type!=="ent";$("#lm-autreZ").hidden=c.type!=="autre";
   const i=lmCible(f);
   if(c.type==="ent"&&document.activeElement!==$("#lm-ent"))$("#lm-ent").value=i&&i.e?cgEntLib(i.e):"";
@@ -7653,20 +7872,20 @@ function lmRender(){
   if(sig!==lmFSig){lmFSig=sig;$("#lm-facts").innerHTML=FA.map(x=>`<label for="lm-fact-${x[0]}"><input type="checkbox" id="lm-fact-${x[0]}" data-fact="${x[0]}"><span><b>${esc(x[1])}</b>&nbsp;: ${esc(x[2])}</span></label>`).join("");}
   const set=new Set(f.faits||[]);$$("#lm-facts input").forEach(b=>{b.checked=set.has(b.dataset.fact);});
   const fb=$("#lm-fiche");fb.hidden=!(i&&i.e);if(i&&i.e)fb.dataset.detail=i.e.id;else delete fb.dataset.detail;
-  const EX=(cv.exps||[]).filter(x=>cgT(x.entreprise)||cgT(x.taches));
+  const EX=cgVecu(cv).filter(x=>cgT(x.entreprise)||cgT(x.taches));
   $("#lm-expZ").hidden=!EX.length;
-  $("#lm-exp").innerHTML=EX.map(x=>{const t=String(x.taches||"").split(/\n+/).map(cgT).filter(Boolean);return `<li><b>${esc([(CG_TYPES.find(y=>y[0]===x.type)||[])[1],cgT(x.entreprise)].filter(Boolean).join(" · "))}</b>${t.length?"&nbsp;: "+esc(t.join(" ; ")):""}</li>`;}).join("");
+  $("#lm-exp").innerHTML=EX.map(x=>{const t=cgTaches(x).concat(cgT(x.qAppris)?["appris : "+cgT(x.qAppris)]:[]);return `<li><b>${esc([x.type==="atelier"?"Travail d'atelier":(CG_TYPES.find(y=>y[0]===x.type)||[])[1],cgT(x.entreprise)].filter(Boolean).join(" · "))}</b>${t.length?"&nbsp;: "+esc(t.join(" ; ")):""}</li>`;}).join("");
   const dip=CG_DIP[cv.dip]||"",deb=cgPeriode(cv.debut).txt,ry=cgT(cv.rythme);
   $("#lm-cvN").textContent=dip||deb||ry?"Ton CV guidé indique : "+[dip,ry?"rythme « "+ry+" »":"",deb?(cgStage(cv)?stgM().mot+" ":"début ")+"« "+deb+" »":""].filter(Boolean).join(", ")+".":"Ton CV guidé est vide : remplis-le pour retrouver ici ton diplôme, ton rythme et ta date de début.";
   ["p1","p2","p3"].forEach(k=>{const n=lmWords(f[k]);$("#lm-"+k+"N").textContent=n?n+" mot"+(n>1?"s":""):"";});
   const B=lmBlocks(f),L=lmFit(B,cgMeasure),vide=lmEmpty(f);lmLast={B,L};
   $("#lm-prev").innerHTML=lmSvg(L,vide);
   const R=lmReview(f,L),ok=R.filter(r=>r.ok).length;
-  $("#lm-revN").textContent=vide?"La relecture se fait au fur et à mesure.":ok===R.length?"Tout est bon. Relis ta lettre à voix haute : chaque phrase doit pouvoir se redire en entretien.":`${ok} points sur ${R.length} sont bons.`;
-  $("#lm-rev").innerHTML=vide?"":R.map(r=>`<li class="${r.ok?"ok":"ko"}"><span class="rev-tag">${r.ok?"Bon":"À revoir"}</span><span><b>${esc(r.txt)}</b>${r.tip?`<br><span class="rev-tip">${esc(r.tip)}</span>`:""}</span></li>`).join("");
+  $("#lm-revN").textContent=vide?"La relecture se fait au fur et à mesure.":ok===R.length?"Rien à signaler. Relis ta lettre à voix haute : chaque phrase doit pouvoir se redire en entretien.":`${ok} points sur ${R.length} sont bons.`;
+  $("#lm-rev").innerHTML=vide?"":R.map(r=>`<li class="${r.ok?"ok":"ko"}"><span class="rev-tag">${r.ok?"Bon":"À revoir"}</span><span><b>${esc(r.txt)}</b>${r.tip?`<br><span class="rev-tip">${esc(cgInsec(r.tip))}</span>`:""}</span></li>`).join("");
   $("#lm-msg").textContent=lmMessage(f);
 }
-function lmFill(){const f=lmF();$$("#lmForm [data-lm]").forEach(el=>{if(el!==document.activeElement)el.value=f[el.dataset.lm]||"";});lmRender();}
+function lmFill(){const f=lmF();lmSupIdx=-1;$$("#lmForm [data-lm]").forEach(el=>{if(el!==document.activeElement)el.value=f[el.dataset.lm]||"";});lmRender();}
 let lmTimer=null;
 async function lmSauve(){lmTimer=null;if(attente()){S.tapeLm=true;return;}if(S.mode!=="db"&&S.mode!=="local")return;lmF().maj=new Date().toISOString();const ok=await guarded(()=>Store.saveProfil());
   if(ok)$("#lmSave").textContent="Brouillon enregistré à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+(S.mode==="db"?", dans ton compte.":", sur cet appareil.");}
@@ -7679,12 +7898,12 @@ function lmQueue(){S.touche=true;
 function sauveVite(){if(cgTimer){clearTimeout(cgTimer);cgSauve();}if(lmTimer){clearTimeout(lmTimer);lmSauve();}if(linkT){clearTimeout(linkT);lienSauve();}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")sauveVite();});
 addEventListener("pagehide",sauveVite);
-function lmSetCible(c){const f=lmF(),o=f.cible||{};if(!c||o.type!==c.type||o.id!==c.id)f.faits=[];f.cible=c;}
 function lmInput(e){
   const t=e.target,f=lmF();
   if(e.type==="change"&&t.matches("input:not([type=checkbox]),textarea")){const r=cgNettoie(t.value);if(r.fix.length){t.value=r.v;$("#lm-cleanMsg").textContent="Texte nettoyé : "+r.fix.join(", ")+".";}}
-  if(t.id==="lm-cible"){const v=t.value;lmSetCible(!v?null:v==="ent"?{type:"ent",id:""}:v==="autre"?{type:"autre"}:{type:"offre",id:v.slice(2)});}
-  else if(t.id==="lm-ent"){const e2=(S.ent||[]).find(x=>cgEntLib(x)===t.value||x.nom===t.value);lmSetCible({type:"ent",id:e2?e2.id:""});}
+  if(t.id==="lm-cible"){const v=t.value,o=f.cible||{};if(v&&v===(o.type==="offre"?"o:"+o.id:o.type||""))return;lmAller(!v?null:v==="ent"?{type:"ent",id:""}:v==="autre"?{type:"autre"}:{type:"offre",id:v.slice(2)});lmFill();lmQueue();return;}
+  else if(t.id==="lm-ent"){const e2=(S.ent||[]).find(x=>cgEntLib(x)===t.value||x.nom===t.value);if(!e2){if(e.type==="change"&&lmEcrit(f)&&lmCle(f)){lmFill();return;}if(!lmEcrit(f)&&(f.cible||{}).id)f.cible={type:"ent",id:""};}
+    else if(lmAller({type:"ent",id:e2.id})){lmFill();lmQueue();return;}}
   else if(t.dataset.lm)f[t.dataset.lm]=t.value;
   else if(t.dataset.fact){const s=new Set(f.faits||[]);if(t.checked)s.add(t.dataset.fact);else s.delete(t.dataset.fact);f.faits=[...s];}
   else return;
@@ -7696,15 +7915,13 @@ $("#lm-titre").addEventListener("click",()=>{const i=lmCible(lmF());if(!i||!i.o)
 function lmClearReset(){$("#lm-clearZone").innerHTML=`<button class="btn danger" type="button" id="lm-clear">Effacer cette lettre</button>`;}
 $("#lm-clearZone").addEventListener("click",e=>{
   if(e.target.closest("#lm-clear")){$("#lm-clearZone").innerHTML=`<button class="btn danger" type="button" id="lm-clear2">Oui, effacer</button><button class="btn" type="button" id="lm-clear3">Annuler</button>`;$("#lm-clear3").focus();}
-  else if(e.target.closest("#lm-clear2")){S.lmForm={hist:(lmF().hist||[])};lmFSig="";lmClearReset();lmFill();lmQueue();$("#lm-clear").focus();toast("Lettre effacée");}
+  else if(e.target.closest("#lm-clear2")){S.lmForm={hist:lmF().hist||[],autres:lmF().autres||[]};lmFSig="";lmClearReset();lmFill();lmQueue();$("#lm-clear").focus();toast("Lettre effacée");}
   else if(e.target.closest("#lm-clear3")){lmClearReset();$("#lm-clear").focus();}
 });
 /* Accroches déjà utilisées (8 au plus) : sert au point « Une première phrase écrite pour cette entreprise » */
 function lmHist(){const f=lmF(),i=lmCible(f),a=lmAcc(f);if(!a||!i||!i.nom)return;const e=norm(i.nom);
   f.hist=[{a,e}].concat((f.hist||[]).filter(h=>!(h.a===a&&h.e===e))).slice(0,8);lmQueue();}
-function lmStart(c){const f=lmF(),o=f.cible||{},autre=!(o.type===c.type&&o.id===c.id)&&cgT(f.p1);
-  lmSetCible(c);versVue("lettre");
-  setTimeout(()=>{lmFill();lmQueue();$("#lm-cible").focus();if(autre)toast("Entreprise changée : réécris la partie sur l'entreprise");},60);}
+function lmStart(c,plus){lmAller(c,plus);versVue("lettre");setTimeout(()=>{lmFill();lmQueue();$("#lm-cible").focus();},60);}
 document.addEventListener("click",e=>{const a=e.target.closest("[data-lm-off],[data-lm-ent]");if(!a)return;
   lmStart(a.dataset.lmOff?{type:"offre",id:a.dataset.lmOff}:{type:"ent",id:a.dataset.lmEnt});});
 addEventListener("hashchange",()=>{if(location.hash==="#lettre")lmFill();});
@@ -8142,7 +8359,7 @@ function stgMaj(){
 const dit=(id,t,c)=>{const z=$("#"+id);if(z.textContent!==t)z.textContent=t;if(c!==undefined)z.className="msg m-0"+(c?" bad":"");};
 /* Autour du message : faits de la fiche, tâches du CV, état des deux phrases, pense-bête de l'appel. La page n'écrit aucune des deux phrases. */
 function stgAides(D){const v=stgEntV(),fiche=stgFiche(),f=cgF(),why=cgT($("#stgWhy").value),vecu=cgT($("#stgVecu").value);
-  const F=fiche?lmFacts({cible:{type:"ent",id:fiche.id}}).filter(x=>x[0]!=="alternance"&&x[0]!=="notes"):[],T=(f.exps||[]).flatMap(x=>String(x.taches||"").split(/\n+/)).map(cgT).filter(Boolean).slice(0,6);
+  const F=fiche?lmFacts({cible:{type:"ent",id:fiche.id}}).filter(x=>x[0]!=="alternance"&&x[0]!=="notes"):[],T=cgVecu(f).flatMap(x=>String(x.taches||"").split(/\n+/)).map(cgT).filter(Boolean).slice(0,6);
   const h=(F.length?`<p class="msg m-0">Repères de la fiche. Regarde aussi le site de l'entreprise&nbsp;: quels avions, moteurs ou équipements&nbsp;?</p><ul class="stg-q">${F.map(x=>`<li><b>${esc(x[1])}</b>&nbsp;: ${esc(x[2])}</li>`).join("")}</ul>`:"")+(T.length?`<p class="msg m-0">Tâches déjà écrites dans ton CV&nbsp;:</p><ul class="stg-q">${T.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""),a=$("#stgAide");
   if(stgVuH!==h){stgVuH=h;a.innerHTML=h;a.hidden=!h;}
   const a1=norm(stgWhyE),b1=norm(v),presque=a1&&b1&&Math.abs(a1.length-b1.length)<3&&(a1.startsWith(b1)||b1.startsWith(a1)),autre=!!(why&&stgWhyE&&v&&!presque&&!memeEnt(stgWhyE,v));dit("stgWhyMsg",autre?"Tu as écrit cette phrase pour "+stgWhyE+" : réécris-la pour l'entreprise choisie.":"",autre);
@@ -8475,7 +8692,7 @@ function liPhVoir(e,kind){
 function liApTxt(){return LI_AP.map(k=>liMaj(cgT($("#liA"+k.slice(1)).value))).filter(Boolean).join("\n\n");}
 function liApVoir(){
   const cv=cgF(),c=liCv(),x=liApTxt(),n=x?x.split(/\s+/).length:0,t=x?liTics(x):[],v=LI_AP.filter(k=>!cgT($("#liA"+k.slice(1)).value)).length;
-  const E=(cv.exps||[]).filter(y=>cgT(y.entreprise)||cgT(y.taches)).map(y=>[cgT(y.entreprise),String(y.taches||"").split(/\n+/).map(cgT).filter(Boolean).join(", ")].filter(Boolean).join(" : ")),
+  const E=cgVecu(cv).filter(y=>cgT(y.entreprise)||cgT(y.taches)).map(y=>[cgT(y.entreprise),String(y.taches||"").split(/\n+/).map(cgT).filter(Boolean).join(", ")].filter(Boolean).join(" : ")),
     fo=(cv.forms||[]).map(y=>[cgT(y.intitule),cgT(y.ecole)].filter(Boolean).join(", ")).filter(Boolean)[0],m=CG_MOB[cv.mob]||"";
   $("#liA1N").textContent=c.dip||fo?"Ton CV guidé dit : "+[c.dip?c.dip+(c.spe?" ("+c.spe+")":""):"",fo].filter(Boolean).join(" ; ")+".":"Ton diplôme, ton option, ton centre de formation.";
   $("#liA2N").textContent=E.length?"Ton CV guidé dit : "+E.join(" ; ")+". Choisis un exemple et raconte-le.":"Un exemple précis suffit : la pièce ou l'appareil, ce que tu as fait dessus. Un projet d'atelier ou un job compte aussi.";
