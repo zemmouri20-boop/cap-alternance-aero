@@ -636,7 +636,7 @@ main>*{min-width:0}
 /* Photos libres de la Patrouille de France (version 19) : une par rubrique, sous le même voile ; crédits en pied de page */
 @media (min-width:768px){
   body:is([data-view="offres"],[data-view="stages"]) .view-head:not(.rafale){background-image:linear-gradient(90deg,#061631 0%,#061631 56%,rgba(6,22,49,.72) 70%,rgba(6,22,49,.25) 100%),url("images/paf-paris2019.webp")}
-  body:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-view="entretien"]) .view-head:not(.rafale){background-image:linear-gradient(90deg,#061631 0%,#061631 56%,rgba(6,22,49,.72) 70%,rgba(6,22,49,.25) 100%),url("images/paf-duxford2018.webp")}
+  body:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-view="entretien"],[data-view="documents"]) .view-head:not(.rafale){background-image:linear-gradient(90deg,#061631 0%,#061631 56%,rgba(6,22,49,.72) 70%,rgba(6,22,49,.25) 100%),url("images/paf-duxford2018.webp")}
   body:is([data-view="candidatures"],[data-view="lot"],[data-view="copilote"],[data-view="conseils"],[data-view="lexique"],[data-view="dico"]) .view-head:not(.rafale){background-image:linear-gradient(90deg,#061631 0%,#061631 56%,rgba(6,22,49,.72) 70%,rgba(6,22,49,.25) 100%),url("images/paf-airexpo2014.webp")}
 }
 .credits a{color:inherit}
@@ -2770,6 +2770,16 @@ textarea.fld{resize:vertical}
 .lx .dx-r{display:block; margin-top:0.125rem; font-size:15px; font-weight:600; color:var(--accent)}
 .lx dd small{display:block; margin-top:0.25rem; font-size:13px; color:var(--muted)}
 
+/* Documents à fournir (version 68) */
+.doc-l label{align-items:flex-start; padding-top:0.625rem; padding-bottom:0.625rem; border-top:1px solid var(--line); line-height:1.4}
+.doc-l label:first-child{border-top:0}
+.doc-l input{margin:0.125rem 0 0}
+.doc-l label>span{flex:1 1 0; min-width:0; overflow-wrap:anywhere}
+.doc-l b{font-weight:600; margin-right:0.5rem}
+.doc-l .tag{display:inline-block; vertical-align:1px}
+.doc-l small{display:block; margin-top:0.125rem; font-size:13.5px; color:var(--muted)}
+.doc-n{font-size:13px; font-weight:600; color:var(--muted); font-family:var(--f-body,inherit); margin-left:0.5rem}
+
 /* Stage de BTS (version 31) */
 .stg-va{
   display:grid;
@@ -4009,6 +4019,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <a href="#lettre" data-v="lettre" data-in="dossier">Ma lettre</a>
     <a href="#linkedin" data-v="linkedin" data-in="dossier">LinkedIn</a>
     <a href="#entretien" data-v="entretien" data-in="dossier">Entretien</a>
+    <a href="#documents" data-v="documents" data-in="dossier">Papiers</a>
     <a href="#candidatures" data-v="candidatures" data-in="candidatures">Mon suivi</a>
     <a href="#lot" data-v="lot" data-in="candidatures">Mon lot <b id="tLot" hidden>0</b></a>
     <a href="#copilote" data-v="copilote" data-in="kero">Copilote Kéro</a>
@@ -4278,6 +4289,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
       <div class="card" id="stgOui">
         <h2 class="sub" id="stgOuiT" tabindex="-1"><span data-dip="bts">Ton stage est accepté</span><span data-dip="bp" hidden>Ta PFMP est acceptée</span></h2>
         <p class="msg m-0">Demande une réponse écrite, puis préviens ton formateur le jour même. Préviens aussi les entreprises qui attendent ta réponse.</p>
+        <p class="m-0"><a class="lien" href="#documents" id="stgDocs">Voir tous les documents à réunir</a></p>
         <div class="grid gap-3" data-dip="bts">
           <div><h3 class="sublabel">Avant le premier jour</h3><ul class="stg-q"><li>Ta convention est signée par toi, l'entreprise, ton centre, ton enseignant référent et ton tuteur. Il en faut une pour chaque période.</li><li>L'annexe pédagogique de la convention est remplie&nbsp;: un enseignant et ton tuteur y écrivent les objectifs et tes activités.</li><li>Demande tôt à l'entreprise s'il te faut un badge ou une autorisation d'accès, et quels papiers fournir.</li></ul></div>
           <div><h3 class="sublabel">Pendant le stage</h3><ul class="stg-q"><li>Note chaque jour ce que tu fais, avec la date&nbsp;: ton rapport de stage métier décrit une ou plusieurs de tes activités.</li><li>Relève de quoi présenter l'entreprise&nbsp;: productions, organisation, règles de sécurité et d'environnement.</li><li>Le rapport compte une trentaine de pages, 30 au plus, avec surtout tes propres explications.</li><li>Choisis trois documents en anglais, d'une page chacun, sur le thème du stage&nbsp;: un document technique et deux extraits de presse ou de sites d'information. Ils vont en annexe du rapport et servent à l'oral d'anglais.</li><li>Demande à ton tuteur avant de copier un document ou de prendre une photo.</li></ul></div>
@@ -4345,6 +4357,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
           <button class="btn" type="button" data-kq="stress" id="kq-stress">Le trac</button>
           <button class="btn" type="button" data-kq="mobilite" id="kq-mobilite">Logement et transport</button>
           <button class="btn" type="button" data-kq="apres" id="kq-apres">L'entreprise a dit oui</button>
+          <button class="btn" type="button" data-kq="docs" id="kq-docs">Les documents à fournir</button>
           <button class="btn" type="button" data-kq="rupture" id="kq-rupture">Mon contrat se passe mal</button>
           <button class="btn" type="button" data-kq="handicap" id="kq-handicap">Handicap</button>
           <button class="btn" type="button" data-kq="carriere" id="kq-carriere">Après le diplôme</button>
@@ -4762,6 +4775,27 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     </div>
   </section>
 
+  <!-- DOCUMENTS (version 68) : sources officielles lues le 27/12/2026 -->
+  <section id="v-documents" data-view hidden>
+    <div class="grid gap-3.5">
+      <div class="view-head">
+        <div class="vh-top"><h1 tabindex="-1">Papiers à réunir</h1><button class="vh-plus" type="button" id="plus-documents" data-plus="det-v-documents" aria-expanded="false" aria-controls="det-v-documents">Détails</button></div>
+        <p class="lead">Les documents qu'il te faut pour ton stage ou ton alternance. Coche ce que tu as.</p>
+        <p class="lead" id="det-v-documents" hidden>C'est un rappel, pas une liste officielle&nbsp;: ton centre et l'entreprise peuvent demander autre chose. Tes cases restent sur cet appareil, et aucun papier n'est déposé ici.</p>
+      </div>
+      <div class="card">
+        <h2 class="sub" id="docT">Tu prépares quoi&nbsp;?</h2>
+        <div class="stg-dip" id="docSit" role="group" aria-labelledby="docT"></div>
+      </div>
+      <p class="avert">Pièce d'identité, RIB, numéro de sécurité sociale&nbsp;: ne les joins jamais à une candidature. Donne-les seulement après l'accord, à la personne qui t'accueille ou qui t'embauche.</p>
+      <div class="grid gap-3" id="docL"></div>
+      <div class="flex flex-wrap gap-2"><button class="btn primary" type="button" id="docCopie">Copier ma liste</button><button class="btn" type="button" id="docVide">Tout décocher</button></div>
+      <p class="msg m-0" id="docMsg" role="status"></p>
+      <textarea class="fld" id="docTxt" rows="8" readonly hidden aria-label="Liste à copier"></textarea>
+      <div class="card"><h2 class="sub">Pour vérifier</h2><p class="cs-src" id="docSrc"></p><p class="cs-d">Pages lues le 27/12/2026. «&nbsp;Souvent demandé&nbsp;» vient de l'usage des entreprises, pas d'une règle&nbsp;: demande toujours la liste exacte à ton centre et à l'entreprise.</p></div>
+    </div>
+  </section>
+
   <!-- ENTRETIEN (version 25) -->
   <section id="v-entretien" data-view hidden>
     <div class="grid gap-3.5">
@@ -5031,7 +5065,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
       <div class="steps">
         <div class="card"><h2 class="sub">Te faire connaître</h2><ul><li>Dis à ton formateur que tu es prêt&nbsp;: la page ne lui envoie rien, c'est toi qui lui parles</li><li>Montre-lui ton CV, ta lettre ou ton suivi quand tu veux un avis&nbsp;: ils restent sur ton appareil</li><li>Un mot inconnu dans une fiche&nbsp;? Cherche-le dans le <a class="lien" href="#lexique">Lexique</a></li></ul></div>
         <div class="card"><h2 class="sub">Garder la page sur ton téléphone</h2><ul><li>Android, dans Chrome&nbsp;: menu à trois points, puis «&nbsp;Ajouter à l'écran d'accueil&nbsp;»</li><li>iPhone, dans Safari&nbsp;: bouton Partager, puis «&nbsp;Sur l'écran d'accueil&nbsp;»</li><li>La page s'ouvre ensuite d'un geste</li></ul></div>
-        <div class="card"><h2 class="sub">Préparer le dossier</h2><ul><li>CV d'une page, avec ton diplôme préparé (Bac pro ou BTS Aéronautique) et le rythme d'alternance</li><li>Lettre de motivation adaptée à chaque entreprise</li><li>Derniers bulletins et attestation d'inscription du CFA</li></ul></div>
+        <div class="card"><h2 class="sub">Préparer le dossier</h2><ul><li>CV d'une page, avec ton diplôme préparé (Bac pro ou BTS Aéronautique) et le rythme d'alternance</li><li>Lettre de motivation adaptée à chaque entreprise</li><li>Derniers bulletins et attestation d'inscription du CFA</li><li>Papiers à réunir pour un stage ou un contrat&nbsp;: la liste à cocher est dans <a class="lien" href="#documents">Papiers</a></li></ul></div>
         <div class="card"><h2 class="sub">Cibler</h2><ul><li>Commence par les fiches «&nbsp;Bac pro Aéro vu&nbsp;» ou «&nbsp;BTS Aéro vu&nbsp;», puis «&nbsp;Alternance confirmée&nbsp;»</li><li>Filtre par région selon ta mobilité&nbsp;: le temps de trajet compte, et un logement loin de chez toi aussi</li><li>Note le métier visé&nbsp;: structure, systèmes, avionique, moteurs, méthodes</li></ul></div>
         <div class="card"><h2 class="sub">Postuler</h2><ul><li>Suis le lien «&nbsp;Pour candidater&nbsp;» de la fiche&nbsp;: page recrutement de l'entreprise ou candidature simplifiée sur La bonne alternance</li><li>Ajoute chaque envoi dans «&nbsp;Mes candidatures&nbsp;» le jour même</li><li>Garde la référence de l'offre dans les notes</li></ul></div>
         <div class="card"><h2 class="sub">Relancer</h2><ul><li>Sans réponse après 10 jours, relance une seule fois, poliment, par e-mail ou téléphone</li><li>Prépare l'entretien&nbsp;: l'entreprise, ses avions, ses sites</li><li>Préviens ton formateur dès qu'un entretien est fixé</li></ul></div>
@@ -5047,6 +5081,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
           <h3>Pour vérifier</h3><p class="cs-src"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1650" target="_blank" rel="noopener">RQTH</a> <a href="https://code.travail.gouv.fr/code-du-travail/l5213-2" target="_blank" rel="noopener">Équivalence de 15 à 20 ans</a> <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F219" target="_blank" rel="noopener">Apprenti handicapé</a> <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F15112" target="_blank" rel="noopener">Aménagement des examens</a> <a href="https://www.monparcourshandicap.gouv.fr/alternance/quel-suivi-medical-pendant-votre-alternance" target="_blank" rel="noopener">Médecin du travail</a> <a href="https://www.monparcourshandicap.gouv.fr/principaux-interlocuteurs/cap-emploi" target="_blank" rel="noopener">Trouver un Cap emploi</a> <a href="https://hanvol-insertion.aero/vous-etes-candidat/" target="_blank" rel="noopener">Hanvol (association)</a> <a href="https://www.antidiscriminations.fr/" target="_blank" rel="noopener">Discrimination&nbsp;: 3928</a></p><p class="cs-d">Pages lues le 25/12/2026. Les règles changent&nbsp;: vérifie avant une démarche, ou demande à ton CFA.</p>
         </div></details>
         <details class="cs" id="cs-contrat"><summary id="cs-contrat-b"><span><b>L'entreprise a dit oui</b> <span class="cs-s">Signer, commencer, et tes droits au quotidien.</span></span></summary><div class="cs-in">
+          <p class="m-0"><a class="lien" href="#documents" id="cs-docs">Voir tous les documents à réunir</a></p>
           <h3>Avant de signer</h3><ul><li>Demande une réponse écrite et préviens ton centre le jour même. Garde tes autres pistes tant que le contrat n'est pas signé.</li><li>Vérifie avec ton formateur le diplôme, les dates, le rythme et le salaire écrits dans le contrat. Pour le salaire minimum, fais le calcul avec le simulateur de Service Public&nbsp;: son lien est plus bas.</li><li>Le contrat d'apprentissage se signe avant ton premier jour de travail. Ton employeur et toi le signez. Si tu es mineur, ton représentant légal (un parent ou ton tuteur légal) signe aussi. On te demande de commencer sans contrat signé&nbsp;? Préviens ton CFA.</li><li>Personne ne peut te demander d'argent pour signer, déposer ou rompre un contrat d'apprentissage.</li></ul>
           <h3>Les premières semaines, en apprentissage</h3><ul><li>C'est ton employeur qui envoie le contrat pour le faire accepter, pas toi. Un mois après ton début, demande-lui si c'est fait.</li><li>Tu passes une visite de santé au travail dans les 2 mois après ton embauche. Si tu es mineur ou si tu travailles de nuit, elle a lieu avant l'embauche.</li><li>Avant 18 ans, certains travaux sont interdits. D'autres sont possibles seulement si l'employeur a fait une déclaration et si un médecin est d'accord. Il faut aussi une formation à la sécurité et un encadrement. Avant une tâche nouvelle, demande à ton maître d'apprentissage si tu as le droit de la faire.</li></ul>
           <h3>Au quotidien, en apprentissage</h3><ul><li>Tu as 5 semaines de congés payés par an. L'employeur fixe la période&nbsp;: attends son accord avant de réserver.</li><li>Dans le mois avant tes épreuves, tu as 5 jours ouvrables payés en plus pour réviser. Demande-les à ton employeur.</li><li>Les heures au CFA sont du temps de travail. Il en faut un minimum pour passer l'examen. Si tu as manqué des cours, demande vite à ton CFA comment les rattraper.</li><li>Le CFA te remet une carte d'étudiant des métiers dans les 30 jours après ton inscription. Elle donne des réductions et l'accès aux restaurants universitaires.</li></ul>
@@ -5096,7 +5131,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
       </div>
       <div class="legal">
         <div class="card" id="donInfo"><h2 class="sub">En trois lignes</h2><ul><li><b>Où elles sont</b>&nbsp;: dans ce navigateur, sur cet appareil, et nulle part ailleurs.</li><li><b>Qui les voit</b>&nbsp;: toi seul. Ni ton formateur, ni les autres apprenants, ni personne d'autre.</li><li><b>Garde ton fichier</b>&nbsp;: si tu changes d'appareil ou de navigateur, ou si ses données sont effacées, c'est ta seule copie.</li></ul></div>
-        <div class="card" id="donTelCarte"><h2 class="sub">Télécharger mes données</h2><p class="msg m-0" id="donTelNote">Un seul fichier, avec ton CV guidé, ta lettre, ton fichier CV, ton suivi, tes notes d'entretien, tes textes LinkedIn, ta demande de stage, tes offres et tes entreprises gardées et ta commune.</p><div class="flex flex-wrap gap-2"><button class="btn primary" type="button" id="donTel">Télécharger mes données</button></div></div>
+        <div class="card" id="donTelCarte"><h2 class="sub">Télécharger mes données</h2><p class="msg m-0" id="donTelNote">Un seul fichier, avec ton CV guidé, ta lettre, ton fichier CV, ton suivi, tes notes d'entretien, tes textes LinkedIn, ta demande de stage, tes cases « Papiers », tes offres et tes entreprises gardées et ta commune.</p><div class="flex flex-wrap gap-2"><button class="btn primary" type="button" id="donTel">Télécharger mes données</button></div></div>
         <div class="card" id="donRecCarte"><h2 class="sub">Recharger mes données</h2><p class="msg m-0">Sur un autre appareil, choisis le fichier que tu as téléchargé. Un CV, une lettre ou des textes LinkedIn déjà remplis ici ne sont jamais remplacés&nbsp;: la page te le dit.</p><div class="flex flex-wrap gap-2"><button class="btn" type="button" id="importBtn">Recharger mes données</button><input type="file" id="importFile" accept="application/json,.json" hidden></div><p class="msg m-0">Pas de fichier&nbsp;? «&nbsp;Copier ma sauvegarde&nbsp;» et «&nbsp;Coller une sauvegarde&nbsp;» sont dans <a href="#candidatures">Mon suivi</a>.</p></div>
         <div class="card" id="effCarte"><h2 class="sub">Effacer</h2><p class="msg m-0">Sur un ordinateur du centre ou d'un ami, efface tout avant de partir&nbsp;: sinon la personne suivante voit ton dossier. Télécharge d'abord ton fichier, l'effacement ne se rattrape pas.</p><div class="flex flex-wrap gap-2"><button class="btn" type="button" id="effCopie">Copier ma sauvegarde d'abord</button><span class="flex flex-wrap gap-2" id="effZone"><button class="btn danger" type="button" id="eff1">Tout effacer sur cet appareil</button></span></div><p class="msg" id="effMsg" role="status" tabindex="-1"></p><textarea class="fld" id="effTxt" rows="5" readonly hidden aria-label="Sauvegarde à copier"></textarea></div>
       </div>
@@ -5116,7 +5151,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <div class="card"><h2 class="sub">Qui s'en occupe</h2><ul><li>Ton formateur, pour ton centre de formation. C'est ton premier contact.</li><li>Ce site est hébergé par GitHub (GitHub Pages), qui reçoit comme tout hébergeur l'adresse IP de ta connexion internet. Aucun compte n'est demandé.</li><li>Cette page est un service pédagogique indépendant des entreprises citées.</li></ul></div>
         <div class="card" id="mentions"><h2 class="sub" id="mentionsT" tabindex="-1">Mentions légales</h2><ul><li>Éditeur de la page (nom, adresse, téléphone)&nbsp;: à compléter par le centre.</li><li>Directeur de la publication&nbsp;: à compléter par le centre.</li><li>Contact&nbsp;: à compléter par le centre. En attendant, passe par ton formateur.</li><li>Hébergeur de ce site&nbsp;: GitHub (GitHub Pages). GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis. En Europe&nbsp;: GitHub B.V., Prins Bernhardplein 200, Amsterdam 1097JB, Pays-Bas. Adresses lues le 20/12/2026 dans sa <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">déclaration de confidentialité</a>. Téléphone&nbsp;: à compléter.</li></ul></div>
         <div class="card"><h2 class="sub">Ce que la page enregistre</h2><ul><li>Rien de ce que tu écris n'est enregistré en ligne. Ton CV, ta lettre, tes textes LinkedIn, ta check-list et ton suivi restent dans le navigateur de cet appareil, et personne d'autre ne les voit, ton formateur compris.</li><li>La page n'a ni tableau public, ni liste d'apprenants, ni suivi lu par ton formateur.</li><li>Pour retrouver ton travail sur un autre appareil, télécharge ton fichier dans <a href="#donnees">Mes données</a>.</li></ul></div>
-        <div class="card" id="appCarte"><h2 class="sub">Sur cet appareil</h2><ul><li>Ce navigateur garde ta commune, tes offres et tes entreprises gardées, tes cartes d'entretien, tes textes LinkedIn, ta liste, ta demande de stage, ton CV guidé, ta lettre, ton fichier CV et ton suivi.</li><li>Ta commune, pour calculer les distances (cap.commune).</li><li>Les offres que tu gardes avec le cœur, et celles déjà affichées à ta dernière visite, pour signaler les nouvelles (cap.offres).</li><li>Les entreprises que tu gardes avec le cœur (cap.entreprises).</li><li>Tes cartes d'entretien&nbsp;: avancement, notes et liste de la veille (cap.entretien).</li><li>Tes textes LinkedIn&nbsp;: «&nbsp;À propos&nbsp;», phrases par entreprise, diplôme, spécialité et date choisis, cases cochées (cap.linkedin).</li><li>Ta liste «&nbsp;Avant d'envoyer&nbsp;» et ta demande de stage (cap.stage).</li><li>Des réglages d'affichage&nbsp;: encart «&nbsp;Par où commencer&nbsp;» fermé, notes déjà lues, étape en cours du CV guidé et de la lettre (cap.debut, cap.mode, cap.cvEtape, cap.lmEtape).</li><li>Ton CV guidé, tes lettres et les annonces que tu y colles, ton fichier CV et ton suivi sont dans la base du navigateur (IndexedDB «&nbsp;cap-alternance-aero&nbsp;»).</li><li>Une copie du répertoire public et des coordonnées des communes, pour afficher la liste sans attendre et sans réseau (cap.rep, cap.lieux). Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Un signal qui prévient tes autres onglets quand tu effaces tout (cap.efface.t, cap.efface).</li><li>Ce site garde une copie de la page, du répertoire et de l'outil PDF dans le cache du navigateur, pour marcher sans réseau. Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Sur un ordinateur du centre ou d'un ami, efface tout avant de partir&nbsp;: sinon la personne suivante les voit.</li><li>Pour télécharger tes données, les recharger ou tout effacer&nbsp;: <a href="#donnees">Mes données</a>.</li></ul></div>
+        <div class="card" id="appCarte"><h2 class="sub">Sur cet appareil</h2><ul><li>Ce navigateur garde ta commune, tes offres et tes entreprises gardées, tes cartes d'entretien, tes textes LinkedIn, ta liste, ta demande de stage, tes cases «&nbsp;Papiers&nbsp;», ton CV guidé, ta lettre, ton fichier CV et ton suivi.</li><li>Ta commune, pour calculer les distances (cap.commune).</li><li>Les offres que tu gardes avec le cœur, et celles déjà affichées à ta dernière visite, pour signaler les nouvelles (cap.offres).</li><li>Les entreprises que tu gardes avec le cœur (cap.entreprises).</li><li>Tes cartes d'entretien&nbsp;: avancement, notes et liste de la veille (cap.entretien).</li><li>Tes textes LinkedIn&nbsp;: «&nbsp;À propos&nbsp;», phrases par entreprise, diplôme, spécialité et date choisis, cases cochées (cap.linkedin).</li><li>Ta liste «&nbsp;Avant d'envoyer&nbsp;» et ta demande de stage (cap.stage).</li><li>Les papiers cochés dans «&nbsp;Papiers&nbsp;», sans aucun fichier (cap.docs).</li><li>Des réglages d'affichage&nbsp;: encart «&nbsp;Par où commencer&nbsp;» fermé, notes déjà lues, étape en cours du CV guidé et de la lettre (cap.debut, cap.mode, cap.cvEtape, cap.lmEtape).</li><li>Ton CV guidé, tes lettres et les annonces que tu y colles, ton fichier CV et ton suivi sont dans la base du navigateur (IndexedDB «&nbsp;cap-alternance-aero&nbsp;»).</li><li>Une copie du répertoire public et des coordonnées des communes, pour afficher la liste sans attendre et sans réseau (cap.rep, cap.lieux). Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Un signal qui prévient tes autres onglets quand tu effaces tout (cap.efface.t, cap.efface).</li><li>Ce site garde une copie de la page, du répertoire et de l'outil PDF dans le cache du navigateur, pour marcher sans réseau. Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Sur un ordinateur du centre ou d'un ami, efface tout avant de partir&nbsp;: sinon la personne suivante les voit.</li><li>Pour télécharger tes données, les recharger ou tout effacer&nbsp;: <a href="#donnees">Mes données</a>.</li></ul></div>
         <div class="card"><h2 class="sub">Qui voit quoi</h2><ul><li>Ton CV, ta lettre, tes textes LinkedIn et ton suivi&nbsp;: toi seul, sur ton appareil.</li><li>Ton formateur ne voit rien de ce que tu écris ici&nbsp;: c'est toi qui lui montres ce que tu veux.</li><li>Les autres apprenants ne voient rien de toi&nbsp;: la page n'affiche ni nom, ni classement.</li></ul></div>
         <div class="card"><h2 class="sub">Intelligence artificielle</h2><ul><li>Sur ce site, Kéro répond seulement avec les réponses de la page, sans IA. Aucune de tes questions n'est envoyée à une IA.</li><li>Kéro ne lit pas le fichier PDF ou Word que tu déposes. Depuis ce site, ton CV guidé et ta lettre ne sont envoyés à aucune IA.</li><li>Kéro peut se tromper&nbsp;: vérifie avec ton formateur.</li><li>Rien n'est envoyé à une entreprise par l'IA ni par ton formateur&nbsp;: c'est toi qui envoies chaque candidature.</li></ul></div>
         <div class="card"><h2 class="sub">À qui tes données sont transmises</h2><ul><li>Aux entreprises&nbsp;: uniquement les pièces de la candidature que tu envoies toi-même, depuis ta propre messagerie.</li><li>À GitHub (GitHub, Inc., États-Unis)&nbsp;: il héberge ce site et reçoit comme tout hébergeur l'adresse IP de ta connexion internet, pas ton nom ni ton e-mail.</li><li>GitHub a des serveurs hors de l'Union européenne.</li><li>À LinkedIn et aux autres sites&nbsp;: seulement si tu ouvres un lien. Leurs propres règles s'appliquent alors.</li><li>La page ne contient ni publicité ni outil de mesure d'audience ajouté par le formateur.</li></ul></div>
@@ -5133,7 +5168,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <p>Service pédagogique indépendant, sans affiliation ni partenariat avec les entreprises citées, le ministère des Armées, l'Armée de l'Air et de l'Espace, la Patrouille de France ou les unités dont l'insigne figure ici pour les identifier. Les noms, marques et logos appartiennent à leurs propriétaires.</p>
     <p class="credits" id="credits">Photos de la Patrouille de France, Wikimedia Commons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Patrouille_de_France_at_Paris_Air_Show_2019_(2).jpg" target="_blank" rel="noopener">Salon du Bourget 2019</a>, Ibex73, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:Dassault-Dornier_Alpha_Jets_-_Duxford_Air_Festival_2018_-_2.jpg" target="_blank" rel="noopener">Duxford 2018</a>, Colin, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:AirExpo_2014_-_PAF_09.jpg" target="_blank" rel="noopener">AirExpo 2014</a>, Don-vip, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:RIAS_2014_Patrouille_de_France_01.jpg" target="_blank" rel="noopener">RIAS 2014</a>, Oren Rozen, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Photo du Rafale Solo Display&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Dassault_Rafale_del_Rafale_Solo_Display_del_1-7_Escadron_de_Chasse_Provence_del_Arm%C3%A9e_de_l%E2%80%99Air_de_Francia_(14542229728).jpg" target="_blank" rel="noopener">La Corogne 2014</a>, Contando Estrelas, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 2.0</a>. Photos recadrées, réduites et assombries pour la page, diffusées sous la même licence que l'original.</p>
     <p class="credits" id="geoSrc">Communes (noms, codes postaux, coordonnées, population)&nbsp;: <a href="https://geo.api.gouv.fr/decoupage-administratif" target="_blank" rel="noopener">API Découpage administratif</a> (geo.api.gouv.fr), données de l'INSEE et de La Poste, coordonnées fournies par l'API, téléchargées le 29/11/2026. Contours des régions&nbsp;: <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>, d'après IGN Admin Express COG, édition 2018, téléchargés le 29/11/2026 puis simplifiés. Données sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence" target="_blank" rel="noopener">Licence Ouverte</a> (Etalab).</p>
-    <p class="ver" id="pageVer">Cap Alternance Aéro · version 67 du 27/12/2026 · la même page pour tous les apprenants</p>
+    <p class="ver" id="pageVer">Cap Alternance Aéro · version 68 du 27/12/2026 · la même page pour tous les apprenants</p>
   </footer>
 </main>
 
@@ -5229,8 +5264,8 @@ function fmtSize(n){return n>1048576?(n/1048576).toFixed(1).replace(".",",")+" M
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-plus]");if(!b)return;const p=document.getElementById(b.dataset.plus);p.hidden=!p.hidden;b.setAttribute("aria-expanded",String(!p.hidden));});
 
 /* ---------- Navigation ---------- */
-const VIEWS=["entreprises","offres","stages","lot","copilote","equipage","candidatures","linkedin","entretien","cv","lettre","conseils","lexique","dico","donnees","confidentialite","suivi"];
-const GROUP={entreprises:"trouver",offres:"trouver",stages:"trouver",cv:"dossier",lettre:"dossier",linkedin:"dossier",entretien:"dossier",candidatures:"candidatures",lot:"candidatures",copilote:"kero",conseils:"kero",lexique:"kero",dico:"kero",equipage:"equipage",suivi:"suivi",donnees:"donnees",confidentialite:""};
+const VIEWS=["entreprises","offres","stages","lot","copilote","equipage","candidatures","linkedin","entretien","cv","lettre","conseils","lexique","dico","documents","donnees","confidentialite","suivi"];
+const GROUP={entreprises:"trouver",offres:"trouver",stages:"trouver",cv:"dossier",lettre:"dossier",linkedin:"dossier",entretien:"dossier",documents:"dossier",candidatures:"candidatures",lot:"candidatures",copilote:"kero",conseils:"kero",lexique:"kero",dico:"kero",equipage:"equipage",suivi:"suivi",donnees:"donnees",confidentialite:""};
 function route(){const h=location.hash.slice(1);let v=VIEWS.includes(h)&&(h!=="suivi"||S.owner)?h:"entreprises";
   /* Version 44 : les anciennes adresses du lot et de l'équipage mènent au suivi et à l'accueil */
   if(PRIVE&&v==="lot")v="candidatures";if(PRIVE&&(v==="equipage"||v==="suivi"))v="entreprises";
@@ -6489,6 +6524,7 @@ const KQ={
     "Bravo ! Note-le dans « Mes candidatures » et dis-le à ton formateur. Pas de champagne réglementaire, mais il a le droit d'être fier, et moi de faire semblant de ne pas l'être.",
     "Excellente nouvelle. Préviens ton formateur et ton CFA aujourd'hui : il y a des papiers à faire, et les papiers adorent qu'on les oublie.",
     "Belle prise. Avant de signer, vérifie avec ton formateur les dates, le rythme et le diplôme écrits sur le contrat. Ensuite seulement, tu as le droit de crier dans le couloir."],
+  docs:["La liste à cocher est dans « Mon dossier », puis « Papiers » : stage de BTS, PFMP, apprentissage ou contrat de professionnalisation. Pour un stage ou une PFMP, le papier indispensable est la convention, signée avant le premier jour. Pour une alternance, c'est le contrat signé. N'envoie jamais ton RIB, ta pièce d'identité ou ton numéro de sécurité sociale avec une candidature : ils viennent après l'accord. La paperasse ne vole pas, mais sans elle, toi non plus."],
   stage:[
     "Pour ton stage de BTS, écris directement aux entreprises et demande-leur si elles prennent des stagiaires : le répertoire ne le dit pas. Vois ton formateur avant, c'est l'équipe pédagogique qui valide le lieu. Moi, je ne valide que la machine à café.",
     "Stage : les dates et la durée, c'est ton centre qui les fixe, et c'est lui qui fournit la convention, qui est obligatoire. Au-delà de deux mois dans la même entreprise sur l'année scolaire, d'affilée ou en plusieurs périodes, une gratification est due. Vérifie les dates avant d'écrire. Une demande sans dates, c'est un plan de vol sans heure de départ.",
@@ -6573,6 +6609,7 @@ const KQS={
   salaire:"Un apprenti est payé selon un barème officiel, qui dépend de son âge et de son année de contrat. Le salaire est écrit sur le contrat, avant la signature. Pour un chiffre juste, demande à ton formateur ou à ton CFA.",
   contrat:"Contrat d'apprentissage ou de professionnalisation : les deux mêlent entreprise et formation. C'est ton formateur qui te dit lequel convient à ton diplôme. Avant de signer, vérifie que le diplôme préparé, les dates, le rythme et le salaire sont écrits.",
   rythme:"Ton rythme d'alternance est fixé par ton centre. Indique-le dans ton CV. Si une entreprise demande un autre rythme, ne promets rien et renvoie-la vers ton formateur.",
+  docs:"La liste à cocher est dans « Mon dossier », puis « Papiers » : stage de BTS, PFMP, apprentissage ou contrat de professionnalisation. Pour un stage ou une PFMP, le papier indispensable est la convention, signée avant le premier jour. Pour une alternance, c'est le contrat signé. N'envoie jamais ton RIB, ta pièce d'identité ou ton numéro de sécurité sociale avec une candidature : ils viennent après l'accord.",
   stage:"Pour un stage de BTS, les dates et la durée sont fixées par ton centre, qui fournit aussi la convention. Elle est obligatoire. Au-delà de deux mois dans la même entreprise sur l'année scolaire, d'affilée ou en plusieurs périodes, une gratification est due. Ton équipe pédagogique valide l'entreprise. Écris directement aux entreprises et demande-leur si elles prennent des stagiaires : le répertoire ne le dit pas. La page « Trouver », puis « Stage et PFMP », montre les entreprises les plus proches et prépare ta demande à partir de ton CV guidé.",
   pfmp:"Pour une PFMP, ton établissement fixe les dates et prépare la convention, qui se signe avant le départ. Vois ton formateur avant d'écrire. Demande ensuite aux entreprises si elles prennent des élèves de Bac pro : le répertoire ne le dit pas. La page « Trouver », puis « Stage et PFMP », prépare ta demande à partir de ton CV guidé. À la fin, repars avec ton attestation.",
   stagesans:"Les règles changent avec le diplôme. Ouvre « Trouver », puis « Stage et PFMP », et indique ce que tu prépares.",
@@ -6637,6 +6674,7 @@ function kRoute(q){const s=norm(q),court=s.length<30;
     if(/\b(refus|refuse|refusee|recale|recalee|rateau|decourage|decouragee|marre)\b/.test(s))return kP("refus");
     if(/\b(blague|blagues|vanne|vannes|fais.moi rire|raconte)\b/.test(s))return kP("blague");}
   if(/\b(bravo|youpi)\b|j.ai (signe|ete (pris|prise|accepte|acceptee|embauche|embauchee)|decroche)|j.ai (eu|obtenu) (un |l.|mon )?(entretien|contrat|alternance)/.test(s)&&!/\bpas\b/.test(s))return kP("bravo");
+  if(/\bpapiers?\b|\bconvention (de |du |d )?(stage|pfmp)|\b(quels?|liste|tous les|les) (des |de |d )?documents?\b(?! (technique|en anglais))|\bdocuments? (a |pour |obligatoire|necessaire|demande)/.test(s))return kP("docs");
   if(/\bcerfa\b|\bopco\b|(signer|signature|etapes?) (du |le |mon |un |de |d )*(contrat|apprentissage)|apres le oui|(a|ont) dit oui|visite medicale/.test(s))return kP("apres");
   if(/\bstages?\b|\bpfmp\b|milieu professionnel/.test(s))return kP("stage");
   if(/salaire|remunera|\bpaye|\bpaie\b|gagner|\bgagne|touche(s|nt|r)? (combien|quoi|un salaire|le smic)|combien .*\btouche|smic|argent/.test(s))return kP("salaire");
@@ -6733,7 +6771,7 @@ Règles :
 - Pour dire où candidater, redonne le texte « pour candidater » tel quel, avec sa réserve. Un portail d'offres n'accepte pas forcément les candidatures spontanées. Ne propose jamais une adresse qui n'y figure pas.`:""}${lot?`
 - Pour une entreprise du lot, le bon CV et la bonne lettre sont toujours ceux du mail « Dossier <entreprise> » envoyé par le formateur. Ne conseille jamais d'envoyer à une entreprise un CV ou une lettre préparés pour une autre. Aucune candidature du lot ne part sans la validation de l'apprenant dans l'onglet « Mon lot » ; c'est le formateur qui envoie.`:""}
 - Tu ne rédiges pas de CV ni de lettre complète : l'apprenant les écrit avec les onglets « Mon CV » et « Ma lettre », à partir de ses vraies expériences, et son formateur relit. Tu peux proposer une piste ou une phrase. Une phrase proposée pour un recruteur est toujours sérieuse, sans pique.
-- La page a aussi « Entretien » (cartes de questions), « Lexique » (sigles), « Dictionnaire » (anglais-français) et « Mon suivi » (candidatures et relances) : renvoie vers l'onglet utile plutôt que de tout réécrire.
+- La page a aussi « Entretien » (cartes de questions), « Lexique » (sigles), « Dictionnaire » (anglais-français), « Papiers » (papiers à réunir pour un stage ou une alternance) et « Mon suivi » (candidatures et relances) : renvoie vers l'onglet utile plutôt que de tout réécrire.
 - Ne demande aucune donnée personnelle (adresse, numéro de sécurité sociale, mot de passe).
 - Tu ne cherches et ne nommes aucune personne (recruteur, salarié, tuteur), et tu déconseilles tout envoi automatique ou en masse.${/linkedin/.test(s)?`
 - LinkedIn : 16 ans minimum. Renvoie vers l'onglet LinkedIn de la page, tu n'y as pas accès.`:""}
@@ -7076,7 +7114,7 @@ $("#addCand").addEventListener("click",()=>{if(S.mode==="none")return toast("Ton
 
 /* ---------- Export / import (mode appareil) ---------- */
 /* Sauvegarde du suivi (version 28) : un fichier quand le téléchargement existe, sinon un texte à copier et à recoller */
-function sauvegarde(avecFichier){return {attention:"Sauvegarde personnelle Cap Alternance Aéro. Elle contient tes coordonnées et tes notes : garde-la pour toi.",app:"cap-alternance-aero",version:1,exporte:new Date().toISOString(),candidatures:S.cands,kit:S.kit,cv_lien:S.cvLink,cv_form:S.cvForm||{},lm_form:S.lmForm||{},entretien:keep.get("cap.entretien")||null,linkedin:liPropre(liS()),stage:stgMem?{...(keep.get("cap.stage")||{}),f:stgMem}:keep.get("cap.stage")||null,commune:keep.get("cap.commune")||null,offres_gardees:ofS().g,entreprises_gardees:epS().g,cv:avecFichier?S.cv:null};}
+function sauvegarde(avecFichier){return {attention:"Sauvegarde personnelle Cap Alternance Aéro. Elle contient tes coordonnées et tes notes : garde-la pour toi.",app:"cap-alternance-aero",version:1,exporte:new Date().toISOString(),candidatures:S.cands,kit:S.kit,cv_lien:S.cvLink,cv_form:S.cvForm||{},lm_form:S.lmForm||{},entretien:keep.get("cap.entretien")||null,linkedin:liPropre(liS()),stage:stgMem?{...(keep.get("cap.stage")||{}),f:stgMem}:keep.get("cap.stage")||null,commune:keep.get("cap.commune")||null,offres_gardees:ofS().g,entreprises_gardees:epS().g,documents:docS(),cv:avecFichier?S.cv:null};}
 /* Reprise d'une sauvegarde (version 39) : seule la forme attendue passe. Textes d'une candidature bornés (mêmes longueurs que la fiche de saisie), listes connues en tableaux, fichier CV contrôlé comme au dépôt. */
 const CAND_TXT=[["entreprise",300],["ville",300],["poste",300],["lien_offre",2000],["statut",300],["canal",300],["objet",300],["li",20],["li_dem",10],["entreprise_id",300],["offre_id",300],["notes",4000]];
 const SAUV_MAX=400000;
@@ -7120,6 +7158,8 @@ async function reprendre(j){
   /* Offres gardées (offres 2026) : identifiants seulement, ajoutés à ceux de l'appareil */
   if(Array.isArray(j.offres_gardees)){const s=ofS();s.g=[...new Set(s.g.concat(j.offres_gardees.filter(x=>typeof x==="string"&&OF_ID.test(x))))].slice(0,300);ofSave(s);renderOff();}
   if(Array.isArray(j.entreprises_gardees)){const s=epS();s.g=[...new Set(s.g.concat(j.entreprises_gardees.filter(x=>typeof x==="string"&&OF_ID.test(x))))].slice(0,300);epSave(s);renderEnt();}
+  /* Documents (version 68) : cases connues seulement, ajoutées à celles de l'appareil */
+  if(simple(j.documents)){const a=docPropre(j.documents),b=docS();keep.set("cap.docs",{s:b.s||a.s,ok:{...a.ok,...b.ok}});docRender();}
   /* Commune (version 44) : cinq champs connus, coordonnées en France et outre-mer, jamais par-dessus une commune déjà choisie */
   if(simple(j.commune)&&!GEO.me){const c=j.commune,lat=Number(c.lat),lon=Number(c.lon);
     if(typeof c.nom==="string"&&c.nom.trim()&&isFinite(lat)&&isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180){
@@ -9540,6 +9580,119 @@ function kDico(q,large){const s=" "+dxN(q)+" ";let d="",m=null;
   if(!L.length)return d&&!large&&mot.split(" ").length<4?"Je n'ai pas ce mot dans le dictionnaire de la page. Essaie un mot plus court dans « Kéro », puis « Dictionnaire », ou demande à ton formateur.":null;
   return L.map(x=>(d==="fr"?x.f+" : "+x.e:x.e+" : "+x.f)+(x.n?(/[.?!]$/.test(d==="fr"?x.e:x.f)?" ":". ")+x.n:"")+(x.v?" ("+DX_AV.toLowerCase()+")":"")).join("\n")+"\n\nD'autres mots sont dans « Kéro », puis « Dictionnaire ».";}
 
+/* ---------- Documents à fournir (version 68) ----------
+   Un pense-bête par situation. Niveaux : o obligatoire, s souvent demandé, c selon ton cas. Les cases vivent dans cap.docs : {s, ok:{id:1}}.
+   Une case « selon ton cas » ne compte pas dans le total. Aucun fichier n'est déposé. Textes écrits ici, sans donnée extérieure. */
+const DOC_NIV={o:["Obligatoire","bts"],s:["Souvent demandé","mine"],c:["Selon ton cas","act"]};
+const DOC_SP="https://www.service-public.gouv.fr/particuliers/vosdroits/",DOC_ED="https://eduscol.education.gouv.fr/";
+const DOC_BL=["Accès aux zones d'aéroport","https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048324094"];
+const DOC_ID=["id","s","Pièce d'identité en cours de validité","Carte d'identité ou passeport. Regarde la date dès maintenant : la refaire prend du temps."];
+const DOC_BADGE=x=>["badge","c","Dossier de badge, pour un aéroport ou un site protégé","C'est l'entreprise qui fait la demande. Elle te demande souvent une photo, ta pièce d'identité et "+x+". Une enquête administrative peut être faite : réponds vite."];
+const DOC_SEJ=x=>["sejour","c","Titre de séjour en cours de validité","Si tu n'as pas la nationalité d'un pays de l'Espace économique européen ou de la Suisse. "+x];
+const DOC_TRAV=[
+  ["secu","s","Numéro de sécurité sociale","Il est sur ta carte Vitale et sur ton attestation de droits, à télécharger sur ton compte ameli. Prends le tien, pas celui de tes parents."],
+  ["rib","s","RIB à ton nom","Pour recevoir ton salaire. Demande-le à ta banque ou télécharge-le dans son application."],
+  ["dom","s","Justificatif de domicile","Si tu vis chez tes parents, demande à l'entreprise ce qu'elle accepte."],
+  ["dipl","s","Dernier diplôme ou relevé de notes","Le contrat indique ton dernier diplôme et ta dernière classe."]];
+const DOC_FIN=[
+  ["paie","o","Bulletins de paie","Un par mois. Garde-les, avec ton contrat, jusqu'à ta retraite."],
+  ["certif","o","Certificat de travail","L'employeur te le remet à la fin du contrat, si tu ne restes pas."],
+  ["ft","o","Attestation France Travail","Même moment. Elle sert si tu demandes le chômage."],
+  ["solde","o","Reçu pour solde de tout compte","C'est la liste des sommes versées à ton départ. Lis-le avant de signer."]];
+const DOC_CAND=(cv,x)=>["Pour candidater",[["cv","",cv,"Une page, en PDF. Le CV guidé t'aide à le faire."],x]];
+const DOC={
+  stage:{n:"Stage de BTS",g:[
+    DOC_CAND("CV en version stage",["dem","","Message de demande, avec tes dates","La page « Stage et PFMP » le prépare avec toi."]),
+    ["Avant le premier jour",[
+      ["conv","o","Convention de stage signée","Ton centre la fournit. Signent : toi (ton représentant légal si tu es mineur), l'entreprise, ton centre, ton enseignant référent et ton tuteur. Une par période. Pas de convention signée, pas de stage."],
+      ["annexe","o","Annexe pédagogique","Tes objectifs et tes activités, remplis par un enseignant et ton tuteur. Elle va avec la convention."],
+      ["rc","s","Attestation de responsabilité civile","La convention peut l'exiger. Elle couvre les dégâts que tu causes. Demande-la à l'assureur de ton logement ou de tes parents."],
+      DOC_ID,
+      ["rib","c","RIB à ton nom","Si ton stage est payé. La gratification est due au-delà de deux mois dans la même entreprise."],
+      ["med","c","Avis médical d'aptitude","Si tu as moins de 18 ans et que tu fais des travaux réglementés. L'entreprise fait aussi une déclaration à l'inspection du travail. Vois ton centre."],
+      DOC_SEJ("Montre-le à ton centre avant de signer la convention."),
+      DOC_BADGE("ta convention")]],
+    ["À la fin du stage",[
+      ["att","o","Attestation et certificat de stage","L'entreprise doit te remettre une attestation avec la durée du stage. Pour l'examen, en voie scolaire, il faut le certificat du stage métier : demande le modèle à ton centre et fais-le signer le dernier jour."],
+      ["eval","o","Ton avis sur l'accueil","Un document où tu évalues la qualité du stage. Tu le donnes à ton centre. Il ne compte pas pour ton diplôme."],
+      ["rap","o","Rapport de stage métier","30 pages au plus, avec trois documents en anglais en annexe. Prends des notes dès le premier jour."]]]],
+    l:[["Convention et attestation de stage",DOC_SP+"F16734"],["Modèle d'attestation de stage",DOC_SP+"R42009"],["Arrêté du BTS Aéronautique (PDF)","https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/joe_20231224_0298_0034_BTS_aero.pdf"],["Travaux avant 18 ans",DOC_SP+"F2344"],DOC_BL]},
+  pfmp:{n:"PFMP de Bac pro",g:[
+    DOC_CAND("CV en version PFMP",["dem","","Message de demande, avec tes dates","La page « Stage et PFMP » le prépare avec toi."]),
+    ["Avant le premier jour",[
+      ["conv","o","Convention de PFMP signée","Ton lycée la prépare. Signent : toi si tu es majeur, sinon ton représentant légal, puis le chef d'établissement, l'entreprise, ton professeur référent et ton tuteur. Une par période."],
+      ["annexe","o","Annexes de la convention","L'annexe pédagogique donne tes activités et tes objectifs. L'annexe financière donne les frais remboursés et l'assurance."],
+      ["rc","c","Attestation de responsabilité civile","Dans la convention type, c'est ton lycée qui t'assure. Si l'entreprise demande une attestation, vois d'abord avec lui."],
+      DOC_ID,
+      ["med","c","Avis médical d'aptitude","Si tu as moins de 18 ans et que tu fais des travaux réglementés. Le médecin scolaire le donne, chaque année. L'entreprise fait aussi une déclaration à l'inspection du travail."],
+      DOC_BADGE("ta convention")]],
+    ["Pour l'allocation de l'État, au lycée",[
+      ["aid","o","Copie de ta pièce d'identité","À donner à ton lycée, en début d'année. Tu n'en as pas encore ? Demande-lui ce qu'il accepte à la place."],
+      ["arib","o","RIB","Le tien, ou celui de ton représentant légal si tu es mineur. Dans ce cas, ajoute la pièce d'identité du titulaire du compte."],
+      ["aaut","c","Autorisation de ton représentant légal","Si tu es mineur. Elle est à refaire chaque année, avec un papier qui prouve son rôle : livret de famille ou acte de naissance."]]],
+    ["À la fin de la PFMP",[
+      ["att","o","Attestation de fin de PFMP","Signée par l'entreprise le dernier jour, avec tes jours de présence. Elle sert pour l'allocation et pour l'examen : gardes-en une copie."],
+      ["liste","o","Liste de tes situations de travail","Ton tuteur la vise à la fin de chaque période. Note ce que tu fais chaque jour."],
+      ["eval","s","Fiche d'évaluation de l'accueil","Une annexe de la convention, où tu donnes ton avis sur ton accueil."]]]],
+    l:[["Convention de PFMP et annexes",DOC_ED+"5610/periodes-de-formation-en-milieu-professionnel-pfmp"],["Modèle de convention (PDF)",DOC_ED+"sites/default/files/document/fiche-6convention-type-pfmp-et-annexespdf-100929.pdf"],["Pièces pour l'allocation (PDF)",DOC_ED+"sites/default/files/document/allocations-de-stage-pieces-justificatives-100923.pdf"],["Santé et sécurité en PFMP (PDF)",DOC_ED+"sites/default/files/document/prevention-et-protection-des-eleves-en-pfmp-reglementation2026pdf-129598.pdf"],["Arrêté du Bac pro Aéronautique","https://www.legifrance.gouv.fr/loda/id/JORFTEXT000027378802"],DOC_BL]},
+  app:{n:"Contrat d'apprentissage",g:[
+    DOC_CAND("CV en version alternance",["lm","","Lettre de motivation","Une par entreprise. Prépare aussi tes derniers bulletins et ton attestation d'inscription au CFA."]),
+    ["Tes papiers, après l'accord",[DOC_ID,...DOC_TRAV,
+      ["anc","c","Ancien contrat d'apprentissage","Si tu as déjà été apprenti. Il peut servir à calculer ton salaire."],
+      ["rqth","c","Reconnaissance de handicap (RQTH)","Seulement si tu choisis d'en parler. Elle ouvre des droits dans le contrat."],
+      DOC_SEJ("Avec un titre étudiant, il faut en général être en France depuis plus d'un an. Vois ton CFA avant de signer."),
+      DOC_BADGE("ton contrat")]],
+    ["Avant de commencer",[
+      ["contrat","o","Contrat d'apprentissage signé (Cerfa 10103)","L'employeur le remplit. Il signe, tu signes, et ton représentant légal aussi si tu es mineur. Le CFA met son visa. Garde ton exemplaire."],
+      ["form","o","Convention de formation","Elle est faite entre l'employeur et le CFA. Tu n'as pas à la fournir : demande si elle est prête."],
+      ["duree","c","Convention d'aménagement de durée","Si ton contrat est plus court ou plus long que la formation. Tu la signes avec l'employeur et le CFA."],
+      ["med","c","Examen médical d'aptitude","Si tu as moins de 18 ans et que tu fais des travaux réglementés. Le médecin du travail te voit avant."]]],
+    ["Ensuite",[
+      ["visite","o","Attestation de la visite de santé","L'employeur organise la visite, dans les 2 mois. Elle a lieu avant l'embauche si tu es mineur ou si tu travailles de nuit."],
+      ["depot","o","Contrat envoyé par l'employeur","Dans les 5 jours ouvrables après le début. Dans le privé, il l'envoie à son Opco, l'organisme qui finance la formation. Demande-lui si c'est accepté."],
+      ["carte","o","Carte d'étudiant des métiers","Ton CFA te la remet dans les 30 jours après ton inscription."],
+      ...DOC_FIN]]],
+    l:[["Contrat d'apprentissage",DOC_SP+"F2918"],["Formulaire et pièces du contrat",DOC_SP+"R1319"],["Visite de santé",DOC_SP+"F34061"],["Étudiant étranger",DOC_SP+"F2713"],["Ce qu'un recruteur peut demander (CNIL)","https://www.cnil.fr/fr/cnil-direct/question/recrutement-quelles-informations-peut-me-demander"],["Garder ses papiers",DOC_SP+"F19134"],DOC_BL]},
+  pro:{n:"Contrat de professionnalisation",g:[
+    DOC_CAND("CV en version alternance",["lm","","Lettre de motivation","Une par entreprise."]),
+    ["Tes papiers, après l'accord",[DOC_ID,...DOC_TRAV,
+      ["rqth","c","Reconnaissance de handicap (RQTH)","Seulement si tu choisis d'en parler."],
+      DOC_SEJ("L'employeur vérifie que tu as le droit de travailler. Vois ton centre avant de signer."),
+      DOC_BADGE("ton contrat")]],
+    ["Avant de commencer",[
+      ["contrat","o","Contrat signé (Cerfa 12434)","L'employeur le remplit et tu le signes. Mineur, demande à ton centre qui signe avec toi. Garde ton exemplaire."],
+      ["form","o","Description de la formation","Un document qui explique comment la formation est organisée. Il va avec le contrat."]]],
+    ["Ensuite",[
+      ["visite","o","Attestation de la visite de santé","L'employeur organise la visite au moment de l'embauche. Elle a lieu avant de commencer si tu es mineur."],
+      ["depot","o","Contrat envoyé par l'employeur","Il l'envoie à son Opco, l'organisme qui finance la formation. Demande-lui si c'est accepté."],
+      ...DOC_FIN]]],
+    l:[["Contrat de professionnalisation",DOC_SP+"F15478"],["Formulaire du contrat",DOC_SP+"R10338"],["Visite de santé",DOC_SP+"F34061"],["Ce qu'un recruteur peut demander (CNIL)","https://www.cnil.fr/fr/cnil-direct/question/recrutement-quelles-informations-peut-me-demander"],["Garder ses papiers",DOC_SP+"F19134"],DOC_BL]}
+};
+/* Seule la forme attendue passe, au chargement comme à la reprise d'une sauvegarde */
+function docPropre(j){const o={s:"",ok:{}};if(!simple(j))return o;if(typeof j.s==="string"&&Object.hasOwn(DOC,j.s))o.s=j.s;
+  if(simple(j.ok))for(const s in DOC)for(const g of DOC[s].g)for(const x of g[1])if(j.ok[s+"-"+x[0]])o.ok[s+"-"+x[0]]=1;return o;}
+const docS=()=>docPropre(keep.get("cap.docs")),docSit=d=>d.s||{bts:"stage",bp:"pfmp"}[stgNiv()]||"stage";
+let docAvant=null;
+const docNb=(s,g,d)=>{const L=g[1].filter(x=>x[1]!=="c");return [L.filter(x=>d.ok[s+"-"+x[0]]).length,L.length];};
+function docRender(){const d=docS(),s=docSit(d),D=DOC[s];
+  $("#docSit").innerHTML=Object.keys(DOC).map(k=>`<button class="btn" type="button" id="doc-s-${k}" data-doc-s="${k}" aria-pressed="${k===s}">${esc(DOC[k].n)}</button>`).join("");
+  $("#docL").innerHTML=D.g.map((g,i)=>`<div class="card"><h2 class="sub">${esc(g[0])}<span class="doc-n" id="doc-n-${i}"></span></h2><div class="checks doc-l">${g[1].map(x=>{const id=s+"-"+x[0],n=DOC_NIV[x[1]];return `<label for="doc-${id}"><input type="checkbox" id="doc-${id}" data-doc="${id}" ${d.ok[id]?"checked":""}><span><b>${esc(x[2])}</b>${n?`<span class="tag ${n[1]}">${n[0]}</span>`:""}<small>${esc(x[3])}</small></span></label>`;}).join("")}</div></div>`).join("");
+  $("#docSrc").innerHTML=D.l.map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(" ");
+  docCompte();}
+function docCompte(){const d=docS(),s=docSit(d);DOC[s].g.forEach((g,i)=>{const [a,b]=docNb(s,g,d);$("#doc-n-"+i).textContent=a+" sur "+b;});
+  $("#docVide").textContent=docAvant?"Remettre mes cases":"Tout décocher";$("#docVide").disabled=!docAvant&&!Object.keys(d.ok).some(k=>k.startsWith(s+"-"));}
+function docTexte(){const d=docS(),s=docSit(d);return "Documents : "+DOC[s].n+"\n"+DOC[s].g.map(g=>"\n"+g[0]+"\n"+g[1].map(x=>(d.ok[s+"-"+x[0]]?"[x] ":"[ ] ")+x[2]+(x[1]?" ("+DOC_NIV[x[1]][0].toLowerCase()+")":"")).join("\n")).join("\n")+"\n\nC'est un rappel : vérifie la liste avec ton centre et l'entreprise.";}
+const docFini=()=>{docAvant=null;$("#docMsg").textContent="";$("#docTxt").hidden=true;};
+$("#docSit").addEventListener("click",e=>{const b=e.target.closest("[data-doc-s]");if(!b)return;const d=docS();d.s=b.dataset.docS;keep.set("cap.docs",d);docFini();docRender();$("#doc-s-"+d.s).focus();});
+$("#docL").addEventListener("change",e=>{const id=e.target.dataset.doc;if(!id)return;const d=docS();if(e.target.checked)d.ok[id]=1;else delete d.ok[id];keep.set("cap.docs",d);docFini();docCompte();});
+$("#docVide").addEventListener("click",()=>{const d=docS(),s=docSit(d);
+  if(docAvant){Object.assign(d.ok,docAvant);docAvant=null;$("#docMsg").textContent="Tes cases sont revenues.";}
+  else{docAvant={};for(const k in d.ok)if(k.startsWith(s+"-")){docAvant[k]=1;delete d.ok[k];}$("#docMsg").textContent="Cases décochées pour « "+DOC[s].n+" ». Tu peux les remettre avec le même bouton.";}
+  keep.set("cap.docs",d);docRender();});
+$("#docCopie").addEventListener("click",async()=>{$("#docTxt").hidden=true;await copieOuMontre(docTexte(),$("#docTxt"),$("#docMsg"),"Liste copiée. Colle-la dans un message ou une note.");});
+addEventListener("storage",e=>{if(e.key==="cap.docs"){docFini();docRender();}});
+addEventListener("hashchange",()=>{if(location.hash==="#documents")docRender();});
+
 /* ---------- Stage et PFMP (version 17, ouverte au Bac pro en version 65) ---------- */
 const stgKitL=()=>[["dates","Dates et durée "+stgM().du+" vérifiées avec mon formateur"],["convention","Entreprise validée par mon formateur (la convention vient après l'accord de l'entreprise)"],["cv","CV en version "+stgM().mot+" (CV guidé, « "+stgM().un+" »)"],["mail","Adresse e-mail sérieuse, du type prénom.nom"],["suivi","Je sais où noter mes envois : « Mon suivi »"]];
 function stgKit(){const k=keep.get("cap.stage")||{},STG_KIT=stgKitL();
@@ -9856,7 +10009,7 @@ addEventListener("storage",e=>{if(e.key==="cap.stage"&&!stgMem&&!(document.hasFo
 /* Les filtres d'une recherche précédente sont retirés, sinon la liste peut être vide sans raison visible */
 const stgFiltre=(alt,act)=>{["#q","#fReg","#fDep","#nRay"].forEach(s=>$(s).value="");S.grp=ENV.vue="";syncGroups();$("#fAlt").value=alt;$("#fAct").value=act;$("#fAlt").dispatchEvent(new Event("input",{bubbles:true}));location.hash="entreprises";};
 $("#stgActVoir").addEventListener("click",()=>{const q=$("#sQ").value,r=$("#sReg").value,v=STV.vue;stgFiltre(STV.bts?(stgNiv()==="bp"?"bpmet":"btsmet"):"",$("#stgAct").value);$("#q").value=q;$("#fReg").value=r;ENV.vue=v;renderEnt();});
-stgInit();
+stgInit();docRender();
 addEventListener("hashchange",()=>{if(location.hash==="#stages"){stgChange=false;stgInit();}});
 
 /* ---------- LinkedIn : liens et textes préparés, aucune connexion ni lecture de LinkedIn ---------- */
@@ -10088,7 +10241,7 @@ function renderDl(){const sans=!S.dl;
   $("#cg-pdf").hidden=sans;$("#cg-keep").hidden=sans;$("#cg-copy").classList.toggle("primary",sans);$("#cg-sansDl").hidden=!sans;
   $("#lm-pdf").hidden=sans;$("#lm-copy").classList.toggle("primary",sans);$("#lm-sansDl").hidden=!sans;
   $("#donTel").textContent=sans?"Copier mes données":"Télécharger mes données";
-  $("#donTelNote").textContent=sans?(S.compteVu?"Le téléchargement n'est pas disponible pour l'instant : recharge la page. En attendant, le bouton copie tes données, sans ton fichier CV : colle-les dans une note que tu gardes.":"Ici, la page ne peut pas créer de fichier (il faut un compte Claude, 18 ans et plus). Le bouton copie tes données, sans ton fichier CV : colle-les dans une note que tu gardes."):"Un seul fichier, avec ton CV guidé, ta lettre, ton fichier CV, ton suivi, tes notes d'entretien, tes textes LinkedIn, ta demande de stage, tes offres et tes entreprises gardées et ta commune.";
+  $("#donTelNote").textContent=sans?(S.compteVu?"Le téléchargement n'est pas disponible pour l'instant : recharge la page. En attendant, le bouton copie tes données, sans ton fichier CV : colle-les dans une note que tu gardes.":"Ici, la page ne peut pas créer de fichier (il faut un compte Claude, 18 ans et plus). Le bouton copie tes données, sans ton fichier CV : colle-les dans une note que tu gardes."):"Un seul fichier, avec ton CV guidé, ta lettre, ton fichier CV, ton suivi, tes notes d'entretien, tes textes LinkedIn, ta demande de stage, tes cases « Papiers », tes offres et tes entreprises gardées et ta commune.";
   renderCV();}
 /* Tout effacer sur cet appareil (version 28) : pour un ordinateur partagé. Deux temps, comme les autres suppressions. */
 function effBtn(){$("#effZone").innerHTML=`<button class="btn danger" type="button" id="eff1">Tout effacer sur cet appareil</button>`;}
@@ -10103,7 +10256,7 @@ $("#effZone").addEventListener("click",async e=>{
     const enCompte=S.mode==="db",m=$("#effMsg");
     /* Toute clé cap.* part, sauf les copies publiques (cap.rep : répertoire, cap.lieux : coordonnées des communes) et le signal aux autres onglets (cap.efface.t) */
     try{const G=["cap.rep","cap.lieux","cap.efface.t"],C=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf("cap.")===0&&!G.includes(k))C.push(k);}C.forEach(k=>keep.set(k,null));}catch(x){}
-    stgEdit=false;stgMem=null;stgAvant="";stgInit();$("#stgMsg").textContent="";liMem=null;liCharge();epMem=ofMem=null;renderEnt();renderOff();
+    stgEdit=false;stgMem=null;stgAvant="";stgInit();docFini();docRender();$("#stgMsg").textContent="";liMem=null;liCharge();epMem=ofMem=null;renderEnt();renderOff();
     if(!enCompte){S.cvDeja=false;S.mode="none";S.cands=[];S.cv=null;S.kit={};S.cvLink="";S.cvForm={};S.lmForm={};oublieTape();remplir();renderCands();renderCV();}
     $("#effTxt").value="";$("#effTxt").hidden=true;$("#sauvTxt").value="";$("#sauvTxt").hidden=true;$("#sauvIn").value="";
     let fait=false;
