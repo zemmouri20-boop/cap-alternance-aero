@@ -637,7 +637,7 @@ main>*{min-width:0}
 @media (min-width:768px){
   body:is([data-view="offres"],[data-view="stages"]) .view-head:not(.rafale){background-image:linear-gradient(90deg,#061631 0%,#061631 56%,rgba(6,22,49,.72) 70%,rgba(6,22,49,.25) 100%),url("images/paf-paris2019.webp")}
   body:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-view="entretien"]) .view-head:not(.rafale){background-image:linear-gradient(90deg,#061631 0%,#061631 56%,rgba(6,22,49,.72) 70%,rgba(6,22,49,.25) 100%),url("images/paf-duxford2018.webp")}
-  body:is([data-view="candidatures"],[data-view="lot"],[data-view="copilote"],[data-view="conseils"],[data-view="lexique"]) .view-head:not(.rafale){background-image:linear-gradient(90deg,#061631 0%,#061631 56%,rgba(6,22,49,.72) 70%,rgba(6,22,49,.25) 100%),url("images/paf-airexpo2014.webp")}
+  body:is([data-view="candidatures"],[data-view="lot"],[data-view="copilote"],[data-view="conseils"],[data-view="lexique"],[data-view="dico"]) .view-head:not(.rafale){background-image:linear-gradient(90deg,#061631 0%,#061631 56%,rgba(6,22,49,.72) 70%,rgba(6,22,49,.25) 100%),url("images/paf-airexpo2014.webp")}
 }
 .credits a{color:inherit}
 .mode{
@@ -2760,6 +2760,14 @@ textarea.fld{resize:vertical}
   line-height:1.625;
 }
 
+/* Dictionnaire anglais-français (version 67) */
+.dx-t{display:grid; gap:0.75rem; align-items:end}
+.dx-t>div,.dx-t>label{min-width:0; margin:0}
+.dx-t .sublabel{margin:0 0 0.375rem}
+@media (min-width: 768px){.dx-t{grid-template-columns:auto minmax(0, 18rem)}}
+.lx .dx-r{display:block; margin-top:0.125rem; font-size:15px; font-weight:600; color:var(--accent)}
+.lx dd small{display:block; margin-top:0.25rem; font-size:13px; color:var(--muted)}
+
 /* Stage de BTS (version 31) */
 .stg-va{
   display:grid;
@@ -4004,6 +4012,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <a href="#copilote" data-v="copilote" data-in="kero">Copilote Kéro</a>
     <a href="#conseils" data-v="conseils" data-in="kero">Conseils</a>
     <a href="#lexique" data-v="lexique" data-in="kero">Lexique</a>
+    <a href="#dico" data-v="dico" data-in="kero">Dictionnaire</a>
   </nav>
 
   <!-- ENTREPRISES -->
@@ -4338,6 +4347,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
           <button class="btn" type="button" data-kq="handicap" id="kq-handicap">Handicap</button>
           <button class="btn" type="button" data-kq="carriere" id="kq-carriere">Après le diplôme</button>
           <a class="btn" href="#lexique" id="k-lexique">Un mot inconnu&nbsp;: le lexique</a>
+          <a class="btn" href="#dico" id="k-dico">Un mot anglais&nbsp;: le dictionnaire</a>
         </div>
         <div class="log" id="kLog" role="log" aria-live="polite" aria-label="Conversation avec Kéro" tabindex="0"></div>
         <form class="ask" id="kForm" novalidate>
@@ -4843,6 +4853,35 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <div class="seg" id="lx-cats" role="group" aria-labelledby="lx-catT"></div>
         <p class="msg m-0" id="lx-n" role="status"></p>
         <dl class="lx" id="lx-list"></dl>
+        <p class="m-0"><a class="lien" href="#dico">Traduire un mot dans le dictionnaire anglais-français</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DICTIONNAIRE (version 67) -->
+  <section id="v-dico" data-view hidden>
+    <div class="grid gap-3.5">
+      <div class="view-head">
+        <div class="vh-top"><h1 tabindex="-1">Dictionnaire</h1><button class="vh-plus" type="button" id="plus-dico" data-plus="det-v-dico" aria-expanded="false" aria-controls="det-v-dico">Détails</button></div>
+        <p class="lead">L'anglais de l'avion, de l'atelier et de l'entreprise, dans les deux sens.</p>
+        <p class="lead" id="det-v-dico" hidden>Le dictionnaire marche aussi sans connexion. Il traduit des mots et des expressions, pas des textes entiers. Un même mot peut changer de sens d'un manuel à l'autre&nbsp;: la documentation de l'avion et ton formateur ont toujours le dernier mot.</p>
+      </div>
+      <div class="card">
+        <h2 class="sub">Traduire un mot</h2>
+        <label class="f" for="dx-q">En anglais ou en français, comme landing gear, écrou ou bulletin de paie
+          <input class="fld" id="dx-q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+        </label>
+        <div class="dx-t">
+          <div><p class="sublabel" id="dx-dT">Sens de la traduction</p>
+          <div class="seg" id="dx-dir" role="group" aria-labelledby="dx-dT"><button type="button" id="dx-d-tout" data-dxd="" aria-pressed="true">Les deux</button><button type="button" id="dx-d-en" data-dxd="en" aria-pressed="false">Anglais vers français</button><button type="button" id="dx-d-fr" data-dxd="fr" aria-pressed="false">Français vers anglais</button></div></div>
+          <label class="f" for="dx-th">Thème
+            <select class="fld" id="dx-th"></select>
+          </label>
+        </div>
+        <p class="msg m-0" id="dx-n" role="status"></p>
+        <dl class="lx" id="dx-list"></dl>
+        <button class="btn" type="button" id="dx-plus" hidden>Afficher plus de mots</button>
+        <p class="m-0"><a class="lien" href="#lexique">Chercher un sigle dans le lexique</a></p>
       </div>
     </div>
   </section>
@@ -5030,6 +5069,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
           <h3>Ce qu'on attend de toi</h3><ul><li>En Bac pro Aéronautique, tu apprends à te servir de la documentation technique, y compris en anglais.</li><li>En BTS Aéronautique, l'anglais est obligatoire à l'examen. Le niveau visé est B2 sur l'échelle européenne des langues&nbsp;: rien à voir avec la licence B2 de maintenance.</li></ul>
           <h3>Par quoi commencer</h3><ul><li>Apprends d'abord les verbes des tâches&nbsp;: «&nbsp;<span lang="en">remove</span>&nbsp;» (déposer), «&nbsp;<span lang="en">install</span>&nbsp;» (poser), «&nbsp;<span lang="en">inspect</span>&nbsp;» (inspecter), «&nbsp;<span lang="en">tighten</span>&nbsp;» (serrer).</li><li>Repère les alertes&nbsp;: «&nbsp;<span lang="en">WARNING</span>&nbsp;» signale un risque pour les personnes, «&nbsp;<span lang="en">CAUTION</span>&nbsp;» un risque pour le matériel.</li><li>Méfie-toi des faux amis&nbsp;: «&nbsp;<span lang="en">control</span>&nbsp;» veut souvent dire commande, et «&nbsp;<span lang="en">dent</span>&nbsp;» veut dire enfoncement.</li><li>Une phrase du manuel n'est pas claire&nbsp;? Demande avant de faire le geste.</li></ul>
           <p class="m-0"><a class="lien" href="#lexique" id="cs-lxen" data-lxgo="en">Voir les mots anglais du lexique</a></p>
+          <p class="m-0"><a class="lien" href="#dico" id="cs-dico">Ouvrir le dictionnaire anglais-français</a></p>
           <h3>Pour vérifier</h3><p class="cs-src"><a href="https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/Bac_pro_Aeronautique_2013.pdf" target="_blank" rel="noopener">Référentiel du Bac pro (PDF)</a> <a href="https://referentiels-professionnels.eduscol.education.fr/referentiels_BTS/BTS_AeronautiqueV2026.pdf" target="_blank" rel="noopener">Référentiel du BTS (PDF)</a></p><p class="cs-d">Pages lues le 25/12/2026.</p>
         </div></details>
       </div>
@@ -5090,7 +5130,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <p>Service pédagogique indépendant, sans affiliation ni partenariat avec les entreprises citées, le ministère des Armées, l'Armée de l'Air et de l'Espace, la Patrouille de France ou les unités dont l'insigne figure ici pour les identifier. Les noms, marques et logos appartiennent à leurs propriétaires.</p>
     <p class="credits" id="credits">Photos de la Patrouille de France, Wikimedia Commons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Patrouille_de_France_at_Paris_Air_Show_2019_(2).jpg" target="_blank" rel="noopener">Salon du Bourget 2019</a>, Ibex73, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:Dassault-Dornier_Alpha_Jets_-_Duxford_Air_Festival_2018_-_2.jpg" target="_blank" rel="noopener">Duxford 2018</a>, Colin, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:AirExpo_2014_-_PAF_09.jpg" target="_blank" rel="noopener">AirExpo 2014</a>, Don-vip, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:RIAS_2014_Patrouille_de_France_01.jpg" target="_blank" rel="noopener">RIAS 2014</a>, Oren Rozen, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Photo du Rafale Solo Display&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Dassault_Rafale_del_Rafale_Solo_Display_del_1-7_Escadron_de_Chasse_Provence_del_Arm%C3%A9e_de_l%E2%80%99Air_de_Francia_(14542229728).jpg" target="_blank" rel="noopener">La Corogne 2014</a>, Contando Estrelas, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 2.0</a>. Photos recadrées, réduites et assombries pour la page, diffusées sous la même licence que l'original.</p>
     <p class="credits" id="geoSrc">Communes (noms, codes postaux, coordonnées, population)&nbsp;: <a href="https://geo.api.gouv.fr/decoupage-administratif" target="_blank" rel="noopener">API Découpage administratif</a> (geo.api.gouv.fr), données de l'INSEE et de La Poste, coordonnées fournies par l'API, téléchargées le 29/11/2026. Contours des régions&nbsp;: <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>, d'après IGN Admin Express COG, édition 2018, téléchargés le 29/11/2026 puis simplifiés. Données sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence" target="_blank" rel="noopener">Licence Ouverte</a> (Etalab).</p>
-    <p class="ver" id="pageVer">Cap Alternance Aéro · version 66 du 27/12/2026 · la même page pour tous les apprenants</p>
+    <p class="ver" id="pageVer">Cap Alternance Aéro · version 67 du 27/12/2026 · la même page pour tous les apprenants</p>
   </footer>
 </main>
 
@@ -5186,8 +5226,8 @@ function fmtSize(n){return n>1048576?(n/1048576).toFixed(1).replace(".",",")+" M
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-plus]");if(!b)return;const p=document.getElementById(b.dataset.plus);p.hidden=!p.hidden;b.setAttribute("aria-expanded",String(!p.hidden));});
 
 /* ---------- Navigation ---------- */
-const VIEWS=["entreprises","offres","stages","lot","copilote","equipage","candidatures","linkedin","entretien","cv","lettre","conseils","lexique","donnees","confidentialite","suivi"];
-const GROUP={entreprises:"trouver",offres:"trouver",stages:"trouver",cv:"dossier",lettre:"dossier",linkedin:"dossier",entretien:"dossier",candidatures:"candidatures",lot:"candidatures",copilote:"kero",conseils:"kero",lexique:"kero",equipage:"equipage",suivi:"suivi",donnees:"donnees",confidentialite:""};
+const VIEWS=["entreprises","offres","stages","lot","copilote","equipage","candidatures","linkedin","entretien","cv","lettre","conseils","lexique","dico","donnees","confidentialite","suivi"];
+const GROUP={entreprises:"trouver",offres:"trouver",stages:"trouver",cv:"dossier",lettre:"dossier",linkedin:"dossier",entretien:"dossier",candidatures:"candidatures",lot:"candidatures",copilote:"kero",conseils:"kero",lexique:"kero",dico:"kero",equipage:"equipage",suivi:"suivi",donnees:"donnees",confidentialite:""};
 function route(){const h=location.hash.slice(1);let v=VIEWS.includes(h)&&(h!=="suivi"||S.owner)?h:"entreprises";
   /* Version 44 : les anciennes adresses du lot et de l'équipage mènent au suivi et à l'accueil */
   if(PRIVE&&v==="lot")v="candidatures";if(PRIVE&&(v==="equipage"||v==="suivi"))v="entreprises";
@@ -5627,7 +5667,7 @@ function renderMode(){
   const box=$("#modeBox");$("#localTools").hidden=S.mode==="loading";["importBtn","collerBtn"].forEach(i=>{$("#"+i).hidden=S.mode==="none";});
   const note=(cls,t)=>`<div class="mode${cls}"><svg aria-hidden="true"><use href="#i-${cls.includes("local")?"device":"lock"}"/></svg><div>${t}</div></div>`;
   const quand=S.copie?` du ${fmtDate(S.copie)}`:"",copie=S.copie!==undefined&&S.copie!==null,sans=copie&&S.copieRaison==="sans compte";
-  const repTxt=`<p id="copieNote">Tu vois le répertoire complet, copie publique${esc(quand)}. Ici, tout se fait sans compte : recherche, CV, lettre, entretien, lexique, Kéro et suivi, fichiers PDF compris.</p>`;
+  const repTxt=`<p id="copieNote">Tu vois le répertoire complet, copie publique${esc(quand)}. Ici, tout se fait sans compte : recherche, CV, lettre, entretien, lexique, dictionnaire, Kéro et suivi, fichiers PDF compris.</p>`;
   const act=document.activeElement,foc=act&&box.contains(act)?act.id:"";
   /* Version 63 : sur téléphone, replié dès la première visite ; « ouvert » = choix de l'apprenant, gardé */
   if(S.modeO===undefined){const g=keep.get("cap.mode");S.modeO=g==="ouvert"||(g!=="vu"&&!modeTel());}
@@ -6655,9 +6695,9 @@ function kLex(q,strict){const n0=x=>norm(x).replace(/[^a-z0-9]+/g," ").trim();le
   return best[0]+(best[1]?" ("+best[1]+")":"")+" : "+best[2]+"\n\nLes autres sigles sont dans « Kéro », puis « Lexique ».";}
 /* Réponse de la page, sans IA : lexique, réponses préparées, réponses intégrées. Après un sujet grave, les réponses préparées (qui peuvent porter une pique) ne servent plus. */
 function kLibre(q){if(kFragile(q))return KFRAG;
-  const l=kLex(q,true);if(l)return l;
+  const l=kLex(q,true)||kDico(q,false);if(l)return l;
   const f=K.grave?null:kFaq(q);if(f&&f.score>=f.min)return kFaqTxt(f);
-  return kRoute(q)||kLex(q,false);}
+  return kRoute(q)||kLex(q,false)||kDico(q,true);}
 function kManuel(q){if(kGrave(q))return kSerieux();
   return kLibre(q)||kPerdu();}
 function kPerdu(){return K.grave?"Je n'ai pas compris. Parle à ton formateur, ou utilise un des boutons ci-dessus.":kPick("perdu");}
@@ -6690,7 +6730,7 @@ Règles :
 - Pour dire où candidater, redonne le texte « pour candidater » tel quel, avec sa réserve. Un portail d'offres n'accepte pas forcément les candidatures spontanées. Ne propose jamais une adresse qui n'y figure pas.`:""}${lot?`
 - Pour une entreprise du lot, le bon CV et la bonne lettre sont toujours ceux du mail « Dossier <entreprise> » envoyé par le formateur. Ne conseille jamais d'envoyer à une entreprise un CV ou une lettre préparés pour une autre. Aucune candidature du lot ne part sans la validation de l'apprenant dans l'onglet « Mon lot » ; c'est le formateur qui envoie.`:""}
 - Tu ne rédiges pas de CV ni de lettre complète : l'apprenant les écrit avec les onglets « Mon CV » et « Ma lettre », à partir de ses vraies expériences, et son formateur relit. Tu peux proposer une piste ou une phrase. Une phrase proposée pour un recruteur est toujours sérieuse, sans pique.
-- La page a aussi « Entretien » (cartes de questions), « Lexique » (sigles) et « Mon suivi » (candidatures et relances) : renvoie vers l'onglet utile plutôt que de tout réécrire.
+- La page a aussi « Entretien » (cartes de questions), « Lexique » (sigles), « Dictionnaire » (anglais-français) et « Mon suivi » (candidatures et relances) : renvoie vers l'onglet utile plutôt que de tout réécrire.
 - Ne demande aucune donnée personnelle (adresse, numéro de sécurité sociale, mot de passe).
 - Tu ne cherches et ne nommes aucune personne (recruteur, salarié, tuteur), et tu déconseilles tout envoi automatique ou en masse.${/linkedin/.test(s)?`
 - LinkedIn : 16 ans minimum. Renvoie vers l'onglet LinkedIn de la page, tu n'y as pas accès.`:""}
@@ -8259,6 +8299,1240 @@ $("#lx-q").addEventListener("input",e=>{lxS.q=e.target.value;lxRender();});
 $("#lx-cats").addEventListener("click",e=>{const b=e.target.closest("[data-lxc]");if(!b)return;lxS.c=b.dataset.lxc;lxRender();const n=$("#lx-c-"+(lxS.c||"tout"));if(n)n.focus();});
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-lxgo]");if(!b)return;lxS.c=b.dataset.lxgo;lxS.q="";$("#lx-q").value="";lxRender();});
 lxRender();
+
+/* ---------- Dictionnaire anglais-français (version 67) ----------
+   DX_T : une ligne « #thème|Titre », puis « anglais|français|remarque ». Les variantes sont séparées par une virgule.
+   Les mots de la famille « en » du lexique s'y ajoutent : ils ne sont écrits qu'une fois, dans LX. Aucun service extérieur. */
+const DX_T=`#base|Mots de base
+part|pièce|
+manual|manuel|
+plane, airplane, aeroplane|avion|« Aircraft » désigne tous les aéronefs, pas seulement les avions.
+edge|bord|
+corner|coin, angle|
+surface|surface|
+top|haut, dessus|
+bottom|bas, dessous|
+left|gauche|
+right|droite|
+front|avant|
+rear|arrière|
+inner|intérieur|
+outer|extérieur|
+mass|masse|
+temperature|température|
+speed|vitesse|
+force|force|
+tank|réservoir|
+pipe, tube|tube, tuyau rigide|
+water|eau|
+air|air|
+fire|feu, incendie|
+smoke|fumée|
+heat|chaleur|
+light|lumière, feu|En adjectif : léger.
+flight|vol|
+pilot|pilote|
+crew|équipage|
+passenger|passager|
+cargo|fret|
+trolley, cart|chariot|
+saw|scie|
+handle|poignée|
+button|bouton|
+cap|bouchon, capuchon|
+gap|écart, espace|
+core|âme, noyau|
+wing tip|bout d'aile, saumon|
+nozzle|tuyère, buse|
+circuit|circuit|
+coupling|raccord, accouplement|
+elbow|coude|
+data|données|
+quantity (QTY)|quantité|
+item|élément, repère|
+remark|remarque|
+signature|signature|
+date|date|
+reference|référence|
+page|page|
+table|tableau|
+certificate|certificat|
+licence, license|licence|
+authority|autorité|
+training|formation|
+school|école, lycée|
+student|élève, étudiant|
+contract|contrat|
+holiday|congés, vacances|
+office|bureau|
+price|prix|
+sale|vente|
+purchase|achat|
+market|marché|
+error, mistake|erreur|
+exit|sortie|
+dust|poussière|
+box|boîte, caisse|
+shelf|étagère|
+packaging|emballage|
+position|position|
+dirty|sale|
+dry|sec|
+wet|mouillé, humide|
+sharp|coupant, pointu|
+hot|chaud|
+cold|froid|
+high|haut, élevé|
+low|bas, faible|
+closed|fermé|
+on|en marche, allumé|
+off|arrêté, éteint|
+empty|vide|
+full|plein|
+new|neuf, nouveau|
+used|usagé, utilisé|
+cracked|criqué, fissuré|
+leaking|qui fuit|
+#nav|Navigabilité et règles
+airworthiness|navigabilité|L'aptitude d'un aéronef à voler en sécurité.
+airworthy|en état de navigabilité|
+continuing airworthiness|maintien de la navigabilité|Tout ce qui garde l'avion conforme et sûr pendant sa vie.
+initial airworthiness|navigabilité initiale|Ce qui concerne la conception et la production, avant l'exploitation.
+airworthiness review|examen de navigabilité|Contrôle périodique des documents et de l'état de l'aéronef.
+airworthiness review certificate (ARC)|certificat d'examen de navigabilité (CEN)|
+certificate of airworthiness (CofA)|certificat de navigabilité (CDN)|
+certificate of registration|certificat d'immatriculation|
+noise certificate|certificat acoustique|
+permit to fly|autorisation de vol|Permet un vol dans des conditions fixées quand l'avion n'a pas, ou plus, de certificat valable.
+type certificate (TC)|certificat de type|Prouve que le modèle d'avion, de moteur ou d'hélice respecte les règles de conception.
+supplemental type certificate (STC)|certificat de type supplémentaire|Pour une modification importante, conçue par un autre que le titulaire du certificat de type.
+airworthiness directive (AD)|consigne de navigabilité (CN)|Obligatoire.
+release to service|remise en service|
+certificate of release to service (CRS)|certificat de remise en service, APRS|Dans les ateliers français, on dit surtout APRS : approbation pour remise en service.
+authorised release certificate|certificat d'autorisation de mise en service|C'est l'EASA Form 1, qui accompagne une pièce.
+certifying staff|personnel de certification|Les personnes autorisées à signer la remise en service.
+support staff|personnel de soutien|En maintenance en base, les techniciens B1 ou B2 qui vérifient les tâches avant la signature finale.
+aircraft maintenance licence|licence de maintenance d'aéronefs|La licence Part-66.
+type rating|qualification de type|Ajoutée à la licence, elle permet de certifier sur un modèle d'avion précis.
+competent authority|autorité compétente|En France, la DGAC.
+approved maintenance organisation|organisme de maintenance agréé|
+production organisation|organisme de production|
+design organisation|organisme de conception|
+approval|agrément|Pour un organisme. Pour un document, on dit approbation.
+terms of approval|termes de l'agrément|La liste de ce que l'atelier a le droit de faire.
+accountable manager|dirigeant responsable|La personne qui répond de l'organisme devant l'autorité.
+owner|propriétaire|
+operator|exploitant|La compagnie ou l'organisme qui exploite l'avion.
+air operator certificate (AOC)|certificat de transporteur aérien (CTA)|
+aircraft maintenance programme (AMP)|programme d'entretien de l'aéronef|La liste des tâches à faire et leurs échéances.
+compliance|conformité|« In compliance with » : conformément à.
+non-compliance|non-conformité, non-respect|
+requirement|exigence|
+standard|norme|Désigne aussi un niveau attendu.
+occurrence|événement|Fait qui a touché, ou aurait pu toucher, la sécurité.
+occurrence reporting|compte rendu d'événements|
+safety management system (SMS)|système de gestion de la sécurité (SGS)|
+safety|sécurité|Protection contre les accidents.
+security|sûreté|Protection contre les actes malveillants. Faux ami : ce n'est pas « safety ».
+finding|constatation|Écart relevé pendant un audit ou une inspection.
+corrective action|action corrective|
+audit|audit|
+human factors|facteurs humains|
+human error|erreur humaine|
+critical maintenance task|tâche d'entretien critique|Une erreur sur cette tâche peut menacer directement la sécurité du vol.
+independent inspection|inspection indépendante|Contrôle fait par une autre personne que celle qui a réalisé la tâche.
+deferred defect|défaut reporté|Défaut noté, dont la réparation est remise à plus tard dans les limites permises.
+life-limited part|pièce à durée de vie limitée|À retirer quand sa limite est atteinte, même si elle paraît bonne.
+flight hours (FH)|heures de vol|
+flight cycle (FC)|cycle de vol|Un décollage suivi d'un atterrissage.
+overdue|en retard, échéance dépassée|
+due date|échéance|
+registration|immatriculation|Les lettres peintes sur l'avion. En France, elles commencent par F.
+serial number (S/N)|numéro de série|
+part number (P/N)|référence de pièce|
+owner's responsibility|responsabilité du propriétaire|
+service life|durée de vie en service|
+#doc|Documents
+aircraft maintenance manual (AMM)|manuel de maintenance|
+illustrated parts catalogue (IPC)|catalogue illustré des pièces|
+structural repair manual (SRM)|manuel de réparations structurales|
+wiring diagram|schéma de câblage|
+schematic diagram|schéma de principe|
+troubleshooting manual (TSM)|manuel de recherche de pannes|
+service bulletin (SB)|bulletin de service|
+minimum equipment list (MEL)|liste minimale d'équipements (LME)|
+technical log|compte rendu matériel (CRM)|Le document où l'équipage et les mécaniciens notent les défauts et les travaux.
+maintenance data|données d'entretien|Tous les documents officiels à suivre pour travailler.
+maintenance record|enregistrement d'entretien|La preuve écrite de ce qui a été fait.
+drawing|dessin, plan|
+title block|cartouche|Le cadre du plan : référence, indice, échelle.
+revision|révision, indice de révision|Vérifie toujours que tu as la dernière.
+effectivity|applicabilité|Dit à quels avions la page s'applique.
+applicable to|applicable à|
+chapter|chapitre|
+section|section|
+figure|figure|
+step|étape|
+sheet|feuille|« Sheet metal » : tôle.
+chart|tableau, courbe|
+draft|brouillon, projet|
+sign-off|signature, visa|
+stamp|tampon|
+to sign|signer|
+to record|enregistrer, noter|
+to fill in, to fill out|remplir|Remplir un document.
+label|étiquette|
+tag|étiquette, fiche|« Unserviceable tag » : étiquette qui signale une pièce hors service.
+according to|selon, conformément à|
+refer to|se reporter à|
+as required|selon le besoin|
+if necessary|si nécessaire|
+unless otherwise specified|sauf indication contraire|
+approved data|données approuvées|
+illustration|illustration|
+index|index|
+table of contents|table des matières|
+checklist|liste de vérification|
+report|rapport, compte rendu|
+data sheet|fiche technique|
+safety data sheet (SDS)|fiche de données de sécurité (FDS)|À lire avant d'utiliser un produit chimique.
+#maint|Gestes de maintenance
+maintenance|maintenance, entretien|
+line maintenance|maintenance en ligne|
+base maintenance|maintenance en base|
+scheduled maintenance|maintenance programmée|
+unscheduled maintenance|maintenance non programmée|
+overhaul|révision générale|
+repair|réparation, réparer|
+modification|modification|
+upgrade|mise à niveau|
+servicing|entretien courant|Les pleins, les niveaux, les pressions.
+to check|vérifier|
+to test|essayer, tester|
+functional test|essai fonctionnel|
+operational check|vérification du fonctionnement|
+leak test|essai d'étanchéité|
+to adjust|régler, ajuster|
+rigging|réglage|Réglage des commandes de vol, des câbles et des portes.
+to clean|nettoyer|
+to lubricate, to grease|lubrifier, graisser|
+to drain|vidanger, purger|
+to bleed|purger|Purger l'air d'un circuit hydraulique. « Bleed air » désigne l'air prélevé sur le moteur.
+to flush|rincer|Comme adjectif, « flush » veut dire affleurant.
+to fill|remplir|
+to top up|compléter le niveau|
+to inflate|gonfler|
+to deflate|dégonfler|
+to disconnect|débrancher|
+to connect|brancher, raccorder|
+to loosen|desserrer|
+to unscrew|dévisser|
+to screw|visser|
+to lock|verrouiller, freiner|
+to unlock|déverrouiller|
+to secure|fixer, attacher|
+to safety|freiner, sécuriser|
+to release|relâcher, libérer|
+to align|aligner|
+alignment|alignement|
+to balance|équilibrer|
+balancing|équilibrage|
+to assemble|assembler, monter|
+assembly|ensemble, assemblage|Sur un plan, souvent abrégé « ASSY ».
+reassembly|remontage|
+to fit|monter, ajuster|
+to match|faire correspondre|
+to hold|tenir, maintenir|
+to lift|lever, soulever|
+to lower|abaisser|
+to open|ouvrir|
+to close|fermer|
+to pull|tirer|
+to push|pousser|
+to turn|tourner|
+clockwise (CW)|dans le sens horaire|
+counterclockwise (CCW), anticlockwise|dans le sens antihoraire|« Counterclockwise » en anglais américain, « anticlockwise » en anglais britannique.
+hand tight|serré à la main|
+to energize|mettre sous tension|
+to de-energize|mettre hors tension|
+to turn on, to switch on|allumer, mettre en marche|
+to turn off, to switch off|éteindre, arrêter|
+to discard|mettre au rebut|
+to scrap|rebuter|
+to keep, to retain|conserver|
+to store|stocker|
+storage|stockage|
+preservation|conservation, stockage protégé|
+to protect|protéger|
+to cover|couvrir|
+to remove dirt|enlever la saleté|
+to measure|mesurer|
+to mark|repérer, marquer|
+marking out|traçage|
+to monitor|surveiller|
+to replace a seal|remplacer un joint|
+to perform, to carry out|effectuer, réaliser|
+to make sure|s'assurer|« Make sure that » : assure-toi que.
+to avoid|éviter|
+to prevent|empêcher|
+access|accès|
+access panel|panneau d'accès|
+close-up|remise en état, fermeture|La fin de la tâche : remettre les panneaux et ranger la zone.
+job set-up|préparation du travail|
+general visual inspection (GVI)|inspection visuelle générale|
+detailed inspection (DET)|inspection détaillée|
+walk-around inspection|tour avion|
+non-destructive testing (NDT)|contrôle non destructif (CND)|
+dye penetrant inspection|ressuage|
+eddy current inspection|contrôle par courants de Foucault|
+ultrasonic inspection|contrôle par ultrasons|
+magnetic particle inspection|magnétoscopie|
+X-ray inspection|radiographie|
+weighing|pesée|
+weight and balance|masse et centrage|
+aircraft on ground (AOG)|avion immobilisé au sol|
+spare part|pièce de rechange|
+line replaceable unit (LRU)|équipement remplaçable en ligne|
+consumable|produit consommable|
+serviceable|en état de service|
+#def|Défauts et dommages
+damage|dommage, endommagement|Toujours au singulier dans ce sens.
+failure|panne, défaillance|
+fault|panne, défaut|
+malfunction|dysfonctionnement|
+faulty, defective|défectueux|
+broken|cassé|
+bent|plié, tordu|
+loose|desserré, qui a du jeu|
+missing|manquant|
+worn|usé|
+corroded|corrodé|
+corrosion|corrosion|
+rust|rouille|
+pitting|piqûres|Petits trous laissés par la corrosion.
+stress corrosion|corrosion sous contrainte|
+galvanic corrosion|corrosion galvanique|Entre deux métaux différents en contact.
+fatigue|fatigue|
+creep|fluage|Déformation lente d'une pièce chaude et chargée.
+nick|entaille|
+gouge|rainure, arrachement|
+burr|bavure|
+burn, burning|brûlure|
+overheating|surchauffe|
+arcing|arc électrique|
+short circuit|court-circuit|
+open circuit|circuit ouvert|
+contamination|contamination, pollution|
+clogged|bouché, colmaté|
+seizure|grippage|
+stiffness|point dur, raideur|
+play, backlash|jeu|« Backlash » : jeu entre dents d'engrenage.
+vibration|vibration|
+noise|bruit|
+debonding|décollement|Une couche collée qui se sépare.
+disbonded|décollé|
+blister|cloque|
+dirt|saleté|
+debris|débris|
+distortion|déformation|
+deformation|déformation|
+rupture|rupture|
+bird strike|impact d'oiseau|
+lightning strike|foudroiement|
+hard landing, heavy landing|atterrissage dur|Impose une inspection avant de revoler.
+tail strike|contact de la queue avec la piste|
+within limits|dans les limites|
+out of limits|hors limites|
+out of tolerance|hors tolérance|
+allowable damage|dommage admissible|
+wear limit|limite d'usure|
+intermittent fault|panne intermittente|
+seepage|suintement|
+stain|tache|
+misalignment|défaut d'alignement|
+#out|Outils et mesures
+tool|outil|
+hand tool|outil à main|
+power tool|outil électrique ou pneumatique|
+special tool|outillage spécial|
+toolbox|caisse à outils|
+tool control|contrôle des outils|On compte ses outils avant et après.
+wrench, spanner|clé|« Wrench » en anglais américain, « spanner » en anglais britannique.
+open-end wrench|clé plate, clé à fourche|
+ring spanner, box-end wrench|clé polygonale|
+combination wrench|clé mixte|
+adjustable wrench|clé à molette|
+Allen key, hex key|clé Allen, clé six pans|
+socket|douille|
+ratchet|cliquet|
+extension bar|rallonge|
+screwdriver|tournevis|
+Phillips screwdriver|tournevis cruciforme|
+pliers|pince|
+long-nose pliers|pince à bec long|
+cutting pliers|pince coupante|
+crimping tool|pince à sertir|
+wire stripper|pince à dénuder|
+lockwire pliers|pince à freiner|
+hammer|marteau|
+mallet|maillet|
+punch|chasse-goupille, pointeau|
+chisel|burin|
+file|lime|Désigne aussi un fichier ou un dossier.
+hacksaw|scie à métaux|
+drill bit|foret|
+reamer|alésoir|
+to ream|aléser|
+countersink|fraise, fraisage|
+to countersink|fraiser|
+tap|taraud|
+to tap|tarauder|
+die|filière|
+vise, vice|étau|
+clamp|collier, serre-joint|
+rivet gun|pistolet à riveter|
+bucking bar|tas à river|La masse tenue derrière le rivet pendant la frappe.
+Cleco fastener|agrafe d'épinglage|Tient les tôles en place avant le rivetage.
+sandpaper|papier abrasif|
+brush|brosse, pinceau|
+rag, cloth|chiffon|
+lint-free cloth|chiffon non pelucheux|
+grease gun|pompe à graisse|
+flashlight, torch|lampe torche|
+inspection mirror|miroir d'inspection|
+magnifying glass|loupe|
+gauge, gage|jauge, calibre|« Gage » est l'orthographe américaine.
+ruler|règle, réglet|
+tape measure|mètre ruban|
+caliper, vernier caliper|pied à coulisse|
+micrometer|micromètre, palmer|
+dial indicator, dial gauge|comparateur|
+depth gauge|jauge de profondeur|
+pressure gauge|manomètre|
+multimeter|multimètre|
+hoist|palan|
+crane|grue|
+sling|élingue|
+jack|vérin, cric|
+maintenance stand|plateforme d'accès|
+ladder|échelle|
+stepladder|escabeau|
+workbench|établi|
+test bench|banc d'essai|
+jig|gabarit, bâti|Maintient les pièces pendant l'assemblage.
+length|longueur|
+width|largeur|
+height|hauteur|
+depth|profondeur|
+thickness|épaisseur|
+diameter|diamètre|
+radius|rayon|
+weight|masse, poids|
+size|taille, dimension|
+accuracy|précision|
+tolerance|tolérance|
+fit|ajustement|
+inch (in)|pouce|2,54 cm.
+foot, feet (ft)|pied, pieds|30,48 cm.
+pound (lb)|livre|Environ 0,454 kg.
+pound-inch (lb.in)|livre-pouce|Unité de couple. Ne la confonds pas avec la livre-pied, douze fois plus grande.
+psi (pounds per square inch)|livre par pouce carré|Unité de pression. 1 bar vaut environ 14,5 psi.
+gallon (US gallon)|gallon américain|Environ 3,785 litres.
+#vis|Visserie et fixations
+fastener|fixation|
+hardware|visserie, quincaillerie|En informatique : le matériel.
+screw|vis|
+machine screw|vis à métaux|
+self-tapping screw|vis autotaraudeuse|
+countersunk screw|vis à tête fraisée|
+head|tête|
+hexagonal head|tête hexagonale|
+thread|filetage|
+threaded|fileté|
+pitch|pas|Le pas d'un filetage, d'une hélice ou d'un rang de rivets. En vol, « pitch » est le tangage.
+self-locking nut|écrou autofreiné|
+anchor nut|écrou à river|Fixé à demeure sur la structure.
+castellated nut, castle nut|écrou à créneaux|Se freine avec une goupille fendue.
+wing nut|écrou papillon|
+locknut|contre-écrou|
+lock washer|rondelle frein|
+tab washer|rondelle frein à languette|
+spring washer|rondelle élastique|
+shim|cale d'épaisseur|
+spacer|entretoise|
+bushing|bague, coussinet|
+pin|goupille, axe, broche|Dans un connecteur électrique : une broche.
+dowel|pion de centrage|
+clevis pin|axe de chape|
+clevis|chape|
+circlip, snap ring|circlip, anneau élastique|
+key|clavette|
+quick-release fastener|attache rapide|
+latch|verrou, loquet|
+hinge|charnière|
+bracket|support, équerre|
+fitting|ferrure, raccord|Ferrure sur une structure, raccord sur une tuyauterie.
+flange|bride|
+solid rivet|rivet plein|
+blind rivet|rivet aveugle|
+rivet pitch|pas des rivets|
+row of rivets|rangée de rivets|
+hole|trou|
+spring|ressort|
+seal|joint d'étanchéité|
+O-ring|joint torique|
+gasket|joint plat|
+packing|garniture|
+grommet|passe-fil|
+clip|attache, clip|
+cable tie|collier de câblage|
+chain|chaîne|
+belt|courroie|
+pulley|poulie|
+gear|engrenage, pignon|
+sprocket|roue dentée|
+shaft|arbre|
+rod|bielle, tige|
+lever|levier|
+turnbuckle|tendeur|Règle la tension d'un câble.
+control cable|câble de commande|
+end fitting|embout|
+#mat|Matériaux et procédés
+material|matériau|
+steel|acier|
+stainless steel|acier inoxydable|
+alloy|alliage|
+aluminium, aluminum|aluminium|« Aluminum » est l'orthographe américaine.
+titanium|titane|
+copper|cuivre|
+magnesium|magnésium|
+nickel|nickel|
+composite|composite|
+carbon fibre, carbon fiber|fibre de carbone|
+fibreglass, fiberglass|fibre de verre|
+honeycomb|nid d'abeille|
+resin|résine|
+epoxy|époxy|
+layer, ply|couche, pli|
+lay-up|drapage|
+curing|polymérisation|
+autoclave|autoclave|
+mould, mold|moule|
+vacuum bag|bâche à vide|
+adhesive|adhésif, colle|
+bonding agent|agent de collage|
+sheet metal|tôle|
+bending|pliage, cintrage|
+forming|formage|
+machining|usinage|
+milling|fraisage|
+turning|tournage|
+grinding|rectification, meulage|
+polishing|polissage|
+cutting|découpe, coupe|
+welding|soudage|
+brazing|brasage fort|
+soldering|brasage tendre|La soudure à l'étain des fils et composants.
+heat treatment|traitement thermique|
+surface treatment|traitement de surface|
+anodizing, anodising|anodisation|
+plating|dépôt métallique, revêtement électrolytique|
+shot peening|grenaillage|
+painting|peinture|L'opération. Le produit se dit « paint ».
+paint|peinture|
+primer|primaire, apprêt|La première couche, avant la peinture.
+coating|revêtement|Une couche déposée en surface.
+paint stripping|décapage|
+masking|masquage|
+drying|séchage|
+hardness|dureté|
+strength|résistance|
+stress|contrainte|
+strain|déformation|Faux ami possible : en mécanique, « stress » est la contrainte, « strain » la déformation.
+tension|traction|
+compression|compression|
+shear|cisaillement|
+torsion|torsion|
+load|charge|
+rubber|caoutchouc|
+plastic|plastique|
+glass|verre|
+wood|bois|
+fabric|tissu, toile|
+foam|mousse|
+grease|graisse|
+oil|huile|
+solvent|solvant|
+lubricant|lubrifiant|
+corrosion inhibitor|inhibiteur de corrosion|
+additive manufacturing|fabrication additive|L'impression 3D.
+raw material|matière première|
+batch number|numéro de lot|
+expiry date, shelf life|date de péremption, durée de stockage|« Expiry date » est la date, « shelf life » la durée.
+#struct|Structure
+aircraft|aéronef, avion|Invariable : one aircraft, two aircraft.
+airframe|cellule|
+structure|structure|
+primary structure|structure primaire|
+fuselage|fuselage|
+nose|nez|
+tail|queue|
+cockpit, flight deck|poste de pilotage|
+cabin|cabine|
+cargo compartment, hold|soute|
+bay|compartiment, soute|« Avionics bay » : soute électronique.
+door|porte|
+emergency exit|issue de secours|
+window|hublot|
+windshield, windscreen|pare-brise|
+seat|siège|
+seat belt|ceinture de sécurité|
+galley|office|La cuisine de bord.
+aisle|couloir, allée|
+floor|plancher|
+floor panel|panneau de plancher|
+floor beam|traverse de plancher|
+pressure bulkhead|cloison étanche|
+former|couple|
+longeron|longeron|
+rib|nervure|
+beam|poutre|
+strut|contrefiche, mât|
+doubler|doubleur|Tôle ajoutée pour renforcer ou réparer.
+splice|éclisse, raccordement|
+reinforcement|renfort|
+stressed skin|revêtement travaillant|
+panel|panneau|
+fairing|carénage|
+radome|radôme|Le nez qui protège l'antenne radar.
+wing root|emplanture de l'aile|
+leading edge|bord d'attaque|
+trailing edge|bord de fuite|
+wingspan|envergure|
+winglet|ailette de bout d'aile|
+wing box|caisson de voilure|
+fin, vertical stabilizer|dérive|
+horizontal stabilizer, tailplane|plan horizontal, stabilisateur|
+empennage|empennage|
+pylon|pylône, mât réacteur|
+nacelle|nacelle|
+engine mount|support moteur, attache moteur|
+attachment|fixation|
+joint|assemblage, jonction|
+station|station, repère de position|Repère de distance le long de l'avion.
+zone|zone|
+left-hand side (LH)|côté gauche|Toujours vu depuis le poste de pilotage, vers l'avant.
+right-hand side (RH)|côté droit|
+forward (FWD)|avant, vers l'avant|
+aft|arrière, vers l'arrière|
+inboard|intérieur, côté fuselage|
+outboard|extérieur, côté bout d'aile|
+upper|supérieur|
+lower|inférieur|
+drain hole|trou de drainage|
+fail-safe|à sécurité intégrée|Une défaillance ne met pas l'ensemble en danger.
+damage tolerance|tolérance aux dommages|
+#vol|Aérodynamique et commandes de vol
+lift|portance|
+drag|traînée|
+thrust|poussée|
+airflow|écoulement de l'air|
+airfoil, aerofoil|profil aérodynamique|
+angle of attack (AOA)|incidence|
+stall|décrochage|
+stall warning|avertisseur de décrochage|
+centre of gravity (CG)|centre de gravité|
+control surface|gouverne|
+primary flight controls|commandes de vol primaires|
+secondary flight controls|commandes de vol secondaires|
+slat|bec de bord d'attaque|
+spoiler|spoiler, destructeur de portance|
+speed brake, airbrake|aérofrein|
+high-lift devices|dispositifs hypersustentateurs|
+trim tab|compensateur|
+trim|compensation, trim|
+fly-by-wire (FBW)|commandes de vol électriques|
+control column|manche|
+sidestick|mini-manche latéral|
+rudder pedals|palonnier|
+yaw damper|amortisseur de lacet|
+autopilot|pilote automatique|
+pitch|tangage|
+roll|roulis|
+yaw|lacet|
+bank|inclinaison|
+take-off|décollage|
+climb|montée|
+cruise|croisière|
+descent|descente|
+approach|approche|
+landing|atterrissage|
+go-around|remise de gaz|
+airspeed|vitesse par rapport à l'air|
+altitude|altitude|
+heading|cap|
+gust lock|blocage des gouvernes|Installé au sol contre les rafales.
+flight envelope|domaine de vol|
+#sys|Systèmes de bord
+system|système, circuit|
+hydraulic system|circuit hydraulique|
+hydraulic fluid|liquide hydraulique|
+hydraulic power|génération hydraulique|
+reservoir|bâche, réservoir|En hydraulique, on dit souvent « bâche ».
+accumulator|accumulateur|
+pump|pompe|
+engine-driven pump|pompe entraînée par le moteur|
+electric pump|pompe électrique|
+hand pump|pompe à main|
+valve|vanne, clapet, soupape|
+check valve|clapet antiretour|
+relief valve|soupape de surpression|
+shut-off valve|vanne d'arrêt|
+actuator|vérin, actionneur|
+servo-control|servocommande|
+filter|filtre|
+line|tuyauterie, conduite|
+union|raccord|
+manifold|collecteur|
+pressure|pression|
+flow|débit|
+fuel|carburant|
+fuel system|circuit carburant|
+fuel tank|réservoir de carburant|
+fuel gauge|jauge de carburant|
+refuelling, refueling|avitaillement|
+defuelling, defueling|reprise de carburant|
+cross-feed|intercommunication|
+jettison, fuel dumping|vidange en vol|
+vent|mise à l'air libre|
+water drain|purge d'eau|
+pneumatic system|circuit pneumatique|
+bleed air|air de prélèvement|Air chaud sous pression, prélevé sur le moteur.
+air conditioning|conditionnement d'air|
+air conditioning pack|groupe de conditionnement d'air|
+heat exchanger|échangeur de chaleur|
+duct|conduit, gaine|
+fan|ventilateur, soufflante|
+cabin pressurization, pressurisation|pressurisation de la cabine|
+outflow valve|vanne de décharge|Règle la pression de la cabine.
+oxygen system|circuit d'oxygène|Jamais de graisse ni d'huile à proximité.
+oxygen mask|masque à oxygène|
+fire protection|protection incendie|
+fire detection|détection incendie|
+smoke detector|détecteur de fumée|
+fire extinguisher|extincteur|
+ice protection|protection contre le givrage|
+anti-icing|antigivrage|Empêche le givre de se former.
+de-icing|dégivrage|Enlève le givre déjà formé.
+windshield wiper|essuie-glace|
+main landing gear (MLG)|train principal|
+nose landing gear (NLG)|train avant|
+landing gear retraction|rentrée du train|
+landing gear extension|sortie du train|
+landing gear door|trappe de train|
+wheel well|logement de train|
+wheel|roue|
+tyre, tire|pneu, pneumatique|
+brake|frein|
+brake pad, brake disc|plaquette de frein, disque de frein|
+parking brake|frein de parc|
+anti-skid|antipatinage|
+nose wheel steering|orientation du train avant|
+axle|essieu, fusée|
+safety pin|goupille de sécurité|Avec une flamme rouge « Remove before flight ».
+downlock|verrouillage train sorti|
+uplock|verrouillage train rentré|
+water and waste|eau et déchets|
+lavatory|toilettes|
+emergency equipment|équipement de secours|
+life vest, life jacket|gilet de sauvetage|
+escape slide|toboggan d'évacuation|
+auxiliary power unit (APU)|groupe auxiliaire de puissance|
+warning light|voyant d'alarme|
+backup, standby|de secours|
+overpressure|surpression|
+overspeed|survitesse|
+#mot|Moteur et hélice
+engine|moteur|
+power plant, powerplant|groupe motopropulseur|
+gas turbine engine|turbine à gaz|
+turbojet|turboréacteur|
+turbofan|turboréacteur à double flux|
+turboprop|turbopropulseur|
+turboshaft|turbomoteur|
+piston engine|moteur à pistons|
+electric motor|moteur électrique|« Engine » pour un moteur thermique, « motor » pour un moteur électrique ou hydraulique.
+air intake, inlet|entrée d'air|
+compressor|compresseur|
+low-pressure compressor (LPC)|compresseur basse pression|
+high-pressure compressor (HPC)|compresseur haute pression|
+combustion chamber, combustor|chambre de combustion|
+turbine|turbine|
+high-pressure turbine (HPT)|turbine haute pression|
+low-pressure turbine (LPT)|turbine basse pression|
+exhaust|échappement|
+exhaust nozzle|tuyère d'éjection|
+thrust reverser|inverseur de poussée|
+afterburner|postcombustion|
+fan blade|aube de soufflante|
+blade|aube, pale|Aube dans un moteur, pale sur une hélice ou un rotor.
+vane|aube fixe, aube directrice|
+stator|stator|
+rotor|rotor|
+disk, disc|disque|
+casing, case|carter|
+gearbox|boîte d'engrenages, boîte de transmission|
+accessory gearbox (AGB)|boîtier d'entraînement des accessoires|
+reduction gear|réducteur|
+bypass ratio|taux de dilution|
+engine pressure ratio (EPR)|rapport de pression moteur|
+exhaust gas temperature (EGT)|température des gaz d'échappement|
+compressor stall|décrochage du compresseur|
+surge|pompage|Le compresseur « pompe » : l'écoulement d'air s'inverse. En électricité : surtension.
+starter|démarreur|
+start|démarrage|
+ignition|allumage|
+igniter|allumeur|
+spark plug|bougie|
+fuel nozzle|injecteur de carburant|
+fuel flow|débit de carburant|
+fuel pump|pompe à carburant|
+oil tank|réservoir d'huile|
+oil level|niveau d'huile|
+oil filter|filtre à huile|
+oil pressure|pression d'huile|
+oil change|vidange d'huile|
+magnetic chip detector|bouchon magnétique|Retient les particules métalliques de l'huile. On l'inspecte pour repérer une usure.
+throttle, thrust lever|manette des gaz|
+idle|ralenti|
+full power|pleine puissance|
+engine run-up|point fixe|Essai du moteur au sol.
+engine shutdown|arrêt du moteur|
+engine removal|dépose du moteur|
+engine monitoring|surveillance du moteur|
+engine speed|régime moteur|
+FADEC (full authority digital engine control)|régulation électronique du moteur à pleine autorité|
+propeller|hélice|
+propeller blade|pale d'hélice|
+propeller pitch|pas de l'hélice|
+variable-pitch propeller|hélice à pas variable|
+feathering|mise en drapeau|
+hub|moyeu|
+spinner|casserole d'hélice|
+cylinder|cylindre|
+piston|piston|
+crankshaft|vilebrequin|
+camshaft|arbre à cames|
+connecting rod|bielle|
+crankcase|carter moteur|
+carburettor, carburetor|carburateur|
+turbocharger|turbocompresseur|
+cooling|refroidissement|
+hot section|partie chaude|
+#hel|Hélicoptère
+helicopter|hélicoptère|
+rotorcraft|giravion, aéronef à voilure tournante|
+main rotor|rotor principal|
+tail rotor|rotor de queue, rotor anticouple|
+rotor blade|pale de rotor|
+rotor head|tête de rotor|
+main gearbox (MGB)|boîte de transmission principale (BTP)|
+tail gearbox (TGB)|boîte de transmission arrière (BTA)|
+tail boom|poutre de queue|
+drive shaft|arbre de transmission|
+swashplate|plateau cyclique|
+cyclic control|commande de pas cyclique|
+collective control|commande de pas collectif|
+free wheel|roue libre|
+clutch|embrayage|
+rotor brake|frein de rotor|
+skid|patin|
+float|flotteur|
+hover|vol stationnaire|
+autorotation|autorotation|
+ground effect|effet de sol|
+ground resonance|résonance au sol|
+blade tracking|alignement des pales|Vérifie que toutes les pales passent dans le même plan.
+winch, hoist|treuil|
+#elec|Électricité et avionique
+electricity|électricité|
+electrical power|génération électrique|
+current|courant|
+voltage|tension|
+power supply|alimentation électrique|
+power|puissance, énergie|
+direct current (DC)|courant continu|
+alternating current (AC)|courant alternatif|
+resistance|résistance|La grandeur. Le composant se dit « resistor ».
+resistor|résistance (composant)|
+capacitor|condensateur|
+inductor|bobine, inductance|
+transformer|transformateur|
+rectifier|redresseur|Du courant alternatif au courant continu.
+inverter|onduleur, convertisseur statique|Du courant continu au courant alternatif.
+generator|génératrice, alternateur|
+battery|batterie|
+battery charger|chargeur de batterie|
+external power, ground power|alimentation de parc|
+busbar, bus|barre de distribution|
+circuit breaker (CB)|disjoncteur|
+fuse|fusible|
+relay|relais|
+switch|interrupteur, contacteur|
+push-button|bouton-poussoir|
+knob|bouton rotatif|
+light bulb|ampoule|
+wire|fil|
+wiring|câblage|
+cable|câble|
+electrical harness, wiring loom|harnais électrique, faisceau|
+connector|connecteur|
+plug|fiche, prise mâle|Désigne aussi un bouchon.
+receptacle|embase, prise femelle|
+contact|contact|
+terminal, lug|borne, cosse|« Terminal block » : bornier.
+heat-shrink sleeve|gaine thermorétractable|
+shielding|blindage|
+shielded cable|câble blindé|
+coaxial cable|câble coaxial|
+insulation|isolation|
+insulation resistance test|mesure d'isolement|
+continuity test|test de continuité|
+ground, earth|masse, terre|« Ground » en anglais américain, « earth » en anglais britannique.
+grounding, earthing|mise à la masse, mise à la terre|
+bonding strap, bonding jumper|tresse de métallisation|
+static electricity|électricité statique|
+electrostatic discharge (ESD)|décharge électrostatique|
+antistatic wrist strap|bracelet antistatique|
+static discharger|déperditeur de potentiel|Évacue l'électricité statique au bout des ailes et de la queue.
+soldering iron|fer à souder|
+printed circuit board (PCB)|circuit imprimé|
+semiconductor|semi-conducteur|
+diode|diode|
+integrated circuit|circuit intégré|
+computer|calculateur, ordinateur|
+data bus|bus de données|
+software|logiciel|
+fibre optics, fiber optics|fibre optique|
+sensor|capteur|
+probe|sonde|
+pitot probe|sonde Pitot|
+static port|prise statique|
+antenna|antenne|
+radio|radio|
+receiver|récepteur|
+transmitter|émetteur|
+transponder|transpondeur|
+radar|radar|
+navigation|navigation|
+gyroscope|gyroscope|
+instrument panel|tableau de bord|
+display, screen|écran|
+altimeter|altimètre|
+airspeed indicator|anémomètre, badin|
+vertical speed indicator|variomètre|
+artificial horizon|horizon artificiel|
+compass|compas|
+flight data recorder (FDR)|enregistreur de paramètres|
+cockpit voice recorder (CVR)|enregistreur de conversations|
+emergency locator transmitter (ELT)|balise de détresse|
+flight management system (FMS)|système de gestion du vol|
+instrument landing system (ILS)|système d'atterrissage aux instruments|
+built-in test equipment (BITE)|équipement de test intégré|
+lights|éclairages, feux|
+navigation lights|feux de navigation|
+landing lights|phares d'atterrissage|
+emergency lighting|éclairage de secours|
+avionics|avionique|
+#sol|Piste, hangar et sécurité
+hangar|hangar|
+workshop, shop|atelier|
+store, stores|magasin|Où l'on retire les pièces et les outils.
+storekeeper|magasinier|
+apron, ramp|aire de stationnement|
+runway|piste|
+taxiway|voie de circulation|
+taxiing|roulage|
+parking stand|poste de stationnement|
+ground handling|assistance en escale|
+ground support equipment (GSE)|matériel de servitude au sol|
+ground power unit (GPU)|groupe de parc, groupe électrogène de piste|
+tow bar|barre de tractage|
+tow tractor, tug|tracteur|
+pushback|refoulement|Pousser l'avion en arrière pour le départ.
+marshaller|placeur|Guide l'avion au sol avec des gestes.
+to park|garer, stationner|
+to moor, mooring|amarrer, amarrage|
+engine cover|cache moteur|
+pitot cover|cache Pitot|
+remove before flight|à retirer avant le vol|
+danger area|zone dangereuse|
+jet blast|souffle du réacteur|
+ingestion|ingestion, aspiration|
+no smoking|interdiction de fumer|
+hazard|danger|
+risk|risque|
+injury|blessure|
+accident|accident|
+incident|incident|
+near miss|presque-accident, quasi-accident|À signaler, même si personne n'est blessé.
+first aid|premiers secours|
+first aid kit|trousse de premiers secours|
+emergency|urgence|
+emergency stop|arrêt d'urgence|
+evacuation|évacuation|
+assembly point|point de rassemblement|
+personal protective equipment (PPE)|équipement de protection individuelle (EPI)|
+gloves|gants|
+safety shoes|chaussures de sécurité|
+safety glasses, goggles|lunettes de protection|
+hearing protection|protection auditive|
+ear plugs|bouchons d'oreilles|
+hard hat, helmet|casque|
+harness|harnais|
+mask|masque|
+high-visibility vest|gilet haute visibilité|
+coveralls|combinaison de travail|
+safety instructions|consignes de sécurité|
+lockout-tagout (LOTO)|consignation|Couper une énergie, la bloquer et l'étiqueter avant de travailler.
+working at height|travail en hauteur|
+chemical|produit chimique|
+toxic|toxique|
+flammable|inflammable|Attention : « inflammable » en anglais veut dire la même chose. Le contraire est « non-flammable ».
+fumes|vapeurs, fumées|
+waste|déchets|
+housekeeping|rangement et propreté|
+foreign object damage (FOD)|dommage par corps étranger|
+to lift with your legs|soulever avec les jambes|
+badge, pass|badge|
+restricted area|zone à accès réglementé|
+#ent|Vie en entreprise
+company|entreprise, société|
+plant, factory|usine|
+site|site|
+head office|siège social|
+subsidiary|filiale|
+department|service|Le service qualité : « quality department ».
+management|direction|
+manager|responsable|
+supervisor, team leader|chef d'équipe|
+foreman|contremaître|
+colleague, coworker|collègue|
+team|équipe|
+technician|technicien|
+mechanic|mécanicien|
+fitter|ajusteur, monteur|
+engineer|ingénieur|Au Royaume-Uni, « aircraft engineer » désigne souvent un mécanicien licencié.
+inspector|contrôleur|
+trainee|stagiaire|
+apprentice|apprenti|
+apprenticeship supervisor, mentor|maître d'apprentissage|
+trainer|formateur|
+human resources (HR)|ressources humaines (RH)|
+engineering department|bureau technique, bureau d'études|
+production|production|
+planning|planification|
+purchasing department|service achats|
+supply chain|chaîne d'approvisionnement|
+logistics|logistique|
+supplier, vendor|fournisseur|
+subcontractor|sous-traitant|
+customer, client|client|
+original equipment manufacturer (OEM)|constructeur, équipementier d'origine|
+manufacturer|constructeur, fabricant|
+airline|compagnie aérienne|
+fleet|flotte|
+order|commande|
+purchase order (PO)|bon de commande|
+quote, quotation|devis|
+invoice|facture|
+delivery|livraison|
+delivery note|bon de livraison|
+stock, inventory|stock, inventaire|
+out of stock|en rupture de stock|
+shipment|expédition|
+warehouse|entrepôt|
+lead time|délai|
+deadline|date limite|
+schedule|planning, calendrier|
+priority|priorité|
+task|tâche|
+workload|charge de travail|
+shift|équipe, poste|« Night shift » : équipe de nuit.
+shift handover|passation de consignes|Dire et écrire à l'équipe suivante ce qui est fait et ce qui reste à faire.
+shift work|travail posté|
+break|pause|
+meeting|réunion|
+agenda|ordre du jour|Faux ami : ce n'est pas l'agenda où tu notes tes rendez-vous, qui se dit « diary » ou « planner ».
+minutes|compte rendu de réunion|
+briefing|point d'équipe, consignes|
+feedback|retour, avis|
+improvement|amélioration|
+continuous improvement|amélioration continue|
+lean manufacturing|production au plus juste|
+quality|qualité|
+quality control (QC)|contrôle qualité|
+quality assurance (QA)|assurance qualité|
+non-conformity report|fiche de non-conformité|
+root cause|cause première|
+defect rate|taux de défauts|
+on-time delivery (OTD)|livraison à l'heure|
+turnaround time (TAT)|délai d'exécution|Entre l'arrivée et la sortie d'un avion ou d'une pièce.
+downtime|temps d'immobilisation|
+target, objective|objectif|
+performance indicator (KPI)|indicateur de performance|
+process|processus, procédé|
+procedure|procédure|
+work instruction|instruction de travail|
+workstation|poste de travail|
+assembly line|chaîne d'assemblage|
+final assembly line (FAL)|chaîne d'assemblage final|
+cost|coût|
+budget|budget|
+email|e-mail, courriel|
+attachment (email)|pièce jointe|
+phone call|appel téléphonique|
+request|demande|
+to report|signaler, rendre compte|
+issue|problème|En documentation : l'édition d'un document.
+available|disponible|
+in charge of|chargé de, responsable de|
+teamwork|travail en équipe|
+training course|formation|
+skill|compétence|
+experience|expérience|
+#rec|Candidature et contrat
+job|emploi, poste|
+job offer|offre d'emploi|
+job advertisement|annonce|
+application|candidature|En informatique : une application.
+to apply for|postuler à|
+applicant, candidate|candidat|
+CV, résumé|CV|« CV » au Royaume-Uni, « résumé » aux États-Unis.
+cover letter|lettre de motivation|
+job interview|entretien d'embauche|
+recruiter|recruteur|
+to hire|embaucher|
+work-study programme|formation en alternance|
+apprenticeship|apprentissage|
+apprenticeship contract|contrat d'apprentissage|
+internship, work placement|stage|
+vocational training|formation professionnelle|
+vocational high school|lycée professionnel|
+training centre|centre de formation|
+diploma, degree|diplôme|« Degree » désigne un diplôme de l'enseignement supérieur.
+qualification|qualification|
+employment contract|contrat de travail|
+permanent contract|CDI, contrat à durée indéterminée|
+fixed-term contract|CDD, contrat à durée déterminée|
+temporary work|intérim, travail temporaire|
+full-time|à temps plein|
+part-time|à temps partiel|
+probationary period|période d'essai|
+employer|employeur|
+employee, worker|salarié, travailleur|
+wage, salary|salaire|
+gross salary|salaire brut|
+net salary|salaire net|
+payslip|bulletin de paie|
+bonus|prime|
+overtime|heures supplémentaires|
+working hours|horaires de travail, heures de travail|
+annual leave, paid leave|congés payés|
+day off|jour de congé|
+sick leave|arrêt maladie|
+public holiday|jour férié|
+night work|travail de nuit|
+trade union|syndicat|
+health and safety|santé et sécurité|
+driving licence|permis de conduire|
+background check|enquête administrative, vérification des antécédents|
+strengths|points forts|
+weaknesses|points faibles|
+work experience|expérience professionnelle|
+reliable|fiable|
+motivated|motivé|
+careful, thorough|soigneux, rigoureux|
+punctual, on time|ponctuel, à l'heure|
+availability|disponibilité|
+start date|date de début|
+#phr|Phrases utiles
+Can you repeat, please?|Pouvez-vous répéter, s'il vous plaît ?|
+Can you speak more slowly, please?|Pouvez-vous parler plus lentement, s'il vous plaît ?|
+I don't understand this step.|Je ne comprends pas cette étape.|
+What does this word mean?|Que veut dire ce mot ?|
+How do you say this in English?|Comment dit-on cela en anglais ?|
+Can you show me, please?|Pouvez-vous me montrer, s'il vous plaît ?|
+Where can I find this tool?|Où puis-je trouver cet outil ?|
+I need the maintenance manual.|J'ai besoin du manuel de maintenance.|
+Is this the latest revision?|Est-ce la dernière révision ?|
+The part is unserviceable.|La pièce est hors service.|
+I found a crack.|J'ai trouvé une crique.|
+There is a leak.|Il y a une fuite.|
+A tool is missing.|Il manque un outil.|À dire tout de suite : un outil perdu peut être resté dans l'avion.
+The task is finished.|La tâche est terminée.|
+The task is not finished.|La tâche n'est pas terminée.|
+Please check my work.|Pouvez-vous vérifier mon travail ?|
+I made a mistake.|J'ai fait une erreur.|À dire sans attendre, même si l'erreur paraît petite.
+Stop, it's not safe.|Arrêtez, ce n'est pas sûr.|
+Do not operate.|Ne pas utiliser, ne pas manœuvrer.|Sur une étiquette posée pendant un travail.
+Who is in charge?|Qui est le responsable ?|
+What do I have to do?|Que dois-je faire ?|
+What time do we start?|À quelle heure commençons-nous ?|
+I'm an apprentice in aircraft maintenance.|Je suis apprenti en maintenance aéronautique.|
+I'm looking for an apprenticeship.|Je cherche un contrat d'apprentissage.|
+I'm available from September.|Je suis disponible à partir de septembre.|
+Please find attached my CV.|Veuillez trouver ci-joint mon CV.|
+Thank you for your time.|Merci du temps que vous m'avez accordé.|
+Yours sincerely,|Cordialement,|Formule de fin d'une lettre à une personne dont tu connais le nom.`;
+const DX_LX={"remove, removal":"maint","install, installation":"maint","inspect, inspection":"maint","replace":"maint","tighten":"maint","torque":"maint","deburr":"maint","crimp, crimping":"maint","disassembly":"maint","troubleshooting":"maint","jacking":"maint","towing":"sol","chock":"sol","bonding":"elec","calibration":"out","torque wrench":"out","feeler gauge":"out","borescope":"out","drill, drilling":"out","WARNING":"doc","CAUTION":"doc","NOTE":"doc","work card, task card":"doc","work order":"doc","logbook":"doc","frame":"struct","stringer":"struct","bulkhead":"struct","skin":"struct","spar":"struct","wing":"struct","firewall":"struct","flap":"vol","flight controls":"vol","aileron":"vol","rudder":"vol","elevator":"vol","landing gear":"sys","shock absorber":"sys","hose":"sys","cowling, engine cowl":"mot","bearing":"mot","defect":"def","crack":"def","dent":"def","scratch":"def","leak":"def","wear":"def","clearance":"def","chafing":"def","delamination":"def","unserviceable":"def","sealant":"mat"};
+const DX_C=[],DX=[];
+const dxN=s=>norm(String(s).replace(/œ/gi,"oe")).replace(/[^a-z0-9]+/g," ").trim();
+/* Les formes cherchées d'une entrée : chaque variante, sans parenthèse ni « to », et ce que contient la parenthèse (un sigle) */
+const dxF=s=>{const P=[];const a=String(s).replace(/\(([^)]*)\)/g,(m,x)=>{P.push(x);return "";});return [...new Set(a.split(",").concat(P).map(x=>dxN(x).replace(/^to /,"")).filter(Boolean))];};
+{let t="";for(const l of DX_T.trim().split("\n")){const p=l.split("|");if(l[0]==="#"){t=p[0].slice(1);DX_C.push([t,p[1]]);}else DX.push({e:p[0],f:p[1],n:p[2]||"",t});}
+ for(const x of LX)if(x[3]==="en")DX.push({e:x[0],f:x[1],n:x[2],t:DX_LX[x[0]]||"vis"});
+ for(const x of DX){x.E=dxF(x.e);x.F=dxF(x.f);}}
+const dxS={q:"",d:"",t:"",max:40};
+const dxArt=/^(?:(?:to|the|an?|le|la|les|l|un|une|des|du|de|d) )+(?=.)/;
+/* Pluriel simple : « rivets », « wrenches », « tuyaux » */
+const dxSing=q=>q.split(" ").map(w=>w.length>3?w.replace(/(ch|sh|ss)es$/,"$1").replace(/([^s])s$|x$/,"$1"):w).join(" ");
+function dxNote(F,q){let b=0;for(const f of F){const s=f===q?100:f.startsWith(q+" ")?70:f.startsWith(q)?60:(" "+f+" ").includes(" "+q+" ")?50:(" "+f).includes(" "+q)?40:0;if(s>b)b=s;}
+  if(!b&&q.includes(" ")){const W=q.split(" ").filter(w=>w.length>2);if(W.length>1&&F.some(f=>W.every(w=>(" "+f).includes(" "+w))))b=20;}return b;}
+function dxCherche(q,d,t){const L=[];for(const x of DX){if(t&&x.t!==t)continue;const s=Math.max(d==="fr"?0:dxNote(x.E,q),d==="en"?0:dxNote(x.F,q));if(s)L.push([s,x]);}
+  return L.sort((a,b)=>b[0]-a[0]||a[1][d==="fr"?"f":"e"].length-b[1][d==="fr"?"f":"e"].length||a[1].e.localeCompare(b[1].e,"en")).map(x=>x[1]);}
+const dxExact=(q,d)=>{for(const k of [q,q.replace(dxArt,""),dxSing(q.replace(dxArt,""))]){const L=DX.filter(x=>d!=="fr"&&x.E.includes(k)||d!=="en"&&x.F.includes(k));if(L.length)return L;}return [];};
+/* Phrase inconnue : les expressions du dictionnaire qu'elle contient, les plus longues d'abord */
+const DXVIDE=new Set("a the an to of in on at is are be it i you we and or for le la les l un une des du de d et ou est je tu il elle on nous vous ce se en au aux sur dans pour par".split(" "));
+function dxMots(q,d,t){const W=q.split(" ").slice(0,40),R=[];for(let i=0;i<W.length;){let n=Math.min(5,W.length-i),L=[];for(;n>0;n--){const k=W.slice(i,i+n).join(" ");if(n===1&&DXVIDE.has(k))continue;
+    L=[k,dxSing(k)].reduce((a,k)=>a.length?a:DX.filter(x=>(!t||x.t===t)&&(d!=="fr"&&x.E.includes(k)||d!=="en"&&x.F.includes(k))),[]);if(L.length)break;}
+    L.forEach(x=>{if(!R.includes(x))R.push(x);});i+=Math.max(n,1);}return R;}
+function dxRender(){
+  const q=dxN(dxS.q),q2=q.replace(dxArt,""),{d,t}=dxS;let L,mot=false;
+  if(!q&&dxS.q.trim())L=[];else if(!q)L=DX.filter(x=>!t||x.t===t).sort((a,b)=>(a.t==="phr")-(b.t==="phr")||(d==="fr"?a.f.localeCompare(b.f,"fr"):a.E[0].localeCompare(b.E[0],"en")));
+  else{L=dxCherche(q,d,t);if(!L.length&&q2!==q)L=dxCherche(q2,d,t);if(!L.length)L=dxCherche(dxSing(q2),d,t);if(!L.length&&q.includes(" ")){L=dxMots(q,d,t);mot=L.length>0;}}
+  $$("#dx-dir button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.dxd===d)));
+  const v=Math.min(L.length,dxS.max),th=t?" dans ce thème":"";
+  $("#dx-n").textContent=mot?"Cette expression n'y est pas en entier. Voici les mots connus qu'elle contient.":!L.length?(dxS.q.trim()&&!q?"Écris un mot, en anglais ou en français.":"Aucun mot trouvé"+th+". "+(t||d?"Essaie avec tous les thèmes et les deux sens.":"Essaie un mot plus court, ou demande à ton formateur.")):L.length+(q?" résultat":" mot")+(L.length>1?"s":"")+th+(v<L.length?", les "+v+" premiers sont affichés.":".");
+  const en=x=>`<span lang="en">${esc(x.e)}</span>`,fr=x=>`<span>${esc(x.f)}</span>`,T=Object.fromEntries(DX_C);
+  $("#dx-list").innerHTML=L.slice(0,v).map(x=>`<div class="lx-i"><dt>${d==="fr"?fr(x):en(x)}</dt><dd><span class="dx-r">${d==="fr"?en(x):fr(x)}</span>${x.n?esc(x.n):""}${t?"":`<small>${esc(T[x.t])}</small>`}</dd></div>`).join("");
+  $("#dx-plus").hidden=v>=L.length;}
+$("#dx-th").innerHTML=`<option value="">Tous les thèmes</option>`+DX_C.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join("");
+$("#dx-q").addEventListener("input",e=>{dxS.q=e.target.value;dxS.max=40;dxRender();});
+$("#dx-th").addEventListener("change",e=>{dxS.t=e.target.value;dxS.max=40;dxRender();});
+$("#dx-dir").addEventListener("click",e=>{const b=e.target.closest("[data-dxd]");if(!b)return;dxS.d=b.dataset.dxd;dxS.max=40;dxRender();});
+$("#dx-plus").addEventListener("click",()=>{const n=dxS.max;dxS.max+=40;dxRender();const e=$("#dx-list").children[n];if(e){e.tabIndex=-1;e.focus();}});
+dxRender();
+/* Kéro : « comment dit-on écrou en anglais ? », « traduction de landing gear », « ça veut dire quoi overhaul ? » */
+function kDico(q,large){const s=" "+dxN(q)+" ";let d="",m=null;
+  if(/ en anglais /.test(s))d="fr";else if(/ en francais /.test(s))d="en";
+  if(m=/ (?:tradu(?:is|ire|ction|isez)(?: moi)?|comment (?:on )?(?:dit on|dit|dire|traduire|se dit)|on dit comment|que veut dire|ca veut dire quoi|veut dire quoi|que signifie) (.+?) (?:en (?:anglais|francais) )?(?:stp |svp |s il te plait |s il vous plait )?$/.exec(s)){}
+  else if(d)m=/^ (?:c est quoi |quel est |le mot |mot )*(.+?) en (?:anglais|francais) (?:stp |svp )?$/.exec(s);
+  else if(large)m=/^ (?:c est quoi|qu est ce qu(?:e| un| une)?(?: c est)?(?: que)?) (.+?) $/.exec(s);
+  if(!m)return null;
+  const mot=m[1].replace(/ en (anglais|francais)$/,"").replace(/^(?:le mot |mot )/,""),L=dxExact(mot,large?"en":d).slice(0,4);
+  if(!L.length)return d&&!large&&mot.split(" ").length<4?"Je n'ai pas ce mot dans le dictionnaire de la page. Essaie un mot plus court dans « Kéro », puis « Dictionnaire », ou demande à ton formateur.":null;
+  return L.map(x=>(d==="fr"?x.f+" : "+x.e:x.e+" : "+x.f)+(x.n?". "+x.n:"")).join("\n")+"\n\nD'autres mots sont dans « Kéro », puis « Dictionnaire ».";}
 
 /* ---------- Stage et PFMP (version 17, ouverte au Bac pro en version 65) ---------- */
 const stgKitL=()=>[["dates","Dates et durée "+stgM().du+" vérifiées avec mon formateur"],["convention","Entreprise validée par mon formateur (la convention vient après l'accord de l'entreprise)"],["cv","CV en version "+stgM().mot+" (CV guidé, « "+stgM().un+" »)"],["mail","Adresse e-mail sérieuse, du type prénom.nom"],["suivi","Je sais où noter mes envois : « Mon suivi »"]];
