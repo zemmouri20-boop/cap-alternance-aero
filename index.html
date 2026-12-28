@@ -636,8 +636,8 @@ main>*{min-width:0}
 /* Photos libres de la Patrouille de France (version 19) : une par rubrique, sous le même voile ; crédits en pied de page */
 @media (min-width:768px){
   body:is([data-view="offres"],[data-view="stages"]) .view-head:not(.rafale){background-image:linear-gradient(90deg,#061631 0%,#061631 56%,rgba(6,22,49,.72) 70%,rgba(6,22,49,.25) 100%),url("images/paf-paris2019.webp")}
-  body:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-view="entretien"]) .view-head:not(.rafale){background-image:linear-gradient(90deg,#061631 0%,#061631 56%,rgba(6,22,49,.72) 70%,rgba(6,22,49,.25) 100%),url("images/paf-duxford2018.webp")}
-  body:is([data-view="candidatures"],[data-view="lot"],[data-view="copilote"],[data-view="conseils"],[data-view="lexique"]) .view-head:not(.rafale){background-image:linear-gradient(90deg,#061631 0%,#061631 56%,rgba(6,22,49,.72) 70%,rgba(6,22,49,.25) 100%),url("images/paf-airexpo2014.webp")}
+  body:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-view="entretien"],[data-view="documents"]) .view-head:not(.rafale){background-image:linear-gradient(90deg,#061631 0%,#061631 56%,rgba(6,22,49,.72) 70%,rgba(6,22,49,.25) 100%),url("images/paf-duxford2018.webp")}
+  body:is([data-view="candidatures"],[data-view="lot"],[data-view="copilote"],[data-view="conseils"],[data-view="lexique"],[data-view="dico"]) .view-head:not(.rafale){background-image:linear-gradient(90deg,#061631 0%,#061631 56%,rgba(6,22,49,.72) 70%,rgba(6,22,49,.25) 100%),url("images/paf-airexpo2014.webp")}
 }
 .credits a{color:inherit}
 .mode{
@@ -2760,6 +2760,26 @@ textarea.fld{resize:vertical}
   line-height:1.625;
 }
 
+/* Dictionnaire anglais-français (version 67) */
+.dx-t{display:grid; gap:0.75rem; align-items:end}
+.dx-t>div,.dx-t>label{min-width:0; margin:0}
+.dx-t .sublabel{margin:0 0 0.375rem}
+@media (min-width: 768px){.dx-t{grid-template-columns:auto minmax(0, 18rem)}}
+.lx .dx-v{display:block; margin:0.125rem 0 0.25rem; font-size:13px; font-weight:600; color:var(--warn)}
+@media (min-width: 360px){#dx-dir{display:grid; grid-template-columns:auto auto auto} #dx-dir button{padding-inline:0.375rem; white-space:nowrap}}
+.lx .dx-r{display:block; margin-top:0.125rem; font-size:15px; font-weight:600; color:var(--accent)}
+.lx dd small{display:block; margin-top:0.25rem; font-size:13px; color:var(--muted)}
+
+/* Documents à fournir (version 68) */
+.doc-l label{align-items:flex-start; padding-top:0.625rem; padding-bottom:0.625rem; border-top:1px solid var(--line); line-height:1.4}
+.doc-l label:first-child{border-top:0}
+.doc-l input{margin:0.125rem 0 0}
+.doc-l label>span{flex:1 1 0; min-width:0; overflow-wrap:anywhere}
+.doc-l b{font-weight:600; margin-right:0.5rem}
+.doc-l .tag{display:inline-block; vertical-align:1px}
+.doc-l small{display:block; margin-top:0.125rem; font-size:13.5px; color:var(--muted)}
+.doc-n{font-size:13px; font-weight:600; color:var(--muted); font-family:var(--f-body,inherit); margin-left:0.5rem}
+
 /* Stage de BTS (version 31) */
 .stg-va{
   display:grid;
@@ -3999,11 +4019,13 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <a href="#lettre" data-v="lettre" data-in="dossier">Ma lettre</a>
     <a href="#linkedin" data-v="linkedin" data-in="dossier">LinkedIn</a>
     <a href="#entretien" data-v="entretien" data-in="dossier">Entretien</a>
+    <a href="#documents" data-v="documents" data-in="dossier">Papiers</a>
     <a href="#candidatures" data-v="candidatures" data-in="candidatures">Mon suivi</a>
     <a href="#lot" data-v="lot" data-in="candidatures">Mon lot <b id="tLot" hidden>0</b></a>
     <a href="#copilote" data-v="copilote" data-in="kero">Copilote Kéro</a>
     <a href="#conseils" data-v="conseils" data-in="kero">Conseils</a>
     <a href="#lexique" data-v="lexique" data-in="kero">Lexique</a>
+    <a href="#dico" data-v="dico" data-in="kero">Dictionnaire</a>
   </nav>
 
   <!-- ENTREPRISES -->
@@ -4267,6 +4289,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
       <div class="card" id="stgOui">
         <h2 class="sub" id="stgOuiT" tabindex="-1"><span data-dip="bts">Ton stage est accepté</span><span data-dip="bp" hidden>Ta PFMP est acceptée</span></h2>
         <p class="msg m-0">Demande une réponse écrite, puis préviens ton formateur le jour même. Préviens aussi les entreprises qui attendent ta réponse.</p>
+        <p class="m-0"><a class="lien" href="#documents" id="stgDocs">Voir tous les documents à réunir</a></p>
         <div class="grid gap-3" data-dip="bts">
           <div><h3 class="sublabel">Avant le premier jour</h3><ul class="stg-q"><li>Ta convention est signée par toi, l'entreprise, ton centre, ton enseignant référent et ton tuteur. Il en faut une pour chaque période.</li><li>L'annexe pédagogique de la convention est remplie&nbsp;: un enseignant et ton tuteur y écrivent les objectifs et tes activités.</li><li>Demande tôt à l'entreprise s'il te faut un badge ou une autorisation d'accès, et quels papiers fournir.</li></ul></div>
           <div><h3 class="sublabel">Pendant le stage</h3><ul class="stg-q"><li>Note chaque jour ce que tu fais, avec la date&nbsp;: ton rapport de stage métier décrit une ou plusieurs de tes activités.</li><li>Relève de quoi présenter l'entreprise&nbsp;: productions, organisation, règles de sécurité et d'environnement.</li><li>Le rapport compte une trentaine de pages, 30 au plus, avec surtout tes propres explications.</li><li>Choisis trois documents en anglais, d'une page chacun, sur le thème du stage&nbsp;: un document technique et deux extraits de presse ou de sites d'information. Ils vont en annexe du rapport et servent à l'oral d'anglais.</li><li>Demande à ton tuteur avant de copier un document ou de prendre une photo.</li></ul></div>
@@ -4334,10 +4357,12 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
           <button class="btn" type="button" data-kq="stress" id="kq-stress">Le trac</button>
           <button class="btn" type="button" data-kq="mobilite" id="kq-mobilite">Logement et transport</button>
           <button class="btn" type="button" data-kq="apres" id="kq-apres">L'entreprise a dit oui</button>
+          <button class="btn" type="button" data-kq="docs" id="kq-docs">Les documents à fournir</button>
           <button class="btn" type="button" data-kq="rupture" id="kq-rupture">Mon contrat se passe mal</button>
           <button class="btn" type="button" data-kq="handicap" id="kq-handicap">Handicap</button>
           <button class="btn" type="button" data-kq="carriere" id="kq-carriere">Après le diplôme</button>
           <a class="btn" href="#lexique" id="k-lexique">Un mot inconnu&nbsp;: le lexique</a>
+          <a class="btn" href="#dico" id="k-dico">Un mot anglais&nbsp;: le dictionnaire</a>
         </div>
         <div class="log" id="kLog" role="log" aria-live="polite" aria-label="Conversation avec Kéro" tabindex="0"></div>
         <form class="ask" id="kForm" novalidate>
@@ -4750,6 +4775,27 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     </div>
   </section>
 
+  <!-- DOCUMENTS (version 68) : sources officielles lues le 27/12/2026 -->
+  <section id="v-documents" data-view hidden>
+    <div class="grid gap-3.5">
+      <div class="view-head">
+        <div class="vh-top"><h1 tabindex="-1">Papiers à réunir</h1><button class="vh-plus" type="button" id="plus-documents" data-plus="det-v-documents" aria-expanded="false" aria-controls="det-v-documents">Détails</button></div>
+        <p class="lead">Les documents qu'il te faut pour ton stage ou ton alternance. Coche ce que tu as.</p>
+        <p class="lead" id="det-v-documents" hidden>C'est un rappel, pas une liste officielle&nbsp;: ton centre et l'entreprise peuvent demander autre chose. Tes cases restent sur cet appareil, et aucun papier n'est déposé ici.</p>
+      </div>
+      <div class="card">
+        <h2 class="sub" id="docT">Tu prépares quoi&nbsp;?</h2>
+        <div class="stg-dip" id="docSit" role="group" aria-labelledby="docT"></div>
+      </div>
+      <p class="avert">Pièce d'identité, RIB, numéro de sécurité sociale&nbsp;: ne les joins jamais à une candidature. Donne-les seulement après l'accord, à la personne qui t'accueille ou qui t'embauche.</p>
+      <div class="grid gap-3" id="docL"></div>
+      <div class="flex flex-wrap gap-2"><button class="btn primary" type="button" id="docCopie">Copier ma liste</button><button class="btn" type="button" id="docVide">Tout décocher</button></div>
+      <p class="msg m-0" id="docMsg" role="status"></p>
+      <textarea class="fld" id="docTxt" rows="8" readonly hidden aria-label="Liste à copier"></textarea>
+      <div class="card"><h2 class="sub">Pour vérifier</h2><p class="cs-src" id="docSrc"></p><p class="cs-d">Pages lues le 27/12/2026. «&nbsp;Souvent demandé&nbsp;» vient de l'usage des entreprises, pas d'une règle&nbsp;: demande toujours la liste exacte à ton centre et à l'entreprise.</p></div>
+    </div>
+  </section>
+
   <!-- ENTRETIEN (version 25) -->
   <section id="v-entretien" data-view hidden>
     <div class="grid gap-3.5">
@@ -4843,6 +4889,36 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <div class="seg" id="lx-cats" role="group" aria-labelledby="lx-catT"></div>
         <p class="msg m-0" id="lx-n" role="status"></p>
         <dl class="lx" id="lx-list"></dl>
+        <p class="m-0"><a class="lien" href="#dico">Traduire un mot dans le dictionnaire anglais-français</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DICTIONNAIRE (version 67) -->
+  <section id="v-dico" data-view hidden>
+    <div class="grid gap-3.5">
+      <div class="view-head">
+        <div class="vh-top"><h1 tabindex="-1">Dictionnaire</h1><button class="vh-plus" type="button" id="plus-dico" data-plus="det-v-dico" aria-expanded="false" aria-controls="det-v-dico">Détails</button></div>
+        <p class="lead">L'anglais de l'avion, de l'atelier et de l'entreprise, dans les deux sens.</p>
+        <p class="lead" id="det-v-dico" hidden>Le dictionnaire marche aussi sans connexion. Il traduit des mots et des expressions, pas des textes entiers. Un même mot peut changer de sens d'un manuel à l'autre&nbsp;: la documentation de l'avion et ton formateur ont toujours le dernier mot.</p>
+      </div>
+      <div class="card">
+        <h2 class="sub">Traduire un mot</h2>
+        <label class="f" for="dx-q">En anglais ou en français, comme landing gear, écrou ou bulletin de paie
+          <input class="fld" id="dx-q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+        </label>
+        <div class="dx-t">
+          <div><p class="sublabel" id="dx-dT">Sens de la traduction</p>
+          <div class="seg" id="dx-dir" role="group" aria-labelledby="dx-dT"><button type="button" id="dx-d-tout" data-dxd="" aria-pressed="true">Les deux</button><button type="button" id="dx-d-en" data-dxd="en" aria-pressed="false">Vers le français</button><button type="button" id="dx-d-fr" data-dxd="fr" aria-pressed="false">Vers l'anglais</button></div></div>
+          <label class="f" for="dx-th">Thème
+            <select class="fld" id="dx-th"></select>
+          </label>
+        </div>
+        <p class="m-0">Pas encore relu par un professionnel. Demande à ton formateur avant de te servir d'un mot marqué «&nbsp;À vérifier&nbsp;».</p>
+        <p class="msg m-0" id="dx-n" role="status"></p>
+        <dl class="lx" id="dx-list"></dl>
+        <button class="btn" type="button" id="dx-plus" hidden>Afficher plus de mots</button>
+        <p class="m-0"><a class="lien" href="#lexique">Chercher un sigle dans le lexique</a></p>
       </div>
     </div>
   </section>
@@ -4989,7 +5065,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
       <div class="steps">
         <div class="card"><h2 class="sub">Te faire connaître</h2><ul><li>Dis à ton formateur que tu es prêt&nbsp;: la page ne lui envoie rien, c'est toi qui lui parles</li><li>Montre-lui ton CV, ta lettre ou ton suivi quand tu veux un avis&nbsp;: ils restent sur ton appareil</li><li>Un mot inconnu dans une fiche&nbsp;? Cherche-le dans le <a class="lien" href="#lexique">Lexique</a></li></ul></div>
         <div class="card"><h2 class="sub">Garder la page sur ton téléphone</h2><ul><li>Android, dans Chrome&nbsp;: menu à trois points, puis «&nbsp;Ajouter à l'écran d'accueil&nbsp;»</li><li>iPhone, dans Safari&nbsp;: bouton Partager, puis «&nbsp;Sur l'écran d'accueil&nbsp;»</li><li>La page s'ouvre ensuite d'un geste</li></ul></div>
-        <div class="card"><h2 class="sub">Préparer le dossier</h2><ul><li>CV d'une page, avec ton diplôme préparé (Bac pro ou BTS Aéronautique) et le rythme d'alternance</li><li>Lettre de motivation adaptée à chaque entreprise</li><li>Derniers bulletins et attestation d'inscription du CFA</li></ul></div>
+        <div class="card"><h2 class="sub">Préparer le dossier</h2><ul><li>CV d'une page, avec ton diplôme préparé (Bac pro ou BTS Aéronautique) et le rythme d'alternance</li><li>Lettre de motivation adaptée à chaque entreprise</li><li>Derniers bulletins et attestation d'inscription du CFA</li><li>Papiers à réunir pour un stage ou un contrat&nbsp;: la liste à cocher est dans <a class="lien" href="#documents">Papiers</a></li></ul></div>
         <div class="card"><h2 class="sub">Cibler</h2><ul><li>Commence par les fiches «&nbsp;Bac pro Aéro vu&nbsp;» ou «&nbsp;BTS Aéro vu&nbsp;», puis «&nbsp;Alternance confirmée&nbsp;»</li><li>Filtre par région selon ta mobilité&nbsp;: le temps de trajet compte, et un logement loin de chez toi aussi</li><li>Note le métier visé&nbsp;: structure, systèmes, avionique, moteurs, méthodes</li></ul></div>
         <div class="card"><h2 class="sub">Postuler</h2><ul><li>Suis le lien «&nbsp;Pour candidater&nbsp;» de la fiche&nbsp;: page recrutement de l'entreprise ou candidature simplifiée sur La bonne alternance</li><li>Ajoute chaque envoi dans «&nbsp;Mes candidatures&nbsp;» le jour même</li><li>Garde la référence de l'offre dans les notes</li></ul></div>
         <div class="card"><h2 class="sub">Relancer</h2><ul><li>Sans réponse après 10 jours, relance une seule fois, poliment, par e-mail ou téléphone</li><li>Prépare l'entretien&nbsp;: l'entreprise, ses avions, ses sites</li><li>Préviens ton formateur dès qu'un entretien est fixé</li></ul></div>
@@ -5005,6 +5081,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
           <h3>Pour vérifier</h3><p class="cs-src"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1650" target="_blank" rel="noopener">RQTH</a> <a href="https://code.travail.gouv.fr/code-du-travail/l5213-2" target="_blank" rel="noopener">Équivalence de 15 à 20 ans</a> <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F219" target="_blank" rel="noopener">Apprenti handicapé</a> <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F15112" target="_blank" rel="noopener">Aménagement des examens</a> <a href="https://www.monparcourshandicap.gouv.fr/alternance/quel-suivi-medical-pendant-votre-alternance" target="_blank" rel="noopener">Médecin du travail</a> <a href="https://www.monparcourshandicap.gouv.fr/principaux-interlocuteurs/cap-emploi" target="_blank" rel="noopener">Trouver un Cap emploi</a> <a href="https://hanvol-insertion.aero/vous-etes-candidat/" target="_blank" rel="noopener">Hanvol (association)</a> <a href="https://www.antidiscriminations.fr/" target="_blank" rel="noopener">Discrimination&nbsp;: 3928</a></p><p class="cs-d">Pages lues le 25/12/2026. Les règles changent&nbsp;: vérifie avant une démarche, ou demande à ton CFA.</p>
         </div></details>
         <details class="cs" id="cs-contrat"><summary id="cs-contrat-b"><span><b>L'entreprise a dit oui</b> <span class="cs-s">Signer, commencer, et tes droits au quotidien.</span></span></summary><div class="cs-in">
+          <p class="m-0"><a class="lien" href="#documents" id="cs-docs">Voir tous les documents à réunir</a></p>
           <h3>Avant de signer</h3><ul><li>Demande une réponse écrite et préviens ton centre le jour même. Garde tes autres pistes tant que le contrat n'est pas signé.</li><li>Vérifie avec ton formateur le diplôme, les dates, le rythme et le salaire écrits dans le contrat. Pour le salaire minimum, fais le calcul avec le simulateur de Service Public&nbsp;: son lien est plus bas.</li><li>Le contrat d'apprentissage se signe avant ton premier jour de travail. Ton employeur et toi le signez. Si tu es mineur, ton représentant légal (un parent ou ton tuteur légal) signe aussi. On te demande de commencer sans contrat signé&nbsp;? Préviens ton CFA.</li><li>Personne ne peut te demander d'argent pour signer, déposer ou rompre un contrat d'apprentissage.</li></ul>
           <h3>Les premières semaines, en apprentissage</h3><ul><li>C'est ton employeur qui envoie le contrat pour le faire accepter, pas toi. Un mois après ton début, demande-lui si c'est fait.</li><li>Tu passes une visite de santé au travail dans les 2 mois après ton embauche. Si tu es mineur ou si tu travailles de nuit, elle a lieu avant l'embauche.</li><li>Avant 18 ans, certains travaux sont interdits. D'autres sont possibles seulement si l'employeur a fait une déclaration et si un médecin est d'accord. Il faut aussi une formation à la sécurité et un encadrement. Avant une tâche nouvelle, demande à ton maître d'apprentissage si tu as le droit de la faire.</li></ul>
           <h3>Au quotidien, en apprentissage</h3><ul><li>Tu as 5 semaines de congés payés par an. L'employeur fixe la période&nbsp;: attends son accord avant de réserver.</li><li>Dans le mois avant tes épreuves, tu as 5 jours ouvrables payés en plus pour réviser. Demande-les à ton employeur.</li><li>Les heures au CFA sont du temps de travail. Il en faut un minimum pour passer l'examen. Si tu as manqué des cours, demande vite à ton CFA comment les rattraper.</li><li>Le CFA te remet une carte d'étudiant des métiers dans les 30 jours après ton inscription. Elle donne des réductions et l'accès aux restaurants universitaires.</li></ul>
@@ -5030,6 +5107,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
           <h3>Ce qu'on attend de toi</h3><ul><li>En Bac pro Aéronautique, tu apprends à te servir de la documentation technique, y compris en anglais.</li><li>En BTS Aéronautique, l'anglais est obligatoire à l'examen. Le niveau visé est B2 sur l'échelle européenne des langues&nbsp;: rien à voir avec la licence B2 de maintenance.</li></ul>
           <h3>Par quoi commencer</h3><ul><li>Apprends d'abord les verbes des tâches&nbsp;: «&nbsp;<span lang="en">remove</span>&nbsp;» (déposer), «&nbsp;<span lang="en">install</span>&nbsp;» (poser), «&nbsp;<span lang="en">inspect</span>&nbsp;» (inspecter), «&nbsp;<span lang="en">tighten</span>&nbsp;» (serrer).</li><li>Repère les alertes&nbsp;: «&nbsp;<span lang="en">WARNING</span>&nbsp;» signale un risque pour les personnes, «&nbsp;<span lang="en">CAUTION</span>&nbsp;» un risque pour le matériel.</li><li>Méfie-toi des faux amis&nbsp;: «&nbsp;<span lang="en">control</span>&nbsp;» veut souvent dire commande, et «&nbsp;<span lang="en">dent</span>&nbsp;» veut dire enfoncement.</li><li>Une phrase du manuel n'est pas claire&nbsp;? Demande avant de faire le geste.</li></ul>
           <p class="m-0"><a class="lien" href="#lexique" id="cs-lxen" data-lxgo="en">Voir les mots anglais du lexique</a></p>
+          <p class="m-0"><a class="lien" href="#dico" id="cs-dico">Ouvrir le dictionnaire anglais-français</a></p>
           <h3>Pour vérifier</h3><p class="cs-src"><a href="https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/Bac_pro_Aeronautique_2013.pdf" target="_blank" rel="noopener">Référentiel du Bac pro (PDF)</a> <a href="https://referentiels-professionnels.eduscol.education.fr/referentiels_BTS/BTS_AeronautiqueV2026.pdf" target="_blank" rel="noopener">Référentiel du BTS (PDF)</a></p><p class="cs-d">Pages lues le 25/12/2026.</p>
         </div></details>
       </div>
@@ -5053,7 +5131,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
       </div>
       <div class="legal">
         <div class="card" id="donInfo"><h2 class="sub">En trois lignes</h2><ul><li><b>Où elles sont</b>&nbsp;: dans ce navigateur, sur cet appareil, et nulle part ailleurs.</li><li><b>Qui les voit</b>&nbsp;: toi seul. Ni ton formateur, ni les autres apprenants, ni personne d'autre.</li><li><b>Garde ton fichier</b>&nbsp;: si tu changes d'appareil ou de navigateur, ou si ses données sont effacées, c'est ta seule copie.</li></ul></div>
-        <div class="card" id="donTelCarte"><h2 class="sub">Télécharger mes données</h2><p class="msg m-0" id="donTelNote">Un seul fichier, avec ton CV guidé, ta lettre, ton fichier CV, ton suivi, tes notes d'entretien, tes textes LinkedIn, ta demande de stage, tes offres et tes entreprises gardées et ta commune.</p><div class="flex flex-wrap gap-2"><button class="btn primary" type="button" id="donTel">Télécharger mes données</button></div></div>
+        <div class="card" id="donTelCarte"><h2 class="sub">Télécharger mes données</h2><p class="msg m-0" id="donTelNote">Un seul fichier, avec ton CV guidé, ta lettre, ton fichier CV, ton suivi, tes notes d'entretien, tes textes LinkedIn, ta demande de stage, tes cases « Papiers », tes offres et tes entreprises gardées et ta commune.</p><div class="flex flex-wrap gap-2"><button class="btn primary" type="button" id="donTel">Télécharger mes données</button></div></div>
         <div class="card" id="donRecCarte"><h2 class="sub">Recharger mes données</h2><p class="msg m-0">Sur un autre appareil, choisis le fichier que tu as téléchargé. Un CV, une lettre ou des textes LinkedIn déjà remplis ici ne sont jamais remplacés&nbsp;: la page te le dit.</p><div class="flex flex-wrap gap-2"><button class="btn" type="button" id="importBtn">Recharger mes données</button><input type="file" id="importFile" accept="application/json,.json" hidden></div><p class="msg m-0">Pas de fichier&nbsp;? «&nbsp;Copier ma sauvegarde&nbsp;» et «&nbsp;Coller une sauvegarde&nbsp;» sont dans <a href="#candidatures">Mon suivi</a>.</p></div>
         <div class="card" id="effCarte"><h2 class="sub">Effacer</h2><p class="msg m-0">Sur un ordinateur du centre ou d'un ami, efface tout avant de partir&nbsp;: sinon la personne suivante voit ton dossier. Télécharge d'abord ton fichier, l'effacement ne se rattrape pas.</p><div class="flex flex-wrap gap-2"><button class="btn" type="button" id="effCopie">Copier ma sauvegarde d'abord</button><span class="flex flex-wrap gap-2" id="effZone"><button class="btn danger" type="button" id="eff1">Tout effacer sur cet appareil</button></span></div><p class="msg" id="effMsg" role="status" tabindex="-1"></p><textarea class="fld" id="effTxt" rows="5" readonly hidden aria-label="Sauvegarde à copier"></textarea></div>
       </div>
@@ -5073,7 +5151,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <div class="card"><h2 class="sub">Qui s'en occupe</h2><ul><li>Ton formateur, pour ton centre de formation. C'est ton premier contact.</li><li>Ce site est hébergé par GitHub (GitHub Pages), qui reçoit comme tout hébergeur l'adresse IP de ta connexion internet. Aucun compte n'est demandé.</li><li>Cette page est un service pédagogique indépendant des entreprises citées.</li></ul></div>
         <div class="card" id="mentions"><h2 class="sub" id="mentionsT" tabindex="-1">Mentions légales</h2><ul><li>Éditeur de la page (nom, adresse, téléphone)&nbsp;: à compléter par le centre.</li><li>Directeur de la publication&nbsp;: à compléter par le centre.</li><li>Contact&nbsp;: à compléter par le centre. En attendant, passe par ton formateur.</li><li>Hébergeur de ce site&nbsp;: GitHub (GitHub Pages). GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis. En Europe&nbsp;: GitHub B.V., Prins Bernhardplein 200, Amsterdam 1097JB, Pays-Bas. Adresses lues le 20/12/2026 dans sa <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">déclaration de confidentialité</a>. Téléphone&nbsp;: à compléter.</li></ul></div>
         <div class="card"><h2 class="sub">Ce que la page enregistre</h2><ul><li>Rien de ce que tu écris n'est enregistré en ligne. Ton CV, ta lettre, tes textes LinkedIn, ta check-list et ton suivi restent dans le navigateur de cet appareil, et personne d'autre ne les voit, ton formateur compris.</li><li>La page n'a ni tableau public, ni liste d'apprenants, ni suivi lu par ton formateur.</li><li>Pour retrouver ton travail sur un autre appareil, télécharge ton fichier dans <a href="#donnees">Mes données</a>.</li></ul></div>
-        <div class="card" id="appCarte"><h2 class="sub">Sur cet appareil</h2><ul><li>Ce navigateur garde ta commune, tes offres et tes entreprises gardées, tes cartes d'entretien, tes textes LinkedIn, ta liste, ta demande de stage, ton CV guidé, ta lettre, ton fichier CV et ton suivi.</li><li>Ta commune, pour calculer les distances (cap.commune).</li><li>Les offres que tu gardes avec le cœur, et celles déjà affichées à ta dernière visite, pour signaler les nouvelles (cap.offres).</li><li>Les entreprises que tu gardes avec le cœur (cap.entreprises).</li><li>Tes cartes d'entretien&nbsp;: avancement, notes et liste de la veille (cap.entretien).</li><li>Tes textes LinkedIn&nbsp;: «&nbsp;À propos&nbsp;», phrases par entreprise, diplôme, spécialité et date choisis, cases cochées (cap.linkedin).</li><li>Ta liste «&nbsp;Avant d'envoyer&nbsp;» et ta demande de stage (cap.stage).</li><li>Des réglages d'affichage&nbsp;: encart «&nbsp;Par où commencer&nbsp;» fermé, notes déjà lues, étape en cours du CV guidé et de la lettre (cap.debut, cap.mode, cap.cvEtape, cap.lmEtape).</li><li>Ton CV guidé, tes lettres et les annonces que tu y colles, ton fichier CV et ton suivi sont dans la base du navigateur (IndexedDB «&nbsp;cap-alternance-aero&nbsp;»).</li><li>Une copie du répertoire public et des coordonnées des communes, pour afficher la liste sans attendre et sans réseau (cap.rep, cap.lieux). Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Un signal qui prévient tes autres onglets quand tu effaces tout (cap.efface.t, cap.efface).</li><li>Ce site garde une copie de la page, du répertoire et de l'outil PDF dans le cache du navigateur, pour marcher sans réseau. Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Sur un ordinateur du centre ou d'un ami, efface tout avant de partir&nbsp;: sinon la personne suivante les voit.</li><li>Pour télécharger tes données, les recharger ou tout effacer&nbsp;: <a href="#donnees">Mes données</a>.</li></ul></div>
+        <div class="card" id="appCarte"><h2 class="sub">Sur cet appareil</h2><ul><li>Ce navigateur garde ta commune, tes offres et tes entreprises gardées, tes cartes d'entretien, tes textes LinkedIn, ta liste, ta demande de stage, tes cases «&nbsp;Papiers&nbsp;», ton CV guidé, ta lettre, ton fichier CV et ton suivi.</li><li>Ta commune, pour calculer les distances (cap.commune).</li><li>Les offres que tu gardes avec le cœur, et celles déjà affichées à ta dernière visite, pour signaler les nouvelles (cap.offres).</li><li>Les entreprises que tu gardes avec le cœur (cap.entreprises).</li><li>Tes cartes d'entretien&nbsp;: avancement, notes et liste de la veille (cap.entretien).</li><li>Tes textes LinkedIn&nbsp;: «&nbsp;À propos&nbsp;», phrases par entreprise, diplôme, spécialité et date choisis, cases cochées (cap.linkedin).</li><li>Ta liste «&nbsp;Avant d'envoyer&nbsp;» et ta demande de stage (cap.stage).</li><li>Les papiers cochés dans «&nbsp;Papiers&nbsp;», sans aucun fichier (cap.docs).</li><li>Des réglages d'affichage&nbsp;: encart «&nbsp;Par où commencer&nbsp;» fermé, notes déjà lues, étape en cours du CV guidé et de la lettre (cap.debut, cap.mode, cap.cvEtape, cap.lmEtape).</li><li>Ton CV guidé, tes lettres et les annonces que tu y colles, ton fichier CV et ton suivi sont dans la base du navigateur (IndexedDB «&nbsp;cap-alternance-aero&nbsp;»).</li><li>Une copie du répertoire public et des coordonnées des communes, pour afficher la liste sans attendre et sans réseau (cap.rep, cap.lieux). Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Un signal qui prévient tes autres onglets quand tu effaces tout (cap.efface.t, cap.efface).</li><li>Ce site garde une copie de la page, du répertoire et de l'outil PDF dans le cache du navigateur, pour marcher sans réseau. Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Sur un ordinateur du centre ou d'un ami, efface tout avant de partir&nbsp;: sinon la personne suivante les voit.</li><li>Pour télécharger tes données, les recharger ou tout effacer&nbsp;: <a href="#donnees">Mes données</a>.</li></ul></div>
         <div class="card"><h2 class="sub">Qui voit quoi</h2><ul><li>Ton CV, ta lettre, tes textes LinkedIn et ton suivi&nbsp;: toi seul, sur ton appareil.</li><li>Ton formateur ne voit rien de ce que tu écris ici&nbsp;: c'est toi qui lui montres ce que tu veux.</li><li>Les autres apprenants ne voient rien de toi&nbsp;: la page n'affiche ni nom, ni classement.</li></ul></div>
         <div class="card"><h2 class="sub">Intelligence artificielle</h2><ul><li>Sur ce site, Kéro répond seulement avec les réponses de la page, sans IA. Aucune de tes questions n'est envoyée à une IA.</li><li>Kéro ne lit pas le fichier PDF ou Word que tu déposes. Depuis ce site, ton CV guidé et ta lettre ne sont envoyés à aucune IA.</li><li>Kéro peut se tromper&nbsp;: vérifie avec ton formateur.</li><li>Rien n'est envoyé à une entreprise par l'IA ni par ton formateur&nbsp;: c'est toi qui envoies chaque candidature.</li></ul></div>
         <div class="card"><h2 class="sub">À qui tes données sont transmises</h2><ul><li>Aux entreprises&nbsp;: uniquement les pièces de la candidature que tu envoies toi-même, depuis ta propre messagerie.</li><li>À GitHub (GitHub, Inc., États-Unis)&nbsp;: il héberge ce site et reçoit comme tout hébergeur l'adresse IP de ta connexion internet, pas ton nom ni ton e-mail.</li><li>GitHub a des serveurs hors de l'Union européenne.</li><li>À LinkedIn et aux autres sites&nbsp;: seulement si tu ouvres un lien. Leurs propres règles s'appliquent alors.</li><li>La page ne contient ni publicité ni outil de mesure d'audience ajouté par le formateur.</li></ul></div>
@@ -5090,7 +5168,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <p>Service pédagogique indépendant, sans affiliation ni partenariat avec les entreprises citées, le ministère des Armées, l'Armée de l'Air et de l'Espace, la Patrouille de France ou les unités dont l'insigne figure ici pour les identifier. Les noms, marques et logos appartiennent à leurs propriétaires.</p>
     <p class="credits" id="credits">Photos de la Patrouille de France, Wikimedia Commons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Patrouille_de_France_at_Paris_Air_Show_2019_(2).jpg" target="_blank" rel="noopener">Salon du Bourget 2019</a>, Ibex73, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:Dassault-Dornier_Alpha_Jets_-_Duxford_Air_Festival_2018_-_2.jpg" target="_blank" rel="noopener">Duxford 2018</a>, Colin, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:AirExpo_2014_-_PAF_09.jpg" target="_blank" rel="noopener">AirExpo 2014</a>, Don-vip, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:RIAS_2014_Patrouille_de_France_01.jpg" target="_blank" rel="noopener">RIAS 2014</a>, Oren Rozen, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Photo du Rafale Solo Display&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Dassault_Rafale_del_Rafale_Solo_Display_del_1-7_Escadron_de_Chasse_Provence_del_Arm%C3%A9e_de_l%E2%80%99Air_de_Francia_(14542229728).jpg" target="_blank" rel="noopener">La Corogne 2014</a>, Contando Estrelas, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 2.0</a>. Photos recadrées, réduites et assombries pour la page, diffusées sous la même licence que l'original.</p>
     <p class="credits" id="geoSrc">Communes (noms, codes postaux, coordonnées, population)&nbsp;: <a href="https://geo.api.gouv.fr/decoupage-administratif" target="_blank" rel="noopener">API Découpage administratif</a> (geo.api.gouv.fr), données de l'INSEE et de La Poste, coordonnées fournies par l'API, téléchargées le 29/11/2026. Contours des régions&nbsp;: <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>, d'après IGN Admin Express COG, édition 2018, téléchargés le 29/11/2026 puis simplifiés. Données sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence" target="_blank" rel="noopener">Licence Ouverte</a> (Etalab).</p>
-    <p class="ver" id="pageVer">Cap Alternance Aéro · version 66 du 27/12/2026 · la même page pour tous les apprenants</p>
+    <p class="ver" id="pageVer">Cap Alternance Aéro · version 68 du 27/12/2026 · la même page pour tous les apprenants</p>
   </footer>
 </main>
 
@@ -5186,8 +5264,8 @@ function fmtSize(n){return n>1048576?(n/1048576).toFixed(1).replace(".",",")+" M
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-plus]");if(!b)return;const p=document.getElementById(b.dataset.plus);p.hidden=!p.hidden;b.setAttribute("aria-expanded",String(!p.hidden));});
 
 /* ---------- Navigation ---------- */
-const VIEWS=["entreprises","offres","stages","lot","copilote","equipage","candidatures","linkedin","entretien","cv","lettre","conseils","lexique","donnees","confidentialite","suivi"];
-const GROUP={entreprises:"trouver",offres:"trouver",stages:"trouver",cv:"dossier",lettre:"dossier",linkedin:"dossier",entretien:"dossier",candidatures:"candidatures",lot:"candidatures",copilote:"kero",conseils:"kero",lexique:"kero",equipage:"equipage",suivi:"suivi",donnees:"donnees",confidentialite:""};
+const VIEWS=["entreprises","offres","stages","lot","copilote","equipage","candidatures","linkedin","entretien","cv","lettre","conseils","lexique","dico","documents","donnees","confidentialite","suivi"];
+const GROUP={entreprises:"trouver",offres:"trouver",stages:"trouver",cv:"dossier",lettre:"dossier",linkedin:"dossier",entretien:"dossier",documents:"dossier",candidatures:"candidatures",lot:"candidatures",copilote:"kero",conseils:"kero",lexique:"kero",dico:"kero",equipage:"equipage",suivi:"suivi",donnees:"donnees",confidentialite:""};
 function route(){const h=location.hash.slice(1);let v=VIEWS.includes(h)&&(h!=="suivi"||S.owner)?h:"entreprises";
   /* Version 44 : les anciennes adresses du lot et de l'équipage mènent au suivi et à l'accueil */
   if(PRIVE&&v==="lot")v="candidatures";if(PRIVE&&(v==="equipage"||v==="suivi"))v="entreprises";
@@ -6446,6 +6524,7 @@ const KQ={
     "Bravo ! Note-le dans « Mes candidatures » et dis-le à ton formateur. Pas de champagne réglementaire, mais il a le droit d'être fier, et moi de faire semblant de ne pas l'être.",
     "Excellente nouvelle. Préviens ton formateur et ton CFA aujourd'hui : il y a des papiers à faire, et les papiers adorent qu'on les oublie.",
     "Belle prise. Avant de signer, vérifie avec ton formateur les dates, le rythme et le diplôme écrits sur le contrat. Ensuite seulement, tu as le droit de crier dans le couloir."],
+  docs:["La liste à cocher est dans « Mon dossier », puis « Papiers » : stage de BTS, PFMP, apprentissage ou contrat de professionnalisation. Pour un stage ou une PFMP, le papier indispensable est la convention, signée avant le premier jour. Pour une alternance, c'est le contrat signé. N'envoie jamais ton RIB, ta pièce d'identité ou ton numéro de sécurité sociale avec une candidature : ils viennent après l'accord. La paperasse ne vole pas, mais sans elle, toi non plus."],
   stage:[
     "Pour ton stage de BTS, écris directement aux entreprises et demande-leur si elles prennent des stagiaires : le répertoire ne le dit pas. Vois ton formateur avant, c'est l'équipe pédagogique qui valide le lieu. Moi, je ne valide que la machine à café.",
     "Stage : les dates et la durée, c'est ton centre qui les fixe, et c'est lui qui fournit la convention, qui est obligatoire. Au-delà de deux mois dans la même entreprise sur l'année scolaire, d'affilée ou en plusieurs périodes, une gratification est due. Vérifie les dates avant d'écrire. Une demande sans dates, c'est un plan de vol sans heure de départ.",
@@ -6530,6 +6609,7 @@ const KQS={
   salaire:"Un apprenti est payé selon un barème officiel, qui dépend de son âge et de son année de contrat. Le salaire est écrit sur le contrat, avant la signature. Pour un chiffre juste, demande à ton formateur ou à ton CFA.",
   contrat:"Contrat d'apprentissage ou de professionnalisation : les deux mêlent entreprise et formation. C'est ton formateur qui te dit lequel convient à ton diplôme. Avant de signer, vérifie que le diplôme préparé, les dates, le rythme et le salaire sont écrits.",
   rythme:"Ton rythme d'alternance est fixé par ton centre. Indique-le dans ton CV. Si une entreprise demande un autre rythme, ne promets rien et renvoie-la vers ton formateur.",
+  docs:"La liste à cocher est dans « Mon dossier », puis « Papiers » : stage de BTS, PFMP, apprentissage ou contrat de professionnalisation. Pour un stage ou une PFMP, le papier indispensable est la convention, signée avant le premier jour. Pour une alternance, c'est le contrat signé. N'envoie jamais ton RIB, ta pièce d'identité ou ton numéro de sécurité sociale avec une candidature : ils viennent après l'accord.",
   stage:"Pour un stage de BTS, les dates et la durée sont fixées par ton centre, qui fournit aussi la convention. Elle est obligatoire. Au-delà de deux mois dans la même entreprise sur l'année scolaire, d'affilée ou en plusieurs périodes, une gratification est due. Ton équipe pédagogique valide l'entreprise. Écris directement aux entreprises et demande-leur si elles prennent des stagiaires : le répertoire ne le dit pas. La page « Trouver », puis « Stage et PFMP », montre les entreprises les plus proches et prépare ta demande à partir de ton CV guidé.",
   pfmp:"Pour une PFMP, ton établissement fixe les dates et prépare la convention, qui se signe avant le départ. Vois ton formateur avant d'écrire. Demande ensuite aux entreprises si elles prennent des élèves de Bac pro : le répertoire ne le dit pas. La page « Trouver », puis « Stage et PFMP », prépare ta demande à partir de ton CV guidé. À la fin, repars avec ton attestation.",
   stagesans:"Les règles changent avec le diplôme. Ouvre « Trouver », puis « Stage et PFMP », et indique ce que tu prépares.",
@@ -6594,6 +6674,7 @@ function kRoute(q){const s=norm(q),court=s.length<30;
     if(/\b(refus|refuse|refusee|recale|recalee|rateau|decourage|decouragee|marre)\b/.test(s))return kP("refus");
     if(/\b(blague|blagues|vanne|vannes|fais.moi rire|raconte)\b/.test(s))return kP("blague");}
   if(/\b(bravo|youpi)\b|j.ai (signe|ete (pris|prise|accepte|acceptee|embauche|embauchee)|decroche)|j.ai (eu|obtenu) (un |l.|mon )?(entretien|contrat|alternance)/.test(s)&&!/\bpas\b/.test(s))return kP("bravo");
+  if(/\bpapiers?\b|\bconvention (de |du |d )?(stage|pfmp)|\b(quels?|liste|tous les|les) (des |de |d )?documents?\b(?! (technique|en anglais))|\bdocuments? (a |pour |obligatoire|necessaire|demande)/.test(s))return kP("docs");
   if(/\bcerfa\b|\bopco\b|(signer|signature|etapes?) (du |le |mon |un |de |d )*(contrat|apprentissage)|apres le oui|(a|ont) dit oui|visite medicale/.test(s))return kP("apres");
   if(/\bstages?\b|\bpfmp\b|milieu professionnel/.test(s))return kP("stage");
   if(/salaire|remunera|\bpaye|\bpaie\b|gagner|\bgagne|touche(s|nt|r)? (combien|quoi|un salaire|le smic)|combien .*\btouche|smic|argent/.test(s))return kP("salaire");
@@ -6655,9 +6736,9 @@ function kLex(q,strict){const n0=x=>norm(x).replace(/[^a-z0-9]+/g," ").trim();le
   return best[0]+(best[1]?" ("+best[1]+")":"")+" : "+best[2]+"\n\nLes autres sigles sont dans « Kéro », puis « Lexique ».";}
 /* Réponse de la page, sans IA : lexique, réponses préparées, réponses intégrées. Après un sujet grave, les réponses préparées (qui peuvent porter une pique) ne servent plus. */
 function kLibre(q){if(kFragile(q))return KFRAG;
-  const l=kLex(q,true);if(l)return l;
+  const l=kLex(q,true)||kDico(q,false);if(l)return l;
   const f=K.grave?null:kFaq(q);if(f&&f.score>=f.min)return kFaqTxt(f);
-  return kRoute(q)||kLex(q,false);}
+  return kRoute(q)||kLex(q,false)||kDico(q,true);}
 function kManuel(q){if(kGrave(q))return kSerieux();
   return kLibre(q)||kPerdu();}
 function kPerdu(){return K.grave?"Je n'ai pas compris. Parle à ton formateur, ou utilise un des boutons ci-dessus.":kPick("perdu");}
@@ -6690,7 +6771,7 @@ Règles :
 - Pour dire où candidater, redonne le texte « pour candidater » tel quel, avec sa réserve. Un portail d'offres n'accepte pas forcément les candidatures spontanées. Ne propose jamais une adresse qui n'y figure pas.`:""}${lot?`
 - Pour une entreprise du lot, le bon CV et la bonne lettre sont toujours ceux du mail « Dossier <entreprise> » envoyé par le formateur. Ne conseille jamais d'envoyer à une entreprise un CV ou une lettre préparés pour une autre. Aucune candidature du lot ne part sans la validation de l'apprenant dans l'onglet « Mon lot » ; c'est le formateur qui envoie.`:""}
 - Tu ne rédiges pas de CV ni de lettre complète : l'apprenant les écrit avec les onglets « Mon CV » et « Ma lettre », à partir de ses vraies expériences, et son formateur relit. Tu peux proposer une piste ou une phrase. Une phrase proposée pour un recruteur est toujours sérieuse, sans pique.
-- La page a aussi « Entretien » (cartes de questions), « Lexique » (sigles) et « Mon suivi » (candidatures et relances) : renvoie vers l'onglet utile plutôt que de tout réécrire.
+- La page a aussi « Entretien » (cartes de questions), « Lexique » (sigles), « Dictionnaire » (anglais-français), « Papiers » (papiers à réunir pour un stage ou une alternance) et « Mon suivi » (candidatures et relances) : renvoie vers l'onglet utile plutôt que de tout réécrire.
 - Ne demande aucune donnée personnelle (adresse, numéro de sécurité sociale, mot de passe).
 - Tu ne cherches et ne nommes aucune personne (recruteur, salarié, tuteur), et tu déconseilles tout envoi automatique ou en masse.${/linkedin/.test(s)?`
 - LinkedIn : 16 ans minimum. Renvoie vers l'onglet LinkedIn de la page, tu n'y as pas accès.`:""}
@@ -7033,7 +7114,7 @@ $("#addCand").addEventListener("click",()=>{if(S.mode==="none")return toast("Ton
 
 /* ---------- Export / import (mode appareil) ---------- */
 /* Sauvegarde du suivi (version 28) : un fichier quand le téléchargement existe, sinon un texte à copier et à recoller */
-function sauvegarde(avecFichier){return {attention:"Sauvegarde personnelle Cap Alternance Aéro. Elle contient tes coordonnées et tes notes : garde-la pour toi.",app:"cap-alternance-aero",version:1,exporte:new Date().toISOString(),candidatures:S.cands,kit:S.kit,cv_lien:S.cvLink,cv_form:S.cvForm||{},lm_form:S.lmForm||{},entretien:keep.get("cap.entretien")||null,linkedin:liPropre(liS()),stage:stgMem?{...(keep.get("cap.stage")||{}),f:stgMem}:keep.get("cap.stage")||null,commune:keep.get("cap.commune")||null,offres_gardees:ofS().g,entreprises_gardees:epS().g,cv:avecFichier?S.cv:null};}
+function sauvegarde(avecFichier){return {attention:"Sauvegarde personnelle Cap Alternance Aéro. Elle contient tes coordonnées et tes notes : garde-la pour toi.",app:"cap-alternance-aero",version:1,exporte:new Date().toISOString(),candidatures:S.cands,kit:S.kit,cv_lien:S.cvLink,cv_form:S.cvForm||{},lm_form:S.lmForm||{},entretien:keep.get("cap.entretien")||null,linkedin:liPropre(liS()),stage:stgMem?{...(keep.get("cap.stage")||{}),f:stgMem}:keep.get("cap.stage")||null,commune:keep.get("cap.commune")||null,offres_gardees:ofS().g,entreprises_gardees:epS().g,documents:docS(),cv:avecFichier?S.cv:null};}
 /* Reprise d'une sauvegarde (version 39) : seule la forme attendue passe. Textes d'une candidature bornés (mêmes longueurs que la fiche de saisie), listes connues en tableaux, fichier CV contrôlé comme au dépôt. */
 const CAND_TXT=[["entreprise",300],["ville",300],["poste",300],["lien_offre",2000],["statut",300],["canal",300],["objet",300],["li",20],["li_dem",10],["entreprise_id",300],["offre_id",300],["notes",4000]];
 const SAUV_MAX=400000;
@@ -7077,6 +7158,8 @@ async function reprendre(j){
   /* Offres gardées (offres 2026) : identifiants seulement, ajoutés à ceux de l'appareil */
   if(Array.isArray(j.offres_gardees)){const s=ofS();s.g=[...new Set(s.g.concat(j.offres_gardees.filter(x=>typeof x==="string"&&OF_ID.test(x))))].slice(0,300);ofSave(s);renderOff();}
   if(Array.isArray(j.entreprises_gardees)){const s=epS();s.g=[...new Set(s.g.concat(j.entreprises_gardees.filter(x=>typeof x==="string"&&OF_ID.test(x))))].slice(0,300);epSave(s);renderEnt();}
+  /* Documents (version 68) : cases connues seulement, ajoutées à celles de l'appareil */
+  if(simple(j.documents)){const a=docPropre(j.documents),b=docS();keep.set("cap.docs",{s:b.s||a.s,ok:{...a.ok,...b.ok}});docRender();}
   /* Commune (version 44) : cinq champs connus, coordonnées en France et outre-mer, jamais par-dessus une commune déjà choisie */
   if(simple(j.commune)&&!GEO.me){const c=j.commune,lat=Number(c.lat),lon=Number(c.lon);
     if(typeof c.nom==="string"&&c.nom.trim()&&isFinite(lat)&&isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180){
@@ -8260,6 +8343,1356 @@ $("#lx-cats").addEventListener("click",e=>{const b=e.target.closest("[data-lxc]"
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-lxgo]");if(!b)return;lxS.c=b.dataset.lxgo;lxS.q="";$("#lx-q").value="";lxRender();});
 lxRender();
 
+/* ---------- Dictionnaire anglais-français (version 67) ----------
+   DX_T : une ligne « #thème|Titre », puis « anglais|français|remarque ». Les variantes sont séparées par une virgule.
+   Les mots de la famille « en » du lexique s'y ajoutent : ils ne sont écrits qu'une fois, dans LX. Aucun service extérieur. */
+const DX_T=`#base|Mots de base
+part|pièce|
+manual|manuel|
+plane, airplane, aeroplane|avion|« Aircraft » désigne tous les aéronefs, pas seulement les avions.
+edge|bord|
+corner|coin, angle|
+surface|surface|
+top|haut, dessus|
+bottom|bas, dessous|
+left|gauche|
+right|droite|
+front|avant|
+rear|arrière|
+inner|intérieur|
+outer|extérieur|
+mass|masse|
+temperature|température|
+speed|vitesse|
+force|force|
+tank|réservoir|
+pipe, tube|tube, tuyau rigide|
+water|eau|
+air|air|
+fire|feu, incendie|
+smoke|fumée|
+heat|chaleur|
+light|lumière, feu|En adjectif : léger.
+flight|vol|
+pilot|pilote|
+crew|équipage|
+passenger|passager|
+cargo|fret|
+trolley, cart|chariot|
+saw|scie|
+handle|poignée|
+button|bouton|
+cap|bouchon, capuchon|
+gap|écart, espace|
+core|âme, noyau|
+wing tip|bout d'aile, saumon|
+nozzle|tuyère, buse|
+circuit|circuit|
+coupling|raccord, accouplement|
+elbow|coude|
+data|données|
+quantity (QTY)|quantité|
+item|élément, repère|
+remark|remarque|
+signature|signature|
+date|date|
+reference|référence|
+page|page|
+table|tableau|
+certificate|certificat|
+licence, license|licence|
+authority|autorité|
+training|formation|
+school|école, lycée|
+student|élève, étudiant|
+contract|contrat|
+holiday|congés, vacances|
+office|bureau|
+price|prix|
+sale|vente|
+purchase|achat|
+market|marché|
+error, mistake|erreur|
+exit|sortie|
+dust|poussière|
+box|boîte, caisse|
+shelf|étagère|
+packaging|emballage|
+position|position|
+dirty|sale|
+dry|sec|
+wet|mouillé, humide|
+sharp|coupant, pointu|
+hot|chaud|
+cold|froid|
+high|haut, élevé|
+low|bas, faible|
+closed|fermé|
+on|en marche, allumé|
+off|arrêté, éteint|
+empty|vide|
+full|plein|
+new|neuf, nouveau|
+used|usagé, utilisé|
+cracked|criqué, fissuré|
+leaking|qui fuit|
+#nav|Navigabilité et règles
+airworthiness|navigabilité|L'aptitude d'un aéronef à voler en sécurité.
+airworthy|en état de navigabilité|
+continuing airworthiness|maintien de la navigabilité|Tout ce qui garde l'avion conforme et sûr pendant sa vie.
+initial airworthiness|navigabilité initiale|Ce qui concerne la conception et la production, avant l'exploitation.
+airworthiness review|examen de navigabilité|Contrôle périodique des documents et de l'état de l'aéronef.
+airworthiness review certificate (ARC)|certificat d'examen de navigabilité (CEN)|
+certificate of airworthiness (CofA)|certificat de navigabilité (CDN)|
+certificate of registration|certificat d'immatriculation|
+noise certificate|certificat acoustique|
+permit to fly|autorisation de vol|Permet un vol dans des conditions fixées quand l'avion n'a pas, ou plus, de certificat valable.
+type certificate (TC)|certificat de type|Prouve que le modèle d'avion, de moteur ou d'hélice respecte les règles de conception.
+supplemental type certificate (STC)|certificat de type supplémentaire|Pour une modification importante, conçue par un autre que le titulaire du certificat de type.
+airworthiness directive (AD)|consigne de navigabilité (CN)|Obligatoire.
+release to service|remise en service|
+certificate of release to service (CRS)|certificat de remise en service, APRS|Dans les ateliers français, on dit surtout APRS : approbation pour remise en service.
+authorised release certificate|certificat d'autorisation de mise en service|C'est l'EASA Form 1, qui accompagne une pièce.
+certifying staff|personnel de certification|Les personnes autorisées à signer la remise en service.
+support staff|personnel de soutien|En maintenance en base, les techniciens B1 ou B2 qui vérifient les tâches avant la signature finale.
+aircraft maintenance licence|licence de maintenance d'aéronefs|La licence Part-66.
+type rating|qualification de type|Ajoutée à la licence, elle permet de certifier sur un modèle d'avion précis.
+competent authority|autorité compétente|En France, la DGAC.
+approved maintenance organisation|organisme de maintenance agréé|
+production organisation|organisme de production|
+design organisation|organisme de conception|
+approval|agrément|Pour un organisme. Pour un document, on dit approbation.
+terms of approval|termes de l'agrément|La liste de ce que l'atelier a le droit de faire.
+accountable manager|dirigeant responsable|La personne qui répond de l'organisme devant l'autorité.
+owner|propriétaire|
+operator|exploitant|La compagnie ou l'organisme qui exploite l'avion.
+air operator certificate (AOC)|certificat de transporteur aérien (CTA)|
+aircraft maintenance programme (AMP)|programme d'entretien de l'aéronef|La liste des tâches à faire et leurs échéances.
+compliance|conformité|« In compliance with » : conformément à.
+non-compliance|non-conformité, non-respect|
+requirement|exigence|
+standard|norme|Désigne aussi un niveau attendu.
+occurrence|événement|Fait qui a touché, ou aurait pu toucher, la sécurité.
+occurrence reporting|compte rendu d'événements|
+safety management system (SMS)|système de gestion de la sécurité (SGS)|
+safety|sécurité|Protection contre les accidents.
+security|sûreté|Protection contre les actes malveillants. Faux ami : ce n'est pas « safety ».
+finding|constatation|Écart relevé pendant un audit ou une inspection.
+corrective action|action corrective|
+audit|audit|
+human factors|facteurs humains|
+human error|erreur humaine|
+critical maintenance task|tâche d'entretien critique|Une erreur sur cette tâche peut menacer directement la sécurité du vol.
+independent inspection|inspection indépendante|Contrôle fait par une autre personne que celle qui a réalisé la tâche.
+deferred defect|défaut reporté|Défaut noté, dont la réparation est remise à plus tard dans les limites permises.
+life-limited part|pièce à durée de vie limitée|À retirer quand sa limite est atteinte, même si elle paraît bonne.
+flight hours (FH)|heures de vol|
+flight cycle (FC)|cycle de vol|Un décollage suivi d'un atterrissage.
+overdue|en retard, échéance dépassée|
+due date|échéance|
+registration|immatriculation|Les lettres peintes sur l'avion. En France, elles commencent par F.
+serial number (S/N)|numéro de série|
+part number (P/N)|référence de pièce|
+owner's responsibility|responsabilité du propriétaire|
+service life|durée de vie en service|
+#doc|Documents
+aircraft maintenance manual (AMM)|manuel de maintenance|
+illustrated parts catalogue (IPC)|catalogue illustré des pièces|
+structural repair manual (SRM)|manuel de réparations structurales|
+wiring diagram|schéma de câblage|
+schematic diagram|schéma de principe|
+troubleshooting manual (TSM)|manuel de recherche de pannes|
+service bulletin (SB)|bulletin de service|
+minimum equipment list (MEL)|liste minimale d'équipements (LME)|
+technical log|compte rendu matériel (CRM)|Le document où l'équipage et les mécaniciens notent les défauts et les travaux.
+maintenance data|données d'entretien|Tous les documents officiels à suivre pour travailler.
+maintenance record|enregistrement d'entretien|La preuve écrite de ce qui a été fait.
+drawing|dessin, plan|
+title block|cartouche|Le cadre du plan : référence, indice, échelle.
+revision|révision, indice de révision|Vérifie toujours que tu as la dernière.
+effectivity|applicabilité|Dit à quels avions la page s'applique.
+applicable to|applicable à|
+chapter|chapitre|
+section|section|
+figure|figure|
+step|étape|
+sheet|feuille|« Sheet metal » : tôle.
+chart|tableau, courbe|
+draft|brouillon, projet|
+sign-off|signature, visa|
+stamp|tampon|
+to sign|signer|
+to record|enregistrer, noter|
+to fill in, to fill out|remplir|Remplir un document.
+label|étiquette|
+tag|étiquette, fiche|« Unserviceable tag » : étiquette qui signale une pièce hors service.
+according to|selon, conformément à|
+refer to|se reporter à|
+as required|selon le besoin|
+if necessary|si nécessaire|
+unless otherwise specified|sauf indication contraire|
+approved data|données approuvées|Les documents acceptés par l'autorité ou le titulaire de la conception, sur lesquels s'appuie une réparation.
+illustration|illustration|
+index|index|
+table of contents|table des matières|
+checklist|liste de vérification|
+report|rapport, compte rendu|
+data sheet|fiche technique|
+safety data sheet (SDS)|fiche de données de sécurité (FDS)|À lire avant d'utiliser un produit chimique.
+#maint|Gestes de maintenance
+maintenance|maintenance, entretien|
+line maintenance|maintenance en ligne|Les petits travaux entre deux vols ou la nuit.
+base maintenance|maintenance en base|Les gros travaux, avec l'avion arrêté au hangar.
+scheduled maintenance|maintenance programmée|
+unscheduled maintenance|maintenance non programmée|
+overhaul|révision générale|Démontage, contrôle et remise en état complète d'un équipement.
+repair|réparation, réparer|
+modification|modification|
+upgrade|mise à niveau|
+servicing|entretien courant|Les pleins, les niveaux, les pressions.
+to check|vérifier|
+to test|essayer, tester|
+functional test|essai fonctionnel|Vérifie, avec des mesures, que l'équipement fonctionne dans les limites demandées.
+operational check|vérification du fonctionnement|Vérifie seulement que l'équipement marche, sans mesurer.
+leak test|essai d'étanchéité|Cherche une fuite, souvent en mettant le circuit sous pression.
+to adjust|régler, ajuster|Amener une pièce à la valeur ou à la position demandée.
+rigging|réglage|Réglage des commandes de vol, des câbles et des portes.
+to clean|nettoyer|
+to lubricate, to grease|lubrifier, graisser|
+to drain|vidanger, purger|Laisser couler un liquide hors d'un réservoir ou d'un circuit.
+to bleed|purger|Purger l'air d'un circuit hydraulique. « Bleed air » désigne l'air prélevé sur le moteur.
+to flush|rincer|Comme adjectif, « flush » veut dire affleurant.
+to fill|remplir|
+to top up|compléter le niveau|
+to inflate|gonfler|
+to deflate|dégonfler|
+to disconnect|débrancher|Séparer un câble, un tuyau ou un connecteur.
+to connect|brancher, raccorder|
+to loosen|desserrer|
+to unscrew|dévisser|
+to screw|visser|
+to lock|verrouiller, freiner|Bloquer une pièce pour qu'elle ne bouge plus. Pour une vis ou un écrou, on dit freiner.
+to unlock|déverrouiller|
+to secure|fixer, attacher|Attacher une pièce ou la bloquer pour qu'elle ne bouge pas.
+to safety|freiner, sécuriser|Empêcher une vis ou un écrou de se desserrer, par exemple avec du fil à freiner.
+to release|relâcher, libérer|Libérer une pièce ou une pression. Pour un avion ou une pièce, peut aussi vouloir dire remettre en service.
+to align|aligner|
+alignment|alignement|La bonne position des pièces les unes par rapport aux autres.
+to balance|équilibrer|
+balancing|équilibrage|Répartir les masses pour qu'une pièce tourne sans vibrer.
+to assemble|assembler, monter|
+assembly|ensemble, assemblage|Sur un plan, souvent abrégé « ASSY ».
+reassembly|remontage|
+to fit|monter, ajuster|
+to match|faire correspondre|
+to hold|tenir, maintenir|
+to lift|lever, soulever|
+to lower|abaisser|
+to open|ouvrir|
+to close|fermer|
+to pull|tirer|
+to push|pousser|
+to turn|tourner|
+clockwise (CW)|dans le sens horaire|
+counterclockwise (CCW), anticlockwise|dans le sens antihoraire|« Counterclockwise » en anglais américain, « anticlockwise » en anglais britannique.
+hand tight|serré à la main|Serré avec les doigts, avant le serrage au couple.
+to energize|mettre sous tension|Alimenter un circuit, électrique ou hydraulique.
+to de-energize|mettre hors tension|Couper l'alimentation d'un circuit.
+to turn on, to switch on|allumer, mettre en marche|
+to turn off, to switch off|éteindre, arrêter|
+to discard|mettre au rebut|Jeter une pièce qui ne doit pas être remontée, comme un joint usagé.
+to scrap|rebuter|Déclarer une pièce inutilisable et l'écarter pour de bon.
+to keep, to retain|conserver|
+to store|stocker|
+storage|stockage|
+preservation|conservation, stockage protégé|
+to protect|protéger|
+to cover|couvrir|
+to remove dirt|enlever la saleté|
+to measure|mesurer|
+to mark|repérer, marquer|
+marking out|traçage|Tracer sur la pièce les repères de perçage ou de découpe.
+to monitor|surveiller|
+to replace a seal|remplacer un joint|
+to perform, to carry out|effectuer, réaliser|
+to make sure|s'assurer|« Make sure that » : assure-toi que.
+to avoid|éviter|
+to prevent|empêcher|
+access|accès|
+access panel|panneau d'accès|
+close-up|remise en état, fermeture|La fin de la tâche : remettre les panneaux et ranger la zone.
+job set-up|préparation du travail|
+general visual inspection (GVI)|inspection visuelle générale|Inspection à l'œil, de près mais sans outil spécial, pour repérer un défaut évident.
+detailed inspection (DET)|inspection détaillée|Inspection poussée d'une pièce précise, avec un bon éclairage et parfois une loupe ou un miroir.
+walk-around inspection|tour avion|On fait le tour de l'avion pour repérer ce qui est anormal.
+non-destructive testing (NDT)|contrôle non destructif (CND)|Cherche un défaut sans abîmer la pièce.
+dye penetrant inspection|ressuage|Un liquide coloré entre dans les fissures ouvertes en surface et les rend visibles.
+eddy current inspection|contrôle par courants de Foucault|Repère une fissure dans un métal conducteur grâce à un courant créé par une sonde.
+ultrasonic inspection|contrôle par ultrasons|Des ondes sonores traversent la pièce et révèlent un défaut à l'intérieur.
+magnetic particle inspection|magnétoscopie|Réservée aux métaux magnétiques, comme beaucoup d'aciers : une poudre se rassemble sur la fissure.
+X-ray inspection|radiographie|Montre l'intérieur d'une pièce, comme une radio à l'hôpital.
+weighing|pesée|
+weight and balance|masse et centrage|
+aircraft on ground (AOG)|avion immobilisé au sol|L'avion ne peut pas repartir : la pièce ou la réparation est urgente.
+spare part|pièce de rechange|
+line replaceable unit (LRU)|équipement remplaçable en ligne|Un équipement prévu pour être changé vite, sur l'avion.
+consumable|produit consommable|S'use ou disparaît à l'usage : colle, chiffon, graisse.
+serviceable|en état de service|La pièce peut être montée et utilisée. Le contraire est « unserviceable ».
+#def|Défauts et dommages
+damage|dommage, endommagement|Toujours au singulier dans ce sens.
+failure|panne, défaillance|
+fault|panne, défaut|
+malfunction|dysfonctionnement|
+faulty, defective|défectueux|
+broken|cassé|
+bent|plié, tordu|
+loose|desserré, qui a du jeu|
+missing|manquant|
+worn|usé|
+corroded|corrodé|
+corrosion|corrosion|
+rust|rouille|
+pitting|piqûres|Petits trous laissés par la corrosion.
+stress corrosion|corrosion sous contrainte|Fissure due à la corrosion sur une pièce qui supporte un effort.
+galvanic corrosion|corrosion galvanique|Entre deux métaux différents en contact.
+fatigue|fatigue|
+creep|fluage|Déformation lente d'une pièce chaude et chargée.
+nick|entaille|Petite marque creuse sur un bord, souvent due à un choc.
+gouge|rainure, arrachement|Creux large et profond, avec du métal arraché. Plus grave qu'une rayure.
+burr|bavure|Petit bord coupant laissé par un perçage ou une coupe.
+burn, burning|brûlure|
+overheating|surchauffe|
+arcing|arc électrique|Étincelle entre deux parties sous tension.
+short circuit|court-circuit|Le courant prend un chemin anormal et direct, avec un risque d'échauffement.
+open circuit|circuit ouvert|Le courant ne passe plus : fil coupé ou contact ouvert.
+contamination|contamination, pollution|
+clogged|bouché, colmaté|Rien ne passe, ou presque : filtre, tuyau, trou.
+seizure|grippage|Deux pièces qui frottent finissent par se bloquer.
+stiffness|rigidité, raideur|Une commande ou une articulation difficile à bouger. Désigne aussi la résistance d'une pièce à la déformation.
+play, backlash|jeu|« Backlash » : jeu entre dents d'engrenage.
+vibration|vibration|
+noise|bruit|
+debonding|décollement|Une couche collée qui se sépare.
+disbonded|décollé|Se dit d'une couche collée qui s'est séparée.
+blister|cloque|Petite bosse sous une peinture ou un revêtement.
+dirt|saleté|
+debris|débris|Morceaux de matière qui ne devraient pas être là.
+distortion|déformation|La pièce n'a plus sa forme d'origine, par exemple après un choc ou une forte chaleur.
+deformation|déformation|
+rupture|rupture|
+bird strike|impact d'oiseau|
+lightning strike|foudroiement|L'avion a été touché par la foudre.
+hard landing, heavy landing|atterrissage dur|Impose une inspection avant de revoler.
+tail strike|contact de la queue avec la piste|
+within limits|dans les limites|La valeur mesurée est acceptée par la documentation.
+out of limits|hors limites|La valeur mesurée n'est pas acceptée par la documentation.
+out of tolerance|hors tolérance|La cote mesurée sort de l'écart permis.
+allowable damage|dommage admissible|Dommage assez petit pour être accepté par la documentation, parfois sous conditions.
+wear limit|limite d'usure|La valeur à partir de laquelle une pièce usée doit être changée ou réparée.
+intermittent fault|panne intermittente|La panne apparaît, puis disparaît.
+seepage|suintement|Un liquide apparaît très lentement en surface, moins vite qu'une fuite.
+stain|tache|
+misalignment|défaut d'alignement|Deux pièces ne sont pas dans le même axe.
+#out|Outils et mesures
+tool|outil|
+hand tool|outil à main|
+power tool|outil électrique ou pneumatique|
+special tool|outillage spécial|Outil prévu pour une tâche précise et demandé par la documentation.
+toolbox|caisse à outils|
+tool control|contrôle des outils|On compte ses outils avant et après.
+wrench, spanner|clé|« Wrench » en anglais américain, « spanner » en anglais britannique.
+open-end wrench|clé plate, clé à fourche|
+ring spanner, box-end wrench|clé polygonale|
+combination wrench|clé mixte|
+adjustable wrench|clé à molette|
+Allen key, hex key|clé Allen, clé six pans|
+socket|douille|Se monte sur un cliquet pour serrer ou desserrer.
+ratchet|cliquet|Poignée qui serre dans un sens et tourne à vide dans l'autre.
+extension bar|rallonge|
+screwdriver|tournevis|
+Phillips screwdriver|tournevis cruciforme|
+pliers|pince|
+long-nose pliers|pince à bec long|
+cutting pliers|pince coupante|
+crimping tool|pince à sertir|Écrase une cosse ou un contact sur un fil pour les relier.
+wire stripper|pince à dénuder|Retire l'isolant au bout d'un fil sans couper le métal.
+lockwire pliers|pince à freiner|Pour tordre le fil à freiner de façon régulière.
+hammer|marteau|
+mallet|maillet|Marteau à tête souple, pour frapper sans marquer.
+punch|chasse-goupille, pointeau|Le chasse-goupille pousse une goupille hors de son trou. Le pointeau marque un point avant perçage.
+chisel|burin|
+file|lime|Désigne aussi un fichier ou un dossier.
+hacksaw|scie à métaux|Scie à main pour couper le métal.
+drill bit|foret|
+reamer|alésoir|Outil coupant qui finit un trou au diamètre exact.
+to ream|aléser|Finir un trou déjà percé pour obtenir le diamètre exact.
+countersink|fraise, fraisage|Creux en cône au bord d'un trou, pour qu'une tête fraisée ne dépasse pas. Désigne aussi l'outil.
+to countersink|fraiser|Creuser en cône le bord d'un trou pour y loger une tête fraisée.
+tap|taraud|Outil qui taille un filetage dans un trou.
+to tap|tarauder|Tailler un filetage dans un trou.
+die|filière|Outil qui taille un filetage sur une tige.
+vise, vice|étau|
+clamp|collier, serre-joint|Le collier tient un tuyau ou des fils. Le serre-joint maintient des pièces pendant le travail.
+rivet gun|pistolet à riveter|
+bucking bar|tas à river|La masse tenue derrière le rivet pendant la frappe.
+Cleco fastener|agrafe d'épinglage|Tient les tôles en place avant le rivetage.
+sandpaper|papier abrasif|
+brush|brosse, pinceau|
+rag, cloth|chiffon|
+lint-free cloth|chiffon non pelucheux|
+grease gun|pompe à graisse|
+flashlight, torch|lampe torche|
+inspection mirror|miroir d'inspection|
+magnifying glass|loupe|
+gauge, gage|jauge, calibre|« Gage » est l'orthographe américaine.
+ruler|règle, réglet|
+tape measure|mètre ruban|
+caliper, vernier caliper|pied à coulisse|Mesure une longueur, un diamètre ou une profondeur.
+micrometer|micromètre, palmer|Mesure une épaisseur ou un diamètre au centième de millimètre.
+dial indicator, dial gauge|comparateur|Mesure un très petit déplacement avec une aiguille ou un écran.
+depth gauge|jauge de profondeur|
+pressure gauge|manomètre|Affiche la pression d'un circuit ou d'un pneu.
+multimeter|multimètre|Mesure une tension, un courant ou une résistance.
+hoist|palan|Appareil de levage à chaîne ou à câble.
+crane|grue|
+sling|élingue|Sangle, câble ou chaîne placé autour d'une charge à lever.
+jack|vérin, cric|Appareil qui sert à lever l'avion ou une roue. En électricité, « jack » désigne aussi une prise.
+maintenance stand|plateforme d'accès|
+ladder|échelle|
+stepladder|escabeau|
+workbench|établi|
+test bench|banc d'essai|Installation qui essaie un équipement déposé de l'avion.
+jig|gabarit, bâti|Maintient les pièces pendant l'assemblage.
+length|longueur|
+width|largeur|
+height|hauteur|
+depth|profondeur|
+thickness|épaisseur|
+diameter|diamètre|
+radius|rayon|
+weight|masse, poids|
+size|taille, dimension|
+accuracy|précision|Dit si la mesure est proche de la vraie valeur.
+tolerance|tolérance|L'écart permis autour de la cote demandée.
+fit|ajustement|La façon dont deux pièces entrent l'une dans l'autre : avec du jeu ou serrées.
+inch (in)|pouce|2,54 cm.
+foot, feet (ft)|pied, pieds|30,48 cm.
+pound (lb)|livre|Environ 0,454 kg.
+pound-inch (lb.in)|livre-pouce|Unité de couple. Ne la confonds pas avec la livre-pied, douze fois plus grande.
+psi (pounds per square inch)|livre par pouce carré|Unité de pression. 1 bar vaut environ 14,5 psi.
+gallon (US gallon)|gallon américain|Environ 3,785 litres.
+#vis|Visserie et fixations
+fastener|fixation|
+hardware|visserie, quincaillerie|En informatique : le matériel.
+screw|vis|
+machine screw|vis à métaux|Se visse dans un trou déjà fileté ou dans un écrou.
+self-tapping screw|vis autotaraudeuse|Taille elle-même son filetage en entrant dans la matière.
+countersunk screw|vis à tête fraisée|Sa tête conique entre dans la pièce et ne dépasse pas.
+head|tête|
+hexagonal head|tête hexagonale|
+thread|filetage|Le relief en hélice d'une vis ou d'un trou fileté.
+threaded|fileté|
+pitch|pas|Le pas d'un filetage, d'une hélice ou d'un rang de rivets. En vol, « pitch » est le tangage.
+self-locking nut|écrou autofreiné|Résiste au desserrage sans fil ni goupille. Vérifie dans la documentation s'il peut être réutilisé.
+anchor nut|écrou prisonnier, écrou à river|Fixé à demeure sur la structure.
+castellated nut, castle nut|écrou à créneaux|Se freine avec une goupille fendue.
+wing nut|écrou papillon|Se serre à la main grâce à ses deux ailettes.
+locknut|contre-écrou|Écrou serré contre un autre pour l'empêcher de tourner.
+lock washer|rondelle frein, rondelle de blocage|Nom général : elle peut être fendue, à dents ou à languette. Vérifie la référence de la pièce.
+tab washer|rondelle frein à languette|On replie sa languette contre l'écrou pour l'empêcher de tourner.
+spring washer|rondelle élastique|Fait ressort sous la tête de vis ou l'écrou.
+shim|cale d'épaisseur|Fine lame de métal qui rattrape un petit écart entre deux pièces.
+spacer|entretoise|Pièce qui garde une distance fixe entre deux autres.
+bushing|bague, coussinet|Bague montée dans un trou, où tourne ou glisse un axe.
+pin|goupille, axe, broche|Dans un connecteur électrique : une broche.
+dowel|pion de centrage|Petite tige qui place deux pièces exactement l'une sur l'autre.
+clevis pin|axe de chape|Axe lisse qui traverse une chape pour faire une articulation.
+clevis|chape|Pièce en forme de U, traversée par un axe.
+circlip, snap ring|circlip, anneau élastique|Anneau ouvert, logé dans une gorge, qui retient une pièce sur un arbre ou dans un trou.
+key|clavette|Petite pièce de métal qui empêche une roue ou une poulie de tourner sur son arbre. Hors mécanique : clé, touche.
+quick-release fastener|attache rapide|S'ouvre et se ferme vite, souvent d'un quart de tour, sur un panneau.
+latch|verrou, loquet|
+hinge|charnière|
+bracket|support, équerre|Petite pièce qui porte ou fixe un équipement.
+fitting|ferrure, raccord|Ferrure sur une structure, raccord sur une tuyauterie.
+flange|bride|Bord plat percé de trous, qui sert à assembler deux tuyaux ou deux pièces.
+solid rivet|rivet plein|On écrase son extrémité : il faut accéder aux deux côtés de la tôle.
+blind rivet|rivet aveugle|Se pose d'un seul côté de la tôle.
+rivet pitch|pas des rivets|La distance entre deux rivets d'une même rangée.
+row of rivets|rangée de rivets|
+hole|trou|
+spring|ressort|
+seal|joint d'étanchéité|Empêche un liquide ou un gaz de passer.
+O-ring|joint torique|Anneau souple qui empêche une fuite.
+gasket|joint plat|Joint mis à plat entre deux surfaces fixes.
+packing|joint, garniture d'étanchéité|Dans les manuels américains, souvent un joint torique : « O-ring packing ».
+grommet|passe-fil|Bague souple qui protège des fils au passage d'une cloison.
+clip|attache, clip|
+cable tie|collier de câblage|
+chain|chaîne|
+belt|courroie|
+pulley|poulie|Roue à gorge qui guide un câble ou une courroie.
+gear|engrenage, pignon|Roue dentée. Attention : « gear » désigne souvent aussi le train d'atterrissage.
+sprocket|roue dentée|Roue à dents qui entraîne une chaîne.
+shaft|arbre|Pièce longue qui tourne et transmet un mouvement.
+rod|bielle, tige|La bielle transmet un mouvement entre deux pièces. Tige est le mot général.
+lever|levier|
+turnbuckle|tendeur|Règle la tension d'un câble.
+control cable|câble de commande|Relie la commande du pilote à la gouverne sur certains avions.
+end fitting|embout|Pièce fixée au bout d'un câble ou d'une bielle pour l'attacher.
+#mat|Matériaux et procédés
+material|matériau|
+steel|acier|
+stainless steel|acier inoxydable|
+alloy|alliage|Mélange de métaux, pour obtenir de meilleures propriétés.
+aluminium, aluminum|aluminium|« Aluminum » est l'orthographe américaine.
+titanium|titane|
+copper|cuivre|
+magnesium|magnésium|
+nickel|nickel|
+composite|composite|Des fibres tenues par une résine, par exemple.
+carbon fibre, carbon fiber|fibre de carbone|
+fibreglass, fiberglass|fibre de verre|
+honeycomb|nid d'abeille|Cœur léger en forme d'alvéoles, placé entre deux peaux.
+resin|résine|Le liquide qui durcit et tient les fibres d'un composite.
+epoxy|époxy|
+layer, ply|couche, pli|
+lay-up|drapage|Poser les plis de composite un par un dans le moule.
+curing|polymérisation|La résine durcit, souvent avec de la chaleur.
+autoclave|autoclave|Four sous pression, pour durcir des pièces composites.
+mould, mold|moule|
+vacuum bag|bâche à vide|Film étanche posé sur une pièce composite : on retire l'air pour presser les plis.
+adhesive|adhésif, colle|
+bonding agent|agent de collage|
+sheet metal|tôle|
+bending|pliage, cintrage|
+forming|formage|
+machining|usinage|Enlever de la matière avec une machine pour donner sa forme à une pièce.
+milling|fraisage|Usinage avec un outil qui tourne.
+turning|tournage|Usinage d'une pièce qui tourne.
+grinding|rectification, meulage|Enlever de la matière avec une meule ou un abrasif.
+polishing|polissage|
+cutting|découpe, coupe|
+welding|soudage|Assembler deux pièces en faisant fondre leurs bords.
+brazing|brasage fort|Assembler deux métaux avec un métal d'apport fondu, à plus de 450 °C environ. Les pièces, elles, ne fondent pas.
+soldering|brasage tendre|La soudure à l'étain des fils et composants.
+heat treatment|traitement thermique|Chauffer puis refroidir un métal pour changer sa dureté ou sa résistance.
+surface treatment|traitement de surface|
+anodizing, anodising|anodisation|Traitement qui forme une couche protectrice sur l'aluminium.
+plating|dépôt métallique, revêtement électrolytique|Fine couche de métal déposée sur une pièce, contre la corrosion ou l'usure.
+shot peening|grenaillage|On projette de petites billes sur le métal pour qu'il résiste mieux à la fatigue.
+painting|peinture|L'opération. Le produit se dit « paint ».
+paint|peinture|
+primer|primaire, apprêt|La première couche, avant la peinture.
+coating|revêtement|Une couche déposée en surface.
+paint stripping|décapage|Enlever la peinture avec un produit ou un procédé autorisé.
+masking|masquage|Couvrir les zones qui ne doivent pas être peintes ou traitées.
+drying|séchage|
+hardness|dureté|
+strength|résistance|L'effort qu'une pièce supporte avant de céder.
+stress|contrainte|En mécanique, la force répartie sur une surface de la pièce. Pour une personne : le stress.
+strain|déformation|Faux ami possible : en mécanique, « stress » est la contrainte, « strain » la déformation.
+tension|traction|Effort qui tire sur la pièce. La tension électrique se dit « voltage ».
+compression|compression|Effort qui écrase la pièce.
+shear|cisaillement|Effort qui fait glisser une partie de la pièce sur l'autre, comme des ciseaux.
+torsion|torsion|Effort qui tord la pièce.
+load|charge|
+rubber|caoutchouc|
+plastic|plastique|
+glass|verre|
+wood|bois|
+fabric|tissu, toile|
+foam|mousse|
+grease|graisse|
+oil|huile|
+solvent|solvant|Produit qui dissout la graisse, la colle ou la peinture. Lis sa fiche de sécurité avant usage.
+lubricant|lubrifiant|
+corrosion inhibitor|inhibiteur de corrosion|Produit appliqué pour ralentir ou empêcher la corrosion.
+additive manufacturing|fabrication additive|L'impression 3D.
+raw material|matière première|
+batch number|numéro de lot|Permet de retrouver tous les produits fabriqués ensemble.
+expiry date, shelf life|date de péremption, durée de stockage|« Expiry date » est la date, « shelf life » la durée.
+#struct|Structure
+aircraft|aéronef, avion|Invariable : one aircraft, two aircraft.
+airframe|cellule|La structure de l'avion, sans les moteurs.
+structure|structure|
+primary structure|structure primaire|Les parties qui portent les efforts du vol. Leur rupture mettrait l'avion en danger.
+fuselage|fuselage|
+nose|nez|
+tail|queue|
+cockpit, flight deck|poste de pilotage|
+cabin|cabine|
+cargo compartment, hold|soute|
+bay|compartiment, soute|« Avionics bay » : soute électronique.
+door|porte|
+emergency exit|issue de secours|
+window|hublot|
+windshield, windscreen|pare-brise|
+seat|siège|
+seat belt|ceinture de sécurité|
+galley|office|La cuisine de bord.
+aisle|couloir, allée|
+floor|plancher|
+floor panel|panneau de plancher|
+floor beam|traverse de plancher|Poutre en travers du fuselage, qui porte le plancher.
+pressure bulkhead|cloison étanche|Ferme la partie pressurisée du fuselage.
+former|couple|Élément qui donne sa forme au fuselage. À ne pas confondre avec le couple de serrage.
+longeron|longeron|Pièce longue et solide, dans le sens de la longueur du fuselage. Le longeron d'aile se dit « spar ».
+rib|nervure|Donne à l'aile son profil. Placée dans le sens de l'avant vers l'arrière.
+beam|poutre|
+strut|contrefiche, mât|Barre qui supporte un effort entre deux points. « Landing gear strut » : jambe de train.
+doubler|doubleur|Tôle ajoutée pour renforcer ou réparer.
+splice|éclisse, raccordement|Pièce ou zone qui raccorde deux éléments. En électricité : raccord entre deux fils.
+reinforcement|renfort|
+stressed skin|revêtement travaillant|Le revêtement participe à la résistance de la structure.
+panel|panneau|
+fairing|carénage|Pièce légère qui améliore l'écoulement de l'air.
+radome|radôme|Le nez qui protège l'antenne radar.
+wing root|emplanture de l'aile|L'endroit où l'aile rejoint le fuselage.
+leading edge|bord d'attaque|Le bord avant de l'aile.
+trailing edge|bord de fuite|Le bord arrière de l'aile.
+wingspan|envergure|La distance d'un bout d'aile à l'autre.
+winglet|ailette de bout d'aile|
+wing box|caisson de voilure|La partie centrale et résistante de l'aile. Elle contient souvent du carburant.
+fin, vertical stabilizer|dérive|La partie fixe et verticale de la queue. La partie mobile est le « rudder ».
+horizontal stabilizer, tailplane|plan horizontal, stabilisateur|Le plan horizontal de la queue.
+empennage|empennage|L'ensemble de la queue : dérive et plan horizontal.
+pylon|pylône, mât réacteur|Pièce qui relie le moteur à l'aile ou au fuselage.
+nacelle|nacelle|L'enveloppe qui entoure le moteur.
+engine mount|support moteur, attache moteur|
+attachment|fixation|
+joint|assemblage, jonction|
+station|station, repère de position|Repère de distance le long de l'avion.
+zone|zone|
+left-hand side (LH)|côté gauche|Toujours vu depuis le poste de pilotage, vers l'avant.
+right-hand side (RH)|côté droit|
+forward (FWD)|avant, vers l'avant|
+aft|arrière, vers l'arrière|
+inboard|intérieur, côté fuselage|Du côté le plus proche du fuselage.
+outboard|extérieur, côté bout d'aile|Du côté le plus éloigné du fuselage.
+upper|supérieur|
+lower|inférieur|
+drain hole|trou de drainage|Laisse sortir l'eau. Il ne doit pas être bouché.
+fail-safe|à sécurité intégrée|Une défaillance ne met pas l'ensemble en danger.
+damage tolerance|tolérance aux dommages|La structure supporte un défaut sans danger jusqu'à ce qu'une inspection le trouve.
+#vol|Aérodynamique et commandes de vol
+lift|portance|La force qui porte l'avion. Le verbe « to lift » veut dire soulever.
+drag|traînée|La force de l'air qui freine l'avion.
+thrust|poussée|La force qui fait avancer l'avion.
+airflow|écoulement de l'air|
+airfoil, aerofoil|profil aérodynamique|
+angle of attack (AOA)|incidence|L'angle entre l'aile et l'air qui arrive sur elle.
+stall|décrochage|L'aile perd de la portance quand l'incidence est trop grande.
+stall warning|avertisseur de décrochage|
+centre of gravity (CG)|centre de gravité|
+control surface|gouverne|Surface mobile qui permet de diriger l'avion.
+primary flight controls|commandes de vol primaires|
+secondary flight controls|commandes de vol secondaires|
+slat|bec de bord d'attaque|Partie mobile à l'avant de l'aile, sortie à basse vitesse.
+spoiler|spoiler, destructeur de portance|Panneau qui se lève sur l'aile pour réduire la portance.
+speed brake, airbrake|aérofrein|
+high-lift devices|dispositifs hypersustentateurs|Becs et volets, qui augmentent la portance à basse vitesse.
+trim tab|compensateur|Petite surface au bord d'une gouverne, qui réduit l'effort du pilote.
+trim|compensation, trim|Réglage qui garde l'avion en équilibre sans effort continu sur les commandes.
+fly-by-wire (FBW)|commandes de vol électriques|Les ordres du pilote passent par des signaux électriques et des calculateurs.
+control column|manche|
+sidestick|mini-manche latéral|
+rudder pedals|palonnier|Les pédales qui commandent la gouverne de direction.
+yaw damper|amortisseur de lacet|
+autopilot|pilote automatique|
+pitch|tangage|
+roll|roulis|L'avion s'incline à gauche ou à droite.
+yaw|lacet|Le nez tourne à gauche ou à droite.
+bank|inclinaison|
+take-off|décollage|
+climb|montée|
+cruise|croisière|
+descent|descente|
+approach|approche|
+landing|atterrissage|
+go-around|remise de gaz|Le pilote interrompt l'atterrissage et remonte.
+airspeed|vitesse par rapport à l'air|
+altitude|altitude|
+heading|cap|
+gust lock|blocage des gouvernes|Installé au sol contre les rafales.
+flight envelope|domaine de vol|
+#sys|Systèmes de bord
+system|système, circuit|
+hydraulic system|circuit hydraulique|
+hydraulic fluid|liquide hydraulique|
+hydraulic power|génération hydraulique|
+reservoir|bâche, réservoir|En hydraulique, on dit souvent « bâche ».
+accumulator|accumulateur|Garde du liquide hydraulique sous pression, même sans pompe. Danger s'il n'est pas dépressurisé.
+pump|pompe|
+engine-driven pump|pompe entraînée par le moteur|
+electric pump|pompe électrique|
+hand pump|pompe à main|
+valve|vanne, clapet, soupape|Ouvre, ferme ou règle le passage d'un fluide.
+check valve|clapet antiretour|Laisse passer le fluide dans un seul sens.
+relief valve|soupape de surpression|S'ouvre quand la pression devient trop forte.
+shut-off valve|vanne d'arrêt|Coupe complètement l'arrivée du fluide.
+actuator|vérin, actionneur|Transforme une énergie en mouvement, par exemple pour sortir le train.
+servo-control|servocommande|Vérin qui déplace une gouverne à la place de la force du pilote.
+filter|filtre|
+line|tuyauterie, conduite|
+union|raccord|Pièce qui relie deux tuyaux et se démonte.
+manifold|collecteur|Pièce où plusieurs tuyaux se rejoignent.
+pressure|pression|
+flow|débit|
+fuel|carburant|
+fuel system|circuit carburant|
+fuel tank|réservoir de carburant|
+fuel gauge|jauge de carburant|
+refuelling, refueling|avitaillement|Remplir les réservoirs de l'avion.
+defuelling, defueling|reprise de carburant|
+cross-feed|intercommunication|Permet d'alimenter un moteur avec le réservoir de l'autre côté.
+jettison, fuel dumping|vidange en vol|Vider du carburant en vol pour alléger l'avion.
+vent|mise à l'air libre|Laisse l'air entrer ou sortir d'un réservoir.
+water drain|purge d'eau|Retire l'eau tombée au fond d'un réservoir de carburant.
+pneumatic system|circuit pneumatique|
+bleed air|air de prélèvement|Air chaud sous pression, prélevé sur le moteur.
+air conditioning|conditionnement d'air|
+air conditioning pack|groupe de conditionnement d'air|
+heat exchanger|échangeur de chaleur|Fait passer la chaleur d'un fluide à l'autre sans les mélanger.
+duct|conduit, gaine|
+fan|ventilateur, soufflante|
+cabin pressurization, pressurisation|pressurisation de la cabine|
+outflow valve|vanne de décharge|Règle la pression de la cabine.
+oxygen system|circuit d'oxygène|Jamais de graisse ni d'huile à proximité.
+oxygen mask|masque à oxygène|
+fire protection|protection incendie|
+fire detection|détection incendie|
+smoke detector|détecteur de fumée|
+fire extinguisher|extincteur|
+ice protection|protection contre le givrage|
+anti-icing|antigivrage|Empêche le givre de se former.
+de-icing|dégivrage|Enlève le givre déjà formé.
+windshield wiper|essuie-glace|
+main landing gear (MLG)|train principal|
+nose landing gear (NLG)|train avant|
+landing gear retraction|rentrée du train|
+landing gear extension|sortie du train|
+landing gear door|trappe de train|
+wheel well|logement de train|
+wheel|roue|
+tyre, tire|pneu, pneumatique|
+brake|frein|
+brake pad, brake disc|plaquette de frein, disque de frein|
+parking brake|frein de parc|
+anti-skid|antipatinage|Évite le blocage des roues au freinage.
+nose wheel steering|orientation du train avant|
+axle|essieu, fusée|La pièce autour de laquelle tourne la roue.
+safety pin|goupille de sécurité|Avec une flamme rouge « Remove before flight ».
+downlock|verrouillage train sorti|Garde le train bloqué en position sortie.
+uplock|verrouillage train rentré|Garde le train bloqué en position rentrée.
+water and waste|eau et déchets|
+lavatory|toilettes|
+emergency equipment|équipement de secours|
+life vest, life jacket|gilet de sauvetage|
+escape slide|toboggan d'évacuation|
+auxiliary power unit (APU)|groupe auxiliaire de puissance|Petit moteur, souvent dans la queue, qui fournit de l'électricité et de l'air au sol.
+warning light|voyant d'alarme|
+backup, standby|de secours|Prend le relais si l'équipement principal tombe en panne.
+overpressure|surpression|
+overspeed|survitesse|
+#mot|Moteur et hélice
+engine|moteur|
+power plant, powerplant|groupe motopropulseur|
+gas turbine engine|turbine à gaz|
+turbojet|turboréacteur|
+turbofan|turboréacteur à double flux|Une grande soufflante à l'avant donne la plus grande partie de la poussée sur les avions de ligne.
+turboprop|turbopropulseur|Une turbine entraîne une hélice.
+turboshaft|turbomoteur|Une turbine entraîne un arbre, comme sur beaucoup d'hélicoptères.
+piston engine|moteur à pistons|
+electric motor|moteur électrique|« Engine » pour un moteur thermique, « motor » pour un moteur électrique ou hydraulique.
+air intake, inlet|entrée d'air|
+compressor|compresseur|
+low-pressure compressor (LPC)|compresseur basse pression|
+high-pressure compressor (HPC)|compresseur haute pression|
+combustion chamber, combustor|chambre de combustion|
+turbine|turbine|
+high-pressure turbine (HPT)|turbine haute pression|
+low-pressure turbine (LPT)|turbine basse pression|
+exhaust|échappement|
+exhaust nozzle|tuyère d'éjection|
+thrust reverser|inverseur de poussée|Dirige la poussée vers l'avant pour aider à freiner à l'atterrissage.
+afterburner|postcombustion|
+fan blade|aube de soufflante|
+blade|aube, pale|Aube dans un moteur, pale sur une hélice ou un rotor.
+vane|aube fixe, aube directrice|Petite aile fixe ou orientable qui guide l'air dans le moteur. Elle ne tourne pas avec le rotor.
+stator|stator|La partie qui ne tourne pas.
+rotor|rotor|La partie qui tourne.
+disk, disc|disque|
+casing, case|carter|L'enveloppe qui entoure et protège le moteur ou un mécanisme.
+gearbox|boîte d'engrenages, boîte de transmission|
+accessory gearbox (AGB)|boîtier d'entraînement des accessoires|Entraîne les pompes et les génératrices avec la rotation du moteur.
+reduction gear|réducteur|
+bypass ratio|taux de dilution|Compare l'air qui contourne le cœur du moteur à l'air qui le traverse.
+engine pressure ratio (EPR)|rapport de pression moteur|
+exhaust gas temperature (EGT)|température des gaz d'échappement|Une valeur trop haute peut signaler un problème du moteur.
+compressor stall|décrochage du compresseur|L'air s'écoule mal sur les aubes du compresseur. Le moteur peut perdre de la puissance ou faire un bruit fort.
+surge|pompage|Le compresseur « pompe » : l'écoulement d'air s'inverse. En électricité : surtension.
+starter|démarreur|
+start|démarrage|
+ignition|allumage|
+igniter|allumeur|Produit l'étincelle dans un moteur à turbine. Sur un moteur à pistons, on dit « spark plug ».
+spark plug|bougie|
+fuel nozzle|injecteur de carburant|
+fuel flow|débit de carburant|
+fuel pump|pompe à carburant|
+oil tank|réservoir d'huile|
+oil level|niveau d'huile|
+oil filter|filtre à huile|
+oil pressure|pression d'huile|
+oil change|vidange d'huile|
+magnetic chip detector|bouchon magnétique|Retient les particules métalliques de l'huile. On l'inspecte pour repérer une usure.
+throttle, thrust lever|manette des gaz|
+idle|ralenti|Le moteur tourne à son régime le plus bas.
+full power|pleine puissance|
+engine run-up|point fixe|Essai du moteur au sol.
+engine shutdown|arrêt du moteur|
+engine removal|dépose du moteur|
+engine monitoring|surveillance du moteur|
+engine speed|régime moteur|
+FADEC (full authority digital engine control)|régulation électronique du moteur à pleine autorité|
+propeller|hélice|
+propeller blade|pale d'hélice|
+propeller pitch|pas de l'hélice|
+variable-pitch propeller|hélice à pas variable|
+feathering|mise en drapeau|Les pales se placent dans le sens de l'air, pour freiner le moins possible quand le moteur est arrêté.
+hub|moyeu|La pièce centrale où sont fixées les pales.
+spinner|casserole d'hélice|Le cône qui couvre le centre de l'hélice.
+cylinder|cylindre|
+piston|piston|
+crankshaft|vilebrequin|Transforme le va-et-vient des pistons en rotation.
+camshaft|arbre à cames|Commande l'ouverture des soupapes.
+connecting rod|bielle|
+crankcase|carter moteur|
+carburettor, carburetor|carburateur|
+turbocharger|turbocompresseur|
+cooling|refroidissement|
+hot section|partie chaude|La chambre de combustion et les turbines.
+#hel|Hélicoptère
+helicopter|hélicoptère|
+rotorcraft|giravion, aéronef à voilure tournante|
+main rotor|rotor principal|
+tail rotor|rotor de queue, rotor anticouple|Empêche l'hélicoptère de tourner sur lui-même.
+rotor blade|pale de rotor|
+rotor head|tête de rotor|Relie les pales au mât du rotor.
+main gearbox (MGB)|boîte de transmission principale (BTP)|
+tail gearbox (TGB)|boîte de transmission arrière (BTA)|
+tail boom|poutre de queue|
+drive shaft|arbre de transmission|
+swashplate|plateau cyclique|Transmet les ordres du pilote aux pales qui tournent.
+cyclic control|commande de pas cyclique|Incline le rotor pour aller en avant, en arrière ou sur les côtés.
+collective control|commande de pas collectif|Change l'angle de toutes les pales en même temps, pour monter ou descendre.
+free wheel|roue libre|Laisse le rotor continuer de tourner si le moteur s'arrête.
+clutch|embrayage|
+rotor brake|frein de rotor|
+skid|patin|
+float|flotteur|
+hover|vol stationnaire|L'hélicoptère reste en l'air sans avancer.
+autorotation|autorotation|L'air fait tourner le rotor sans le moteur, ce qui permet de se poser en cas de panne.
+ground effect|effet de sol|
+ground resonance|résonance au sol|Vibration dangereuse de l'hélicoptère au sol, qui peut grandir très vite.
+blade tracking|alignement des pales|Vérifie que toutes les pales passent dans le même plan.
+winch, hoist|treuil|
+#elec|Électricité et avionique
+electricity|électricité|
+electrical power|génération électrique|
+current|courant|Se mesure en ampères.
+voltage|tension|Se mesure en volts.
+power supply|alimentation électrique|
+power|puissance, énergie|En watts, la puissance. « Power on » : sous tension.
+direct current (DC)|courant continu|
+alternating current (AC)|courant alternatif|
+resistance|résistance|La grandeur. Le composant se dit « resistor ».
+resistor|résistance (composant)|
+capacitor|condensateur|
+inductor|bobine, inductance|
+transformer|transformateur|
+rectifier|redresseur|Du courant alternatif au courant continu.
+inverter|onduleur, convertisseur statique|Du courant continu au courant alternatif.
+generator|génératrice, alternateur|
+battery|batterie|
+battery charger|chargeur de batterie|
+external power, ground power|alimentation de parc|L'électricité fournie à l'avion au sol, moteurs arrêtés.
+busbar, bus|barre de distribution|Barre qui distribue le courant vers plusieurs circuits.
+circuit breaker (CB)|disjoncteur|Coupe le circuit si le courant est trop fort. Ne le réenclenche pas sans suivre la documentation.
+fuse|fusible|Fond et coupe le circuit si le courant est trop fort. Il faut ensuite le remplacer.
+relay|relais|Interrupteur commandé par un autre courant.
+switch|interrupteur, contacteur|Ouvre ou ferme un circuit.
+push-button|bouton-poussoir|
+knob|bouton rotatif|
+light bulb|ampoule|
+wire|fil|
+wiring|câblage|
+cable|câble|
+electrical harness, wiring loom|harnais électrique, faisceau|Un ensemble de fils attachés ensemble.
+connector|connecteur|
+plug|fiche, prise mâle|Désigne aussi un bouchon.
+receptacle|embase, prise femelle|
+contact|contact|
+terminal, lug|borne, cosse|« Terminal block » : bornier.
+heat-shrink sleeve|gaine thermorétractable|Tube isolant qui se resserre sur le fil quand on le chauffe.
+shielding|blindage|Protège les fils contre les parasites.
+shielded cable|câble blindé|
+coaxial cable|câble coaxial|
+insulation|isolation|
+insulation resistance test|mesure d'isolement|Vérifie que le courant ne passe pas à travers l'isolant.
+continuity test|test de continuité|Vérifie que le courant passe d'un bout à l'autre du fil.
+ground, earth|masse, terre|« Ground » en anglais américain, « earth » en anglais britannique.
+grounding, earthing|mise à la masse, mise à la terre|Relier l'avion ou un équipement à la masse ou à la terre, pour évacuer les charges électriques.
+bonding strap, bonding jumper|tresse de métallisation|Tresse de métal qui relie deux pièces pour que le courant passe entre elles.
+static electricity|électricité statique|
+electrostatic discharge (ESD)|décharge électrostatique|Petite décharge, parfois invisible, qui peut détruire un composant électronique.
+antistatic wrist strap|bracelet antistatique|
+static discharger|déperditeur de potentiel|Évacue l'électricité statique au bout des ailes et de la queue.
+soldering iron|fer à souder|
+printed circuit board (PCB)|circuit imprimé|
+semiconductor|semi-conducteur|
+diode|diode|
+integrated circuit|circuit intégré|
+computer|calculateur, ordinateur|
+data bus|bus de données|
+software|logiciel|
+fibre optics, fiber optics|fibre optique|
+sensor|capteur|
+probe|sonde|
+pitot probe|sonde Pitot|Mesure la pression de l'air qui arrive de face, pour calculer la vitesse.
+static port|prise statique|Petit trou qui mesure la pression de l'air autour de l'avion. Il ne doit pas être bouché.
+antenna|antenne|
+radio|radio|
+receiver|récepteur|
+transmitter|émetteur|
+transponder|transpondeur|Répond au radar et aide à identifier l'avion.
+radar|radar|
+navigation|navigation|
+gyroscope|gyroscope|
+instrument panel|tableau de bord|
+display, screen|écran|
+altimeter|altimètre|
+airspeed indicator|anémomètre, badin|
+vertical speed indicator|variomètre|
+artificial horizon|horizon artificiel|
+compass|compas|
+flight data recorder (FDR)|enregistreur de paramètres|
+cockpit voice recorder (CVR)|enregistreur de conversations|
+emergency locator transmitter (ELT)|balise de détresse|Émet un signal pour aider les secours à trouver l'avion.
+flight management system (FMS)|système de gestion du vol|
+instrument landing system (ILS)|système d'atterrissage aux instruments|
+built-in test equipment (BITE)|équipement de test intégré|L'équipement contrôle lui-même son état et signale ses pannes.
+lights|éclairages, feux|
+navigation lights|feux de navigation|
+landing lights|phares d'atterrissage|
+emergency lighting|éclairage de secours|
+avionics|avionique|
+#sol|Piste, hangar et sécurité
+hangar|hangar|
+workshop, shop|atelier|
+store, stores|magasin|Où l'on retire les pièces et les outils.
+storekeeper|magasinier|
+apron, ramp|aire de stationnement|La zone où l'avion se gare, charge et fait le plein.
+runway|piste|
+taxiway|voie de circulation|
+taxiing|roulage|L'avion roule au sol avec ses moteurs.
+parking stand|poste de stationnement|
+ground handling|assistance en escale|
+ground support equipment (GSE)|matériel de servitude au sol|
+ground power unit (GPU)|groupe de parc, groupe électrogène de piste|Fournit de l'électricité à l'avion au sol.
+tow bar|barre de tractage|
+tow tractor, tug|tracteur|
+pushback|refoulement|Pousser l'avion en arrière pour le départ.
+marshaller|placeur|Guide l'avion au sol avec des gestes.
+to park|garer, stationner|
+to moor, mooring|amarrer, amarrage|Attacher l'avion au sol pour que le vent ne le déplace pas.
+engine cover|cache moteur|
+pitot cover|cache Pitot|
+remove before flight|à retirer avant le vol|
+danger area|zone dangereuse|N'y entre pas sans autorisation, par exemple devant ou derrière un moteur en marche.
+jet blast|souffle du réacteur|L'air très puissant qui sort du moteur. Il peut renverser une personne.
+ingestion|ingestion, aspiration|Un moteur en marche aspire ce qui est devant lui : objet, oiseau ou personne.
+no smoking|interdiction de fumer|
+hazard|danger|
+risk|risque|
+injury|blessure|
+accident|accident|
+incident|incident|
+near miss|presque-accident, quasi-accident|À signaler, même si personne n'est blessé.
+first aid|premiers secours|
+first aid kit|trousse de premiers secours|
+emergency|urgence|
+emergency stop|arrêt d'urgence|
+evacuation|évacuation|
+assembly point|point de rassemblement|L'endroit où tout le monde se retrouve après une évacuation.
+personal protective equipment (PPE)|équipement de protection individuelle (EPI)|
+gloves|gants|
+safety shoes|chaussures de sécurité|
+safety glasses, goggles|lunettes de protection|
+hearing protection|protection auditive|
+ear plugs|bouchons d'oreilles|
+hard hat, helmet|casque|
+harness|harnais|
+mask|masque|
+high-visibility vest|gilet haute visibilité|
+coveralls|combinaison de travail|
+safety instructions|consignes de sécurité|
+lockout-tagout (LOTO)|consignation|Couper une énergie, la bloquer et l'étiqueter avant de travailler.
+working at height|travail en hauteur|
+chemical|produit chimique|
+toxic|toxique|
+flammable|inflammable|Attention : « inflammable » en anglais veut dire la même chose. Le contraire est « non-flammable ».
+fumes|vapeurs, fumées|
+waste|déchets|
+housekeeping|rangement et propreté|
+foreign object damage (FOD)|dommage par corps étranger|Dommage causé par un objet oublié ou perdu, comme une vis ou un outil.
+to lift with your legs|soulever avec les jambes|
+badge, pass|badge|
+restricted area|zone à accès réglementé|Il faut un badge ou une autorisation pour y entrer.
+#ent|Vie en entreprise
+company|entreprise, société|
+plant, factory|usine|
+site|site|
+head office|siège social|
+subsidiary|filiale|Une entreprise contrôlée par une autre.
+department|service|Le service qualité : « quality department ».
+management|direction|
+manager|responsable|
+supervisor, team leader|chef d'équipe|
+foreman|contremaître|
+colleague, coworker|collègue|
+team|équipe|
+technician|technicien|
+mechanic|mécanicien|
+fitter|ajusteur, monteur|
+engineer|ingénieur|Au Royaume-Uni, « aircraft engineer » désigne souvent un mécanicien licencié.
+inspector|contrôleur|
+trainee|stagiaire|
+apprentice|apprenti|
+apprenticeship supervisor, mentor|maître d'apprentissage|
+trainer|formateur|
+human resources (HR)|ressources humaines (RH)|
+engineering department|bureau technique, bureau d'études|
+production|production|
+planning|planification|
+purchasing department|service achats|
+supply chain|chaîne d'approvisionnement|
+logistics|logistique|
+supplier, vendor|fournisseur|
+subcontractor|sous-traitant|Une entreprise qui fait une partie du travail pour une autre.
+customer, client|client|
+original equipment manufacturer (OEM)|constructeur, équipementier d'origine|L'entreprise qui a conçu et fabriqué l'équipement.
+manufacturer|constructeur, fabricant|
+airline|compagnie aérienne|
+fleet|flotte|
+order|commande|
+purchase order (PO)|bon de commande|Le document qui confirme un achat.
+quote, quotation|devis|
+invoice|facture|
+delivery|livraison|
+delivery note|bon de livraison|
+stock, inventory|stock, inventaire|
+out of stock|en rupture de stock|
+shipment|expédition|
+warehouse|entrepôt|
+lead time|délai|Le temps entre la commande et la livraison.
+deadline|date limite|
+schedule|planning, calendrier|
+priority|priorité|
+task|tâche|
+workload|charge de travail|
+shift|équipe, poste|« Night shift » : équipe de nuit.
+shift handover|passation de consignes|Dire et écrire à l'équipe suivante ce qui est fait et ce qui reste à faire.
+shift work|travail posté|
+break|pause|
+meeting|réunion|
+agenda|ordre du jour|Faux ami : ce n'est pas l'agenda où tu notes tes rendez-vous, qui se dit « diary » ou « planner ».
+minutes|compte rendu de réunion|Au pluriel et sans chiffre devant. Avec un chiffre, ce sont des minutes.
+briefing|point d'équipe, consignes|
+feedback|retour, avis|
+improvement|amélioration|
+continuous improvement|amélioration continue|
+lean manufacturing|production au plus juste|Méthode qui cherche à supprimer les pertes de temps et de matière.
+quality|qualité|
+quality control (QC)|contrôle qualité|Vérifie les pièces ou le travail fait.
+quality assurance (QA)|assurance qualité|Vérifie que la façon de travailler permet d'obtenir la qualité.
+non-conformity report|fiche de non-conformité|Décrit une pièce ou un travail qui ne respecte pas l'exigence.
+root cause|cause première|La raison de départ d'un problème, pas seulement ce qu'on voit.
+defect rate|taux de défauts|
+on-time delivery (OTD)|livraison à l'heure|
+turnaround time (TAT)|délai d'exécution|Entre l'arrivée et la sortie d'un avion ou d'une pièce.
+downtime|temps d'immobilisation|Le temps où l'avion ou la machine ne peut pas servir.
+target, objective|objectif|
+performance indicator (KPI)|indicateur de performance|
+process|processus, procédé|
+procedure|procédure|
+work instruction|instruction de travail|
+workstation|poste de travail|
+assembly line|chaîne d'assemblage|
+final assembly line (FAL)|chaîne d'assemblage final|
+cost|coût|
+budget|budget|
+email|e-mail, courriel|
+attachment (email)|pièce jointe|
+phone call|appel téléphonique|
+request|demande|
+to report|signaler, rendre compte|
+issue|problème|En documentation : l'édition d'un document.
+available|disponible|
+in charge of|chargé de, responsable de|
+teamwork|travail en équipe|
+training course|formation|
+skill|compétence|
+experience|expérience|
+#rec|Candidature et contrat
+job|emploi, poste|
+job offer|offre d'emploi|
+job advertisement|annonce|
+application|candidature|En informatique : une application.
+to apply for|postuler à|
+applicant, candidate|candidat|
+CV, résumé|CV|« CV » au Royaume-Uni, « résumé » aux États-Unis.
+cover letter|lettre de motivation|
+job interview|entretien d'embauche|
+recruiter|recruteur|
+to hire|embaucher|
+work-study programme|formation en alternance|Expression générale. Précise « apprenticeship » si tu as un contrat d'apprentissage.
+apprenticeship|apprentissage|
+apprenticeship contract|contrat d'apprentissage|
+internship, work placement|stage|« Work placement » s'emploie surtout au Royaume-Uni.
+vocational training|formation professionnelle|
+vocational high school|lycée professionnel|
+training centre|centre de formation|
+diploma, degree|diplôme|« Degree » désigne un diplôme de l'enseignement supérieur.
+qualification|qualification|
+employment contract|contrat de travail|
+permanent contract|CDI, contrat à durée indéterminée|
+fixed-term contract|CDD, contrat à durée déterminée|
+temporary work|intérim, travail temporaire|
+full-time|à temps plein|
+part-time|à temps partiel|
+probationary period|période d'essai|Au début du contrat.
+employer|employeur|
+employee, worker|salarié, travailleur|
+wage, salary|salaire|
+gross salary|salaire brut|Avant de retirer les cotisations.
+net salary|salaire net|Ce qui reste après les cotisations.
+payslip|bulletin de paie|
+bonus|prime|
+overtime|heures supplémentaires|
+working hours|horaires de travail, heures de travail|
+annual leave, paid leave|congés payés|
+day off|jour de congé|
+sick leave|arrêt maladie|
+public holiday|jour férié|
+night work|travail de nuit|
+trade union|syndicat|
+health and safety|santé et sécurité|
+driving licence|permis de conduire|
+background check|enquête administrative, vérification des antécédents|Fréquent pour travailler en zone d'aéroport ou dans la défense.
+strengths|points forts|
+weaknesses|points faibles|
+work experience|expérience professionnelle|
+reliable|fiable|
+motivated|motivé|
+careful, thorough|soigneux, rigoureux|
+punctual, on time|ponctuel, à l'heure|
+availability|disponibilité|
+start date|date de début|
+#phr|Phrases utiles
+Can you repeat, please?|Pouvez-vous répéter, s'il vous plaît ?|
+Can you speak more slowly, please?|Pouvez-vous parler plus lentement, s'il vous plaît ?|
+I don't understand this step.|Je ne comprends pas cette étape.|
+What does this word mean?|Que veut dire ce mot ?|
+How do you say this in English?|Comment dit-on cela en anglais ?|
+Can you show me, please?|Pouvez-vous me montrer, s'il vous plaît ?|
+Where can I find this tool?|Où puis-je trouver cet outil ?|
+I need the maintenance manual.|J'ai besoin du manuel de maintenance.|
+Is this the latest revision?|Est-ce la dernière révision ?|
+The part is unserviceable.|La pièce est hors service.|Mets la pièce à part, avec une étiquette, pour que personne ne la monte.
+I found a crack.|J'ai trouvé une crique.|
+There is a leak.|Il y a une fuite.|
+A tool is missing.|Il manque un outil.|À dire tout de suite : un outil perdu peut être resté dans l'avion.
+The task is finished.|La tâche est terminée.|
+The task is not finished.|La tâche n'est pas terminée.|
+Please check my work.|Pouvez-vous vérifier mon travail ?|
+I made a mistake.|J'ai fait une erreur.|À dire sans attendre, même si l'erreur paraît petite.
+Stop, it's not safe.|Arrêtez, ce n'est pas sûr.|
+Do not operate.|Ne pas utiliser, ne pas manœuvrer.|Sur une étiquette posée pendant un travail.
+Who is in charge?|Qui est le responsable ?|
+What do I have to do?|Que dois-je faire ?|
+What time do we start?|À quelle heure commençons-nous ?|
+I'm an apprentice in aircraft maintenance.|Je suis apprenti en maintenance aéronautique.|
+I'm looking for an apprenticeship.|Je cherche un contrat d'apprentissage.|
+I'm available from September.|Je suis disponible à partir de septembre.|
+Please find attached my CV.|Veuillez trouver ci-joint mon CV.|
+Thank you for your time.|Merci du temps que vous m'avez accordé.|
+Yours sincerely,|Je vous prie d'agréer mes salutations distinguées.|Formule de fin d'une lettre à une personne dont tu connais le nom. Dans un e-mail, « Kind regards » correspond à « Cordialement ».`;
+const DX_LX={"remove, removal":"maint","install, installation":"maint","inspect, inspection":"maint","replace":"maint","tighten":"maint","torque":"maint","deburr":"maint","crimp, crimping":"maint","disassembly":"maint","troubleshooting":"maint","jacking":"maint","towing":"sol","chock":"sol","bonding":"elec","calibration":"out","torque wrench":"out","feeler gauge":"out","borescope":"out","drill, drilling":"out","WARNING":"doc","CAUTION":"doc","NOTE":"doc","work card, task card":"doc","work order":"doc","logbook":"doc","frame":"struct","stringer":"struct","bulkhead":"struct","skin":"struct","spar":"struct","wing":"struct","firewall":"struct","flap":"vol","flight controls":"vol","aileron":"vol","rudder":"vol","elevator":"vol","landing gear":"sys","shock absorber":"sys","hose":"sys","cowling, engine cowl":"mot","bearing":"mot","defect":"def","crack":"def","dent":"def","scratch":"def","leak":"def","wear":"def","clearance":"def","chafing":"def","delamination":"def","unserviceable":"def","sealant":"mat"};
+/* Mots pour lesquels une erreur aurait des conséquences, en atelier ou dans une candidature. Retirer un mot d'ici quand un professionnel l'a validé. */
+const DX_V=new Set(`critical maintenance task|independent inspection|deferred defect|life-limited part|certificate of release to service (CRS)|support staff|effectivity|approved data|technical log|servicing|functional test|operational check|leak test|to adjust|rigging|to drain|to bleed|to lock|to safety|to secure|to release|hand tight|to energize|to de-energize|to discard|to scrap|close-up|general visual inspection (GVI)|detailed inspection (DET)|dye penetrant inspection|eddy current inspection|ultrasonic inspection|magnetic particle inspection|line replaceable unit (LRU)|serviceable|overhaul|nick|gouge|burr|pitting|stress corrosion|galvanic corrosion|creep|seizure|stiffness|play, backlash|debonding|disbonded|blister|distortion|within limits|out of limits|out of tolerance|allowable damage|wear limit|seepage|lockwire pliers|punch|reamer|to ream|countersink|to countersink|tap|to tap|die|clamp|bucking bar|Cleco fastener|dial indicator, dial gauge|jig|jack|tolerance|fit|pound-inch (lb.in)|psi (pounds per square inch)|machine screw|self-locking nut|anchor nut|castellated nut, castle nut|locknut|lock washer|tab washer|spring washer|shim|spacer|bushing|pin|dowel|clevis pin|clevis|key|quick-release fastener|fitting|seal|gasket|packing|grommet|rod|turnbuckle|end fitting|lay-up|curing|vacuum bag|grinding|brazing|soldering|heat treatment|plating|shot peening|primer|coating|paint stripping|corrosion inhibitor|solvent|strength|stress|strain|tension|expiry date, shelf life|former|longeron|strut|doubler|splice|pressure bulkhead|pylon|station|floor beam|wing box|fail-safe|damage tolerance|inboard|outboard|fin, vertical stabilizer|horizontal stabilizer, tailplane|trim|trim tab|spoiler|gust lock|angle of attack (AOA)|reservoir|valve|check valve|relief valve|shut-off valve|outflow valve|actuator|servo-control|union|manifold|cross-feed|vent|water drain|bleed air|oxygen system|anti-icing|de-icing|axle|safety pin|downlock|uplock|vane|casing, case|accessory gearbox (AGB)|compressor stall|surge|magnetic chip detector|engine run-up|feathering|hot section|swashplate|blade tracking|ground resonance|rotor head|power|inverter|external power, ground power|busbar, bus|circuit breaker (CB)|switch|plug|terminal, lug|heat-shrink sleeve|insulation resistance test|continuity test|ground, earth|grounding, earthing|bonding strap, bonding jumper|static discharger|ground power unit (GPU)|danger area|jet blast|ingestion|lockout-tagout (LOTO)|foreign object damage (FOD)|flammable|to moor, mooring|The part is unserviceable.|Do not operate.|work-study programme|background check|torque|lockwire, safety wire|jacking|bonding|calibration|WARNING|CAUTION|work card, task card|bearing|clearance|chafing|delamination|unserviceable|feeler gauge|cotter pin, split pin|bolt|stud|sealant`.split("|"));
+const DX_AV="À vérifier avec ton formateur";
+const DX_C=[],DX=[];
+const dxN=s=>norm(String(s).replace(/œ/gi,"oe")).replace(/[^a-z0-9]+/g," ").trim();
+/* Les formes cherchées d'une entrée : chaque variante, sans parenthèse ni « to », et ce que contient la parenthèse (un sigle) */
+const dxF=s=>{const P=[];const a=String(s).replace(/\(([^)]*)\)/g,(m,x)=>{P.push(x);return "";});return [...new Set(a.split(",").concat(P).map(x=>dxN(x).replace(/^to /,"")).filter(Boolean))];};
+{let t="";for(const l of DX_T.trim().split("\n")){const p=l.split("|");if(l[0]==="#"){t=p[0].slice(1);DX_C.push([t,p[1]]);}else DX.push({e:p[0],f:p[1],n:p[2]||"",t});}
+ for(const x of LX)if(x[3]==="en")DX.push({e:x[0],f:x[1],n:x[2],t:DX_LX[x[0]]||"vis"});
+ for(const x of DX){x.E=dxF(x.e);x.F=dxF(x.f);x.v=DX_V.has(x.e);}}
+const dxS={q:"",d:"",t:"",max:40};
+const dxArt=/^(?:(?:to|the|an?|le|la|les|l|un|une|des|du|de|d) )+(?=.)/;
+/* Pluriel simple : « rivets », « wrenches », « tuyaux » */
+const dxSing=q=>q.split(" ").map(w=>w.length>3?w.replace(/(ch|sh|ss)es$/,"$1").replace(/([^s])s$|x$/,"$1"):w).join(" ");
+function dxNote(F,q){let b=0;for(const f of F){const s=f===q?100:f.startsWith(q+" ")?70:f.startsWith(q)?60:(" "+f+" ").includes(" "+q+" ")?50:(" "+f).includes(" "+q)?40:0;if(s>b)b=s;}
+  if(!b&&q.includes(" ")){const W=q.split(" ").filter(w=>w.length>2);if(W.length>1&&F.some(f=>W.every(w=>(" "+f).includes(" "+w))))b=20;}return b;}
+function dxCherche(q,d,t){const L=[];for(const x of DX){if(t&&x.t!==t)continue;const s=Math.max(d==="fr"?0:dxNote(x.E,q),d==="en"?0:dxNote(x.F,q));if(s)L.push([s,x]);}
+  return L.sort((a,b)=>b[0]-a[0]||a[1][d==="fr"?"f":"e"].length-b[1][d==="fr"?"f":"e"].length||a[1].e.localeCompare(b[1].e,"en")).map(x=>x[1]);}
+const dxExact=(q,d)=>{for(const k of [q,q.replace(dxArt,""),dxSing(q.replace(dxArt,""))]){const L=DX.filter(x=>d!=="fr"&&x.E.includes(k)||d!=="en"&&x.F.includes(k));if(L.length)return L;}return [];};
+/* Phrase inconnue : les expressions du dictionnaire qu'elle contient, les plus longues d'abord */
+const DXVIDE=new Set("a the an to of in on at is are be it i you we and or for le la les l un une des du de d et ou est je tu il elle on nous vous ce se en au aux sur dans pour par".split(" "));
+function dxMots(q,d,t){const W=q.split(" ").slice(0,40),R=[];for(let i=0;i<W.length;){let n=Math.min(5,W.length-i),L=[];for(;n>0;n--){const k=W.slice(i,i+n).join(" ");if(n===1&&DXVIDE.has(k))continue;
+    L=[k,dxSing(k)].reduce((a,k)=>a.length?a:DX.filter(x=>(!t||x.t===t)&&(d!=="fr"&&x.E.includes(k)||d!=="en"&&x.F.includes(k))),[]);if(L.length)break;}
+    L.forEach(x=>{if(!R.includes(x))R.push(x);});i+=Math.max(n,1);}return R;}
+function dxRender(){
+  const q=dxN(dxS.q),q2=q.replace(dxArt,""),{d,t}=dxS;let L,mot=false;
+  if(!q&&dxS.q.trim())L=[];else if(!q)L=DX.filter(x=>!t||x.t===t).sort((a,b)=>(a.t==="phr")-(b.t==="phr")||(d==="fr"?a.f.localeCompare(b.f,"fr"):a.E[0].localeCompare(b.E[0],"en")));
+  else{L=dxCherche(q,d,t);if(!L.length&&q2!==q)L=dxCherche(q2,d,t);if(!L.length)L=dxCherche(dxSing(q2),d,t);if(!L.length&&q.includes(" ")){L=dxMots(q,d,t);mot=L.length>0;}}
+  $$("#dx-dir button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.dxd===d)));
+  const v=Math.min(L.length,dxS.max),th=t?" dans ce thème":"";
+  $("#dx-n").textContent=mot?"Cette expression n'y est pas en entier. Voici les mots connus qu'elle contient.":!L.length?(dxS.q.trim()&&!q?"Écris un mot, en anglais ou en français.":"Aucun mot trouvé"+th+". "+(t||d?"Essaie avec tous les thèmes et les deux sens.":"Essaie un mot plus court, ou demande à ton formateur.")):L.length+(q?" résultat":" mot")+(L.length>1?"s":"")+th+(v<L.length?", les "+v+" premiers sont affichés.":".");
+  const en=x=>`<span lang="en">${esc(x.e)}</span>`,fr=x=>`<span>${esc(x.f)}</span>`,T=Object.fromEntries(DX_C);
+  $("#dx-list").innerHTML=L.slice(0,v).map(x=>`<div class="lx-i"><dt>${d==="fr"?fr(x):en(x)}</dt><dd><span class="dx-r">${d==="fr"?en(x):fr(x)}</span>${x.v?`<span class="dx-v">${DX_AV}</span>`:""}${x.n?esc(x.n):""}${t?"":`<small>${esc(T[x.t])}</small>`}</dd></div>`).join("");
+  $("#dx-plus").hidden=v>=L.length;}
+$("#dx-th").innerHTML=`<option value="">Tous les thèmes</option>`+DX_C.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join("");
+$("#dx-q").addEventListener("input",e=>{dxS.q=e.target.value;dxS.max=40;dxRender();});
+$("#dx-th").addEventListener("change",e=>{dxS.t=e.target.value;dxS.max=40;dxRender();});
+$("#dx-dir").addEventListener("click",e=>{const b=e.target.closest("[data-dxd]");if(!b)return;dxS.d=b.dataset.dxd;dxS.max=40;dxRender();});
+$("#dx-plus").addEventListener("click",()=>{const n=dxS.max;dxS.max+=40;dxRender();const e=$("#dx-list").children[n];if(e){e.tabIndex=-1;e.focus();}});
+dxRender();
+/* Kéro : « comment dit-on écrou en anglais ? », « traduction de landing gear », « ça veut dire quoi overhaul ? » */
+function kDico(q,large){const s=" "+dxN(q)+" ";let d="",m=null;
+  if(/ en anglais /.test(s))d="fr";else if(/ en francais /.test(s))d="en";
+  if(m=/ (?:tradu(?:is|ire|ction|isez)(?: moi)?|comment (?:on )?(?:dit on|dit|dire|traduire|se dit)|on dit comment|que veut dire|ca veut dire quoi|veut dire quoi|que signifie) (.+?) (?:en (?:anglais|francais) )?(?:stp |svp |s il te plait |s il vous plait )?$/.exec(s)){}
+  else if(d)m=/^ (?:c est quoi |quel est |le mot |mot )*(.+?) en (?:anglais|francais) (?:stp |svp )?$/.exec(s);
+  else if(large)m=/^ (?:c est quoi|qu est ce qu(?:e| un| une)?(?: c est)?(?: que)?) (.+?) $/.exec(s);
+  if(!m)return null;
+  const mot=m[1].replace(/ en (anglais|francais)$/,"").replace(/^(?:le mot |mot )/,""),L=dxExact(mot,large?"en":d).slice(0,4);
+  if(!L.length)return d&&!large&&mot.split(" ").length<4?"Je n'ai pas ce mot dans le dictionnaire de la page. Essaie un mot plus court dans « Kéro », puis « Dictionnaire », ou demande à ton formateur.":null;
+  return L.map(x=>(d==="fr"?x.f+" : "+x.e:x.e+" : "+x.f)+(x.n?(/[.?!]$/.test(d==="fr"?x.e:x.f)?" ":". ")+x.n:"")+(x.v?" ("+DX_AV.toLowerCase()+")":"")).join("\n")+"\n\nD'autres mots sont dans « Kéro », puis « Dictionnaire ».";}
+
+/* ---------- Documents à fournir (version 68) ----------
+   Un pense-bête par situation. Niveaux : o obligatoire, s souvent demandé, c selon ton cas. Les cases vivent dans cap.docs : {s, ok:{id:1}}.
+   Une case « selon ton cas » ne compte pas dans le total. Aucun fichier n'est déposé. Textes écrits ici, sans donnée extérieure. */
+const DOC_NIV={o:["Obligatoire","bts"],s:["Souvent demandé","mine"],c:["Selon ton cas","act"]};
+const DOC_SP="https://www.service-public.gouv.fr/particuliers/vosdroits/",DOC_ED="https://eduscol.education.gouv.fr/";
+const DOC_BL=["Accès aux zones d'aéroport","https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048324094"];
+const DOC_ID=["id","s","Pièce d'identité en cours de validité","Carte d'identité ou passeport. Regarde la date dès maintenant : la refaire prend du temps."];
+const DOC_BADGE=x=>["badge","c","Dossier de badge, pour un aéroport ou un site protégé","C'est l'entreprise qui fait la demande. Elle te demande souvent une photo, ta pièce d'identité et "+x+". Une enquête administrative peut être faite : réponds vite."];
+const DOC_SEJ=x=>["sejour","c","Titre de séjour en cours de validité","Si tu n'as pas la nationalité d'un pays de l'Espace économique européen ou de la Suisse. "+x];
+const DOC_TRAV=[
+  ["secu","s","Numéro de sécurité sociale","Il est sur ta carte Vitale et sur ton attestation de droits, à télécharger sur ton compte ameli. Prends le tien, pas celui de tes parents."],
+  ["rib","s","RIB à ton nom","Pour recevoir ton salaire. Demande-le à ta banque ou télécharge-le dans son application."],
+  ["dom","s","Justificatif de domicile","Si tu vis chez tes parents, demande à l'entreprise ce qu'elle accepte."],
+  ["dipl","s","Dernier diplôme ou relevé de notes","Le contrat indique ton dernier diplôme et ta dernière classe."]];
+const DOC_FIN=[
+  ["paie","o","Bulletins de paie","Un par mois. Garde-les, avec ton contrat, jusqu'à ta retraite."],
+  ["certif","o","Certificat de travail","L'employeur te le remet à la fin du contrat, si tu ne restes pas."],
+  ["ft","o","Attestation France Travail","Même moment. Elle sert si tu demandes le chômage."],
+  ["solde","o","Reçu pour solde de tout compte","C'est la liste des sommes versées à ton départ. Lis-le avant de signer."]];
+const DOC_CAND=(cv,x)=>["Pour candidater",[["cv","",cv,"Une page, en PDF. Le CV guidé t'aide à le faire."],x]];
+const DOC={
+  stage:{n:"Stage de BTS",g:[
+    DOC_CAND("CV en version stage",["dem","","Message de demande, avec tes dates","La page « Stage et PFMP » le prépare avec toi."]),
+    ["Avant le premier jour",[
+      ["conv","o","Convention de stage signée","Ton centre la fournit. Signent : toi (ton représentant légal si tu es mineur), l'entreprise, ton centre, ton enseignant référent et ton tuteur. Une par période. Pas de convention signée, pas de stage."],
+      ["annexe","o","Annexe pédagogique","Tes objectifs et tes activités, remplis par un enseignant et ton tuteur. Elle va avec la convention."],
+      ["rc","s","Attestation de responsabilité civile","La convention peut l'exiger. Elle couvre les dégâts que tu causes. Demande-la à l'assureur de ton logement ou de tes parents."],
+      DOC_ID,
+      ["rib","c","RIB à ton nom","Si ton stage est payé. La gratification est due au-delà de deux mois dans la même entreprise."],
+      ["med","c","Avis médical d'aptitude","Si tu as moins de 18 ans et que tu fais des travaux réglementés. L'entreprise fait aussi une déclaration à l'inspection du travail. Vois ton centre."],
+      DOC_SEJ("Montre-le à ton centre avant de signer la convention."),
+      DOC_BADGE("ta convention")]],
+    ["À la fin du stage",[
+      ["att","o","Attestation et certificat de stage","L'entreprise doit te remettre une attestation avec la durée du stage. Pour l'examen, en voie scolaire, il faut le certificat du stage métier : demande le modèle à ton centre et fais-le signer le dernier jour."],
+      ["eval","o","Ton avis sur l'accueil","Un document où tu évalues la qualité du stage. Tu le donnes à ton centre. Il ne compte pas pour ton diplôme."],
+      ["rap","o","Rapport de stage métier","30 pages au plus, avec trois documents en anglais en annexe. Prends des notes dès le premier jour."]]]],
+    l:[["Convention et attestation de stage",DOC_SP+"F16734"],["Modèle d'attestation de stage",DOC_SP+"R42009"],["Arrêté du BTS Aéronautique (PDF)","https://sti.eduscol.education.fr/sites/eduscol.education.fr.sti/files/joe_20231224_0298_0034_BTS_aero.pdf"],["Travaux avant 18 ans",DOC_SP+"F2344"],DOC_BL]},
+  pfmp:{n:"PFMP de Bac pro",g:[
+    DOC_CAND("CV en version PFMP",["dem","","Message de demande, avec tes dates","La page « Stage et PFMP » le prépare avec toi."]),
+    ["Avant le premier jour",[
+      ["conv","o","Convention de PFMP signée","Ton lycée la prépare. Signent : toi si tu es majeur, sinon ton représentant légal, puis le chef d'établissement, l'entreprise, ton professeur référent et ton tuteur. Une par période."],
+      ["annexe","o","Annexes de la convention","L'annexe pédagogique donne tes activités et tes objectifs. L'annexe financière donne les frais remboursés et l'assurance."],
+      ["rc","c","Attestation de responsabilité civile","Dans la convention type, c'est ton lycée qui t'assure. Si l'entreprise demande une attestation, vois d'abord avec lui."],
+      DOC_ID,
+      ["med","c","Avis médical d'aptitude","Si tu as moins de 18 ans et que tu fais des travaux réglementés. Le médecin scolaire le donne, chaque année. L'entreprise fait aussi une déclaration à l'inspection du travail."],
+      DOC_BADGE("ta convention")]],
+    ["Pour l'allocation de l'État, au lycée",[
+      ["aid","o","Copie de ta pièce d'identité","À donner à ton lycée, en début d'année. Tu n'en as pas encore ? Demande-lui ce qu'il accepte à la place."],
+      ["arib","o","RIB","Le tien, ou celui de ton représentant légal si tu es mineur. Dans ce cas, ajoute la pièce d'identité du titulaire du compte."],
+      ["aaut","c","Autorisation de ton représentant légal","Si tu es mineur. Elle est à refaire chaque année, avec un papier qui prouve son rôle : livret de famille ou acte de naissance."]]],
+    ["À la fin de la PFMP",[
+      ["att","o","Attestation de fin de PFMP","Signée par l'entreprise le dernier jour, avec tes jours de présence. Elle sert pour l'allocation et pour l'examen : gardes-en une copie."],
+      ["liste","o","Liste de tes situations de travail","Ton tuteur la vise à la fin de chaque période. Note ce que tu fais chaque jour."],
+      ["eval","s","Fiche d'évaluation de l'accueil","Une annexe de la convention, où tu donnes ton avis sur ton accueil."]]]],
+    l:[["Convention de PFMP et annexes",DOC_ED+"5610/periodes-de-formation-en-milieu-professionnel-pfmp"],["Modèle de convention (PDF)",DOC_ED+"sites/default/files/document/fiche-6convention-type-pfmp-et-annexespdf-100929.pdf"],["Pièces pour l'allocation (PDF)",DOC_ED+"sites/default/files/document/allocations-de-stage-pieces-justificatives-100923.pdf"],["Santé et sécurité en PFMP (PDF)",DOC_ED+"sites/default/files/document/prevention-et-protection-des-eleves-en-pfmp-reglementation2026pdf-129598.pdf"],["Arrêté du Bac pro Aéronautique","https://www.legifrance.gouv.fr/loda/id/JORFTEXT000027378802"],DOC_BL]},
+  app:{n:"Contrat d'apprentissage",g:[
+    DOC_CAND("CV en version alternance",["lm","","Lettre de motivation","Une par entreprise. Prépare aussi tes derniers bulletins et ton attestation d'inscription au CFA."]),
+    ["Tes papiers, après l'accord",[DOC_ID,...DOC_TRAV,
+      ["anc","c","Ancien contrat d'apprentissage","Si tu as déjà été apprenti. Il peut servir à calculer ton salaire."],
+      ["rqth","c","Reconnaissance de handicap (RQTH)","Seulement si tu choisis d'en parler. Elle ouvre des droits dans le contrat."],
+      DOC_SEJ("Avec un titre étudiant, il faut en général être en France depuis plus d'un an. Vois ton CFA avant de signer."),
+      DOC_BADGE("ton contrat")]],
+    ["Avant de commencer",[
+      ["contrat","o","Contrat d'apprentissage signé (Cerfa 10103)","L'employeur le remplit. Il signe, tu signes, et ton représentant légal aussi si tu es mineur. Le CFA met son visa. Garde ton exemplaire."],
+      ["form","o","Convention de formation","Elle est faite entre l'employeur et le CFA. Tu n'as pas à la fournir : demande si elle est prête."],
+      ["duree","c","Convention d'aménagement de durée","Si ton contrat est plus court ou plus long que la formation. Tu la signes avec l'employeur et le CFA."],
+      ["med","c","Examen médical d'aptitude","Si tu as moins de 18 ans et que tu fais des travaux réglementés. Le médecin du travail te voit avant."]]],
+    ["Ensuite",[
+      ["visite","o","Attestation de la visite de santé","L'employeur organise la visite, dans les 2 mois. Elle a lieu avant l'embauche si tu es mineur ou si tu travailles de nuit."],
+      ["depot","o","Contrat envoyé par l'employeur","Dans les 5 jours ouvrables après le début. Dans le privé, il l'envoie à son Opco, l'organisme qui finance la formation. Demande-lui si c'est accepté."],
+      ["carte","o","Carte d'étudiant des métiers","Ton CFA te la remet dans les 30 jours après ton inscription."],
+      ...DOC_FIN]]],
+    l:[["Contrat d'apprentissage",DOC_SP+"F2918"],["Formulaire et pièces du contrat",DOC_SP+"R1319"],["Visite de santé",DOC_SP+"F34061"],["Étudiant étranger",DOC_SP+"F2713"],["Ce qu'un recruteur peut demander (CNIL)","https://www.cnil.fr/fr/cnil-direct/question/recrutement-quelles-informations-peut-me-demander"],["Garder ses papiers",DOC_SP+"F19134"],DOC_BL]},
+  pro:{n:"Contrat de professionnalisation",g:[
+    DOC_CAND("CV en version alternance",["lm","","Lettre de motivation","Une par entreprise."]),
+    ["Tes papiers, après l'accord",[DOC_ID,...DOC_TRAV,
+      ["rqth","c","Reconnaissance de handicap (RQTH)","Seulement si tu choisis d'en parler."],
+      DOC_SEJ("L'employeur vérifie que tu as le droit de travailler. Vois ton centre avant de signer."),
+      DOC_BADGE("ton contrat")]],
+    ["Avant de commencer",[
+      ["contrat","o","Contrat signé (Cerfa 12434)","L'employeur le remplit et tu le signes. Mineur, demande à ton centre qui signe avec toi. Garde ton exemplaire."],
+      ["form","o","Description de la formation","Un document qui explique comment la formation est organisée. Il va avec le contrat."]]],
+    ["Ensuite",[
+      ["visite","o","Attestation de la visite de santé","L'employeur organise la visite au moment de l'embauche. Elle a lieu avant de commencer si tu es mineur."],
+      ["depot","o","Contrat envoyé par l'employeur","Il l'envoie à son Opco, l'organisme qui finance la formation. Demande-lui si c'est accepté."],
+      ...DOC_FIN]]],
+    l:[["Contrat de professionnalisation",DOC_SP+"F15478"],["Formulaire du contrat",DOC_SP+"R10338"],["Visite de santé",DOC_SP+"F34061"],["Ce qu'un recruteur peut demander (CNIL)","https://www.cnil.fr/fr/cnil-direct/question/recrutement-quelles-informations-peut-me-demander"],["Garder ses papiers",DOC_SP+"F19134"],DOC_BL]}
+};
+/* Seule la forme attendue passe, au chargement comme à la reprise d'une sauvegarde */
+function docPropre(j){const o={s:"",ok:{}};if(!simple(j))return o;if(typeof j.s==="string"&&Object.hasOwn(DOC,j.s))o.s=j.s;
+  if(simple(j.ok))for(const s in DOC)for(const g of DOC[s].g)for(const x of g[1])if(j.ok[s+"-"+x[0]])o.ok[s+"-"+x[0]]=1;return o;}
+const docS=()=>docPropre(keep.get("cap.docs")),docSit=d=>d.s||{bts:"stage",bp:"pfmp"}[stgNiv()]||"stage";
+let docAvant=null;
+const docNb=(s,g,d)=>{const L=g[1].filter(x=>x[1]!=="c");return [L.filter(x=>d.ok[s+"-"+x[0]]).length,L.length];};
+function docRender(){const d=docS(),s=docSit(d),D=DOC[s];
+  $("#docSit").innerHTML=Object.keys(DOC).map(k=>`<button class="btn" type="button" id="doc-s-${k}" data-doc-s="${k}" aria-pressed="${k===s}">${esc(DOC[k].n)}</button>`).join("");
+  $("#docL").innerHTML=D.g.map((g,i)=>`<div class="card"><h2 class="sub">${esc(g[0])}<span class="doc-n" id="doc-n-${i}"></span></h2><div class="checks doc-l">${g[1].map(x=>{const id=s+"-"+x[0],n=DOC_NIV[x[1]];return `<label for="doc-${id}"><input type="checkbox" id="doc-${id}" data-doc="${id}" ${d.ok[id]?"checked":""}><span><b>${esc(x[2])}</b>${n?`<span class="tag ${n[1]}">${n[0]}</span>`:""}<small>${esc(x[3])}</small></span></label>`;}).join("")}</div></div>`).join("");
+  $("#docSrc").innerHTML=D.l.map(x=>`<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(" ");
+  docCompte();}
+function docCompte(){const d=docS(),s=docSit(d);DOC[s].g.forEach((g,i)=>{const [a,b]=docNb(s,g,d);$("#doc-n-"+i).textContent=a+" sur "+b;});
+  $("#docVide").textContent=docAvant?"Remettre mes cases":"Tout décocher";$("#docVide").disabled=!docAvant&&!Object.keys(d.ok).some(k=>k.startsWith(s+"-"));}
+function docTexte(){const d=docS(),s=docSit(d);return "Documents : "+DOC[s].n+"\n"+DOC[s].g.map(g=>"\n"+g[0]+"\n"+g[1].map(x=>(d.ok[s+"-"+x[0]]?"[x] ":"[ ] ")+x[2]+(x[1]?" ("+DOC_NIV[x[1]][0].toLowerCase()+")":"")).join("\n")).join("\n")+"\n\nC'est un rappel : vérifie la liste avec ton centre et l'entreprise.";}
+const docFini=()=>{docAvant=null;$("#docMsg").textContent="";$("#docTxt").hidden=true;};
+$("#docSit").addEventListener("click",e=>{const b=e.target.closest("[data-doc-s]");if(!b)return;const d=docS();d.s=b.dataset.docS;keep.set("cap.docs",d);docFini();docRender();$("#doc-s-"+d.s).focus();});
+$("#docL").addEventListener("change",e=>{const id=e.target.dataset.doc;if(!id)return;const d=docS();if(e.target.checked)d.ok[id]=1;else delete d.ok[id];keep.set("cap.docs",d);docFini();docCompte();});
+$("#docVide").addEventListener("click",()=>{const d=docS(),s=docSit(d);
+  if(docAvant){Object.assign(d.ok,docAvant);docAvant=null;$("#docMsg").textContent="Tes cases sont revenues.";}
+  else{docAvant={};for(const k in d.ok)if(k.startsWith(s+"-")){docAvant[k]=1;delete d.ok[k];}$("#docMsg").textContent="Cases décochées pour « "+DOC[s].n+" ». Tu peux les remettre avec le même bouton.";}
+  keep.set("cap.docs",d);docRender();});
+$("#docCopie").addEventListener("click",async()=>{$("#docTxt").hidden=true;await copieOuMontre(docTexte(),$("#docTxt"),$("#docMsg"),"Liste copiée. Colle-la dans un message ou une note.");});
+addEventListener("storage",e=>{if(e.key==="cap.docs"){docFini();docRender();}});
+addEventListener("hashchange",()=>{if(location.hash==="#documents")docRender();});
+
 /* ---------- Stage et PFMP (version 17, ouverte au Bac pro en version 65) ---------- */
 const stgKitL=()=>[["dates","Dates et durée "+stgM().du+" vérifiées avec mon formateur"],["convention","Entreprise validée par mon formateur (la convention vient après l'accord de l'entreprise)"],["cv","CV en version "+stgM().mot+" (CV guidé, « "+stgM().un+" »)"],["mail","Adresse e-mail sérieuse, du type prénom.nom"],["suivi","Je sais où noter mes envois : « Mon suivi »"]];
 function stgKit(){const k=keep.get("cap.stage")||{},STG_KIT=stgKitL();
@@ -8576,7 +10009,7 @@ addEventListener("storage",e=>{if(e.key==="cap.stage"&&!stgMem&&!(document.hasFo
 /* Les filtres d'une recherche précédente sont retirés, sinon la liste peut être vide sans raison visible */
 const stgFiltre=(alt,act)=>{["#q","#fReg","#fDep","#nRay"].forEach(s=>$(s).value="");S.grp=ENV.vue="";syncGroups();$("#fAlt").value=alt;$("#fAct").value=act;$("#fAlt").dispatchEvent(new Event("input",{bubbles:true}));location.hash="entreprises";};
 $("#stgActVoir").addEventListener("click",()=>{const q=$("#sQ").value,r=$("#sReg").value,v=STV.vue;stgFiltre(STV.bts?(stgNiv()==="bp"?"bpmet":"btsmet"):"",$("#stgAct").value);$("#q").value=q;$("#fReg").value=r;ENV.vue=v;renderEnt();});
-stgInit();
+stgInit();docRender();
 addEventListener("hashchange",()=>{if(location.hash==="#stages"){stgChange=false;stgInit();}});
 
 /* ---------- LinkedIn : liens et textes préparés, aucune connexion ni lecture de LinkedIn ---------- */
@@ -8808,7 +10241,7 @@ function renderDl(){const sans=!S.dl;
   $("#cg-pdf").hidden=sans;$("#cg-keep").hidden=sans;$("#cg-copy").classList.toggle("primary",sans);$("#cg-sansDl").hidden=!sans;
   $("#lm-pdf").hidden=sans;$("#lm-copy").classList.toggle("primary",sans);$("#lm-sansDl").hidden=!sans;
   $("#donTel").textContent=sans?"Copier mes données":"Télécharger mes données";
-  $("#donTelNote").textContent=sans?(S.compteVu?"Le téléchargement n'est pas disponible pour l'instant : recharge la page. En attendant, le bouton copie tes données, sans ton fichier CV : colle-les dans une note que tu gardes.":"Ici, la page ne peut pas créer de fichier (il faut un compte Claude, 18 ans et plus). Le bouton copie tes données, sans ton fichier CV : colle-les dans une note que tu gardes."):"Un seul fichier, avec ton CV guidé, ta lettre, ton fichier CV, ton suivi, tes notes d'entretien, tes textes LinkedIn, ta demande de stage, tes offres et tes entreprises gardées et ta commune.";
+  $("#donTelNote").textContent=sans?(S.compteVu?"Le téléchargement n'est pas disponible pour l'instant : recharge la page. En attendant, le bouton copie tes données, sans ton fichier CV : colle-les dans une note que tu gardes.":"Ici, la page ne peut pas créer de fichier (il faut un compte Claude, 18 ans et plus). Le bouton copie tes données, sans ton fichier CV : colle-les dans une note que tu gardes."):"Un seul fichier, avec ton CV guidé, ta lettre, ton fichier CV, ton suivi, tes notes d'entretien, tes textes LinkedIn, ta demande de stage, tes cases « Papiers », tes offres et tes entreprises gardées et ta commune.";
   renderCV();}
 /* Tout effacer sur cet appareil (version 28) : pour un ordinateur partagé. Deux temps, comme les autres suppressions. */
 function effBtn(){$("#effZone").innerHTML=`<button class="btn danger" type="button" id="eff1">Tout effacer sur cet appareil</button>`;}
@@ -8823,7 +10256,7 @@ $("#effZone").addEventListener("click",async e=>{
     const enCompte=S.mode==="db",m=$("#effMsg");
     /* Toute clé cap.* part, sauf les copies publiques (cap.rep : répertoire, cap.lieux : coordonnées des communes) et le signal aux autres onglets (cap.efface.t) */
     try{const G=["cap.rep","cap.lieux","cap.efface.t"],C=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf("cap.")===0&&!G.includes(k))C.push(k);}C.forEach(k=>keep.set(k,null));}catch(x){}
-    stgEdit=false;stgMem=null;stgAvant="";stgInit();$("#stgMsg").textContent="";liMem=null;liCharge();epMem=ofMem=null;renderEnt();renderOff();
+    stgEdit=false;stgMem=null;stgAvant="";stgInit();docFini();docRender();$("#stgMsg").textContent="";liMem=null;liCharge();epMem=ofMem=null;renderEnt();renderOff();
     if(!enCompte){S.cvDeja=false;S.mode="none";S.cands=[];S.cv=null;S.kit={};S.cvLink="";S.cvForm={};S.lmForm={};oublieTape();remplir();renderCands();renderCV();}
     $("#effTxt").value="";$("#effTxt").hidden=true;$("#sauvTxt").value="";$("#sauvTxt").hidden=true;$("#sauvIn").value="";
     let fait=false;
