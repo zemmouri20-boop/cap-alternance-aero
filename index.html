@@ -637,7 +637,7 @@ main>*{min-width:0}
 @media (min-width:768px){
   body:is([data-view="offres"],[data-view="stages"]) .view-head:not(.rafale){background-image:linear-gradient(90deg,#061631 0%,#061631 56%,rgba(6,22,49,.72) 70%,rgba(6,22,49,.25) 100%),url("images/paf-paris2019.webp")}
   body:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-view="entretien"],[data-view="documents"]) .view-head:not(.rafale){background-image:linear-gradient(90deg,#061631 0%,#061631 56%,rgba(6,22,49,.72) 70%,rgba(6,22,49,.25) 100%),url("images/paf-duxford2018.webp")}
-  body:is([data-view="candidatures"],[data-view="lot"],[data-view="copilote"],[data-view="conseils"],[data-view="lexique"],[data-view="dico"]) .view-head:not(.rafale){background-image:linear-gradient(90deg,#061631 0%,#061631 56%,rgba(6,22,49,.72) 70%,rgba(6,22,49,.25) 100%),url("images/paf-airexpo2014.webp")}
+  body:is([data-view="candidatures"],[data-view="plan"],[data-view="bilan"],[data-view="lot"],[data-view="copilote"],[data-view="conseils"],[data-view="lexique"],[data-view="dico"]) .view-head:not(.rafale){background-image:linear-gradient(90deg,#061631 0%,#061631 56%,rgba(6,22,49,.72) 70%,rgba(6,22,49,.25) 100%),url("images/paf-airexpo2014.webp")}
 }
 .credits a{color:inherit}
 .mode{
@@ -2780,6 +2780,73 @@ textarea.fld{resize:vertical}
 .doc-l small{display:block; margin-top:0.125rem; font-size:13.5px; color:var(--muted)}
 .doc-n{font-size:13px; font-weight:600; color:var(--muted); font-family:var(--f-body,inherit); margin-left:0.5rem}
 
+/* Entretien blanc, plan, quiz et bilan (version 69) */
+.nv-tete{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.5rem 1rem}
+.nv-tete>.sub{margin:0}
+.eb-t{margin:0; font-family:var(--f-display); font-size:2.75rem; font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums; color:var(--fg)}
+.eb-t.long{color:var(--warn)}
+.eb-l{margin:0; padding:0; list-style:none; display:grid}
+.eb-l li{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.375rem 1rem; padding:0.625rem 0; border-top:1px solid var(--line); font-size:14.5px}
+.eb-l li:first-child{border-top:0}
+.eb-l li>span{flex:1 1 14rem; min-width:0; overflow-wrap:anywhere}
+.eb-l small{display:block; font-size:13px; color:var(--muted)}
+.pl-g{display:grid; gap:0.75rem}
+@media (min-width: 1024px){.pl-g{grid-template-columns:repeat(2, minmax(0, 1fr))}}
+.pl-g .card.ici{border-color:var(--accent)}
+.pl-d{margin:0; font-size:13px; font-weight:600; color:var(--muted)}
+.pl-a{border-top:1px solid var(--line); padding:0.25rem 0 0.625rem}
+.pl-a:first-child{border-top:0}
+.pl-a label{line-height:1.4; padding:0.375rem 0}
+.pl-a label>span{flex:1 1 0; min-width:0}
+.pl-a p{margin:0 0 0 2.3125rem; font-size:13.5px; color:var(--muted)}
+.pl-a p .lien{display:inline-block; padding:0.25rem 0.5rem 0.25rem 0}
+.qz-r{display:grid; gap:0.5rem}
+@media (min-width: 640px){.qz-r{grid-template-columns:repeat(2, minmax(0, 1fr))}}
+.qz-r .btn{min-height:48px; height:auto; justify-content:flex-start; text-align:left; white-space:normal; overflow-wrap:anywhere}
+.qz-r .btn:disabled{opacity:1; cursor:default}
+.qz-r .btn.juste{background:var(--good-soft); border-color:var(--good); color:var(--good)}
+.qz-r .btn.faux{background:var(--warn-soft); border-color:var(--warn); color:var(--warn)}
+/* La feuille du bilan garde ses couleurs claires dans les deux thèmes : c'est du papier */
+.bl-f{min-width:0; border:1px solid #d5ddea; border-radius:0.5rem; padding:1rem; background:#fff; color:#0b1830; font-size:13.5px; line-height:1.45; overflow-wrap:anywhere}
+@media (min-width: 640px){.bl-f{padding:2rem}}
+.bl-f h2{margin:0; font-family:var(--f-display); font-size:1.35rem; color:#061631}
+.bl-f h3{margin:1.125rem 0 0.375rem; font-family:var(--f-display); font-size:1rem; color:#061631}
+.bl-f p{margin:0.125rem 0 0}
+.bl-n{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); margin:0.875rem 0 0; border:1px solid #7d8ba3}
+.bl-n div{padding:0.375rem 0.625rem; border:0 solid #d5ddea; border-width:0 1px 1px 0}
+.bl-n dt{font-size:12.5px; color:#51607a}
+.bl-n dd{margin:0; font-size:1.25rem; font-weight:700; font-variant-numeric:tabular-nums}
+@media (min-width: 640px){.bl-n{grid-template-columns:repeat(4, minmax(0, 1fr))}}
+.bl-f table{width:100%; border-collapse:collapse; table-layout:fixed}
+.bl-f th,.bl-f td{padding:0.3125rem 0.375rem 0.3125rem 0; border:0; border-bottom:1px solid #d5ddea; background:none; color:inherit; text-align:left; vertical-align:top; font-size:13px; white-space:normal}
+.bl-f th{color:#51607a; font-weight:600}
+.bl-f th:first-child{width:46%}
+@media (max-width: 639px){.bl-f th:first-child{width:auto} .bl-f th:nth-child(2){width:4.875rem} .bl-f th:nth-child(3){width:5.25rem}}
+.bl-f ul{margin:0; padding-left:1.125rem; list-style:disc}
+.bl-f li{margin:0.1875rem 0}
+.bl-e{height:1.75rem; border-bottom:1px solid #7d8ba3}
+.bl-p{font-size:12px; color:#51607a}
+@media print{
+  @page{size:A4; margin:12mm}
+  html:has(body[data-view="bilan"]),body[data-view="bilan"]{background:#fff !important}
+  body[data-view="bilan"]>*:not(main),body[data-view="bilan"] main>*:not(#v-bilan),#v-bilan .nv-hors{display:none !important}
+  body[data-view="bilan"]{padding:0 !important; min-height:0}
+  body[data-view="bilan"] main,#v-bilan,#v-bilan>div{display:block; margin:0; padding:0; max-width:none; width:auto}
+  #v-bilan .bl-f{border:0; border-radius:0; padding:0; print-color-adjust:exact; -webkit-print-color-adjust:exact}
+  #v-bilan .bl-n{grid-template-columns:repeat(4, minmax(0, 1fr))}
+  #v-bilan .bl-f{font-size:11.5px; line-height:1.35}
+  #v-bilan .bl-f h2{font-size:18px}
+  #v-bilan .bl-f h3{margin:10px 0 3px; font-size:13px}
+  #v-bilan .bl-f th,#v-bilan .bl-f td{padding:3px 6px 3px 0; font-size:11.5px}
+  #v-bilan .bl-f th:first-child{width:62%}
+  #v-bilan .bl-f th:nth-child(n+2){width:19%}
+  #v-bilan .bl-n{margin-top:8px}
+  #v-bilan .bl-n div{padding:3px 8px}
+  #v-bilan .bl-n dd{font-size:16px}
+  #v-bilan .bl-e{height:26px}
+  #v-bilan tr,#v-bilan li{break-inside:avoid}
+}
+
 /* Stage de BTS (version 31) */
 .stg-va{
   display:grid;
@@ -4021,6 +4088,8 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <a href="#entretien" data-v="entretien" data-in="dossier">Entretien</a>
     <a href="#documents" data-v="documents" data-in="dossier">Papiers</a>
     <a href="#candidatures" data-v="candidatures" data-in="candidatures">Mon suivi</a>
+    <a href="#plan" data-v="plan" data-in="candidatures">Mon plan</a>
+    <a href="#bilan" data-v="bilan" data-in="candidatures">Mon bilan</a>
     <a href="#lot" data-v="lot" data-in="candidatures">Mon lot <b id="tLot" hidden>0</b></a>
     <a href="#copilote" data-v="copilote" data-in="kero">Copilote Kéro</a>
     <a href="#conseils" data-v="conseils" data-in="kero">Conseils</a>
@@ -4121,7 +4190,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <ol>
           <li><b>Indique ta commune</b><span>Les entreprises les plus proches passent en premier.</span></li>
           <li><b>Repère dix entreprises</b><span>Ouvre la fiche, lis «&nbsp;À savoir&nbsp;», puis garde-la avec le cœur ou ajoute-la à ton suivi.</span></li>
-          <li><b>Prépare ton dossier</b><span><a href="#cv">Mon CV</a>, <a href="#lettre">Ma lettre</a>, puis <a href="#entretien">Entretien</a>. Tout se fait sans compte. La suite est dans les <a href="#conseils">Conseils</a>.</span></li>
+          <li><b>Prépare ton dossier</b><span><a href="#cv">Mon CV</a>, <a href="#lettre">Ma lettre</a>, puis <a href="#entretien">Entretien</a>. Tout se fait sans compte. La suite est dans les <a href="#conseils">Conseils</a>. Pour avancer semaine par semaine&nbsp;: <a href="#plan">Mon plan</a>.</span></li>
         </ol>
       </section>
     </div>
@@ -4357,6 +4426,8 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
           <button class="btn" type="button" data-kq="stress" id="kq-stress">Le trac</button>
           <button class="btn" type="button" data-kq="mobilite" id="kq-mobilite">Logement et transport</button>
           <button class="btn" type="button" data-kq="apres" id="kq-apres">L'entreprise a dit oui</button>
+          <button class="btn" type="button" data-kq="plan" id="kq-plan">Par où commencer</button>
+          <button class="btn" type="button" data-kq="blanc" id="kq-blanc">M'entraîner à l'entretien</button>
           <button class="btn" type="button" data-kq="docs" id="kq-docs">Les documents à fournir</button>
           <button class="btn" type="button" data-kq="rupture" id="kq-rupture">Mon contrat se passe mal</button>
           <button class="btn" type="button" data-kq="handicap" id="kq-handicap">Handicap</button>
@@ -4450,6 +4521,42 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <div class="flex flex-wrap gap-2"><button class="btn primary" id="sauvOk" type="button">Reprendre cette sauvegarde</button></div>
       </div>
       <div id="candBox"></div>
+    </div>
+  </section>
+
+  <!-- PLAN (version 69) -->
+  <section id="v-plan" data-view hidden>
+    <div class="grid gap-3.5">
+      <div class="view-head">
+        <div class="vh-top"><h1 tabindex="-1">Mon plan</h1><button class="vh-plus" type="button" id="plus-plan" data-plus="det-v-plan" aria-expanded="false" aria-controls="det-v-plan">Détails</button></div>
+        <p class="lead">Quatre semaines, du CV aux relances.</p>
+        <p class="lead" id="det-v-plan" hidden>C'est un repère, pas une règle&nbsp;: avance à ton rythme et décide de la suite avec ton formateur. Pour un stage ou une PFMP, suis le même ordre et prépare ta demande dans <a class="lien" href="#stages">Stage et PFMP</a>.</p>
+      </div>
+      <div class="card">
+        <h2 class="sub" id="plT" tabindex="-1">Où tu en es</h2>
+        <p class="m-0" id="plOu"></p>
+        <div class="en-bar" aria-hidden="true"><span id="plBar"></span></div>
+        <div class="flex flex-wrap gap-2" id="plZ"></div>
+      </div>
+      <div class="pl-g" id="plL"></div>
+    </div>
+  </section>
+
+  <!-- BILAN (version 69) -->
+  <section id="v-bilan" data-view hidden>
+    <div class="grid gap-3.5">
+      <div class="view-head nv-hors">
+        <div class="vh-top"><h1 tabindex="-1">Mon bilan</h1><button class="vh-plus" type="button" id="plus-bilan" data-plus="det-v-bilan" aria-expanded="false" aria-controls="det-v-bilan">Détails</button></div>
+        <p class="lead">Une page à apporter à ton rendez-vous.</p>
+        <p class="lead" id="det-v-bilan" hidden>La page se remplit toute seule avec ton suivi. Rien n'est envoyé&nbsp;: tu l'imprimes ou tu la montres. Tes notes personnelles n'y sont pas.</p>
+      </div>
+      <div class="card nv-hors">
+        <div class="flex flex-wrap gap-2"><button class="btn primary" type="button" id="blImp">Imprimer mon bilan</button><button class="btn" type="button" id="blCopie">Copier le texte</button></div>
+        <p class="msg m-0" id="blAide"></p>
+        <p class="msg m-0" id="blMsg" role="status"></p>
+        <textarea class="fld" id="blTxt" rows="8" readonly hidden aria-label="Bilan à copier"></textarea>
+      </div>
+      <article class="bl-f" id="blF" aria-label="Ta feuille de bilan"></article>
     </div>
   </section>
 
@@ -4808,6 +4915,14 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <h2 class="sub" id="en-rdvT">Ton prochain entretien</h2>
         <div id="en-rdvL" class="grid gap-3"></div>
       </section>
+      <!-- ENTRETIEN BLANC (version 69) -->
+      <section class="card" id="ebBox" aria-labelledby="ebT">
+        <h2 class="sub" id="ebT" tabindex="-1">Entretien blanc</h2>
+        <div class="grid gap-3" id="ebZ"></div>
+        <p class="sr" id="ebDit" role="status"></p>
+        <p class="msg m-0" id="ebMsg" role="status"></p>
+        <textarea class="fld" id="ebTxt" rows="6" readonly hidden aria-label="Liste à copier"></textarea>
+      </section>
       <div class="grid2 en-grid">
         <div class="card" id="enBox">
           <h2 class="sub">Tes cartes</h2>
@@ -4855,7 +4970,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
             <h2 class="sub">Comment t'entraîner</h2>
             <ul class="en-l">
               <li>Réponds à voix haute avant d'ouvrir le conseil. Dans ta tête, tout paraît facile.</li>
-              <li>Une réponse dure une minute, deux au plus. Chronomètre-toi une fois.</li>
+              <li>Une réponse dure une minute, deux au plus. L'entretien blanc, plus haut, te chronomètre.</li>
               <li>Chaque réponse s'appuie sur un fait&nbsp;: une tâche, un outil, un lieu, une date. Ce qui est sur ton CV, tu dois pouvoir le raconter.</li>
               <li>Tu ne sais pas&nbsp;? Dis-le, puis dis comment tu chercherais. En aéronautique, c'est la bonne réponse.</li>
               <li>Fais-toi poser les cartes par quelqu'un&nbsp;: un camarade, un parent, ton formateur.</li>
@@ -4902,6 +5017,11 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <p class="lead">L'anglais de l'avion, de l'atelier et de l'entreprise, dans les deux sens.</p>
         <p class="lead" id="det-v-dico" hidden>Le dictionnaire marche aussi sans connexion. Il traduit des mots et des expressions, pas des textes entiers. Un même mot peut changer de sens d'un manuel à l'autre&nbsp;: la documentation de l'avion et ton formateur ont toujours le dernier mot.</p>
       </div>
+      <!-- QUIZ (version 69) -->
+      <section class="card" id="qzBox" aria-labelledby="qzT">
+        <h2 class="sub" id="qzT" tabindex="-1">Quiz&nbsp;: cinq mots par jour</h2>
+        <div class="grid gap-3" id="qzZ"></div>
+      </section>
       <div class="card">
         <h2 class="sub">Traduire un mot</h2>
         <label class="f" for="dx-q">En anglais ou en français, comme landing gear, écrou ou bulletin de paie
@@ -5131,7 +5251,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
       </div>
       <div class="legal">
         <div class="card" id="donInfo"><h2 class="sub">En trois lignes</h2><ul><li><b>Où elles sont</b>&nbsp;: dans ce navigateur, sur cet appareil, et nulle part ailleurs.</li><li><b>Qui les voit</b>&nbsp;: toi seul. Ni ton formateur, ni les autres apprenants, ni personne d'autre.</li><li><b>Garde ton fichier</b>&nbsp;: si tu changes d'appareil ou de navigateur, ou si ses données sont effacées, c'est ta seule copie.</li></ul></div>
-        <div class="card" id="donTelCarte"><h2 class="sub">Télécharger mes données</h2><p class="msg m-0" id="donTelNote">Un seul fichier, avec ton CV guidé, ta lettre, ton fichier CV, ton suivi, tes notes d'entretien, tes textes LinkedIn, ta demande de stage, tes cases « Papiers », tes offres et tes entreprises gardées et ta commune.</p><div class="flex flex-wrap gap-2"><button class="btn primary" type="button" id="donTel">Télécharger mes données</button></div></div>
+        <div class="card" id="donTelCarte"><h2 class="sub">Télécharger mes données</h2><p class="msg m-0" id="donTelNote">Un seul fichier, avec ton CV guidé, ta lettre, ton fichier CV, ton suivi, tes notes d'entretien, tes textes LinkedIn, ta demande de stage, tes cases « Papiers », ton plan, ton quiz d'anglais, tes offres et tes entreprises gardées et ta commune.</p><div class="flex flex-wrap gap-2"><button class="btn primary" type="button" id="donTel">Télécharger mes données</button></div></div>
         <div class="card" id="donRecCarte"><h2 class="sub">Recharger mes données</h2><p class="msg m-0">Sur un autre appareil, choisis le fichier que tu as téléchargé. Un CV, une lettre ou des textes LinkedIn déjà remplis ici ne sont jamais remplacés&nbsp;: la page te le dit.</p><div class="flex flex-wrap gap-2"><button class="btn" type="button" id="importBtn">Recharger mes données</button><input type="file" id="importFile" accept="application/json,.json" hidden></div><p class="msg m-0">Pas de fichier&nbsp;? «&nbsp;Copier ma sauvegarde&nbsp;» et «&nbsp;Coller une sauvegarde&nbsp;» sont dans <a href="#candidatures">Mon suivi</a>.</p></div>
         <div class="card" id="effCarte"><h2 class="sub">Effacer</h2><p class="msg m-0">Sur un ordinateur du centre ou d'un ami, efface tout avant de partir&nbsp;: sinon la personne suivante voit ton dossier. Télécharge d'abord ton fichier, l'effacement ne se rattrape pas.</p><div class="flex flex-wrap gap-2"><button class="btn" type="button" id="effCopie">Copier ma sauvegarde d'abord</button><span class="flex flex-wrap gap-2" id="effZone"><button class="btn danger" type="button" id="eff1">Tout effacer sur cet appareil</button></span></div><p class="msg" id="effMsg" role="status" tabindex="-1"></p><textarea class="fld" id="effTxt" rows="5" readonly hidden aria-label="Sauvegarde à copier"></textarea></div>
       </div>
@@ -5151,7 +5271,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <div class="card"><h2 class="sub">Qui s'en occupe</h2><ul><li>Ton formateur, pour ton centre de formation. C'est ton premier contact.</li><li>Ce site est hébergé par GitHub (GitHub Pages), qui reçoit comme tout hébergeur l'adresse IP de ta connexion internet. Aucun compte n'est demandé.</li><li>Cette page est un service pédagogique indépendant des entreprises citées.</li></ul></div>
         <div class="card" id="mentions"><h2 class="sub" id="mentionsT" tabindex="-1">Mentions légales</h2><ul><li>Éditeur de la page (nom, adresse, téléphone)&nbsp;: à compléter par le centre.</li><li>Directeur de la publication&nbsp;: à compléter par le centre.</li><li>Contact&nbsp;: à compléter par le centre. En attendant, passe par ton formateur.</li><li>Hébergeur de ce site&nbsp;: GitHub (GitHub Pages). GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis. En Europe&nbsp;: GitHub B.V., Prins Bernhardplein 200, Amsterdam 1097JB, Pays-Bas. Adresses lues le 20/12/2026 dans sa <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">déclaration de confidentialité</a>. Téléphone&nbsp;: à compléter.</li></ul></div>
         <div class="card"><h2 class="sub">Ce que la page enregistre</h2><ul><li>Rien de ce que tu écris n'est enregistré en ligne. Ton CV, ta lettre, tes textes LinkedIn, ta check-list et ton suivi restent dans le navigateur de cet appareil, et personne d'autre ne les voit, ton formateur compris.</li><li>La page n'a ni tableau public, ni liste d'apprenants, ni suivi lu par ton formateur.</li><li>Pour retrouver ton travail sur un autre appareil, télécharge ton fichier dans <a href="#donnees">Mes données</a>.</li></ul></div>
-        <div class="card" id="appCarte"><h2 class="sub">Sur cet appareil</h2><ul><li>Ce navigateur garde ta commune, tes offres et tes entreprises gardées, tes cartes d'entretien, tes textes LinkedIn, ta liste, ta demande de stage, tes cases «&nbsp;Papiers&nbsp;», ton CV guidé, ta lettre, ton fichier CV et ton suivi.</li><li>Ta commune, pour calculer les distances (cap.commune).</li><li>Les offres que tu gardes avec le cœur, et celles déjà affichées à ta dernière visite, pour signaler les nouvelles (cap.offres).</li><li>Les entreprises que tu gardes avec le cœur (cap.entreprises).</li><li>Tes cartes d'entretien&nbsp;: avancement, notes et liste de la veille (cap.entretien).</li><li>Tes textes LinkedIn&nbsp;: «&nbsp;À propos&nbsp;», phrases par entreprise, diplôme, spécialité et date choisis, cases cochées (cap.linkedin).</li><li>Ta liste «&nbsp;Avant d'envoyer&nbsp;» et ta demande de stage (cap.stage).</li><li>Les papiers cochés dans «&nbsp;Papiers&nbsp;», sans aucun fichier (cap.docs).</li><li>Des réglages d'affichage&nbsp;: encart «&nbsp;Par où commencer&nbsp;» fermé, notes déjà lues, étape en cours du CV guidé et de la lettre (cap.debut, cap.mode, cap.cvEtape, cap.lmEtape).</li><li>Ton CV guidé, tes lettres et les annonces que tu y colles, ton fichier CV et ton suivi sont dans la base du navigateur (IndexedDB «&nbsp;cap-alternance-aero&nbsp;»).</li><li>Une copie du répertoire public et des coordonnées des communes, pour afficher la liste sans attendre et sans réseau (cap.rep, cap.lieux). Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Un signal qui prévient tes autres onglets quand tu effaces tout (cap.efface.t, cap.efface).</li><li>Ce site garde une copie de la page, du répertoire et de l'outil PDF dans le cache du navigateur, pour marcher sans réseau. Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Sur un ordinateur du centre ou d'un ami, efface tout avant de partir&nbsp;: sinon la personne suivante les voit.</li><li>Pour télécharger tes données, les recharger ou tout effacer&nbsp;: <a href="#donnees">Mes données</a>.</li></ul></div>
+        <div class="card" id="appCarte"><h2 class="sub">Sur cet appareil</h2><ul><li>Ce navigateur garde ta commune, tes offres et tes entreprises gardées, tes cartes d'entretien, tes textes LinkedIn, ta liste, ta demande de stage, tes cases «&nbsp;Papiers&nbsp;», ton plan, ton quiz d'anglais, ton CV guidé, ta lettre, ton fichier CV et ton suivi.</li><li>Ta commune, pour calculer les distances (cap.commune).</li><li>Les offres que tu gardes avec le cœur, et celles déjà affichées à ta dernière visite, pour signaler les nouvelles (cap.offres).</li><li>Les entreprises que tu gardes avec le cœur (cap.entreprises).</li><li>Tes cartes d'entretien&nbsp;: avancement, notes, liste de la veille et résultat du dernier entretien blanc, sans aucun son (cap.entretien).</li><li>Tes textes LinkedIn&nbsp;: «&nbsp;À propos&nbsp;», phrases par entreprise, diplôme, spécialité et date choisis, cases cochées (cap.linkedin).</li><li>Ta liste «&nbsp;Avant d'envoyer&nbsp;» et ta demande de stage (cap.stage).</li><li>Les papiers cochés dans «&nbsp;Papiers&nbsp;», sans aucun fichier (cap.docs).</li><li>Ton plan&nbsp;: jour de départ et cases cochées (cap.plan). Ton quiz d'anglais&nbsp;: réponses du jour et mots ratés (cap.quiz).</li><li>Des réglages d'affichage&nbsp;: encart «&nbsp;Par où commencer&nbsp;» fermé, notes déjà lues, étape en cours du CV guidé et de la lettre (cap.debut, cap.mode, cap.cvEtape, cap.lmEtape).</li><li>Ton CV guidé, tes lettres et les annonces que tu y colles, ton fichier CV et ton suivi sont dans la base du navigateur (IndexedDB «&nbsp;cap-alternance-aero&nbsp;»).</li><li>Une copie du répertoire public et des coordonnées des communes, pour afficher la liste sans attendre et sans réseau (cap.rep, cap.lieux). Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Un signal qui prévient tes autres onglets quand tu effaces tout (cap.efface.t, cap.efface).</li><li>Ce site garde une copie de la page, du répertoire et de l'outil PDF dans le cache du navigateur, pour marcher sans réseau. Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Sur un ordinateur du centre ou d'un ami, efface tout avant de partir&nbsp;: sinon la personne suivante les voit.</li><li>Pour télécharger tes données, les recharger ou tout effacer&nbsp;: <a href="#donnees">Mes données</a>.</li></ul></div>
         <div class="card"><h2 class="sub">Qui voit quoi</h2><ul><li>Ton CV, ta lettre, tes textes LinkedIn et ton suivi&nbsp;: toi seul, sur ton appareil.</li><li>Ton formateur ne voit rien de ce que tu écris ici&nbsp;: c'est toi qui lui montres ce que tu veux.</li><li>Les autres apprenants ne voient rien de toi&nbsp;: la page n'affiche ni nom, ni classement.</li></ul></div>
         <div class="card"><h2 class="sub">Intelligence artificielle</h2><ul><li>Sur ce site, Kéro répond seulement avec les réponses de la page, sans IA. Aucune de tes questions n'est envoyée à une IA.</li><li>Kéro ne lit pas le fichier PDF ou Word que tu déposes. Depuis ce site, ton CV guidé et ta lettre ne sont envoyés à aucune IA.</li><li>Kéro peut se tromper&nbsp;: vérifie avec ton formateur.</li><li>Rien n'est envoyé à une entreprise par l'IA ni par ton formateur&nbsp;: c'est toi qui envoies chaque candidature.</li></ul></div>
         <div class="card"><h2 class="sub">À qui tes données sont transmises</h2><ul><li>Aux entreprises&nbsp;: uniquement les pièces de la candidature que tu envoies toi-même, depuis ta propre messagerie.</li><li>À GitHub (GitHub, Inc., États-Unis)&nbsp;: il héberge ce site et reçoit comme tout hébergeur l'adresse IP de ta connexion internet, pas ton nom ni ton e-mail.</li><li>GitHub a des serveurs hors de l'Union européenne.</li><li>À LinkedIn et aux autres sites&nbsp;: seulement si tu ouvres un lien. Leurs propres règles s'appliquent alors.</li><li>La page ne contient ni publicité ni outil de mesure d'audience ajouté par le formateur.</li></ul></div>
@@ -5168,7 +5288,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <p>Service pédagogique indépendant, sans affiliation ni partenariat avec les entreprises citées, le ministère des Armées, l'Armée de l'Air et de l'Espace, la Patrouille de France ou les unités dont l'insigne figure ici pour les identifier. Les noms, marques et logos appartiennent à leurs propriétaires.</p>
     <p class="credits" id="credits">Photos de la Patrouille de France, Wikimedia Commons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Patrouille_de_France_at_Paris_Air_Show_2019_(2).jpg" target="_blank" rel="noopener">Salon du Bourget 2019</a>, Ibex73, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:Dassault-Dornier_Alpha_Jets_-_Duxford_Air_Festival_2018_-_2.jpg" target="_blank" rel="noopener">Duxford 2018</a>, Colin, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:AirExpo_2014_-_PAF_09.jpg" target="_blank" rel="noopener">AirExpo 2014</a>, Don-vip, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:RIAS_2014_Patrouille_de_France_01.jpg" target="_blank" rel="noopener">RIAS 2014</a>, Oren Rozen, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Photo du Rafale Solo Display&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Dassault_Rafale_del_Rafale_Solo_Display_del_1-7_Escadron_de_Chasse_Provence_del_Arm%C3%A9e_de_l%E2%80%99Air_de_Francia_(14542229728).jpg" target="_blank" rel="noopener">La Corogne 2014</a>, Contando Estrelas, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 2.0</a>. Photos recadrées, réduites et assombries pour la page, diffusées sous la même licence que l'original.</p>
     <p class="credits" id="geoSrc">Communes (noms, codes postaux, coordonnées, population)&nbsp;: <a href="https://geo.api.gouv.fr/decoupage-administratif" target="_blank" rel="noopener">API Découpage administratif</a> (geo.api.gouv.fr), données de l'INSEE et de La Poste, coordonnées fournies par l'API, téléchargées le 29/11/2026. Contours des régions&nbsp;: <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>, d'après IGN Admin Express COG, édition 2018, téléchargés le 29/11/2026 puis simplifiés. Données sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence" target="_blank" rel="noopener">Licence Ouverte</a> (Etalab).</p>
-    <p class="ver" id="pageVer">Cap Alternance Aéro · version 68 du 27/12/2026 · la même page pour tous les apprenants</p>
+    <p class="ver" id="pageVer">Cap Alternance Aéro · version 69 du 28/12/2026 · la même page pour tous les apprenants</p>
   </footer>
 </main>
 
@@ -5264,8 +5384,8 @@ function fmtSize(n){return n>1048576?(n/1048576).toFixed(1).replace(".",",")+" M
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-plus]");if(!b)return;const p=document.getElementById(b.dataset.plus);p.hidden=!p.hidden;b.setAttribute("aria-expanded",String(!p.hidden));});
 
 /* ---------- Navigation ---------- */
-const VIEWS=["entreprises","offres","stages","lot","copilote","equipage","candidatures","linkedin","entretien","cv","lettre","conseils","lexique","dico","documents","donnees","confidentialite","suivi"];
-const GROUP={entreprises:"trouver",offres:"trouver",stages:"trouver",cv:"dossier",lettre:"dossier",linkedin:"dossier",entretien:"dossier",documents:"dossier",candidatures:"candidatures",lot:"candidatures",copilote:"kero",conseils:"kero",lexique:"kero",dico:"kero",equipage:"equipage",suivi:"suivi",donnees:"donnees",confidentialite:""};
+const VIEWS=["entreprises","offres","stages","lot","copilote","equipage","candidatures","linkedin","entretien","cv","lettre","conseils","lexique","dico","documents","plan","bilan","donnees","confidentialite","suivi"];
+const GROUP={entreprises:"trouver",offres:"trouver",stages:"trouver",cv:"dossier",lettre:"dossier",linkedin:"dossier",entretien:"dossier",documents:"dossier",candidatures:"candidatures",plan:"candidatures",bilan:"candidatures",lot:"candidatures",copilote:"kero",conseils:"kero",lexique:"kero",dico:"kero",equipage:"equipage",suivi:"suivi",donnees:"donnees",confidentialite:""};
 function route(){const h=location.hash.slice(1);let v=VIEWS.includes(h)&&(h!=="suivi"||S.owner)?h:"entreprises";
   /* Version 44 : les anciennes adresses du lot et de l'équipage mènent au suivi et à l'accueil */
   if(PRIVE&&v==="lot")v="candidatures";if(PRIVE&&(v==="equipage"||v==="suivi"))v="entreprises";
@@ -5917,6 +6037,7 @@ function renderTodo(){
   if(!S.cv&&!attente()&&(S.dl||!cgComplet(S.cvForm))){const f=S.cvForm||{};T.push(["cv",f.prenom||f.dip||f.profil?(S.dl?"Termine ton CV guidé, puis garde-le comme ton CV":"Termine ton CV guidé"):"Prépare ton CV avec le CV guidé"]);}
   if(!attente()&&cgComplet(S.cvForm)&&!lmPlein(S.lmForm)&&!((S.lmForm||{}).hist||[]).length&&!S.cands.some(c=>c.statut!=="a_envoyer"&&!c.li))T.push(["lettre","Écris ta lettre pour une première entreprise"]);
   if(S.cands.some(c=>c.statut==="envoyee"||c.statut==="relance")&&!rdv.length&&!Object.keys(enS().etats||{}).length)T.push(["entretien","Entraîne-toi avec les premières cartes d'entretien"]);
+  {const p=planS(),w=planSem(p);if(w>=0&&w<4){const n=PL[w].a.filter(x=>!p.ok[x[0]]).length;if(n)T.push(["plan",`Ton plan, semaine ${w+1}&nbsp;: ${n} ${pl(n,"action","actions")} à faire`]);}}
   if(!GEO.me)T.push(["commune","Indique ta commune pour voir les entreprises les plus proches"]);
   box.hidden=!T.length;
   const autres=Math.min(T.length,3)-1,tp=$("#todoPlus");tp.hidden=autres<1;tp.setAttribute("aria-expanded",String(!!S.todoOuvert));tp.textContent=S.todoOuvert?"Réduire":autres>1?`Voir les ${autres} autres`:"Voir l'autre";
@@ -6524,6 +6645,10 @@ const KQ={
     "Bravo ! Note-le dans « Mes candidatures » et dis-le à ton formateur. Pas de champagne réglementaire, mais il a le droit d'être fier, et moi de faire semblant de ne pas l'être.",
     "Excellente nouvelle. Préviens ton formateur et ton CFA aujourd'hui : il y a des papiers à faire, et les papiers adorent qu'on les oublie.",
     "Belle prise. Avant de signer, vérifie avec ton formateur les dates, le rythme et le diplôme écrits sur le contrat. Ensuite seulement, tu as le droit de crier dans le couloir."],
+  plan:["« Mes candidatures », puis « Mon plan » : quatre semaines, quatre actions par semaine, du CV aux relances. Tu coches ce qui est fait. Commence par ton CV guidé. Même un long-courrier commence par rouler jusqu'à la piste."],
+  blanc:["« Mon dossier », puis « Entretien » : l'entretien blanc tire six questions au hasard. Tu réponds à voix haute avec un chronomètre, puis tu as la liste des réponses à retravailler. Rien n'est enregistré. Personne n'écoute, sauf peut-être ton voisin."],
+  quiz:["Le quiz est dans « Kéro », puis « Dictionnaire » : cinq mots d'atelier par jour, et tes mots ratés à revoir quand tu veux. Cinq mots, c'est moins long que la file à la machine à café."],
+  bilan:["« Mes candidatures », puis « Mon bilan » : une page avec tes candidatures, les réponses et ce que tu dois faire. Imprime-la et apporte-la à ton rendez-vous. La page ne l'envoie à personne. Une page. Ton formateur aussi aime les vols courts."],
   docs:["La liste à cocher est dans « Mon dossier », puis « Papiers » : stage de BTS, PFMP, apprentissage ou contrat de professionnalisation. Pour un stage ou une PFMP, le papier indispensable est la convention, signée avant le premier jour. Pour une alternance, c'est le contrat signé. N'envoie jamais ton RIB, ta pièce d'identité ou ton numéro de sécurité sociale avec une candidature : ils viennent après l'accord. La paperasse ne vole pas, mais sans elle, toi non plus."],
   stage:[
     "Pour ton stage de BTS, écris directement aux entreprises et demande-leur si elles prennent des stagiaires : le répertoire ne le dit pas. Vois ton formateur avant, c'est l'équipe pédagogique qui valide le lieu. Moi, je ne valide que la machine à café.",
@@ -6609,6 +6734,10 @@ const KQS={
   salaire:"Un apprenti est payé selon un barème officiel, qui dépend de son âge et de son année de contrat. Le salaire est écrit sur le contrat, avant la signature. Pour un chiffre juste, demande à ton formateur ou à ton CFA.",
   contrat:"Contrat d'apprentissage ou de professionnalisation : les deux mêlent entreprise et formation. C'est ton formateur qui te dit lequel convient à ton diplôme. Avant de signer, vérifie que le diplôme préparé, les dates, le rythme et le salaire sont écrits.",
   rythme:"Ton rythme d'alternance est fixé par ton centre. Indique-le dans ton CV. Si une entreprise demande un autre rythme, ne promets rien et renvoie-la vers ton formateur.",
+  plan:"« Mes candidatures », puis « Mon plan » : quatre semaines, quatre actions par semaine, du CV aux relances. Tu coches ce qui est fait. Commence par ton CV guidé.",
+  blanc:"« Mon dossier », puis « Entretien » : l'entretien blanc tire six questions au hasard. Tu réponds à voix haute avec un chronomètre, puis tu as la liste des réponses à retravailler. Rien n'est enregistré.",
+  quiz:"Le quiz est dans « Kéro », puis « Dictionnaire » : cinq mots d'atelier par jour, et tes mots ratés à revoir quand tu veux.",
+  bilan:"« Mes candidatures », puis « Mon bilan » : une page avec tes candidatures, les réponses et ce que tu dois faire. Imprime-la et apporte-la à ton rendez-vous. La page ne l'envoie à personne.",
   docs:"La liste à cocher est dans « Mon dossier », puis « Papiers » : stage de BTS, PFMP, apprentissage ou contrat de professionnalisation. Pour un stage ou une PFMP, le papier indispensable est la convention, signée avant le premier jour. Pour une alternance, c'est le contrat signé. N'envoie jamais ton RIB, ta pièce d'identité ou ton numéro de sécurité sociale avec une candidature : ils viennent après l'accord.",
   stage:"Pour un stage de BTS, les dates et la durée sont fixées par ton centre, qui fournit aussi la convention. Elle est obligatoire. Au-delà de deux mois dans la même entreprise sur l'année scolaire, d'affilée ou en plusieurs périodes, une gratification est due. Ton équipe pédagogique valide l'entreprise. Écris directement aux entreprises et demande-leur si elles prennent des stagiaires : le répertoire ne le dit pas. La page « Trouver », puis « Stage et PFMP », montre les entreprises les plus proches et prépare ta demande à partir de ton CV guidé.",
   pfmp:"Pour une PFMP, ton établissement fixe les dates et prépare la convention, qui se signe avant le départ. Vois ton formateur avant d'écrire. Demande ensuite aux entreprises si elles prennent des élèves de Bac pro : le répertoire ne le dit pas. La page « Trouver », puis « Stage et PFMP », prépare ta demande à partir de ton CV guidé. À la fin, repars avec ton attestation.",
@@ -6675,6 +6804,10 @@ function kRoute(q){const s=norm(q),court=s.length<30;
     if(/\b(blague|blagues|vanne|vannes|fais.moi rire|raconte)\b/.test(s))return kP("blague");}
   if(/\b(bravo|youpi)\b|j.ai (signe|ete (pris|prise|accepte|acceptee|embauche|embauchee)|decroche)|j.ai (eu|obtenu) (un |l.|mon )?(entretien|contrat|alternance)/.test(s)&&!/\bpas\b/.test(s))return kP("bravo");
   if(/\bpapiers?\b|\bconvention (de |du |d )?(stage|pfmp)|\b(quels?|liste|tous les|les) (des |de |d )?documents?\b(?! (technique|en anglais))|\bdocuments? (a |pour |obligatoire|necessaire|demande)/.test(s))return kP("docs");
+  if(/entretiens? blancs?|(simul\w*|m.entrainer|entrainement|entraine.moi)\b.*(entretien|oral)/.test(s))return kP("blanc");
+  if(/\bquiz+\b|(apprendre|reviser|retenir)\b.*(anglais|vocabulaire)/.test(s))return kP("quiz");
+  if(/\b(mon|un|le) bilan\b|^bilan\b/.test(s))return kP("bilan");
+  if(/\b(mon|un|le) plan\b(?! de)|par ou (je |on |dois.je )?(commenc|debut)|par quoi (je )?commenc|semaine par semaine/.test(s))return kP("plan");
   if(/\bcerfa\b|\bopco\b|(signer|signature|etapes?) (du |le |mon |un |de |d )*(contrat|apprentissage)|apres le oui|(a|ont) dit oui|visite medicale/.test(s))return kP("apres");
   if(/\bstages?\b|\bpfmp\b|milieu professionnel/.test(s))return kP("stage");
   if(/salaire|remunera|\bpaye|\bpaie\b|gagner|\bgagne|touche(s|nt|r)? (combien|quoi|un salaire|le smic)|combien .*\btouche|smic|argent/.test(s))return kP("salaire");
@@ -6771,7 +6904,7 @@ Règles :
 - Pour dire où candidater, redonne le texte « pour candidater » tel quel, avec sa réserve. Un portail d'offres n'accepte pas forcément les candidatures spontanées. Ne propose jamais une adresse qui n'y figure pas.`:""}${lot?`
 - Pour une entreprise du lot, le bon CV et la bonne lettre sont toujours ceux du mail « Dossier <entreprise> » envoyé par le formateur. Ne conseille jamais d'envoyer à une entreprise un CV ou une lettre préparés pour une autre. Aucune candidature du lot ne part sans la validation de l'apprenant dans l'onglet « Mon lot » ; c'est le formateur qui envoie.`:""}
 - Tu ne rédiges pas de CV ni de lettre complète : l'apprenant les écrit avec les onglets « Mon CV » et « Ma lettre », à partir de ses vraies expériences, et son formateur relit. Tu peux proposer une piste ou une phrase. Une phrase proposée pour un recruteur est toujours sérieuse, sans pique.
-- La page a aussi « Entretien » (cartes de questions), « Lexique » (sigles), « Dictionnaire » (anglais-français), « Papiers » (papiers à réunir pour un stage ou une alternance) et « Mon suivi » (candidatures et relances) : renvoie vers l'onglet utile plutôt que de tout réécrire.
+- La page a aussi « Entretien » (cartes de questions), « Lexique » (sigles), « Dictionnaire » (anglais-français), « Papiers » (papiers à réunir pour un stage ou une alternance), « Mon suivi » (candidatures et relances), « Mon plan » (quatre semaines d'actions), « Mon bilan » (une page à imprimer), un entretien blanc chronométré dans « Entretien » et un quiz de cinq mots par jour dans « Dictionnaire » : renvoie vers l'onglet utile plutôt que de tout réécrire.
 - Ne demande aucune donnée personnelle (adresse, numéro de sécurité sociale, mot de passe).
 - Tu ne cherches et ne nommes aucune personne (recruteur, salarié, tuteur), et tu déconseilles tout envoi automatique ou en masse.${/linkedin/.test(s)?`
 - LinkedIn : 16 ans minimum. Renvoie vers l'onglet LinkedIn de la page, tu n'y as pas accès.`:""}
@@ -6855,7 +6988,7 @@ function relanceDue(c){if(c.statut!=="envoyee"||(c.li&&(c.li!=="message"||liPart
 function isDue(c){const d=relanceDue(c);return d&&d<=today();}
 $("#candFilter").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.candFilter=b.dataset.f;$$("#candFilter button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderCands();});
 function renderCands(){quiMaj();if(S.liPret)liSuivi();
-  renderTodo();enRdv();if(!$("#v-stages").hidden)stgPres();
+  renderTodo();enRdv();nvMaj();if(!$("#v-stages").hidden)stgPres();
   renderHead();
   const C=S.cands;
   const n=s=>C.filter(c=>c.statut===s).length;
@@ -7114,7 +7247,7 @@ $("#addCand").addEventListener("click",()=>{if(S.mode==="none")return toast("Ton
 
 /* ---------- Export / import (mode appareil) ---------- */
 /* Sauvegarde du suivi (version 28) : un fichier quand le téléchargement existe, sinon un texte à copier et à recoller */
-function sauvegarde(avecFichier){return {attention:"Sauvegarde personnelle Cap Alternance Aéro. Elle contient tes coordonnées et tes notes : garde-la pour toi.",app:"cap-alternance-aero",version:1,exporte:new Date().toISOString(),candidatures:S.cands,kit:S.kit,cv_lien:S.cvLink,cv_form:S.cvForm||{},lm_form:S.lmForm||{},entretien:keep.get("cap.entretien")||null,linkedin:liPropre(liS()),stage:stgMem?{...(keep.get("cap.stage")||{}),f:stgMem}:keep.get("cap.stage")||null,commune:keep.get("cap.commune")||null,offres_gardees:ofS().g,entreprises_gardees:epS().g,documents:docS(),cv:avecFichier?S.cv:null};}
+function sauvegarde(avecFichier){return {attention:"Sauvegarde personnelle Cap Alternance Aéro. Elle contient tes coordonnées et tes notes : garde-la pour toi.",app:"cap-alternance-aero",version:1,exporte:new Date().toISOString(),candidatures:S.cands,kit:S.kit,cv_lien:S.cvLink,cv_form:S.cvForm||{},lm_form:S.lmForm||{},entretien:keep.get("cap.entretien")||null,linkedin:liPropre(liS()),stage:stgMem?{...(keep.get("cap.stage")||{}),f:stgMem}:keep.get("cap.stage")||null,commune:keep.get("cap.commune")||null,offres_gardees:ofS().g,entreprises_gardees:epS().g,documents:docS(),plan:planS(),quiz:quizS(),cv:avecFichier?S.cv:null};}
 /* Reprise d'une sauvegarde (version 39) : seule la forme attendue passe. Textes d'une candidature bornés (mêmes longueurs que la fiche de saisie), listes connues en tableaux, fichier CV contrôlé comme au dépôt. */
 const CAND_TXT=[["entreprise",300],["ville",300],["poste",300],["lien_offre",2000],["statut",300],["canal",300],["objet",300],["li",20],["li_dem",10],["entreprise_id",300],["offre_id",300],["notes",4000]];
 const SAUV_MAX=400000;
@@ -7160,6 +7293,9 @@ async function reprendre(j){
   if(Array.isArray(j.entreprises_gardees)){const s=epS();s.g=[...new Set(s.g.concat(j.entreprises_gardees.filter(x=>typeof x==="string"&&OF_ID.test(x))))].slice(0,300);epSave(s);renderEnt();}
   /* Documents (version 68) : cases connues seulement, ajoutées à celles de l'appareil */
   if(simple(j.documents)){const a=docPropre(j.documents),b=docS();keep.set("cap.docs",{s:b.s||a.s,ok:{...a.ok,...b.ok}});docRender();}
+  /* Plan et quiz (version 69) : cases et mots connus seulement, ajoutés à ceux de l'appareil ; le départ et le quiz du jour d'ici restent */
+  if(simple(j.plan)){const a=planPropre(j.plan),b=planS();keep.set("cap.plan",{d:b.d||a.d,ok:{...a.ok,...b.ok}});planRender();}
+  if(simple(j.quiz)){const a=quizPropre(j.quiz),b=quizS(),d=b.j>=a.j?b:a;quizSave({j:d.j,r:d.r,m:[...new Set(b.m.concat(a.m))]});QR=null;qzRender();}
   /* Commune (version 44) : cinq champs connus, coordonnées en France et outre-mer, jamais par-dessus une commune déjà choisie */
   if(simple(j.commune)&&!GEO.me){const c=j.commune,lat=Number(c.lat),lon=Number(c.lon);
     if(typeof c.nom==="string"&&c.nom.trim()&&isFinite(lat)&&isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180){
@@ -9693,6 +9829,199 @@ $("#docCopie").addEventListener("click",async()=>{$("#docTxt").hidden=true;await
 addEventListener("storage",e=>{if(e.key==="cap.docs"){docFini();docRender();}});
 addEventListener("hashchange",()=>{if(location.hash==="#documents")docRender();});
 
+/* ---------- Entretien blanc (version 69) ----------
+   Six cartes de EN_Q tirées au hasard, réponse à voix haute, chronomètre. Rien n'est enregistré ni écouté. Les réponses jugées par l'apprenant
+   vont dans cap.entretien (etats), donc aussi dans ses cartes ; blanc = {j, n, ok} garde le dernier résultat. La partie en cours vit en mémoire. */
+let EB=null,ebMax=120,ebAvant=[],ebTic=null;
+const EB_N=6,ebHasard=L=>{const a=L.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const ebDuree=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"),ebMots=s=>{const m=Math.floor(s/60),r=Math.floor(s%60);return (m?m+" min":"")+(m&&r?" ":"")+(r||!m?r+" s":"");};
+/* Une question par thème, puis au hasard ; celles du tirage précédent passent en dernier. « Tes questions » n'y est pas : c'est l'apprenant qui les pose. */
+function ebTire(){const A=ebHasard(enAll().filter(x=>x.t!=="toi")).sort((a,b)=>ebAvant.includes(a.id)-ebAvant.includes(b.id)),L=[];
+  for(const [t] of EN_T){const x=A.find(y=>y.t===t);if(x)L.push(x);}
+  for(const x of A)if(L.length<EB_N&&!L.includes(x))L.push(x);
+  return L.slice(0,EB_N).sort((a,b)=>EN_Q.indexOf(a)-EN_Q.indexOf(b)).map(x=>x.id);}
+const ebCarte=id=>EN_Q.find(x=>x.id===id),blancS=()=>{const b=enS().blanc;return simple(b)&&dateOk(b.j)&&Number.isInteger(b.n)&&Number.isInteger(b.ok)&&b.n>0&&b.n<=EB_N&&b.ok>=0&&b.ok<=b.n?b:null;};
+const blancDit=b=>b.ok+" réponse"+(b.ok>1?"s":"")+" sur "+b.n+" où tu sais répondre";
+function ebStop(){clearInterval(ebTic);ebTic=null;}
+function ebLance(L){ebAvant=L;EB={L,i:0,p:"lire",r:{}};}
+function ebRender(focus){const z=$("#ebZ"),b=blancS();
+  if(!EB){z.innerHTML=`<p class="m-0">Six questions au hasard. Tu réponds à voix haute, comme devant un recruteur, puis tu dis si ta réponse tenait. À la fin, tu as la liste de ce qui reste à retravailler.</p>
+    <p class="msg m-0">Le micro n'est pas utilisé et rien n'est enregistré.${enDip()?"":" Choisis ton diplôme dans « Tes cartes », plus bas, pour avoir aussi une question de ton métier."}</p>
+    ${b?`<p class="msg m-0">Dernier entretien blanc, le ${fmtDate(b.j)}&nbsp;: ${blancDit(b)}.</p>`:""}
+    <p class="sublabel m-0" id="eb-dT">Durée visée pour une réponse</p>
+    <div class="seg" role="group" aria-labelledby="eb-dT">${[60,120].map(s=>`<button type="button" id="eb-d${s}" data-ebd="${s}" aria-pressed="${ebMax===s}">${s/60} minute${s>60?"s":""}</button>`).join("")}</div>
+    <div><button class="btn primary" type="button" id="eb-go">Commencer</button></div>`;return;}
+  if(EB.p==="fin"){const ko=EB.L.filter(id=>EB.r[id].v==="ko"),ok=EB.L.length-ko.length;
+    z.innerHTML=`<p class="m-0">${blancDit({ok,n:EB.L.length})}.${ko.length?" Retravaille ces réponses, puis recommence avec elles.":" Refais-en un dans quelques jours, avec quelqu'un en face de toi."}</p>
+    ${ko.length?`<h3 class="en-q" id="eb-fT">À retravailler</h3><ul class="eb-l">${ko.map(id=>`<li><span>${esc(ebCarte(id).q)}<small>Ta réponse a duré ${ebMots(EB.r[id].s)}.</small></span><button class="btn" type="button" id="eb-v-${id}" data-ebv="${id}" aria-label="Revoir la carte : ${esc(ebCarte(id).q)}">Revoir la carte</button></li>`).join("")}</ul>`:""}
+    <div class="flex flex-wrap gap-2">${ko.length?`<button class="btn primary" type="button" id="eb-ko">Refaire ces questions</button>`:""}<button class="btn${ko.length?"":" primary"}" type="button" id="eb-re">Nouvel entretien blanc</button>${ko.length?`<button class="btn" type="button" id="eb-copie">Copier la liste</button>`:""}</div>`;
+    if(focus)$("#ebT").focus();return;}
+  const c=ebCarte(EB.L[EB.i]),r=EB.r[c.id],s=r?r.s:0;
+  z.innerHTML=`<article class="en-card"><p class="en-meta">Question ${EB.i+1} sur ${EB.L.length} · ${esc((EN_T.find(t=>t[0]===c.t)||[])[1])}</p><h3 class="en-q" id="eb-q" tabindex="-1">${esc(c.q)}</h3>
+    ${EB.p==="lire"?`<p class="m-0">Lis la question, respire, puis lance le chronomètre et réponds à voix haute.</p><div><button class="btn primary" type="button" id="eb-parle">Je réponds</button></div>`
+    :EB.p==="parle"?`<p class="eb-t" id="eb-t" role="timer" aria-label="Temps écoulé">0:00</p><div class="en-bar" aria-hidden="true"><span id="eb-bar"></span></div><p class="msg m-0" id="eb-c">Vise ${ebMax/60} minute${ebMax>60?"s":""} au plus.</p><div><button class="btn primary" type="button" id="eb-stop">J'ai fini</button></div>`
+    :`<p class="m-0"><b>Ta réponse a duré ${ebMots(s)}.</b> ${s<20?"C'est court : ajoute un exemple précis.":s>ebMax?"C'est long : garde l'essentiel.":"C'est une bonne durée."}</p>
+    <div class="en-aide"><p class="sublabel">Ce que le recruteur cherche</p><p class="en-p">${esc(c.c)}</p><p class="sublabel">Ta réponse disait-elle cela ?</p><ul class="en-l">${c.r.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${c.e?`<p class="sublabel">À éviter</p><p class="en-p">${esc(c.e)}</p>`:""}</div>
+    <div class="en-etat" role="group" aria-label="Ton avis sur ta réponse"><button class="btn" type="button" id="eb-ok">Je sais répondre</button><button class="btn" type="button" id="eb-non">À retravailler</button></div><div><button class="btn ghost" type="button" id="eb-enc">Refaire cette réponse</button></div>`}
+    </article><div><button class="btn" type="button" id="eb-fin">Arrêter l'entretien blanc</button></div>`;
+  if(focus)$(EB.p==="parle"?"#eb-stop":"#eb-q").focus();}
+/* L'heure de départ fait foi : un onglet en veille ne ralentit pas le chronomètre. Il ne coupe jamais la parole, il prévient. */
+function ebTemps(){if(!EB||EB.p!=="parle")return ebStop();const s=(Date.now()-EB.t0)/1000,t=$("#eb-t"),m=$("#eb-c"),d=ebMax/60+" minute"+(ebMax>60?"s":"");
+  if(s>=600)return ebFini();
+  t.textContent=ebDuree(s);$("#eb-bar").style.width=Math.min(100,s/ebMax*100)+"%";
+  if(s>=ebMax&&EB.a<2){EB.a=2;t.classList.add("long");m.textContent=$("#ebDit").textContent=d+(ebMax>60?" passées":" passée")+" : termine ta phrase.";}
+  else if(s>=ebMax/2&&EB.a<1){EB.a=1;m.textContent=$("#ebDit").textContent="Moitié du temps : va vers ton exemple.";}}
+function ebFini(){ebStop();const id=EB.L[EB.i];EB.r[id]={s:Math.min(600,Math.round((Date.now()-EB.t0)/1000)),v:""};EB.p="note";$("#ebDit").textContent="";ebRender(true);}
+function ebNote(v){const id=EB.L[EB.i],e=enS().etats||{};EB.r[id].v=v;e[id]=v;enSave({etats:e});EB.i++;
+  if(EB.i<EB.L.length)EB.p="lire";else{EB.p="fin";enSave({blanc:{j:today(),n:EB.L.length,ok:EB.L.filter(x=>EB.r[x].v==="ok").length}});}
+  enRender();ebRender(true);}
+$("#ebBox").addEventListener("click",async ev=>{const b=ev.target.closest("button");if(!b)return;const i=b.id;
+  if(i!=="eb-copie"){$("#ebMsg").textContent="";$("#ebTxt").hidden=true;}
+  if(b.dataset.ebd){ebMax=+b.dataset.ebd;ebRender();$("#"+i).focus();}
+  else if(i==="eb-go"||i==="eb-re"){ebLance(ebTire());ebRender(true);}
+  else if(i==="eb-ko"){ebLance(EB.L.filter(x=>EB.r[x].v==="ko"));ebRender(true);}
+  else if(i==="eb-parle"||i==="eb-enc"){EB.p="parle";EB.t0=Date.now();EB.a=0;ebRender(true);ebStop();ebTic=setInterval(ebTemps,250);}
+  else if(i==="eb-stop")ebFini();
+  else if(i==="eb-ok"||i==="eb-non")ebNote(i==="eb-ok"?"ok":"ko");
+  else if(i==="eb-fin"){ebStop();EB=null;$("#ebDit").textContent="";ebRender();$("#eb-go").focus();}
+  else if(b.dataset.ebv){enOpen=true;enSave({theme:"",reste:false,carte:b.dataset.ebv});enRender(true);}
+  else if(i==="eb-copie"){const L=EB.L.filter(x=>EB.r[x].v==="ko");await copieOuMontre("Entretien blanc du "+fmtDate(today())+", réponses à retravailler :\n"+L.map(x=>"- "+ebCarte(x).q).join("\n"),$("#ebTxt"),$("#ebMsg"),"Liste copiée. Colle-la dans une note ou montre-la à ton formateur.");}});
+/* Quitter la page pendant une réponse : la question reste, le chronomètre repart de zéro au retour */
+addEventListener("hashchange",()=>{if(EB&&EB.p==="parle"&&location.hash!=="#entretien"){ebStop();EB.p="lire";$("#ebDit").textContent="";ebRender();}else if(!EB)ebRender();});
+
+/* ---------- Plan sur quatre semaines (version 69) ----------
+   cap.plan : {d: jour de départ ou "", ok:{id:1}}. Les cases sont cochées par l'apprenant ; la ligne « d'après ton suivi » aide, elle ne coche rien. */
+const plEnv=()=>S.cands.filter(c=>c.statut!=="a_envoyer"&&!c.li).length,plN=(n,a,b)=>n+" "+(n>1?b:a);
+const PL=[
+ {t:"Ton dossier",a:[
+  ["cv","Remplis ton CV guidé","cv","Mon CV",()=>cgComplet(S.cvForm)?"Ton CV guidé est complet.":"Ton CV guidé n'est pas encore complet."],
+  ["relu","Fais relire ton CV par ton formateur, puis corrige-le"],
+  ["dix","Indique ta commune et garde dix entreprises avec le cœur","entreprises","Entreprises",()=>plN(epS().g.length,"entreprise gardée","entreprises gardées")+" pour l'instant."],
+  ["deux","Prépare ta présentation en deux minutes","entretien","Entretien"]]},
+ {t:"Tes premiers envois",a:[
+  ["trois","Choisis trois entreprises et lis leur fiche en entier","entreprises","Entreprises"],
+  ["lettres","Écris une lettre pour chacune","lettre","Ma lettre"],
+  ["envoi","Envoie ces trois candidatures et note-les le jour même","candidatures","Mon suivi",()=>plN(plEnv(),"candidature envoyée","candidatures envoyées")+" d'après ton suivi."],
+  ["papiers","Regarde quels papiers il te faudra","documents","Papiers"]]},
+ {t:"D'autres envois, et l'oral",a:[
+  ["quatre","Envoie quatre autres candidatures, chacune adaptée","candidatures","Mon suivi",()=>plN(plEnv(),"candidature envoyée","candidatures envoyées")+" d'après ton suivi."],
+  ["offres","Regarde les offres ouvertes et réponds à celles qui te vont","offres","Offres"],
+  ["blanc","Fais un entretien blanc","entretien","Entretien",()=>{const b=blancS();return b?"Dernier essai le "+fmtDate(b.j)+" : "+b.ok+" sur "+b.n+".":"Pas encore fait.";}],
+  ["mots","Fais le quiz d'anglais, cinq mots par jour","dico","Dictionnaire"]]},
+ {t:"Relances et bilan",a:[
+  ["relance","Relance une seule fois les candidatures sans réponse depuis dix jours","candidatures","Mon suivi",()=>{const n=S.cands.filter(isDue).length;return n?plN(n,"relance à faire","relances à faire")+" d'après ton suivi.":"Aucune relance à faire aujourd'hui d'après ton suivi.";}],
+  ["blanc2","Refais un entretien blanc avec quelqu'un en face de toi","entretien","Entretien"],
+  ["bilan","Prépare ton bilan et prends rendez-vous avec ton formateur","bilan","Mon bilan"],
+  ["suite","Décidez ensemble de la suite : autres entreprises, autre région, CV à revoir"]]}];
+const PL_NB=PL.reduce((n,s)=>n+s.a.length,0);
+function planPropre(j){const o={d:"",ok:{}};if(!simple(j))return o;if(dateOk(j.d))o.d=j.d;if(simple(j.ok))for(const s of PL)for(const x of s.a)if(j.ok[x[0]])o.ok[x[0]]=1;return o;}
+const planS=()=>planPropre(keep.get("cap.plan")),planJ=(a,b)=>Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5);
+/* Semaine en cours : 0 à 3, 4 quand les quatre semaines sont passées, -1 sans départ */
+const planSem=p=>p.d?Math.max(0,Math.min(4,Math.floor(planJ(p.d,today())/7))):-1;
+let plAsk=false;
+function planRender(){const p=planS(),w=planSem(p),n=Object.keys(p.ok).length,act=document.activeElement,id=act&&$("#v-plan").contains(act)?act.id:"";
+  $("#plOu").textContent=(w<0?"Commence quand tu veux : la page mettra une date sur chaque semaine. ":w>3?"Tes quatre semaines sont passées. "+(n<PL_NB?"Finis ce qui reste, ou repars pour un tour. ":""):"Tu es en semaine "+(w+1)+". ")+plN(n,"action faite","actions faites")+" sur "+PL_NB+".";
+  $("#plBar").style.width=Math.round(n/PL_NB*100)+"%";
+  $("#plZ").innerHTML=plAsk?`<button class="btn danger" type="button" id="pl-oui">Oui, tout décocher et repartir d'aujourd'hui</button><button class="btn" type="button" id="pl-non">Annuler</button>`:p.d?`<button class="btn" type="button" id="pl-re">Repartir de zéro</button>`:`<button class="btn primary" type="button" id="pl-go">Commencer aujourd'hui</button>`;
+  $("#plL").innerHTML=PL.map((s,i)=>`<section class="card${i===w?" ici":""}" aria-labelledby="pl-s${i}"><div class="nv-tete"><h2 class="sub" id="pl-s${i}">Semaine ${i+1}&nbsp;: ${esc(s.t.charAt(0).toLowerCase()+s.t.slice(1))}</h2>${i===w?`<span class="tag mine">Cette semaine</span>`:""}</div>
+    ${p.d?`<p class="pl-d">Du ${fmtDate(addDays(p.d,i*7))} au ${fmtDate(addDays(p.d,i*7+6))}</p>`:""}
+    <div class="checks">${s.a.map(([k,t,v,l,h])=>`<div class="pl-a"><label for="pl-${k}"><input type="checkbox" id="pl-${k}" data-pl="${k}"${p.ok[k]?" checked":""}><span>${esc(t)}</span></label>${v||h?`<p>${v?`<a class="lien" href="#${v}" id="pl-l-${k}">${esc(l)}</a>`:""}${h?esc(h()):""}</p>`:""}</div>`).join("")}</div></section>`).join("");
+  if(id){const e=document.getElementById(id);if(e)e.focus({preventScroll:true});}}
+$("#plL").addEventListener("change",e=>{const k=e.target.dataset.pl;if(!k)return;const p=planS();if(e.target.checked)p.ok[k]=1;else delete p.ok[k];keep.set("cap.plan",p);planRender();renderTodo();});
+$("#plZ").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.id==="pl-re"){plAsk=true;planRender();$("#pl-non").focus();return;}
+  if(b.id==="pl-non"){plAsk=false;planRender();$("#pl-re").focus();return;}
+  const p=b.id==="pl-oui"?planPropre(null):planS();p.d=today();plAsk=false;keep.set("cap.plan",p);planRender();renderTodo();$("#plT").focus();});
+
+/* ---------- Quiz d'anglais (version 69) ----------
+   Cinq mots par jour, les mêmes toute la journée. QZ_L : seuls les mots du dictionnaire dont la traduction a été retrouvée dans un texte bilingue
+   ou qui viennent du lexique de la page ; ni mot « À vérifier », ni mot transparent (radar, piston). Clé : thème:mot anglais.
+   cap.quiz : {j: jour, r: choix faits (0 à 3), m: mots ratés}. */
+const QZ_L=`base:part|base:edge|base:tank|base:smoke|base:heat|base:handle|base:cap|base:gap|base:dust|base:wet|base:sharp|base:empty|doc:wiring diagram|doc:maintenance data|doc:maintenance record|doc:drawing|doc:to fill in, to fill out|doc:according to|doc:refer to|doc:unless otherwise specified|maint:to check|maint:to flush|maint:to fill|maint:to deflate|maint:to loosen|maint:to balance|maint:balancing|maint:reassembly|maint:to lift|maint:to lower|maint:to pull|maint:clockwise (CW)|maint:to turn on, to switch on|maint:to turn off, to switch off|maint:to cover|maint:to measure|maint:to mark|maint:to avoid|maint:to prevent|maint:weighing|def:damage|def:failure|def:malfunction|def:loose|def:missing|def:worn|def:burn, burning|def:overheating|def:arcing|def:dirt|def:lightning strike|def:hard landing, heavy landing|out:tool|out:hand tool|out:wrench, spanner|out:socket|out:crimping tool|out:hammer|out:vise, vice|out:brush|out:gauge, gage|out:hoist|out:ladder|out:length|out:width|out:height|out:depth|out:thickness|out:accuracy|vis:fastener|vis:hardware|vis:screw|vis:thread|vis:latch|vis:hinge|vis:bracket|vis:flange|vis:hole|vis:spring|vis:belt|vis:pulley|vis:gear|vis:sprocket|vis:shaft|vis:lever|mat:steel|mat:alloy|mat:copper|mat:honeycomb|mat:layer, ply|mat:sheet metal|mat:bending|mat:welding|mat:painting|mat:paint|mat:hardness|mat:shear|mat:load|mat:rubber|mat:fabric|mat:foam|mat:oil|mat:raw material|struct:aircraft|struct:airframe|struct:tail|struct:cockpit, flight deck|struct:cargo compartment, hold|struct:door|struct:emergency exit|struct:windshield, windscreen|struct:rib|struct:beam|struct:reinforcement|struct:stressed skin|struct:panel|struct:fairing|struct:leading edge|struct:engine mount|struct:forward (FWD)|struct:aft|struct:upper|struct:lower|vol:lift|vol:drag|vol:thrust|vol:stall|vol:stall warning|vol:control surface|vol:slat|vol:speed brake, airbrake|vol:high-lift devices|vol:fly-by-wire (FBW)|vol:control column|vol:yaw damper|vol:roll|vol:yaw|vol:take-off|vol:climb|vol:landing|vol:go-around|vol:heading|vol:flight envelope|sys:pump|sys:flow|sys:fuel|sys:fuel system|sys:fuel tank|sys:refuelling, refueling|sys:defuelling, defueling|sys:duct|sys:fan|sys:landing gear extension|sys:wheel|sys:tyre, tire|sys:brake|sys:overspeed|mot:engine|mot:exhaust|mot:thrust reverser|mot:afterburner|mot:blade|mot:disk, disc|mot:gearbox|mot:starter|mot:ignition|mot:spark plug|mot:idle|mot:engine monitoring|mot:propeller|mot:propeller pitch|mot:hub|mot:spinner|mot:connecting rod|mot:cooling|hel:rotorcraft|hel:free wheel|hel:clutch|hel:skid|hel:winch, hoist|elec:current|elec:voltage|elec:capacitor|elec:rectifier|elec:knob|elec:wire|elec:wiring|elec:shielding|elec:insulation|elec:sensor|elec:probe|elec:transmitter|elec:airspeed indicator|elec:vertical speed indicator|elec:flight data recorder (FDR)|elec:cockpit voice recorder (CVR)|sol:workshop, shop|sol:runway|sol:taxiway|sol:taxiing|sol:ground handling|sol:hazard|sol:risk|sol:injury|sol:first aid|sol:first aid kit|sol:emergency|sol:emergency stop|sol:gloves|sol:safety glasses, goggles|sol:chemical|sol:waste|maint:remove, removal|maint:install, installation|maint:replace|maint:tighten|out:drill, drilling|maint:deburr|maint:crimp, crimping|maint:disassembly|maint:troubleshooting|sol:towing|doc:NOTE|doc:work order|doc:logbook|struct:frame|struct:stringer|struct:bulkhead|struct:skin|struct:spar|struct:wing|vol:flap|vol:flight controls|vol:rudder|vol:elevator|sys:landing gear|sys:shock absorber|mot:cowling, engine cowl|struct:firewall|sys:hose|def:defect|def:crack|def:dent|def:scratch|def:leak|def:wear|out:torque wrench|out:borescope|sol:chock|vis:washer|vis:nut`;
+const QZ_N=5,qzCle=x=>x.t+":"+x.e,QZ=(()=>{const s=new Set(QZ_L.split("|"));return DX.filter(x=>s.has(qzCle(x))&&!x.v);})();
+const QZ_VB=new Set(["replace","tighten","deburr","drill, drilling","crimp, crimping","remove, removal","install, installation"]),qzVb=x=>/^to /.test(x.e)||QZ_VB.has(x.e);
+/* Hasard répétable : même jour, mêmes mots, mêmes choix, même après un rechargement */
+const qzGraine=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return ()=>{h=Math.imul(h^h>>>15,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296;};};
+const qzMele=(L,g)=>{const a=L.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(g()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const QZ_O=qzMele(QZ,qzGraine("cap-quiz")),qzNum=j=>Math.max(0,planJ("2026-12-28",j)),qzJour=j=>Array.from({length:QZ_N},(_,i)=>QZ_O[(qzNum(j)*QZ_N+i)%QZ_O.length]);
+const qzRac=L=>L.flatMap(f=>f.split(" ")).filter(w=>w.length>2).map(w=>w.slice(0,4));
+/* Trois mauvaises réponses d'autres thèmes, sans racine commune : un presque-synonyme ne doit jamais compter faux */
+function qzChoix(x,sel){const g=qzGraine(sel+qzCle(x)),vb=qzVb(x),F=new Set(qzRac(x.F)),E=new Set(qzRac(x.E)),R=[x];
+  for(const y of qzMele(QZ,g)){if(R.length===4)break;if(qzVb(y)!==vb||(vb?y===x:R.some(z=>z.t===y.t)))continue;
+    if(qzRac(y.F).some(w=>F.has(w))||qzRac(y.E).some(w=>E.has(w))||R.some(z=>z!==x&&qzRac(z.F).some(w=>qzRac(y.F).includes(w))))continue;R.push(y);}
+  return qzMele(R,g);}
+function quizPropre(j){const o={j:"",r:[],m:[]};if(!simple(j))return o;if(dateOk(j.j)){o.j=j.j;if(Array.isArray(j.r)&&j.r.length<=QZ_N&&j.r.every(n=>Number.isInteger(n)&&n>=0&&n<4))o.r=j.r.slice();}
+  if(Array.isArray(j.m)){const C=new Set(QZ.map(qzCle));o.m=[...new Set(j.m.filter(k=>typeof k==="string"&&C.has(k)))];}return o;}
+let qzMem=null,QR=null,qzVu=false;
+const quizS=()=>quizPropre(keep.get("cap.quiz")||qzMem),quizSave=o=>{qzMem=o;keep.set("cap.quiz",o);};
+/* QR : partie affichée, {rev: mots ratés à revoir, L, r, sel} ; null = accueil du quiz */
+function qzRender(focus){const z=$("#qzZ"),s=quizS(),t=today(),fait=s.j===t?s.r.length:0;
+  if(!QR){const L=qzJour(t),ok=fait===QZ_N?L.filter((x,i)=>qzChoix(x,t)[s.r[i]]===x).length:0;
+    z.innerHTML=`<p class="m-0">${fait===QZ_N?`C'est fait pour aujourd'hui&nbsp;: ${ok} sur ${QZ_N}. Cinq autres mots demain.`:"Trouve le sens de cinq mots d'atelier. Les mots marqués « À vérifier » n'y sont pas."}</p>
+    <div class="flex flex-wrap gap-2">${fait===QZ_N?"":`<button class="btn primary" type="button" id="qz-go">${fait?"Continuer le quiz":"Commencer le quiz"}</button>`}${s.m.length?`<button class="btn" type="button" id="qz-rev">Revoir mes mots ratés (${s.m.length})</button>`:""}</div>`;
+    if(focus)$("#qzT").focus();return;}
+  const n=QR.L.length,i=QR.i;
+  if(i>=n){const ok=QR.L.filter((x,k)=>qzChoix(x,QR.sel)[QR.r[k]]===x).length,ko=QR.L.filter((x,k)=>qzChoix(x,QR.sel)[QR.r[k]]!==x);
+    z.innerHTML=`<p class="m-0"><b>${ok} sur ${n}.</b> ${ko.length?"À retenir&nbsp;:":"Tout est juste."}</p>${ko.length?`<ul class="eb-l">${ko.map(x=>`<li><span><b lang="en">${esc(x.e)}</b><small>${esc(x.f)}</small></span></li>`).join("")}</ul>`:""}<div><button class="btn primary" type="button" id="qz-fin">Terminer</button></div>`;
+    if(focus)$("#qzT").focus();return;}
+  const x=QR.L[i],C=qzChoix(x,QR.sel),r=QR.r[i],vu=r!=null,juste=vu&&C[r]===x;
+  z.innerHTML=`<article class="en-card"><p class="en-meta">Mot ${i+1} sur ${n}</p><h3 class="en-q" id="qz-q" tabindex="-1"><span lang="en">${esc(x.e)}</span></h3>
+    <div class="qz-r" role="group" aria-label="Choisis la traduction">${C.map((y,k)=>`<button class="btn${vu&&y===x?" juste":vu&&k===r?" faux":""}" type="button" id="qz-c${k}" data-qz="${k}"${vu?" disabled":""}>${esc(y.f)}${vu&&y===x?" (bonne réponse)":vu&&k===r?" (ta réponse)":""}</button>`).join("")}</div>
+    ${vu?`<p class="m-0" id="qz-d" tabindex="-1"><b>${juste?"Juste.":"Non."}</b> <span lang="en">${esc(x.e)}</span>&nbsp;: ${esc(x.f)}.${x.n?" "+esc(x.n):""}</p><div><button class="btn primary" type="button" id="qz-suiv">${i+1<n?"Mot suivant":"Voir mon résultat"}</button></div>`:""}</article>`;
+  if(focus)$(vu?"#qz-d":"#qz-q").focus();}
+$("#qzBox").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const s=quizS(),t=today();
+  if(b.id==="qz-go"){const r=s.j===t?s.r:[];QR={sel:t,L:qzJour(t),r:r.slice(),i:r.length};}
+  else if(b.id==="qz-rev"){const L=s.m.slice(0,QZ_N).map(k=>QZ.find(x=>qzCle(x)===k));QR={rev:1,sel:"rev"+Date.now(),L,r:[],i:0};}
+  else if(b.id==="qz-suiv")QR.i++;
+  else if(b.id==="qz-fin")QR=null;
+  else if(b.dataset.qz){const x=QR.L[QR.i],k=+b.dataset.qz,ok=qzChoix(x,QR.sel)[k]===x;if(QR.r[QR.i]!=null)return;QR.r[QR.i]=k;
+    if(!QR.rev){s.j=QR.sel;s.r=QR.r.slice();}s.m=s.m.filter(y=>y!==qzCle(x));if(!ok)s.m.push(qzCle(x));quizSave(s);}
+  else return;
+  qzRender(true);});
+
+/* ---------- Bilan d'une page (version 69) ----------
+   Fabriqué à partir du suivi, sur l'appareil. Ni les notes personnelles ni les coordonnées n'y sont. Longueur bornée (BL_C lignes, BL_A actions) : une feuille A4. */
+const BL_C=10,BL_A=6,blCourt=(s,n)=>{s=cgT(s);return s.length>n?s.slice(0,n-1).trimEnd()+"…":s;};
+const blRdv=c=>c.statut==="entretien"||dateOk(c.date_entretien);
+function blActions(){const t=today(),A=[],n=c=>blCourt(c.entreprise,45)||"entreprise non précisée",C=S.cands;
+  for(const c of rdvVenir())A.push("Entretien chez "+n(c)+" le "+fmtDate(c.date_entretien)+" : m'entraîner et vérifier le trajet.");
+  for(const c of C)if(c.statut==="entretien"&&!dateOk(c.date_entretien))A.push("Entretien chez "+n(c)+" : noter la date.");
+  for(const c of C)if(merciDu(c))A.push("Remercier "+n(c)+" après l'entretien du "+fmtDate(c.date_entretien)+".");
+  for(const c of C)if(isDue(c))A.push("Relancer "+n(c)+(dateOk(c.date_envoi)?", contact du "+fmtDate(c.date_envoi):"")+".");
+  for(const c of C)if(c.statut==="a_envoyer")A.push("Envoyer ma candidature à "+n(c)+".");
+  C.filter(c=>{const d=relanceDue(c);return d&&dateOk(d)&&d>t;}).sort((a,b)=>relanceDue(a).localeCompare(relanceDue(b))).forEach(c=>A.push("Relancer "+n(c)+" à partir du "+fmtDate(relanceDue(c))+", sans réponse d'ici là."));
+  if(!cgComplet(S.cvForm)&&!S.cv)A.push("Terminer mon CV.");
+  const ko=enAll().filter(x=>(enS().etats||{})[x.id]==="ko").length;if(ko)A.push("Retravailler "+plN(ko,"question d'entretien","questions d'entretien")+".");
+  return A;}
+function blDonnees(){const C=S.cands.filter(c=>!c.li),env=C.filter(c=>c.statut!=="a_envoyer"),f=cgF(),r={entretien:0,acceptee:1,relance:2,envoyee:2,a_envoyer:3,refus:4};
+  const L=C.slice().sort((a,b)=>(r[a.statut]??5)-(r[b.statut]??5)||String(b.date_envoi||"").localeCompare(String(a.date_envoi||""))),A=blActions(),b=blancS(),p=planS();
+  return {nom:blCourt(cgNomComplet(f),60),dip:CG_DIP[f.dip]||"",n:[["Envoyées",env.length],["Réponses reçues",env.filter(c=>["entretien","refus","acceptee"].includes(c.statut)).length],["Entretiens",C.filter(blRdv).length],["Acceptées",C.filter(c=>c.statut==="acceptee").length]],
+    L:L.slice(0,BL_C),plus:Math.max(0,L.length-BL_C),li:S.cands.filter(c=>c.li).length,A:A.slice(0,BL_A),Aplus:Math.max(0,A.length-BL_A),
+    pre:[b?"Dernier entretien blanc le "+fmtDate(b.j)+" : "+b.ok+" sur "+b.n+".":"",p.d||Object.keys(p.ok).length?"Plan sur quatre semaines : "+plN(Object.keys(p.ok).length,"action faite","actions faites")+" sur "+PL_NB+".":""].filter(Boolean)};}
+const blEtat=c=>c.statut==="entretien"&&dateOk(c.date_entretien)?"Entretien le "+fmtDate(c.date_entretien):(STL[c.statut]||"Non précisé")+(dateOk(c.date_entretien)?", entretien le "+fmtDate(c.date_entretien):c.statut==="relance"&&dateOk(c.date_relance)?" le "+fmtDate(c.date_relance):"");
+const blReste=d=>[d.plus?"et "+plN(d.plus,"autre candidature","autres candidatures")+" dans mon suivi":"",d.li?plN(d.li,"contact LinkedIn","contacts LinkedIn")+" en plus":""].filter(Boolean).join(", ");
+function bilanRender(){const d=blDonnees(),pret=!pasPret(),imp=agSite()&&typeof window.print==="function",maj=s=>s.charAt(0).toUpperCase()+s.slice(1);
+  $("#blImp").hidden=!imp;$("#blCopie").classList.toggle("primary",!imp);$("#blImp").disabled=$("#blCopie").disabled=!pret;
+  $("#blAide").textContent=!pret?"Ton espace s'ouvre encore.":imp?"Sur un téléphone, la fenêtre d'impression permet aussi d'enregistrer un PDF. Si elle ne s'ouvre pas, copie le texte.":"L'impression se fait depuis le site sans compte. Ici, copie le texte et colle-le dans un document.";
+  $("#blF").innerHTML=`<h2>Bilan de ma recherche</h2><p><b>${d.nom?esc(d.nom):"Nom : ................................................"}</b>${d.dip?", "+esc(d.dip):""}</p><p>Fait le ${fmtDate(today())}, d'après mon suivi.</p>
+    <dl class="bl-n">${d.n.map(([l,v])=>`<div><dt>${l}</dt><dd>${v}</dd></div>`).join("")}</dl>
+    <h3>Mes candidatures</h3>${d.L.length?`<table><thead><tr><th scope="col">Entreprise</th><th scope="col">Envoi</th><th scope="col">Où ça en est</th></tr></thead><tbody>${d.L.map(c=>`<tr><td><b>${esc(blCourt(c.entreprise,45)||"Entreprise non précisée")}</b>${c.ville?", "+esc(blCourt(c.ville,25)):""}${c.poste?`<br>${esc(blCourt(c.poste,45))}`:""}</td><td>${dateOk(c.date_envoi)?fmtDate(c.date_envoi):c.statut==="a_envoyer"?"Pas encore":"Date non notée"}</td><td>${esc(blEtat(c))}</td></tr>`).join("")}</tbody></table>`:`<p>Aucune candidature notée pour l'instant.</p>`}${blReste(d)?`<p class="bl-p">${esc(maj(blReste(d)))}.</p>`:""}
+    <h3>Ce que je dois faire</h3>${d.A.length?`<ul>${d.A.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<p>Choisir de nouvelles entreprises.</p>`}${d.Aplus?`<p class="bl-p">Et ${plN(d.Aplus,"autre action","autres actions")} dans mon suivi.</p>`:""}
+    ${d.pre.length?`<h3>Ma préparation</h3>${d.pre.map(x=>`<p>${esc(x)}</p>`).join("")}`:""}
+    <h3>À remplir pendant le rendez-vous</h3><p>Ce que nous avons décidé&nbsp;:</p><div class="bl-e"></div><div class="bl-e"></div><div class="bl-e"></div><p style="margin-top:0.75rem">Prochain rendez-vous le&nbsp;: ................................</p>`;}
+function blTexte(){const d=blDonnees();return "BILAN DE MA RECHERCHE, le "+fmtDate(today())+"\n"+[d.nom,d.dip].filter(Boolean).join(", ")+(d.nom||d.dip?"\n":"")+"\n"+d.n.map(([l,v])=>l+" : "+v).join("\n")+"\n\nMes candidatures\n"+(d.L.map(c=>"- "+(blCourt(c.entreprise,45)||"Entreprise non précisée")+(c.ville?", "+blCourt(c.ville,25):"")+(c.poste?" ("+blCourt(c.poste,45)+")":"")+" : "+(dateOk(c.date_envoi)?"envoi le "+fmtDate(c.date_envoi)+", ":"")+blEtat(c).toLowerCase()).join("\n")||"Aucune candidature notée pour l'instant.")+(blReste(d)?"\n("+blReste(d)+")":"")
+  +"\n\nCe que je dois faire\n"+(d.A.map(x=>"- "+x).join("\n")||"- Choisir de nouvelles entreprises.")+(d.pre.length?"\n\nMa préparation\n"+d.pre.join("\n"):"");}
+$("#blImp").addEventListener("click",()=>{bilanRender();$("#blMsg").textContent="";try{window.print();}catch(e){$("#blMsg").textContent="L'impression n'est pas possible ici : copie le texte.";}});
+$("#blCopie").addEventListener("click",async()=>{$("#blTxt").hidden=true;await copieOuMontre(blTexte(),$("#blTxt"),$("#blMsg"),"Bilan copié. La page ne l'envoie à personne : colle-le où tu veux.");});
+const nvVue=()=>{const v=document.body.dataset.view;if(v==="plan"){plAsk=false;planRender();}else if(v==="bilan"){$("#blMsg").textContent="";$("#blTxt").hidden=true;bilanRender();}};
+addEventListener("hashchange",()=>{nvVue();if(location.hash==="#dico"&&!QR)qzRender();});
+addEventListener("storage",e=>{if(e.key==="cap.plan")planRender();else if(e.key==="cap.quiz"&&!QR){qzMem=null;qzRender();}});
+/* renderCands passe ici : la page ouverte suit le suivi */
+function nvMaj(){if(!$("#v-plan").hidden)planRender();if(!$("#v-bilan").hidden)bilanRender();}
+$("#en-dip").addEventListener("change",()=>{if(!EB)ebRender();});
+$("#en-resetZone").addEventListener("click",()=>{if(!EB)ebRender();});
+function nvTout(){ebStop();EB=null;ebAvant=[];$("#ebMsg").textContent="";$("#ebTxt").hidden=true;plAsk=false;qzMem=null;planRender();bilanRender();QR=null;qzRender();ebRender();}
+
 /* ---------- Stage et PFMP (version 17, ouverte au Bac pro en version 65) ---------- */
 const stgKitL=()=>[["dates","Dates et durée "+stgM().du+" vérifiées avec mon formateur"],["convention","Entreprise validée par mon formateur (la convention vient après l'accord de l'entreprise)"],["cv","CV en version "+stgM().mot+" (CV guidé, « "+stgM().un+" »)"],["mail","Adresse e-mail sérieuse, du type prénom.nom"],["suivi","Je sais où noter mes envois : « Mon suivi »"]];
 function stgKit(){const k=keep.get("cap.stage")||{},STG_KIT=stgKitL();
@@ -10009,7 +10338,7 @@ addEventListener("storage",e=>{if(e.key==="cap.stage"&&!stgMem&&!(document.hasFo
 /* Les filtres d'une recherche précédente sont retirés, sinon la liste peut être vide sans raison visible */
 const stgFiltre=(alt,act)=>{["#q","#fReg","#fDep","#nRay"].forEach(s=>$(s).value="");S.grp=ENV.vue="";syncGroups();$("#fAlt").value=alt;$("#fAct").value=act;$("#fAlt").dispatchEvent(new Event("input",{bubbles:true}));location.hash="entreprises";};
 $("#stgActVoir").addEventListener("click",()=>{const q=$("#sQ").value,r=$("#sReg").value,v=STV.vue;stgFiltre(STV.bts?(stgNiv()==="bp"?"bpmet":"btsmet"):"",$("#stgAct").value);$("#q").value=q;$("#fReg").value=r;ENV.vue=v;renderEnt();});
-stgInit();docRender();
+stgInit();docRender();nvTout();nvVue();
 addEventListener("hashchange",()=>{if(location.hash==="#stages"){stgChange=false;stgInit();}});
 
 /* ---------- LinkedIn : liens et textes préparés, aucune connexion ni lecture de LinkedIn ---------- */
@@ -10241,7 +10570,7 @@ function renderDl(){const sans=!S.dl;
   $("#cg-pdf").hidden=sans;$("#cg-keep").hidden=sans;$("#cg-copy").classList.toggle("primary",sans);$("#cg-sansDl").hidden=!sans;
   $("#lm-pdf").hidden=sans;$("#lm-copy").classList.toggle("primary",sans);$("#lm-sansDl").hidden=!sans;
   $("#donTel").textContent=sans?"Copier mes données":"Télécharger mes données";
-  $("#donTelNote").textContent=sans?(S.compteVu?"Le téléchargement n'est pas disponible pour l'instant : recharge la page. En attendant, le bouton copie tes données, sans ton fichier CV : colle-les dans une note que tu gardes.":"Ici, la page ne peut pas créer de fichier (il faut un compte Claude, 18 ans et plus). Le bouton copie tes données, sans ton fichier CV : colle-les dans une note que tu gardes."):"Un seul fichier, avec ton CV guidé, ta lettre, ton fichier CV, ton suivi, tes notes d'entretien, tes textes LinkedIn, ta demande de stage, tes cases « Papiers », tes offres et tes entreprises gardées et ta commune.";
+  $("#donTelNote").textContent=sans?(S.compteVu?"Le téléchargement n'est pas disponible pour l'instant : recharge la page. En attendant, le bouton copie tes données, sans ton fichier CV : colle-les dans une note que tu gardes.":"Ici, la page ne peut pas créer de fichier (il faut un compte Claude, 18 ans et plus). Le bouton copie tes données, sans ton fichier CV : colle-les dans une note que tu gardes."):"Un seul fichier, avec ton CV guidé, ta lettre, ton fichier CV, ton suivi, tes notes d'entretien, tes textes LinkedIn, ta demande de stage, tes cases « Papiers », ton plan, ton quiz d'anglais, tes offres et tes entreprises gardées et ta commune.";
   renderCV();}
 /* Tout effacer sur cet appareil (version 28) : pour un ordinateur partagé. Deux temps, comme les autres suppressions. */
 function effBtn(){$("#effZone").innerHTML=`<button class="btn danger" type="button" id="eff1">Tout effacer sur cet appareil</button>`;}
@@ -10256,7 +10585,7 @@ $("#effZone").addEventListener("click",async e=>{
     const enCompte=S.mode==="db",m=$("#effMsg");
     /* Toute clé cap.* part, sauf les copies publiques (cap.rep : répertoire, cap.lieux : coordonnées des communes) et le signal aux autres onglets (cap.efface.t) */
     try{const G=["cap.rep","cap.lieux","cap.efface.t"],C=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf("cap.")===0&&!G.includes(k))C.push(k);}C.forEach(k=>keep.set(k,null));}catch(x){}
-    stgEdit=false;stgMem=null;stgAvant="";stgInit();docFini();docRender();$("#stgMsg").textContent="";liMem=null;liCharge();epMem=ofMem=null;renderEnt();renderOff();
+    stgEdit=false;stgMem=null;stgAvant="";stgInit();docFini();docRender();nvTout();$("#stgMsg").textContent="";liMem=null;liCharge();epMem=ofMem=null;renderEnt();renderOff();
     if(!enCompte){S.cvDeja=false;S.mode="none";S.cands=[];S.cv=null;S.kit={};S.cvLink="";S.cvForm={};S.lmForm={};oublieTape();remplir();renderCands();renderCV();}
     $("#effTxt").value="";$("#effTxt").hidden=true;$("#sauvTxt").value="";$("#sauvTxt").hidden=true;$("#sauvIn").value="";
     let fait=false;
