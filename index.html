@@ -2847,6 +2847,11 @@ textarea.fld{resize:vertical}
   #v-bilan tr,#v-bilan li{break-inside:avoid}
 }
 
+/* Mon compte (prototype) */
+#coCarte{grid-column:1/-1}
+.co-f{display:grid;gap:10px;max-width:520px}
+.co-code{margin:0;padding:12px 14px;border:2px dashed var(--line);border-radius:10px;background:var(--surface-2);font:600 20px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.04em;overflow-wrap:anywhere;user-select:all}
+
 /* Stage de BTS (version 31) */
 .stg-va{
   display:grid;
@@ -5250,6 +5255,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <p class="lead">Tout ce que tu écris ici reste sur ton appareil.</p>
       </div>
       <div class="legal">
+        <div class="card" id="coCarte" hidden><h2 class="sub" id="coT" tabindex="-1">Mon compte</h2><div class="grid gap-3" id="coZ"></div><p class="msg m-0" id="coMsg" role="status" tabindex="-1"></p></div>
         <div class="card" id="donInfo"><h2 class="sub">En trois lignes</h2><ul><li><b>Où elles sont</b>&nbsp;: dans ce navigateur, sur cet appareil, et nulle part ailleurs.</li><li><b>Qui les voit</b>&nbsp;: toi seul. Ni ton formateur, ni les autres apprenants, ni personne d'autre.</li><li><b>Garde ton fichier</b>&nbsp;: si tu changes d'appareil ou de navigateur, ou si ses données sont effacées, c'est ta seule copie.</li></ul></div>
         <div class="card" id="donTelCarte"><h2 class="sub">Télécharger mes données</h2><p class="msg m-0" id="donTelNote">Un seul fichier, avec ton CV guidé, ta lettre, ton fichier CV, ton suivi, tes notes d'entretien, tes textes LinkedIn, ta demande de stage, tes cases « Papiers », ton plan, ton quiz d'anglais, tes offres et tes entreprises gardées et ta commune.</p><div class="flex flex-wrap gap-2"><button class="btn primary" type="button" id="donTel">Télécharger mes données</button></div></div>
         <div class="card" id="donRecCarte"><h2 class="sub">Recharger mes données</h2><p class="msg m-0">Sur un autre appareil, choisis le fichier que tu as téléchargé. Un CV, une lettre ou des textes LinkedIn déjà remplis ici ne sont jamais remplacés&nbsp;: la page te le dit.</p><div class="flex flex-wrap gap-2"><button class="btn" type="button" id="importBtn">Recharger mes données</button><input type="file" id="importFile" accept="application/json,.json" hidden></div><p class="msg m-0">Pas de fichier&nbsp;? «&nbsp;Copier ma sauvegarde&nbsp;» et «&nbsp;Coller une sauvegarde&nbsp;» sont dans <a href="#candidatures">Mon suivi</a>.</p></div>
@@ -10594,13 +10600,141 @@ $("#effZone").addEventListener("click",async e=>{
     if(!fait){m.textContent="Ce navigateur n'a pas confirmé l'effacement. Par prudence, efface les données du site dans ses réglages, ou demande de l'aide à ton formateur.";m.focus();return;}
     keep.set("cap.efface.t",Date.now());
     m.textContent="Tout est effacé dans ce navigateur. Si tu as téléchargé des fichiers (CV, lettre, sauvegarde), ils sont toujours dans le dossier des téléchargements : sur un ordinateur partagé, supprime-les aussi. La page se recharge.";m.focus();
-    try{sessionStorage.setItem("cap.efface","1");}catch(x){}
+    try{sessionStorage.removeItem("cap.compte");sessionStorage.setItem("cap.efface","1");}catch(x){}
     setTimeout(()=>{try{location.reload();}catch(x){}},3000);
   }
 });
 try{if(sessionStorage.getItem("cap.efface")==="1"){sessionStorage.setItem("cap.efface","0");$("#effMsg").textContent="Tout a été effacé dans ce navigateur. Si tu as téléchargé des fichiers (CV, lettre, sauvegarde), ils sont toujours dans le dossier des téléchargements : sur un ordinateur partagé, supprime-les aussi.";}}catch(e){}
 renderKit();renderCV();cgFill();lmFill();renderCands();renderLot();renderEquip();
 if(location.hash==="#stages")setTimeout(stgInit,0);
+/* ---------- Mon compte (prototype) ---------- */
+/* COMPTE vide : aucune trace dans la page. Sinon, adresse du service sur le même site (compte/api.php).
+   Le dossier est chiffré ici avant l'envoi. Le service ne reçoit ni le pseudo en clair, ni le mot de passe, ni une clé. */
+const COMPTE="";
+const CO={v:"accueil",msg:"",occ:false,code:"",tmp:null,choix:null};
+const coLit=()=>{try{return JSON.parse(sessionStorage.getItem("cap.compte")||localStorage.getItem("cap.compte")||"null");}catch(e){return null;}};
+const coEcrit=s=>{try{sessionStorage.removeItem("cap.compte");localStorage.removeItem("cap.compte");if(s)(s.m?localStorage:sessionStorage).setItem("cap.compte",JSON.stringify(s));keep.set("cap.compte.partage",s&&!s.m?1:null);}catch(e){}};
+const coTx=new TextEncoder(),coB=b=>{let s="";const u=new Uint8Array(b);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s);},coD=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),coH=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+const coPs=s=>String(s||"").trim().toLowerCase().normalize("NFC"),CO_PS=/^[a-z0-9][a-z0-9._-]{3,29}$/;
+const coId=async p=>coH(await crypto.subtle.digest("SHA-256",coTx.encode("cap-alternance-aero/compte/"+p)));
+/* Deux clés séparées : l'une prouve l'accès au service, l'autre ouvre la clé du dossier et ne sort jamais d'ici */
+async function coDeux(brut,sel){const k=await crypto.subtle.importKey("raw",brut,"HKDF",false,["deriveBits"]),f=n=>crypto.subtle.deriveBits({name:"HKDF",hash:"SHA-256",salt:coTx.encode(sel),info:coTx.encode(n)},k,256);return {preuve:coH(await f("preuve")),cle:new Uint8Array(await f("cle"))};}
+async function coMdp(p,m){const k=await crypto.subtle.importKey("raw",coTx.encode(m.normalize("NFC")),"PBKDF2",false,["deriveBits"]),sel=await coId(p);return coDeux(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:coTx.encode(sel),iterations:600000},k,256),sel);}
+const coNet=c=>String(c||"").toUpperCase().replace(/[^A-Z0-9]/g,"").replace(/O/g,"0").replace(/[IL]/g,"1");
+const coSec=async(p,c)=>coDeux(coTx.encode(coNet(c)),await coId(p));
+async function coFerme(cle,octets,usage){const iv=crypto.getRandomValues(new Uint8Array(12)),k=await crypto.subtle.importKey("raw",cle,"AES-GCM",false,["encrypt"]);return coB(iv)+"."+coB(await crypto.subtle.encrypt({name:"AES-GCM",iv,additionalData:coTx.encode(usage)},k,octets));}
+async function coOuvre(cle,t,usage){const [a,b]=t.split("."),k=await crypto.subtle.importKey("raw",cle,"AES-GCM",false,["decrypt"]);return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:coD(a),additionalData:coTx.encode(usage)},k,coD(b)));}
+const coOctets=()=>coTx.encode(JSON.stringify(sauvegarde(true)));
+const coLire=async(cle,t)=>JSON.parse(new TextDecoder().decode(await coOuvre(cle,t,"dossier")));
+/* Tirage sans biais : 32 signes, sans I, L, O ni U */
+const coTire=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>"0123456789ABCDEFGHJKMNPQRSTVWXYZ"[x&31]).join("");
+const coCoupe=s=>s.match(/.{1,4}/g).join("-");
+function coSigne(){const {exporte,cv,...r}=sauvegarde(true);return crypto.subtle.digest("SHA-256",coTx.encode(JSON.stringify([r,cv&&[cv.nom,cv.maj,cv.taille]]))).then(coH);}
+function coVide(){const j=sauvegarde(false),n=x=>!!x&&Object.keys(x).length>0,li=j.linkedin||{};
+  return !(j.candidatures.length||S.cv||j.cv_lien||cgPlein(j.cv_form)||lmPlein(j.lm_form)||n(j.kit)||n(j.entretien)||n(j.stage)||j.offres_gardees.length||j.entreprises_gardees.length||n((j.documents||{}).ok)||(j.plan||{}).d||n((j.plan||{}).ok)||((j.quiz||{}).m||[]).length||["ap","ph","ck"].some(k=>n(li[k])));}
+async function coDit(action,o){let r,j;try{r=await fetch(COMPTE,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,...o}),cache:"no-store",credentials:"omit"});j=await r.json();}catch(e){throw new Error("reseau");}
+  if(!r.ok)throw new Error(j&&j.erreur||"service");return j;}
+const CO_ERR={reseau:"Pas de connexion au service. Ton travail reste sur cet appareil, réessaie plus tard.",acces:"Pseudo, mot de passe ou code incorrect. Après dix erreurs, il faut attendre 15 minutes.",attente:"Trop d'essais. Attends 15 minutes, puis recommence.",pris:"Ce pseudo est déjà pris. Choisis-en un autre.",session:"Tu n'es plus connecté. Reconnecte-toi pour continuer à enregistrer.",taille:"Ton dossier est trop lourd pour le compte. Remplace ton fichier CV par un PDF plus léger.",pret:"Ton espace s'ouvre encore. Réessaie dans un instant."};
+const coErr=e=>CO_ERR[e&&e.message]||"Le service ne répond pas comme prévu. Ton travail reste sur cet appareil, réessaie plus tard.";
+/* Oublie le dossier de cet appareil ; les autres onglets font de même (cap.efface.t) */
+async function coOublie(){clearTimeout(cgTimer);clearTimeout(lmTimer);clearTimeout(linkT);cgTimer=lmTimer=linkT=null;S.mode="none";stgMem=null;
+  const C=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("cap.")&&!["cap.rep","cap.lieux","cap.efface.t"].includes(k))C.push(k);}C.forEach(k=>localStorage.removeItem(k));sessionStorage.removeItem("cap.compte");
+  if(!IDB.db)await IDB.open();await IDB.vide();}
+/* Le dossier du compte remplace celui d'ici : on vide, on le pose en attente, on recharge, il est repris au démarrage */
+/* CO.fige : entre ce moment et le rechargement, la mémoire de la page porte encore l'ancien dossier. Rien ne doit partir, même à la fermeture. */
+async function coPrend(s,dossier,version){const j=await coLire(coD(s.k),dossier);CO.fige=true;await coOublie();await IDB.set("compte_attente",j);keep.set("cap.efface.t",Date.now());coEcrit({...s,v:version,sig:"",t:Date.now()});location.hash="#donnees";location.reload();}
+async function coGarde(force){const s=coLit();if(!s||CO.occ||CO.perime||CO.fige||CO.choix&&!force||pasPret())return;
+  CO.occ=true;try{const sig=await coSigne();if(!force&&(sig===s.sig||coVide()))return;const r=await coDit("garder",{jeton:s.j,version:s.v,dossier:await coFerme(coD(s.k),coOctets(),"dossier")});const a=coLit();if(a&&a.j===s.j){coEcrit({...a,v:r.version,sig,t:Date.now()});CO.msg="";CO.choix=null;}}
+  catch(e){if(e.message==="version"){CO.occ=false;await coRegarde();return;}if(e.message==="session"){coEcrit(null);CO.v="connecter";}CO.msg=coErr(e);}
+  finally{CO.occ=false;}coEtat();}
+/* Le compte a-t-il bougé depuis un autre appareil ? Rien d'écrit ici depuis : on prend. Sinon, l'apprenant choisit. */
+async function coRegarde(){const s=coLit();if(!s||CO.occ||CO.perime||CO.fige||CO.choix||pasPret())return;CO.occ=true;
+  try{const r=await coDit("lire",{jeton:s.j,version:s.v});
+    if(r.dossier){if(coVide()||await coSigne()===s.sig)await coPrend(s,r.dossier,r.version);else{CO.choix={dossier:r.dossier,version:r.version};CO.v="choix";coRend();toast("Deux versions de ton dossier : choisis dans « Mon compte »");}}}
+  catch(e){if(e.message==="session"){coEcrit(null);CO.v="connecter";}CO.msg=coErr(e);coEtat();}
+  finally{CO.occ=false;}}
+async function coEntre(p,m,cle,r){const s={p,k:coB(cle),j:r.jeton,m,v:r.version,sig:"",t:Date.now()};
+  if(coVide()){await coPrend(s,r.dossier,r.version);return true;}
+  coEcrit(s);CO.choix={dossier:r.dossier,version:r.version};CO.v="choix";return false;}
+/* Nouvelles serrures autour de la même clé de dossier : mot de passe et code de secours */
+async function coSerrures(p,m,cle){const code=coTire(20),a=await coMdp(p,m),b=await coSec(p,code);return {code,preuve:a.preuve,cle:await coFerme(a.cle,cle,"mdp"),preuve_s:b.preuve,cle_s:await coFerme(b.cle,cle,"secours")};}
+const coFaible=(p,m)=>m.length<12?"Il faut au moins 12 caractères.":!/\p{L}/u.test(m)||!/\d/.test(m)?"Mets au moins une lettre et un chiffre.":p&&m.toLowerCase().includes(p)?"Ton mot de passe ne doit pas contenir ton pseudo.":new Set(m).size<6?"Ce mot de passe se répète trop.":"";
+const coCh=(id,l,t,ac,aide)=>`<label class="f" for="${id}">${l}<input class="fld" id="${id}" type="${t}" autocomplete="${ac}" autocapitalize="none" spellcheck="false" required${aide?` aria-describedby="${id}A"`:""}></label>${aide?`<p class="msg m-0" id="${id}A">${aide}</p>`:""}`;
+const coCase=(id,t)=>`<div class="checks"><label for="${id}"><input type="checkbox" id="${id}"><span>${t}</span></label></div>`;
+const coBt=(id,t,c)=>`<button class="btn${c?" "+c:""}" type="button" id="${id}">${t}</button>`;
+const CO_MOI="<b>Cet appareil est à moi.</b> Laisse vide sur un ordinateur du centre ou d'un ami.",CO_MA="12 caractères au moins, avec une lettre et un chiffre. Un mot de passe que tu n'utilises nulle part ailleurs.";
+const coMontre=`<div class="flex flex-wrap gap-2"><button class="linkbtn" type="button" id="co-voir" aria-pressed="false">Afficher le mot de passe</button>`;
+const CO_VUES={
+  accueil:()=>`<p class="msg m-0">Facultatif. Un compte te permet de retrouver ton dossier sur un autre appareil. Tout le site marche aussi sans.</p><ul><li>Un pseudo et un mot de passe. Pas de nom, pas d'e-mail.</li><li>Ton dossier est chiffré avant de partir&nbsp;: ni ton formateur ni l'éditeur du site ne peuvent le lire.</li></ul>${keep.get("cap.compte.partage")?`<p class="msg m-0"><b>Un dossier est resté ouvert sur cet appareil.</b> S'il n'est pas à toi, efface-le avec «&nbsp;Tout effacer sur cet appareil&nbsp;», plus bas.</p>`:""}<div class="flex flex-wrap gap-2">${coBt("co-vc","Créer mon compte","primary")}${coBt("co-vo","Me connecter")}</div>`,
+  creer:()=>`<form id="co-fc" class="co-f">${coCh("co-p","Pseudo","text","username","4 à 30 signes&nbsp;: lettres sans accent, chiffres, point ou tiret. Pas ton nom.")}${coCh("co-m","Mot de passe","password","new-password",CO_MA)}${coMontre}<button class="linkbtn" type="button" id="co-prop">M'en proposer un</button></div>${coCase("co-15","<b>J'ai 15 ans ou plus.</b> Avant 15 ans, garde ton fichier avec «&nbsp;Télécharger mes données&nbsp;».")}${coCase("co-moi",CO_MOI)}<div class="flex flex-wrap gap-2"><button class="btn primary" type="submit">Créer mon compte</button>${coBt("co-va","Retour")}</div></form>`,
+  connecter:()=>`<form id="co-fo" class="co-f">${coCh("co-p","Pseudo","text","username")}${coCh("co-m","Mot de passe","password","current-password")}${coMontre}</div>${coCase("co-moi",CO_MOI)}<div class="flex flex-wrap gap-2"><button class="btn primary" type="submit">Me connecter</button>${coBt("co-va","Retour")}</div><button class="linkbtn" type="button" id="co-vs">Mot de passe oublié</button></form>`,
+  secours:()=>`<form id="co-fs" class="co-f"><p class="msg m-0">Il te faut le code de secours donné à la création du compte. Sans lui, personne ne peut rouvrir ton dossier&nbsp;: c'est le prix du chiffrement.</p>${coCh("co-p","Pseudo","text","username")}${coCh("co-c","Code de secours","text","off")}${coCh("co-m","Nouveau mot de passe","password","new-password",CO_MA)}${coMontre}</div>${coCase("co-moi",CO_MOI)}<div class="flex flex-wrap gap-2"><button class="btn primary" type="submit">Changer mon mot de passe</button>${coBt("co-vo","Retour")}</div></form>`,
+  changer:()=>`<form id="co-fg" class="co-f"><p class="msg m-0">Tes autres appareils seront déconnectés et tu recevras un nouveau code de secours.</p>${coCh("co-a","Mot de passe actuel","password","current-password")}${coCh("co-m","Nouveau mot de passe","password","new-password",CO_MA)}${coMontre}</div><div class="flex flex-wrap gap-2"><button class="btn primary" type="submit">Changer</button>${coBt("co-va","Annuler")}</div></form>`,
+  code:()=>`<p class="msg m-0"><b>Note ton code de secours.</b> Il sert si tu oublies ton mot de passe. Il ne sera plus jamais affiché.</p><p class="co-code" id="co-code">${CO.code}</p><div class="flex flex-wrap gap-2">${coBt("co-cop","Copier le code")}</div>${coCase("co-note","Je l'ai noté ailleurs que sur cet appareil.")}<div class="flex flex-wrap gap-2"><button class="btn primary" type="button" id="co-fin" disabled>Continuer</button></div>`,
+  choix:()=>`<p class="msg m-0"><b>Deux versions de ton dossier.</b> Celle de cet appareil et celle de ton compte sont différentes. Celle que tu ne gardes pas sera perdue&nbsp;: dans le doute, télécharge d'abord tes données plus bas.</p><p class="msg m-0" id="co-dif"></p><div class="flex flex-wrap gap-2">${coBt("co-pc","Prendre celle du compte","primary")}${coBt("co-pi","Garder celle de cet appareil")}</div>`,
+  sortir:()=>`<p class="msg m-0"><b>Ton dossier doit-il rester sur cet appareil&nbsp;?</b> Il reste dans ton compte dans les deux cas.</p><div class="flex flex-wrap gap-2">${coBt("co-se","Me déconnecter et l'effacer d'ici","primary")}${coLit()&&coLit().m?coBt("co-sg","Me déconnecter et le laisser"):""}${coBt("co-va","Annuler")}</div>`,
+  supprimer:()=>`<form id="co-fd" class="co-f"><p class="msg m-0"><b>Supprimer ton compte&nbsp;?</b> Le dossier en ligne est effacé tout de suite. Celui de cet appareil reste.</p>${coCh("co-m","Mot de passe","password","current-password")}<div class="flex flex-wrap gap-2"><button class="btn danger" type="submit">Supprimer mon compte</button>${coBt("co-va","Annuler")}</div></form>`,
+  ouvert:()=>`<p class="m-0">Connecté&nbsp;: <b>${esc((coLit()||{}).p)}</b></p><p class="msg m-0" id="co-t"></p><div class="flex flex-wrap gap-2">${coBt("co-g","Enregistrer maintenant","primary")}${coBt("co-vx","Me déconnecter")}</div><div class="flex flex-wrap gap-2"><button class="linkbtn" type="button" id="co-vg">Changer mon mot de passe</button><button class="linkbtn" type="button" id="co-vd">Supprimer mon compte</button></div>`};
+function coEtat(){const v=coVue();if(CO.vu!==v){coRend();return;}$("#coMsg").textContent=CO.msg;const s=coLit(),t=$("#co-t");if(t&&s)coSigne().then(x=>{t.textContent=x===s.sig?"Dossier enregistré dans ton compte à "+new Date(s.t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})+". La suite s'enregistre toute seule.":coVide()?"Ton dossier est vide pour l'instant. Il s'enregistrera tout seul dès que tu écriras.":"Des changements ne sont pas encore dans ton compte.";});}
+const coVue=()=>coLit()?(["code","choix","changer","sortir","supprimer"].includes(CO.v)?CO.v:"ouvert"):["creer","connecter","secours"].includes(CO.v)?CO.v:"accueil";
+function coRend(foyer){const v=coVue();CO.vu=v;$("#coZ").innerHTML=CO_VUES[v]();$("#coMsg").textContent=CO.msg;
+  if(v==="choix"){const c=CO.choix,s=coLit();coLire(coD(s.k),c.dossier).then(j=>{const n=L=>L.length+" candidature"+(L.length>1?"s":"");const p=$("#co-dif");if(p)p.textContent="Compte : "+n(j.candidatures||[])+", enregistré le "+new Date(j.exporte).toLocaleString("fr-FR",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})+". Cet appareil : "+n(S.cands)+".";}).catch(()=>{});}
+  coEtat();if(foyer){const x=$("#coZ input")||$("#coT");x.focus();}}
+function coVa(v,msg){CO.v=v;CO.msg=msg||"";coRend(true);}
+async function coFait(bt,fn){if(CO.occ)return;if(pasPret()){CO.msg=CO_ERR.pret;coEtat();return;}CO.occ=true;if(bt)bt.disabled=true;$("#coMsg").textContent="Un instant…";
+  try{await fn();}catch(e){CO.msg=coErr(e);$("#coMsg").textContent=CO.msg;$("#coMsg").focus();}finally{CO.occ=false;if(bt&&bt.isConnected)bt.disabled=false;}}
+const coDire=t=>{CO.msg=t;$("#coMsg").textContent=t;$("#coMsg").focus();};
+function coInit(){
+  $("#coCarte").hidden=false;$("#donInfo").innerHTML=`<h2 class="sub">En trois lignes</h2><ul><li><b>Où elles sont</b>&nbsp;: dans ce navigateur. Si tu crées un compte, une copie chiffrée est aussi en ligne.</li><li><b>Qui les lit</b>&nbsp;: toi seul. Ni ton formateur, ni les autres apprenants, ni l'éditeur du site.</li><li><b>Sans compte, garde ton fichier</b>&nbsp;: si tu changes d'appareil ou de navigateur, c'est ta seule copie.</li></ul>`;
+  $("#v-donnees h1").textContent=$("#n-donnees").textContent="Mon compte et mes données";$("#v-donnees .lead").textContent="Ton dossier reste sur ton appareil. Avec un compte, tu le retrouves ailleurs.";$("#d-donnees span").textContent="Compte";
+  const z=$("#coZ"),val=i=>$("#"+i).value,coche=i=>$("#"+i).checked;
+  z.addEventListener("submit",e=>{e.preventDefault();const f=e.target.id,b=e.target.querySelector("[type=submit]");
+    const p=$("#co-p")?coPs(val("co-p")):(coLit()||{}).p,m=val("co-m"),neuf=["co-fc","co-fs","co-fg"].includes(f);
+    if($("#co-p")&&!CO_PS.test(p)){coDire("Le pseudo doit avoir 4 à 30 signes : lettres sans accent, chiffres, point ou tiret.");return;}
+    if(neuf){const w=coFaible(p,m);if(w){coDire(w);return;}}
+    if(f==="co-fc"&&!coche("co-15")){coDire("Le compte est réservé aux 15 ans et plus. Sans compte, « Télécharger mes données » garde ton dossier.");return;}
+    coFait(b,async()=>{
+      if(f==="co-fc"){const cle=crypto.getRandomValues(new Uint8Array(32)),moi=coche("co-moi"),{code,...x}=await coSerrures(p,m,cle),sig=await coSigne();
+        const r=await coDit("creer",{id:await coId(p),...x,dossier:await coFerme(cle,coOctets(),"dossier"),long:moi});
+        coEcrit({p,k:coB(cle),j:r.jeton,m:moi,v:r.version,sig,t:Date.now()});CO.code=coCoupe(code);coVa("code");}
+      else if(f==="co-fo"){const moi=coche("co-moi"),a=await coMdp(p,m),r=await coDit("ouvrir",{id:await coId(p),preuve:a.preuve,long:moi});
+        if(!await coEntre(p,moi,await coOuvre(a.cle,r.cle,"mdp"),r))coVa("choix");}
+      else if(f==="co-fs"){const moi=coche("co-moi"),a=await coSec(p,val("co-c")),r=await coDit("secours",{id:await coId(p),preuve:a.preuve,long:moi}),cle=await coOuvre(a.cle,r.cle_s,"secours"),{code,preuve,preuve_s,...x}=await coSerrures(p,m,cle);
+        const r2=await coDit("changer",{jeton:r.jeton,par:"secours",preuve:a.preuve,n_preuve:preuve,n_preuve_s:preuve_s,...x,long:moi});
+        CO.code=coCoupe(code);coEcrit({p,k:coB(cle),j:r2.jeton,m:moi,v:r.version,sig:"",t:Date.now()});CO.tmp={dossier:r.dossier,version:r.version};CO.choix=CO.tmp;coVa("code");}
+      else if(f==="co-fg"){const s=coLit(),a=await coMdp(p,val("co-a")),{code,preuve,preuve_s,...x}=await coSerrures(p,m,coD(s.k)),r=await coDit("changer",{jeton:s.j,preuve:a.preuve,n_preuve:preuve,n_preuve_s:preuve_s,...x,long:s.m});
+        coEcrit({...s,j:r.jeton});CO.code=coCoupe(code);coVa("code");}
+      else if(f==="co-fd"){const s=coLit(),a=await coMdp(p,m);await coDit("supprimer",{jeton:s.j,preuve:a.preuve});coEcrit(null);coVa("accueil","Compte supprimé. Ton dossier reste sur cet appareil.");}
+    });});
+  z.addEventListener("input",()=>{if(!CO.occ&&CO.msg){CO.msg="";$("#coMsg").textContent="";}});
+  z.addEventListener("change",e=>{if(e.target.id==="co-note")$("#co-fin").disabled=!e.target.checked;});
+  z.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const i=b.id,v={"co-vc":"creer","co-vo":"connecter","co-vs":"secours","co-vg":"changer","co-vd":"supprimer","co-vx":"sortir","co-va":coLit()?"ouvert":"accueil"}[i];
+    if(v){if(!CO.occ)coVa(v);return;}
+    if(i==="co-voir"){const x=$("#co-m"),o=x.type==="password";x.type=o?"text":"password";b.setAttribute("aria-pressed",String(o));b.textContent=o?"Masquer le mot de passe":"Afficher le mot de passe";}
+    else if(i==="co-prop"){let m;do m=coCoupe(coTire(16)).toLowerCase();while(coFaible("",m));$("#co-m").value=m;$("#co-m").type="text";$("#co-voir").textContent="Masquer le mot de passe";$("#co-voir").setAttribute("aria-pressed","true");coDire("Mot de passe proposé : note-le avant de continuer.");}
+    else if(i==="co-cop")copyText(CO.code,"Code copié");
+    else if(i==="co-fin"){CO.code="";if(CO.tmp){const c=CO.tmp;CO.tmp=null;if(coVide())coFait(b,()=>coPrend(coLit(),c.dossier,c.version));else coVa("choix");}else coVa("ouvert");}
+    else if(i==="co-g")coFait(b,async()=>{CO.occ=false;await coGarde(true);});
+    else if(i==="co-pc")coFait(b,()=>coPrend(coLit(),CO.choix.dossier,CO.choix.version));
+    else if(i==="co-pi")coFait(b,async()=>{const s=coLit();coEcrit({...s,v:CO.choix.version});CO.occ=false;await coGarde(true);if(!CO.choix)coVa("ouvert","Le dossier de cet appareil est maintenant dans ton compte.");});
+    else if(i==="co-sg")coFait(b,async()=>{const s=coLit();CO.occ=false;await coGarde();await coDit("fermer",{jeton:s.j}).catch(()=>{});coEcrit(null);coVa("accueil","Tu es déconnecté. Ton dossier reste sur cet appareil.");});
+    /* Jamais d'effacement tant que les derniers changements ne sont pas dans le compte */
+    else if(i==="co-se")coFait(b,async()=>{const s=coLit();CO.occ=false;await coGarde();const a=coLit();if(!a||CO.choix||!coVide()&&await coSigne()!==a.sig)throw new Error("reste");CO.fige=true;await coDit("fermer",{jeton:s.j}).catch(()=>{});await coOublie();keep.set("cap.efface.t",Date.now());sessionStorage.setItem("cap.compte.sorti","1");location.reload();});
+  });
+  CO_ERR.reste="Tes derniers changements ne sont pas encore dans ton compte : rien n'a été effacé. Vérifie ta connexion et recommence.";
+  coRend();
+  (async()=>{while(pasPret())await new Promise(r=>setTimeout(r,100));
+    if(sessionStorage.getItem("cap.compte.sorti")){sessionStorage.removeItem("cap.compte.sorti");CO.msg="Tu es déconnecté et ton dossier est effacé de cet appareil.";}
+    const j=IDB.db&&await IDB.get("compte_attente");
+    if(j){try{await reprendre(j);await IDB.set("compte_attente",null);const s=coLit();if(s)coEcrit({...s,sig:await coSigne()});CO.msg="Ton dossier est là, à jour.";}catch(e){CO.msg="Ton dossier est arrivé mais n'a pas pu être affiché. Recharge la page.";}}
+    else await coRegarde();
+    coRend();CO.pret=true;setInterval(()=>{if(document.visibilityState==="visible")coGarde();},15000);})();
+  /* Le même dossier a été enregistré depuis un autre onglet : celui-ci n'écrit plus, et se recharge quand on y revient */
+  addEventListener("storage",e=>{if(e.key==="cap.compte"&&coLit())CO.perime=true;});
+  document.addEventListener("visibilitychange",()=>{if(CO.perime&&document.visibilityState==="visible"){location.reload();return;}if(CO.pret){if(document.visibilityState==="hidden")coGarde();else coRegarde();}});
+  addEventListener("hashchange",()=>{if(location.hash==="#donnees")coEtat();});
+}
+if(COMPTE&&window.isSecureContext&&crypto.subtle)coInit();
 /* Page rechargée avec une fenêtre ouverte : son étape est consommée */
 if(etat().cap){S.hist=true;histFerme();}
 copieAppareil();
