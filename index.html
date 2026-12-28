@@ -7,6 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icones/icone-192.png">
 <link rel="apple-touch-icon" href="icones/icone-180.png">
+<meta name="apple-mobile-web-app-title" content="Cap Aéro">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style>
 <script>
 window.CAP_SITE="github";
@@ -2847,6 +2848,13 @@ textarea.fld{resize:vertical}
   #v-bilan tr,#v-bilan li{break-inside:avoid}
 }
 
+/* Installer l'application (version 70) */
+.ins-ic{display:inline-block;width:20px;height:20px;vertical-align:-4px}
+.ins-nc{white-space:nowrap}
+#v-installer .card ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.ins-url{overflow-wrap:anywhere;user-select:all}
+@media (min-width:960px){.tabs a.ins-m{display:none}}
+
 /* Stage de BTS (version 31) */
 .stg-va{
   display:grid;
@@ -4055,6 +4063,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <a href="#copilote" id="n-kero" data-g="kero">Kéro</a>
     <a href="#equipage" id="n-equipage" data-g="equipage">Équipage <b id="tEq">0</b></a>
     <a href="#donnees" id="n-donnees" data-g="donnees">Mes données</a>
+    <a class="ins-m" href="#installer" id="n-installer" data-g="installer" hidden>Installer l'application</a>
     <a href="#suivi" data-g="suivi" id="tabSuivi" hidden>Suivi formateur</a>
   </nav>
 </div>
@@ -5184,7 +5193,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
       </div>
       <div class="steps">
         <div class="card"><h2 class="sub">Te faire connaître</h2><ul><li>Dis à ton formateur que tu es prêt&nbsp;: la page ne lui envoie rien, c'est toi qui lui parles</li><li>Montre-lui ton CV, ta lettre ou ton suivi quand tu veux un avis&nbsp;: ils restent sur ton appareil</li><li>Un mot inconnu dans une fiche&nbsp;? Cherche-le dans le <a class="lien" href="#lexique">Lexique</a></li></ul></div>
-        <div class="card"><h2 class="sub">Garder la page sur ton téléphone</h2><ul><li>Android, dans Chrome&nbsp;: menu à trois points, puis «&nbsp;Ajouter à l'écran d'accueil&nbsp;»</li><li>iPhone, dans Safari&nbsp;: bouton Partager, puis «&nbsp;Sur l'écran d'accueil&nbsp;»</li><li>La page s'ouvre ensuite d'un geste</li></ul></div>
+        <div class="card"><h2 class="sub">L'application sur ton téléphone</h2><p class="m-0">Le site s'installe comme une application, sur iPhone et sur Android. Il s'ouvre alors d'un geste, en plein écran.</p><p class="m-0"><a class="lien" href="#installer">Voir comment l'installer</a></p></div>
         <div class="card"><h2 class="sub">Préparer le dossier</h2><ul><li>CV d'une page, avec ton diplôme préparé (Bac pro ou BTS Aéronautique) et le rythme d'alternance</li><li>Lettre de motivation adaptée à chaque entreprise</li><li>Derniers bulletins et attestation d'inscription du CFA</li><li>Papiers à réunir pour un stage ou un contrat&nbsp;: la liste à cocher est dans <a class="lien" href="#documents">Papiers</a></li></ul></div>
         <div class="card"><h2 class="sub">Cibler</h2><ul><li>Commence par les fiches «&nbsp;Bac pro Aéro vu&nbsp;» ou «&nbsp;BTS Aéro vu&nbsp;», puis «&nbsp;Alternance confirmée&nbsp;»</li><li>Filtre par région selon ta mobilité&nbsp;: le temps de trajet compte, et un logement loin de chez toi aussi</li><li>Note le métier visé&nbsp;: structure, systèmes, avionique, moteurs, méthodes</li></ul></div>
         <div class="card"><h2 class="sub">Postuler</h2><ul><li>Suis le lien «&nbsp;Pour candidater&nbsp;» de la fiche&nbsp;: page recrutement de l'entreprise ou candidature simplifiée sur La bonne alternance</li><li>Ajoute chaque envoi dans «&nbsp;Mes candidatures&nbsp;» le jour même</li><li>Garde la référence de l'offre dans les notes</li></ul></div>
@@ -5241,6 +5250,56 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
       </div>
     </div>
   </section>
+  <!-- INSTALLER L'APPLICATION (version 70) -->
+  <section id="v-installer" data-view hidden>
+    <div class="grid gap-3.5">
+      <div class="view-head">
+        <h1 tabindex="-1">Installer l'application</h1>
+        <p class="lead">Une icône sur ton téléphone, et le site s'ouvre en plein écran.</p>
+      </div>
+      <div class="card" id="insEtat" role="status" hidden></div>
+      <div class="card" id="insBtnC" hidden>
+        <h2 class="sub">En un geste</h2>
+        <p class="m-0">Ton navigateur sait installer l'application. Il te demandera de confirmer.</p>
+        <div class="flex flex-wrap gap-2"><button class="btn primary" type="button" id="insBtn">Installer l'application</button></div>
+      </div>
+      <div class="card" id="insAvant" hidden>
+        <h2 class="sub">Avant, garde ce que tu as écrit</h2>
+        <p class="m-0">Sur iPhone et iPad, l'application a sa propre mémoire. Ton CV et ton suivi déjà remplis ici n'y passent pas tout seuls.</p>
+        <ul><li>Dans <a class="lien" href="#donnees">Mes données</a>, touche «&nbsp;Télécharger mes données&nbsp;»</li><li>Installe l'application, puis ouvre-la avec son icône</li><li>Dans l'application, va dans «&nbsp;Mes données&nbsp;», puis «&nbsp;Recharger mes données&nbsp;» et choisis ton fichier</li></ul>
+      </div>
+      <div class="grid gap-3.5" id="insL">
+        <div class="card" id="ins-ios"><h2 class="sub">Sur iPhone et iPad</h2>
+          <ul>
+            <li>Ouvre ce site dans Safari</li>
+            <li>Touche le bouton Partager, un carré avec une <span class="ins-nc">flèche <svg class="ins-ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 10H6v10.5h12V10h-2M12 15V3.5M8.5 7L12 3.5 15.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>. Tu ne le vois pas&nbsp;? Touche d'abord le bouton du menu, à côté de l'adresse du site, puis «&nbsp;Partager&nbsp;»</li>
+            <li>Fais défiler la liste et touche «&nbsp;Sur l'écran d'accueil&nbsp;». Il n'y est pas&nbsp;? Tout en bas, touche «&nbsp;Modifier les actions&nbsp;» pour l'ajouter</li>
+            <li>Si tu vois «&nbsp;Ouvrir comme app web&nbsp;», laisse-le activé</li>
+            <li>Touche «&nbsp;Ajouter&nbsp;»</li>
+          </ul>
+          <p class="msg m-0">Avec Chrome sur iPhone&nbsp;: bouton Partager, à droite de l'adresse, puis «&nbsp;Ajouter à l'écran d'accueil&nbsp;».</p>
+        </div>
+        <div class="card" id="ins-android"><h2 class="sub">Sur Android</h2>
+          <ul>
+            <li>Ouvre ce site dans Chrome</li>
+            <li>Touche les trois points, à droite de l'adresse</li>
+            <li>Touche «&nbsp;Installer et créer un raccourci&nbsp;», puis «&nbsp;Installer&nbsp;»</li>
+          </ul>
+          <p class="msg m-0">Les mots changent selon le téléphone&nbsp;: tu peux lire «&nbsp;Installer l'application&nbsp;» ou «&nbsp;Ajouter à l'écran d'accueil&nbsp;».</p>
+        </div>
+        <div class="card" id="ins-ordi"><h2 class="sub">Sur ordinateur</h2>
+          <p class="m-0">Le plus utile est de l'installer sur ton téléphone&nbsp;: ouvre cette adresse dessus.</p>
+          <p class="m-0"><b class="ins-url" id="insUrl"></b></p>
+          <p class="m-0">Sur ton propre ordinateur, Chrome et Edge montrent une icône d'installation dans la barre d'adresse. Sur un ordinateur du centre, ne l'installe pas.</p>
+        </div>
+      </div>
+      <div class="card"><h2 class="sub">Ce qu'il faut savoir</h2>
+        <ul><li>C'est gratuit et sans compte. L'application ne vient ni de l'App Store ni de Google Play</li><li>Elle se met à jour seule quand tu l'ouvres avec du réseau</li><li>Sans réseau, tu retrouves les entreprises et ton dossier. Les liens vers les sites des entreprises demandent une connexion</li><li>Si tu supprimes l'application, tu peux perdre ce que tu y as écrit&nbsp;: télécharge d'abord <a class="lien" href="#donnees">tes données</a></li></ul>
+        <p class="msg m-0">Étapes lues le 28/12/2026 dans l'<a class="lien" href="https://support.apple.com/fr-fr/guide/iphone/iphea86e5236/ios" target="_blank" rel="noopener">aide d'Apple</a> et l'<a class="lien" href="https://support.google.com/chrome/answer/9658361?hl=fr" target="_blank" rel="noopener">aide de Chrome</a>.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- CONFIDENTIALITÉ -->
   <!-- MES DONNÉES (version 44) -->
   <section id="v-donnees" data-view hidden>
@@ -5271,7 +5330,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <div class="card"><h2 class="sub">Qui s'en occupe</h2><ul><li>Ton formateur, pour ton centre de formation. C'est ton premier contact.</li><li>Ce site est hébergé par GitHub (GitHub Pages), qui reçoit comme tout hébergeur l'adresse IP de ta connexion internet. Aucun compte n'est demandé.</li><li>Cette page est un service pédagogique indépendant des entreprises citées.</li></ul></div>
         <div class="card" id="mentions"><h2 class="sub" id="mentionsT" tabindex="-1">Mentions légales</h2><ul><li>Éditeur de la page (nom, adresse, téléphone)&nbsp;: à compléter par le centre.</li><li>Directeur de la publication&nbsp;: à compléter par le centre.</li><li>Contact&nbsp;: à compléter par le centre. En attendant, passe par ton formateur.</li><li>Hébergeur de ce site&nbsp;: GitHub (GitHub Pages). GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis. En Europe&nbsp;: GitHub B.V., Prins Bernhardplein 200, Amsterdam 1097JB, Pays-Bas. Adresses lues le 20/12/2026 dans sa <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">déclaration de confidentialité</a>. Téléphone&nbsp;: à compléter.</li></ul></div>
         <div class="card"><h2 class="sub">Ce que la page enregistre</h2><ul><li>Rien de ce que tu écris n'est enregistré en ligne. Ton CV, ta lettre, tes textes LinkedIn, ta check-list et ton suivi restent dans le navigateur de cet appareil, et personne d'autre ne les voit, ton formateur compris.</li><li>La page n'a ni tableau public, ni liste d'apprenants, ni suivi lu par ton formateur.</li><li>Pour retrouver ton travail sur un autre appareil, télécharge ton fichier dans <a href="#donnees">Mes données</a>.</li></ul></div>
-        <div class="card" id="appCarte"><h2 class="sub">Sur cet appareil</h2><ul><li>Ce navigateur garde ta commune, tes offres et tes entreprises gardées, tes cartes d'entretien, tes textes LinkedIn, ta liste, ta demande de stage, tes cases «&nbsp;Papiers&nbsp;», ton plan, ton quiz d'anglais, ton CV guidé, ta lettre, ton fichier CV et ton suivi.</li><li>Ta commune, pour calculer les distances (cap.commune).</li><li>Les offres que tu gardes avec le cœur, et celles déjà affichées à ta dernière visite, pour signaler les nouvelles (cap.offres).</li><li>Les entreprises que tu gardes avec le cœur (cap.entreprises).</li><li>Tes cartes d'entretien&nbsp;: avancement, notes, liste de la veille et résultat du dernier entretien blanc, sans aucun son (cap.entretien).</li><li>Tes textes LinkedIn&nbsp;: «&nbsp;À propos&nbsp;», phrases par entreprise, diplôme, spécialité et date choisis, cases cochées (cap.linkedin).</li><li>Ta liste «&nbsp;Avant d'envoyer&nbsp;» et ta demande de stage (cap.stage).</li><li>Les papiers cochés dans «&nbsp;Papiers&nbsp;», sans aucun fichier (cap.docs).</li><li>Ton plan&nbsp;: jour de départ et cases cochées (cap.plan). Ton quiz d'anglais&nbsp;: réponses du jour et mots ratés (cap.quiz).</li><li>Des réglages d'affichage&nbsp;: encart «&nbsp;Par où commencer&nbsp;» fermé, notes déjà lues, étape en cours du CV guidé et de la lettre (cap.debut, cap.mode, cap.cvEtape, cap.lmEtape).</li><li>Ton CV guidé, tes lettres et les annonces que tu y colles, ton fichier CV et ton suivi sont dans la base du navigateur (IndexedDB «&nbsp;cap-alternance-aero&nbsp;»).</li><li>Une copie du répertoire public et des coordonnées des communes, pour afficher la liste sans attendre et sans réseau (cap.rep, cap.lieux). Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Un signal qui prévient tes autres onglets quand tu effaces tout (cap.efface.t, cap.efface).</li><li>Ce site garde une copie de la page, du répertoire et de l'outil PDF dans le cache du navigateur, pour marcher sans réseau. Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Sur un ordinateur du centre ou d'un ami, efface tout avant de partir&nbsp;: sinon la personne suivante les voit.</li><li>Pour télécharger tes données, les recharger ou tout effacer&nbsp;: <a href="#donnees">Mes données</a>.</li></ul></div>
+        <div class="card" id="appCarte"><h2 class="sub">Sur cet appareil</h2><ul><li>Ce navigateur garde ta commune, tes offres et tes entreprises gardées, tes cartes d'entretien, tes textes LinkedIn, ta liste, ta demande de stage, tes cases «&nbsp;Papiers&nbsp;», ton plan, ton quiz d'anglais, ton CV guidé, ta lettre, ton fichier CV et ton suivi.</li><li>Ta commune, pour calculer les distances (cap.commune).</li><li>Les offres que tu gardes avec le cœur, et celles déjà affichées à ta dernière visite, pour signaler les nouvelles (cap.offres).</li><li>Les entreprises que tu gardes avec le cœur (cap.entreprises).</li><li>Tes cartes d'entretien&nbsp;: avancement, notes, liste de la veille et résultat du dernier entretien blanc, sans aucun son (cap.entretien).</li><li>Tes textes LinkedIn&nbsp;: «&nbsp;À propos&nbsp;», phrases par entreprise, diplôme, spécialité et date choisis, cases cochées (cap.linkedin).</li><li>Ta liste «&nbsp;Avant d'envoyer&nbsp;» et ta demande de stage (cap.stage).</li><li>Les papiers cochés dans «&nbsp;Papiers&nbsp;», sans aucun fichier (cap.docs).</li><li>Ton plan&nbsp;: jour de départ et cases cochées (cap.plan). Ton quiz d'anglais&nbsp;: réponses du jour et mots ratés (cap.quiz).</li><li>Des réglages d'affichage&nbsp;: encart «&nbsp;Par où commencer&nbsp;» fermé, notes déjà lues, étape en cours du CV guidé et de la lettre (cap.debut, cap.mode, cap.cvEtape, cap.lmEtape).</li><li>Si tu as déjà ouvert l'aide pour installer l'application (cap.app).</li><li>Ton CV guidé, tes lettres et les annonces que tu y colles, ton fichier CV et ton suivi sont dans la base du navigateur (IndexedDB «&nbsp;cap-alternance-aero&nbsp;»).</li><li>Une copie du répertoire public et des coordonnées des communes, pour afficher la liste sans attendre et sans réseau (cap.rep, cap.lieux). Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Un signal qui prévient tes autres onglets quand tu effaces tout (cap.efface.t, cap.efface).</li><li>Ce site garde une copie de la page, du répertoire et de l'outil PDF dans le cache du navigateur, pour marcher sans réseau. Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Sur un ordinateur du centre ou d'un ami, efface tout avant de partir&nbsp;: sinon la personne suivante les voit.</li><li>Pour télécharger tes données, les recharger ou tout effacer&nbsp;: <a href="#donnees">Mes données</a>.</li></ul></div>
         <div class="card"><h2 class="sub">Qui voit quoi</h2><ul><li>Ton CV, ta lettre, tes textes LinkedIn et ton suivi&nbsp;: toi seul, sur ton appareil.</li><li>Ton formateur ne voit rien de ce que tu écris ici&nbsp;: c'est toi qui lui montres ce que tu veux.</li><li>Les autres apprenants ne voient rien de toi&nbsp;: la page n'affiche ni nom, ni classement.</li></ul></div>
         <div class="card"><h2 class="sub">Intelligence artificielle</h2><ul><li>Sur ce site, Kéro répond seulement avec les réponses de la page, sans IA. Aucune de tes questions n'est envoyée à une IA.</li><li>Kéro ne lit pas le fichier PDF ou Word que tu déposes. Depuis ce site, ton CV guidé et ta lettre ne sont envoyés à aucune IA.</li><li>Kéro peut se tromper&nbsp;: vérifie avec ton formateur.</li><li>Rien n'est envoyé à une entreprise par l'IA ni par ton formateur&nbsp;: c'est toi qui envoies chaque candidature.</li></ul></div>
         <div class="card"><h2 class="sub">À qui tes données sont transmises</h2><ul><li>Aux entreprises&nbsp;: uniquement les pièces de la candidature que tu envoies toi-même, depuis ta propre messagerie.</li><li>À GitHub (GitHub, Inc., États-Unis)&nbsp;: il héberge ce site et reçoit comme tout hébergeur l'adresse IP de ta connexion internet, pas ton nom ni ton e-mail.</li><li>GitHub a des serveurs hors de l'Union européenne.</li><li>À LinkedIn et aux autres sites&nbsp;: seulement si tu ouvres un lien. Leurs propres règles s'appliquent alors.</li><li>La page ne contient ni publicité ni outil de mesure d'audience ajouté par le formateur.</li></ul></div>
@@ -5288,7 +5347,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <p>Service pédagogique indépendant, sans affiliation ni partenariat avec les entreprises citées, le ministère des Armées, l'Armée de l'Air et de l'Espace, la Patrouille de France ou les unités dont l'insigne figure ici pour les identifier. Les noms, marques et logos appartiennent à leurs propriétaires.</p>
     <p class="credits" id="credits">Photos de la Patrouille de France, Wikimedia Commons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Patrouille_de_France_at_Paris_Air_Show_2019_(2).jpg" target="_blank" rel="noopener">Salon du Bourget 2019</a>, Ibex73, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:Dassault-Dornier_Alpha_Jets_-_Duxford_Air_Festival_2018_-_2.jpg" target="_blank" rel="noopener">Duxford 2018</a>, Colin, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:AirExpo_2014_-_PAF_09.jpg" target="_blank" rel="noopener">AirExpo 2014</a>, Don-vip, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:RIAS_2014_Patrouille_de_France_01.jpg" target="_blank" rel="noopener">RIAS 2014</a>, Oren Rozen, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Photo du Rafale Solo Display&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Dassault_Rafale_del_Rafale_Solo_Display_del_1-7_Escadron_de_Chasse_Provence_del_Arm%C3%A9e_de_l%E2%80%99Air_de_Francia_(14542229728).jpg" target="_blank" rel="noopener">La Corogne 2014</a>, Contando Estrelas, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 2.0</a>. Photos recadrées, réduites et assombries pour la page, diffusées sous la même licence que l'original.</p>
     <p class="credits" id="geoSrc">Communes (noms, codes postaux, coordonnées, population)&nbsp;: <a href="https://geo.api.gouv.fr/decoupage-administratif" target="_blank" rel="noopener">API Découpage administratif</a> (geo.api.gouv.fr), données de l'INSEE et de La Poste, coordonnées fournies par l'API, téléchargées le 29/11/2026. Contours des régions&nbsp;: <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>, d'après IGN Admin Express COG, édition 2018, téléchargés le 29/11/2026 puis simplifiés. Données sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence" target="_blank" rel="noopener">Licence Ouverte</a> (Etalab).</p>
-    <p class="ver" id="pageVer">Cap Alternance Aéro · version 69 du 28/12/2026 · la même page pour tous les apprenants</p>
+    <p class="ver" id="pageVer">Cap Alternance Aéro · version 70 du 28/12/2026 · la même page pour tous les apprenants</p>
   </footer>
 </main>
 
@@ -5384,8 +5443,8 @@ function fmtSize(n){return n>1048576?(n/1048576).toFixed(1).replace(".",",")+" M
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-plus]");if(!b)return;const p=document.getElementById(b.dataset.plus);p.hidden=!p.hidden;b.setAttribute("aria-expanded",String(!p.hidden));});
 
 /* ---------- Navigation ---------- */
-const VIEWS=["entreprises","offres","stages","lot","copilote","equipage","candidatures","linkedin","entretien","cv","lettre","conseils","lexique","dico","documents","plan","bilan","donnees","confidentialite","suivi"];
-const GROUP={entreprises:"trouver",offres:"trouver",stages:"trouver",cv:"dossier",lettre:"dossier",linkedin:"dossier",entretien:"dossier",documents:"dossier",candidatures:"candidatures",plan:"candidatures",bilan:"candidatures",lot:"candidatures",copilote:"kero",conseils:"kero",lexique:"kero",dico:"kero",equipage:"equipage",suivi:"suivi",donnees:"donnees",confidentialite:""};
+const VIEWS=["entreprises","offres","stages","lot","copilote","equipage","candidatures","linkedin","entretien","cv","lettre","conseils","lexique","dico","documents","plan","bilan","installer","donnees","confidentialite","suivi"];
+const GROUP={entreprises:"trouver",offres:"trouver",stages:"trouver",cv:"dossier",lettre:"dossier",linkedin:"dossier",entretien:"dossier",documents:"dossier",candidatures:"candidatures",plan:"candidatures",bilan:"candidatures",lot:"candidatures",copilote:"kero",conseils:"kero",lexique:"kero",dico:"kero",equipage:"equipage",suivi:"suivi",donnees:"donnees",installer:"installer",confidentialite:""};
 function route(){const h=location.hash.slice(1);let v=VIEWS.includes(h)&&(h!=="suivi"||S.owner)?h:"entreprises";
   /* Version 44 : les anciennes adresses du lot et de l'équipage mènent au suivi et à l'accueil */
   if(PRIVE&&v==="lot")v="candidatures";if(PRIVE&&(v==="equipage"||v==="suivi"))v="entreprises";
@@ -6039,6 +6098,7 @@ function renderTodo(){
   if(S.cands.some(c=>c.statut==="envoyee"||c.statut==="relance")&&!rdv.length&&!Object.keys(enS().etats||{}).length)T.push(["entretien","Entraîne-toi avec les premières cartes d'entretien"]);
   {const p=planS(),w=planSem(p);if(w>=0&&w<4){const n=PL[w].a.filter(x=>!p.ok[x[0]]).length;if(n)T.push(["plan",`Ton plan, semaine ${w+1}&nbsp;: ${n} ${pl(n,"action","actions")} à faire`]);}}
   if(!GEO.me)T.push(["commune","Indique ta commune pour voir les entreprises les plus proches"]);
+  const ins=attente()?null:insTodo();if(ins){if(insVide())T.unshift(ins);else T.push(ins);}
   box.hidden=!T.length;
   const autres=Math.min(T.length,3)-1,tp=$("#todoPlus");tp.hidden=autres<1;tp.setAttribute("aria-expanded",String(!!S.todoOuvert));tp.textContent=S.todoOuvert?"Réduire":autres>1?`Voir les ${autres} autres`:"Voir l'autre";
   $("#todoL").innerHTML=T.slice(0,3).map(([h,t],i)=>h==="commune"?`<li${i&&!S.todoOuvert?" hidden":""}><button class="todo-a" type="button" id="todo-${i}" data-todo="commune">${t}</button></li>`:`<li${i&&!S.todoOuvert?" hidden":""}><a class="todo-a" id="todo-${i}" href="#${h}">${t}</a></li>`).join("");
@@ -6648,6 +6708,7 @@ const KQ={
   plan:["« Mes candidatures », puis « Mon plan » : quatre semaines, quatre actions par semaine, du CV aux relances. Tu coches ce qui est fait. Commence par ton CV guidé. Même un long-courrier commence par rouler jusqu'à la piste."],
   blanc:["« Mon dossier », puis « Entretien » : l'entretien blanc tire six questions au hasard. Tu réponds à voix haute avec un chronomètre, puis tu as la liste des réponses à retravailler. Rien n'est enregistré. Personne n'écoute, sauf peut-être ton voisin."],
   quiz:["Le quiz est dans « Kéro », puis « Dictionnaire » : cinq mots d'atelier par jour, et tes mots ratés à revoir quand tu veux. Cinq mots, c'est moins long que la file à la machine à café."],
+  appli:["Le site s'installe comme une application, sur iPhone et sur Android. Ouvre « Conseils », puis « Voir comment l'installer » : les étapes changent selon ton téléphone. Pas de store, pas de compte, pas de bagage en soute."],
   bilan:["« Mes candidatures », puis « Mon bilan » : une page avec tes candidatures, les réponses et ce que tu dois faire. Imprime-la et apporte-la à ton rendez-vous. La page ne l'envoie à personne. Une page. Ton formateur aussi aime les vols courts."],
   docs:["La liste à cocher est dans « Mon dossier », puis « Papiers » : stage de BTS, PFMP, apprentissage ou contrat de professionnalisation. Pour un stage ou une PFMP, le papier indispensable est la convention, signée avant le premier jour. Pour une alternance, c'est le contrat signé. N'envoie jamais ton RIB, ta pièce d'identité ou ton numéro de sécurité sociale avec une candidature : ils viennent après l'accord. La paperasse ne vole pas, mais sans elle, toi non plus."],
   stage:[
@@ -6737,6 +6798,7 @@ const KQS={
   plan:"« Mes candidatures », puis « Mon plan » : quatre semaines, quatre actions par semaine, du CV aux relances. Tu coches ce qui est fait. Commence par ton CV guidé.",
   blanc:"« Mon dossier », puis « Entretien » : l'entretien blanc tire six questions au hasard. Tu réponds à voix haute avec un chronomètre, puis tu as la liste des réponses à retravailler. Rien n'est enregistré.",
   quiz:"Le quiz est dans « Kéro », puis « Dictionnaire » : cinq mots d'atelier par jour, et tes mots ratés à revoir quand tu veux.",
+  appli:"Le site s'installe comme une application, sur iPhone et sur Android. Ouvre « Conseils », puis « Voir comment l'installer » : les étapes changent selon ton téléphone.",
   bilan:"« Mes candidatures », puis « Mon bilan » : une page avec tes candidatures, les réponses et ce que tu dois faire. Imprime-la et apporte-la à ton rendez-vous. La page ne l'envoie à personne.",
   docs:"La liste à cocher est dans « Mon dossier », puis « Papiers » : stage de BTS, PFMP, apprentissage ou contrat de professionnalisation. Pour un stage ou une PFMP, le papier indispensable est la convention, signée avant le premier jour. Pour une alternance, c'est le contrat signé. N'envoie jamais ton RIB, ta pièce d'identité ou ton numéro de sécurité sociale avec une candidature : ils viennent après l'accord.",
   stage:"Pour un stage de BTS, les dates et la durée sont fixées par ton centre, qui fournit aussi la convention. Elle est obligatoire. Au-delà de deux mois dans la même entreprise sur l'année scolaire, d'affilée ou en plusieurs périodes, une gratification est due. Ton équipe pédagogique valide l'entreprise. Écris directement aux entreprises et demande-leur si elles prennent des stagiaires : le répertoire ne le dit pas. La page « Trouver », puis « Stage et PFMP », montre les entreprises les plus proches et prépare ta demande à partir de ton CV guidé.",
@@ -6806,6 +6868,7 @@ function kRoute(q){const s=norm(q),court=s.length<30;
   if(/\bpapiers?\b|\bconvention (de |du |d )?(stage|pfmp)|\b(quels?|liste|tous les|les) (des |de |d )?documents?\b(?! (technique|en anglais))|\bdocuments? (a |pour |obligatoire|necessaire|demande)/.test(s))return kP("docs");
   if(/entretiens? blancs?|(simul\w*|m.entrainer|entrainement|entraine.moi)\b.*(entretien|oral)/.test(s))return kP("blanc");
   if(/\bquiz+\b|(apprendre|reviser|retenir)\b.*(anglais|vocabulaire)/.test(s))return kP("quiz");
+  if(/\b(installer?|telecharger?|avoir)\b.*\b(appli|application|app)\b|\becran d.accueil\b|\b(une|l.|votre|ton) ?(appli|app)\b/.test(s))return kP("appli");
   if(/\b(mon|un|le) bilan\b|^bilan\b/.test(s))return kP("bilan");
   if(/\b(mon|un|le) plan\b(?! de)|par ou (je |on |dois.je )?(commenc|debut)|par quoi (je )?commenc|semaine par semaine/.test(s))return kP("plan");
   if(/\bcerfa\b|\bopco\b|(signer|signature|etapes?) (du |le |mon |un |de |d )*(contrat|apprentissage)|apres le oui|(a|ont) dit oui|visite medicale/.test(s))return kP("apres");
@@ -10022,6 +10085,45 @@ $("#en-dip").addEventListener("change",()=>{if(!EB)ebRender();});
 $("#en-resetZone").addEventListener("click",()=>{if(!EB)ebRender();});
 function nvTout(){ebStop();EB=null;ebAvant=[];$("#ebMsg").textContent="";$("#ebTxt").hidden=true;plAsk=false;qzMem=null;planRender();bilanRender();QR=null;qzRender();ebRender();}
 
+/* ---------- Installer l'application (version 70) ----------
+   Seulement sur le site (agSite) : la page Claude ne s'installe pas. Rien n'est envoyé.
+   cap.app = "vu" : dans le navigateur, l'aide a été ouverte ; dans l'application iPhone, « Mes données » a été ouverte. Le rappel s'arrête alors. */
+const INS=(()=>{const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),and=/Android/.test(u);
+  return {ios,and,tel:ios||and,dans:/Instagram|FBA[NV]|FB_IAB|Snapchat|musical_ly|Bytedance|TikTok|LinkedInApp/i.test(u)||(and&&/; wv\)/.test(u))};})();
+let insEv=null,insFait=false;
+/* Vrai quand la page tourne déjà comme une application */
+const insApp=()=>navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
+const insVide=()=>!S.cands.length&&!S.cv&&!cgPlein(S.cvForm)&&!lmPlein(S.lmForm);
+/* Ligne de « À faire maintenant », ou null */
+function insTodo(){if(!agSite()||!INS.tel||S.mode!=="local"||keep.get("cap.app")==="vu")return null;
+  if(insApp())return INS.ios&&insVide()?["donnees","Tu avais commencé dans Safari&nbsp;? Recharge tes données ici"]:null;
+  return insFait?null:["installer","Installe l'application sur ton téléphone"];}
+function insRender(){
+  const app=insApp(),e=$("#insEtat");$("#n-installer").hidden=!agSite()||app;
+  $("#insUrl").textContent=agSite()?location.origin+location.pathname.replace(/index\.html$/,""):"https://zemmouri20-boop.github.io/cap-alternance-aero/";
+  const t=app?`<h2 class="sub">L'application est installée</h2><p class="m-0">Tu es dedans. ${INS.ios?`Tu avais commencé dans Safari&nbsp;? Récupère ton travail avec «&nbsp;Recharger mes données&nbsp;» dans <a class="lien" href="#donnees">Mes données</a>.`:"Ouvre-la avec son icône, comme tes autres applications."}</p>`
+    :insFait?`<h2 class="sub">C'est installé</h2><p class="m-0">Cherche l'icône «&nbsp;Cap Aéro&nbsp;» parmi tes applications.</p>`
+    :!agSite()?`<h2 class="sub">Passe par le site</h2><p class="m-0">Cette page-ci ne s'installe pas. Ouvre le <a class="lien" href="https://zemmouri20-boop.github.io/cap-alternance-aero/#installer" target="_blank" rel="noopener">site Cap Alternance Aéro</a>, puis suis les étapes.</p>`
+    :INS.dans?`<h2 class="sub">Change d'abord de navigateur</h2><p class="m-0">Tu as ouvert ce lien dans une autre application, qui ne sait pas l'installer. Copie l'adresse et colle-la dans ${INS.ios?"Safari":"Chrome"}.</p><div class="flex flex-wrap gap-2"><button class="btn primary" type="button" id="insCopie">Copier l'adresse</button></div>`:"";
+  if(e.innerHTML!==t)e.innerHTML=t;e.hidden=!t;
+  $("#insBtnC").hidden=!insEv||app||insFait;
+  $("#insAvant").hidden=!agSite()||!INS.ios||app||insVide();
+  $("#insL").hidden=app||insFait;$("#ins-ordi").hidden=INS.tel;
+  const L=$("#insL"),p=$(INS.ios?"#ins-ios":INS.and?"#ins-android":"#ins-ordi");if(L.firstElementChild!==p)L.prepend(p);
+}
+const insVue=()=>{const v=document.body.dataset.view;if(v==="installer")insRender();
+  if(agSite()&&INS.tel&&(insApp()?v==="donnees":v==="installer")&&keep.get("cap.app")!=="vu"){keep.set("cap.app","vu");renderTodo();}};
+addEventListener("beforeinstallprompt",e=>{if(!agSite())return;e.preventDefault();insEv=e;insRender();});
+addEventListener("appinstalled",()=>{insFait=true;insEv=null;insRender();renderTodo();toast("Application installée");});
+addEventListener("hashchange",insVue);
+$("#v-installer").addEventListener("click",async e=>{
+  if(e.target.closest("#insCopie")){await copyText($("#insUrl").textContent,"Adresse copiée");return;}
+  if(!e.target.closest("#insBtn")||!insEv)return;
+  /* Le navigateur n'accepte la demande qu'une fois : après un refus, il reste les étapes à la main. */
+  const ev=insEv;insEv=null;try{await ev.prompt();await ev.userChoice;}catch(x){}
+  insRender();if(!insFait){const h=$("#insL h2");h.tabIndex=-1;h.focus();}});
+/* Dans l'application, demander au téléphone de ne pas effacer les données quand il manque de place */
+if(agSite()&&insApp()&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 /* ---------- Stage et PFMP (version 17, ouverte au Bac pro en version 65) ---------- */
 const stgKitL=()=>[["dates","Dates et durée "+stgM().du+" vérifiées avec mon formateur"],["convention","Entreprise validée par mon formateur (la convention vient après l'accord de l'entreprise)"],["cv","CV en version "+stgM().mot+" (CV guidé, « "+stgM().un+" »)"],["mail","Adresse e-mail sérieuse, du type prénom.nom"],["suivi","Je sais où noter mes envois : « Mon suivi »"]];
 function stgKit(){const k=keep.get("cap.stage")||{},STG_KIT=stgKitL();
@@ -10338,7 +10440,7 @@ addEventListener("storage",e=>{if(e.key==="cap.stage"&&!stgMem&&!(document.hasFo
 /* Les filtres d'une recherche précédente sont retirés, sinon la liste peut être vide sans raison visible */
 const stgFiltre=(alt,act)=>{["#q","#fReg","#fDep","#nRay"].forEach(s=>$(s).value="");S.grp=ENV.vue="";syncGroups();$("#fAlt").value=alt;$("#fAct").value=act;$("#fAlt").dispatchEvent(new Event("input",{bubbles:true}));location.hash="entreprises";};
 $("#stgActVoir").addEventListener("click",()=>{const q=$("#sQ").value,r=$("#sReg").value,v=STV.vue;stgFiltre(STV.bts?(stgNiv()==="bp"?"bpmet":"btsmet"):"",$("#stgAct").value);$("#q").value=q;$("#fReg").value=r;ENV.vue=v;renderEnt();});
-stgInit();docRender();nvTout();nvVue();
+stgInit();docRender();nvTout();nvVue();insRender();insVue();renderTodo();
 addEventListener("hashchange",()=>{if(location.hash==="#stages"){stgChange=false;stgInit();}});
 
 /* ---------- LinkedIn : liens et textes préparés, aucune connexion ni lecture de LinkedIn ---------- */

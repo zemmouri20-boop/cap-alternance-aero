@@ -1,5 +1,5 @@
 # Cap Alternance Aéro
 
-Site fabriqué automatiquement (version 69 du 28/12/2026). Ne rien modifier ici : chaque mise à jour remplace ces fichiers.
+Site fabriqué automatiquement (version 70 du 28/12/2026). Ne rien modifier ici : chaque mise à jour remplace ces fichiers.
 
 Service pédagogique indépendant, sans affiliation avec les entreprises citées. Les noms, marques et logos appartiennent à leurs propriétaires.
