@@ -7308,6 +7308,19 @@ function cgTel(s){const d=String(s||"").replace(/[^\d+]/g,"");
   if(/^\+\d{8,14}$/.test(d))return {txt:d,ok:true};
   return {txt:cgT(s),ok:false};}
 const cgMailOk=s=>/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(cgT(s));
+/* Adresse e-mail (relecture) : elle doit laisser reconnaître le nom, sans surnom. Rien n'est vérifié en ligne. */
+const CG_SURNOM=/(^|[^a-z])(bg|lol|mdr|ptdr|xx+|x{3,}|sexy|hot|boss|king|queen|dark|love|bb)(?![a-z])|kikou|bogoss|beaugoss|beaug[o0]s|princess|gam(er|ing)|swag|killer|sniper|gangst|kawaii|ninja|warrior|chouchou|bisou|coquin|darkness|fortnite|minecraft|pokemon|naruto|vador|(^|[^a-z])d[ue][._-]?\d{2,3}(?!\d)/;
+function cgMailNom(f){
+  const m=cgT(f.email);if(!cgMailOk(m))return null;
+  const sep=s=>norm(s).split(/[^a-z0-9]+/).filter(Boolean),loc=norm(m.slice(0,m.lastIndexOf("@"))),plat=loc.replace(/[^a-z0-9]/g,"");
+  const P=sep(f.prenom),N=sep(f.nom),col=[P.join(""),N.join("")].filter(Boolean),noms=[...new Set(P.concat(N,col))].filter(x=>x.length>2).sort((a,b)=>b.length-a.length);
+  let reste=loc;noms.forEach(x=>{reste=reste.split(x).join("|");});
+  const ex=P.length&&N.length?P.join("-")+"."+N.join("")+"@…":"";
+  if(CG_SURNOM.test(reste))return {ok:false,surnom:true,ex};
+  if(!col.length)return null;
+  const bouts=loc.split(/[^a-z]+/).filter(Boolean);
+  const ok=noms.some(x=>plat.includes(x))||bouts.some(b=>b.length>2&&noms.some(x=>x.startsWith(b)))||col.some(x=>x.length<3&&bouts.includes(x))||(col.length>1&&(plat.includes(col[0]+col[1])||plat.includes(col[1]+col[0])));
+  return {ok,surnom:false,ex};}
 const cgNomComplet=f=>[cgT(f.prenom),cgT(f.nom).toUpperCase()].filter(Boolean).join(" ");
 function cgComps(f){const L=(CG_COMP[f.dip]||[]).concat(CG_COMP.commun);const set=new Set(f.comp||[]);
   return {opt:(CG_COMP[f.dip]||[]).filter(x=>set.has(x)),com:CG_COMP.commun.filter(x=>set.has(x)),autres:String(f.autres||"").split(/[,;]/).map(cgT).filter(Boolean),n:L.filter(x=>set.has(x)).length};}
@@ -7366,11 +7379,16 @@ const cgRevTri=R=>R.filter(x=>!x.ok).concat(R.filter(x=>x.ok));
 const cgMaj1=s=>/^\s*[«"(]?\s*\p{Ll}/u.test(String(s||""));
 function cgFautesTip(F){return F.slice(0,6).join(" ; ")+(F.length>6?" ; et "+(F.length-6)+" autre"+(F.length>7?"s":""):"")+".";}
 /* Phrases qui ne disent rien de précis : [ce qu'on montre, motif sur le texte sans accents] */
-const CG_VAGUE=[["beaucoup de choses",/(beaucoup|plein|pleins|tas|pas mal) de (choses|trucs)/],["divers travaux, différentes tâches",/\b(divers|diverses|differents|differentes) (travaux|taches|missions|activites|choses)|\b(travaux|taches) (divers|diverses)\b/],["un peu de tout",/un peu de tout|un peu tout/],["bonne entreprise",/\b(bonne|belle|super|meilleure) (entreprise|societe|boite)\b/],["très connu",/\b(tres|bien) connue?s?\b/],["mon rêve",/\b(mon|un) reve\b|reve d'enfant/],["depuis toujours",/depuis (toujours|(tout |toute )?petite?\b|(l'|mon )enfance)/],["je ferai tout",/ferai?s? tout\b/],["m'a beaucoup plu",/beaucoup plu\b|plait beaucoup/],["j'aime les avions",/j'?aime (beaucoup |bien |trop )?(les avions|l'aeronautique|l'aviation|la mecanique)/],["très intéressant",/\b(tres|super|vraiment) (interessante?s?|enrichissante?s?)\b/],["très content",/\b(tres|super) contente?\b/],["c'est super",/(c'?est|etait) (trop |vraiment )?super\b/],["quand vous voulez",/quand vous voulez/]];
+const CG_VAGUE=[["beaucoup de choses",/(beaucoup|plein|pleins|tas|pas mal) de (choses|trucs)/],["divers travaux, différentes tâches",/\b(divers|diverses|differents|differentes) (travaux|taches|missions|activites|choses)|\b(travaux|taches) (divers|diverses)\b/],["un peu de tout",/un peu de tout|un peu tout/],["bonne entreprise",/\b(bonne|belle|super|meilleure) (entreprise|societe|boite)\b/],["très connu",/\b(tres|bien) connue?s?\b/],["mon rêve",/\b(mon|un) reve\b|reve d'enfant/],["depuis toujours",/depuis (toujours|(tout |toute )?petite?\b|(l'|mon )enfance)/],["je ferai tout",/ferai?s? tout\b/],["m'a beaucoup plu",/beaucoup plu\b|plait beaucoup/],["j'aime les avions",/j'?aime (beaucoup |bien |trop )?(les avions|l'aeronautique|l'aviation|la mecanique)/],["très intéressant",/\b(tres|super|vraiment) (interessante?s?|enrichissante?s?)\b/],["très content",/\b(tres|super) contente?\b/],["c'est super",/(c'?est|etait) (trop |vraiment )?super\b/],["quand vous voulez",/quand vous voulez/],
+  ["fait de la mécanique",/(^fait|[.;!?\n] *fait|\b(ai|avons|on a) fait|\b(fais|faire|faisais)) (un peu |beaucoup |surtout )?(de la |de l'|d'|du |des )?(mecanique|maintenance|electricite|aeronautique|entretien|reparations?)( (sur|d'|des|de) ?(les |des |l')?(avions?|helicopteres?|aeronefs?))?( (en|dans|pendant|au|a) (mon |ma |un |une |le |la |l')?(stage|pfmp|atelier|lycee|entreprise|cfa))?\s*([.;!?\n]|$)/]];
 function cgVagues(t){const n=norm(String(t||"").replace(/[’‘]/g,"'"));return CG_VAGUE.filter(([,r])=>r.test(n)).map(x=>x[0]);}
 /* Une tâche dit au moins une action et un objet : « divers » ou « mécanique » seuls ne disent rien */
 const cgTaches=x=>String((x||{}).taches||"").split(/\n+/).map(s=>cgT(s).replace(/^[-–—•*·]\s*/,"")).filter(Boolean);
-function cgTacheFloue(s){const n=(s.match(/[\p{L}\p{N}]{2,}/gu)||[]).length;return cgVagues(s).length>0||n<2||(n===2&&!CG_MOTS.some(([l,r])=>!CG_LARGE.has(l)&&r.test(norm(s))));}
+const CG_CREUX=new Set("j ai a on nous avons ete etait etais suis je me m s se le la les l un une de du des d au aux en et ou avec sur dans pour par mon ma mes leur leurs son sa ses ce cette ces qui que tout tous toute toutes petit petits petite petites divers diverses plusieurs quelques peu fait fais faire effectue effectuer realise realiser realisation travaille travailler travail travaux participe participer participation aide aider assiste assister assistance observe observer observation decouvert decouvrir decouverte vu voir appris apprendre occupe occuper pratique pratiquer mecanique mecaniques mecanicien mecaniciens maintenance electricite aeronautique aviation avion avions helicoptere helicopteres aeronef aeronefs appareil appareils atelier ateliers hangar tache taches mission missions activite activites chose choses truc trucs metier stage pfmp entreprise equipe equipes tuteur technicien techniciens".split(" "));
+/* « J'ai fait de la mécanique » : une fois les mots passe-partout retirés, il ne reste ni pièce, ni geste, ni outil */
+function cgCreuse(s){const n=norm(s).replace(/[’‘]/g,"'"),W=(n.match(/[a-z0-9]+/g)||[]).filter(w=>!CG_CREUX.has(w));
+  return !W.length||(W.length===1&&/\b(fait|fais|faire) (un peu |beaucoup |surtout )?(de la|de l'|du|de) ?[a-z-]+\W*$/.test(n)&&!CG_MOTS.some(([l,r])=>!CG_LARGE.has(l)&&r.test(n)));}
+function cgTacheFloue(s){if(cgCreuse(s))return true;const n=(s.match(/[\p{L}\p{N}]{2,}/gu)||[]).length;return cgVagues(s).length>0||n<2||(n===2&&!CG_MOTS.some(([l,r])=>!CG_LARGE.has(l)&&r.test(norm(s))));}
 /* Mots trop larges pour prouver un exemple à eux seuls */
 const CG_LARGE=new Set(["Mécanique","Maintenance","Travail en équipe","Rangement, 5S","Sécurité, EPI","Permis B","Anglais","Bureautique","Essais fonctionnels","Moteurs"]);
 /* Dates : rang du mois (année × 12 + mois) ; une année seule vaut décembre */
@@ -7527,6 +7545,7 @@ function cgReview(f,B,L){
   add(!!(cgT(f.prenom)&&cgT(f.nom)),"Prénom et nom en tête du CV","Indique ton prénom et ton nom.");
   const tel=cgTel(f.tel),miss=[];if(!cgT(f.ville))miss.push("ta ville");if(!tel.ok)miss.push(cgT(f.tel)?"un numéro de téléphone valide (10 chiffres)":"ton téléphone");if(!cgMailOk(f.email))miss.push(cgT(f.email)?"une adresse e-mail valide":"ton e-mail");
   add(!miss.length,"Coordonnées complètes","Il manque "+miss.join(", ")+".");
+  const ml=cgMailNom(f);if(ml)add(ml.ok,ml.ok?"Adresse e-mail à ton nom":"Une adresse e-mail à changer","« "+cgT(f.email)+" » "+(ml.surnom?"ressemble à un surnom":"ne montre pas ton nom")+". Crée une adresse avec ton prénom et ton nom"+(ml.ex?", comme « "+ml.ex+" »":"")+". Si elle est déjà prise, ajoute un chiffre.");
   const deb=cgPeriode(f.debut),stage=cgStage(f);
   if(stage)add(!!(cgT(f.debut)&&deb.ok),"Le titre cite ton diplôme et ta période "+stgM().de,!cgT(f.debut)?"Indique la période "+stgM().du+", comme « mai 2027 – juin 2027 ».":"Écris la période comme « mai 2027 – juin 2027 ».");
   else add(!!(CG_DIP[f.dip]&&cgT(f.debut)&&deb.ok),"Le titre cite ton diplôme et ta date de début",!CG_DIP[f.dip]?"Choisis ton diplôme.":!cgT(f.debut)?"Indique quand ton contrat peut commencer.":"Écris la date de début comme « "+CG_RENTREE+" ».");
