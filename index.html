@@ -984,6 +984,8 @@ main>*{min-width:0}
   font-style:normal;
   letter-spacing:.02em; font-family:var(--f-display); background:#0c2552; color:#fff;
 }
+.monogram i.picto{ height:2.25rem; min-width:36px; padding:0 }
+.monogram i.picto svg{ width:22px; height:22px }
 .monogram span{
   min-width:0px;
   text-align:left;
@@ -5207,11 +5209,18 @@ function baseName(nom){return String(nom||"").split(/\s+[(–]/)[0];}
 function initials(nom){const w=baseName(nom).split(/[\s'’-]+/).filter(x=>x&&!/^(de|du|des|la|le|les|l|d|et|&)$/i.test(x));if(!w.length)return "";
   if(/^[A-Z]{2,5}$/.test(w[0]))return w[0];
   return (w.length>1?w.slice(0,3).map(x=>x[0]).join(""):w[0].slice(0,2)).toUpperCase();}
-/* Sans fichier de logo, ou si le fichier ne charge pas : monogramme. `bare` = initiales seules. */
-function monogram(code,nom,bare){return `<span class="monogram" aria-hidden="true"><i>${esc(code)}</i>${bare?"":`<span>${esc(nom)}</span>`}</span>`;}
-function logoHtml(nom,bare){const n=norm(nom),g=groupOf(nom)||CAT.logos.find(x=>x.noms.some(p=>debute(n,p)));
+/* Sans fichier de logo : pictogramme de l'activité, ou initiales si l'activité n'en a pas. Si le fichier ne charge pas : initiales. `bare` = initiales seules. */
+/* Pictogramme neutre selon l'activité de l'établissement : dessins propres au site, aucun logo d'entreprise. */
+const PICTOS={
+  "Maintenance (MRO)":'<path transform="rotate(45 12 12)" d="M9 1.8v4.7h6V1.8a5.2 5.2 0 0 1-1 9.3v9.1a2 2 0 0 1-4 0v-9.1a5.2 5.2 0 0 1-1-9.3z"/>',
+  "Équipementier":'<circle cx="12" cy="12" r="6.2"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2.6v3.2M12 18.2v3.2M2.6 12h3.2M18.2 12h3.2M5.35 5.35l2.3 2.3M16.35 16.35l2.3 2.3M5.35 18.65l2.3-2.3M16.35 7.65l2.3-2.3"/>',
+  "Motoriste":'<circle cx="12" cy="12" r="9.2"/><circle cx="12" cy="12" r="2"/><path d="M12 10c-.6-2.6.2-5 2-6.6M13.7 11c2-1.8 4.5-2.3 6.8-1.5M13.7 13c2.5.9 4.2 2.7 4.7 5.1M12 14c.6 2.6-.2 5-2 6.6M10.3 13c-2 1.8-4.5 2.3-6.8 1.5M10.3 11c-2.5-.9-4.2-2.7-4.7-5.1"/>',
+  "Production / assemblage":'<path d="M3 21V10.5L12 4l9 6.5V21"/><path d="M12 9.5v9M6.5 15.5 12 13l5.5 2.5M9.8 19.5 12 18.3l2.2 1.2"/>'
+};
+function monogram(code,nom,bare,act){const p=PICTOS[act];return `<span class="monogram" aria-hidden="true"><i${p?' class="picto"':""}>${p?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">${p}</svg>`:esc(code)}</i>${bare?"":`<span>${esc(nom)}</span>`}</span>`;}
+function logoHtml(nom,bare,act){const n=norm(nom),g=groupOf(nom)||CAT.logos.find(x=>x.noms.some(p=>debute(n,p)));
   if(g&&g.logo)return `<img src="logos/${esc(g.logo)}" alt="${bare?"":"Logo "+esc(g.nom)}" loading="lazy" decoding="async" width="180" height="40" data-mg="${esc(g.monogramme)}" data-name="${esc(g.nom)}"${bare?" data-bare":""}${g.logoClair?" data-clair":""}${g.logoHaut?" data-haut":""}>`;
-  return monogram(g?g.monogramme:initials(nom),g?g.nom:baseName(nom),bare);}
+  return monogram(g?g.monogramme:initials(nom),g?g.nom:baseName(nom),bare,act);}
 document.addEventListener("error",e=>{const i=e.target;if(i&&i.tagName==="IMG"&&i.dataset.mg)i.outerHTML=monogram(i.dataset.mg,i.dataset.name,"bare" in i.dataset);},true);
 const REGIONS={ARA:"Auvergne-Rhône-Alpes",BFC:"Bourgogne-Franche-Comté",BRE:"Bretagne",CVL:"Centre-Val de Loire",COR:"Corse",GES:"Grand Est",HDF:"Hauts-de-France",IDF:"Île-de-France",NOR:"Normandie",NAQ:"Nouvelle-Aquitaine",OCC:"Occitanie",PDL:"Pays de la Loire",PAC:"Provence-Alpes-Côte d'Azur",GUA:"Guadeloupe",MTQ:"Martinique",GUF:"Guyane",REU:"La Réunion",MAY:"Mayotte"};
 const DEPS={},DEP_REG={};
@@ -5989,7 +5998,7 @@ function renderEnt(){
     const mine=myCandFor(e.id),id=esc(e.id),reg=regionOf(e),v=verifEnt(e);
     return `<article class="card co ent">
       ${epBande(e,epCoeur(e,"egard",st.g))}
-      <div class="top"><span class="logo">${logoHtml(e.nom)}</span></div>
+      <div class="top"><span class="logo">${logoHtml(e.nom,false,e.activite)}</span></div>
       <div class="name"><h3><button type="button" id="det-${id}" data-detail="${id}">${esc(e.nom)}</button></h3>${e.etablissement?`<small>${esc(e.etablissement)}</small>`:""}</div>
       ${epTags(e,mine)}
       <p class="sector">${esc(sectorOf(e))}</p>
@@ -6170,7 +6179,7 @@ function openDetail(e){
   const faits=[["Adresse",[[e.cp,e.ville].filter(Boolean).join(" "),dep].filter(Boolean).join(", ")],["Région",reg],["Site proche",e.site_proche],["Activité",e.activite],["Groupe",e.groupe],["Siège du groupe",g?g.siege:""]].filter(x=>x[1]);
   $("#layer").innerHTML=`<div class="scrim" data-close></div>
   <div class="sheet detail" id="edetail" role="dialog" aria-modal="true" aria-labelledby="dtitle">
-    <header role="none"><span class="logo">${logoHtml(e.nom,true)}</span><div class="dnom"><h2 id="dtitle">${esc(e.nom)}</h2>${e.etablissement?`<p>${esc(e.etablissement)}</p>`:""}</div><button class="x" id="dClose" type="button" data-close aria-label="Fermer">×</button></header>
+    <header role="none"><span class="logo">${logoHtml(e.nom,true,e.activite)}</span><div class="dnom"><h2 id="dtitle">${esc(e.nom)}</h2>${e.etablissement?`<p>${esc(e.etablissement)}</p>`:""}</div><button class="x" id="dClose" type="button" data-close aria-label="Fermer">×</button></header>
     <div class="body">
       ${epTags(e,mine)}
       <div class="vol">${epBande(e)}${ofTrajet(e)}</div>
@@ -9884,7 +9893,7 @@ function stgPres(){if($("#v-stages").hidden||stgHors())return;
   met(vus.map(({e})=>{const id=esc(e.id),r=regionOf(e);
     return `<article class="card co ent">
       ${stgBande(epCoeur(e,"sgard",st.g))}
-      <div class="top"><span class="logo">${logoHtml(e.nom)}</span></div>
+      <div class="top"><span class="logo">${logoHtml(e.nom,false,e.activite)}</span></div>
       <div class="name"><h3>${esc(e.nom)}</h3>${e.etablissement?`<small>${esc(e.etablissement)}</small>`:""}</div>
       ${stgTags(e,stgMine(e))}
       <p class="sector">${esc(sectorOf(e))}</p>
@@ -9899,7 +9908,7 @@ function openStage(e){
   const id=esc(e.id),mine=stgMine(e),M=stgMet(e);
   $("#layer").innerHTML=`<div class="scrim" data-close></div>
   <div class="sheet detail" id="sdetail" role="dialog" aria-modal="true" aria-labelledby="sdT">
-    <header role="none"><span class="logo">${logoHtml(e.nom,true)}</span><div class="dnom"><h2 id="sdT">${esc(e.nom)}</h2>${e.etablissement?`<p>${esc(e.etablissement)}</p>`:""}</div><button class="x" id="sdClose" type="button" data-close aria-label="Fermer">×</button></header>
+    <header role="none"><span class="logo">${logoHtml(e.nom,true,e.activite)}</span><div class="dnom"><h2 id="sdT">${esc(e.nom)}</h2>${e.etablissement?`<p>${esc(e.etablissement)}</p>`:""}</div><button class="x" id="sdClose" type="button" data-close aria-label="Fermer">×</button></header>
     <div class="body">
       ${stgTags(e,mine)}
       <div class="vol">${stgBande()}${ofTrajet(e)}</div>
