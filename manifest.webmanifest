@@ -25,5 +25,21 @@
    "type": "image/png",
    "purpose": "maskable"
   }
+ ],
+ "screenshots": [
+  {
+   "src": "icones/apercu-1.png",
+   "sizes": "780x1688",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Les offres d'alternance"
+  },
+  {
+   "src": "icones/apercu-2.png",
+   "sizes": "780x1688",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Le CV guidé"
+  }
  ]
 }
