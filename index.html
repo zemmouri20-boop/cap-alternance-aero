@@ -2855,6 +2855,34 @@ textarea.fld{resize:vertical}
 .ins-url{overflow-wrap:anywhere;user-select:all}
 @media (min-width:960px){.tabs a.ins-m{display:none}}
 
+/* Visite guidée (version 71) */
+.vg-go{display:inline-flex;min-height:44px;flex:none;cursor:pointer;align-items:center;justify-content:center;gap:8px;border-radius:8px;border:1px solid rgba(255,255,255,.55);background:rgba(6,22,49,.55);color:var(--navy-fg);padding:0 14px;font-size:14px;font-weight:600}
+.vg-go:hover{background:var(--navy-2);border-color:var(--navy-fg)}
+.vg-go:focus-visible{outline-color:var(--navy-fg)}
+.vg-go svg{height:18px;width:18px;flex:none}
+.vg-haut{display:none}
+.hero .vg-go{margin-top:12px;justify-self:start}
+@media (min-width:960px){.vg-haut{display:inline-flex}.hero .vg-go,.tabs a.vg-m{display:none}}
+.topbar-in .topnote{margin-left:auto}
+#vgFond{position:fixed;inset:0;z-index:60}
+#vgTrou{position:fixed;z-index:60;pointer-events:none;border-radius:10px;box-shadow:0 0 0 3px var(--board-amber),0 0 0 9999px var(--scrim);transition:top .2s,left .2s,width .2s,height .2s}
+#vgTrou.vide{box-shadow:0 0 0 9999px var(--scrim)}
+#layer .sheet.vg{animation:none}
+.sheet.vg{top:auto;left:12px;right:12px;bottom:calc(var(--dock) + 10px + env(safe-area-inset-bottom,0px));width:auto;max-width:440px;max-height:calc(100dvh - var(--dock) - 24px);margin:0 auto;overflow-y:auto;z-index:63;display:grid;gap:8px;grid-template-rows:none;border-radius:12px;padding:12px 16px 14px;box-shadow:var(--shadow-up)}
+.vg-tete{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vg-tete p{margin:0;font-size:13px;color:var(--muted)}
+.vg-tete .x{margin-right:-8px}
+.vg h2{font-size:1.15rem}
+.vg h2:focus{outline:none}
+.vg-t{margin:0}
+.vg-ou{margin:0;font-size:13px;color:var(--muted)}
+.vg-ou b{color:var(--fg)}
+.vg-pied{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:4px}
+/* Pendant la visite, le menu reste éclairé : on voit dans quelle rubrique on est */
+@media (max-width:959px){body:has(#vg) .dock{z-index:62;pointer-events:none}}
+@media (min-width:960px){body:has(#vg) .navbar{z-index:62;pointer-events:none}.sheet.vg{margin:0;right:auto;bottom:auto;width:440px}}
+@media (max-height:480px) and (max-width:959px){.sheet.vg{margin-right:0;max-width:min(440px,56vw)}}
+
 /* Stage de BTS (version 31) */
 .stg-va{
   display:grid;
@@ -4049,6 +4077,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
   <div class="wrap topbar-in">
     <a class="brand" href="#entreprises" id="homeLink"><span class="mark"><svg aria-hidden="true"><use href="#i-plane"/></svg></span><span class="min-w-0"><b>Cap Alternance Aéro</b><small>Service pédagogique indépendant</small></span></a>
     <p class="topnote">Bac pro et BTS Aéronautique</p>
+    <button class="vg-go vg-haut" id="vgHaut" type="button" data-visite><svg aria-hidden="true"><use href="#i-plane"/></svg>Visite guidée</button>
     <button class="burger" id="navBtn" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="tabs"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
   </div>
   <div class="tricolore" aria-hidden="true"></div>
@@ -4063,6 +4092,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <a href="#copilote" id="n-kero" data-g="kero">Kéro</a>
     <a href="#equipage" id="n-equipage" data-g="equipage">Équipage <b id="tEq">0</b></a>
     <a href="#donnees" id="n-donnees" data-g="donnees">Mes données</a>
+    <a class="vg-m" href="#visite" id="n-visite" data-visite>Visite guidée</a>
     <a class="ins-m" href="#installer" id="n-installer" data-g="installer" hidden>Installer l'application</a>
     <a href="#suivi" data-g="suivi" id="tabSuivi" hidden>Suivi formateur</a>
   </nav>
@@ -4075,6 +4105,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
       <span class="hero-badge">Bac pro et BTS Aéronautique</span>
       <h1 id="heroTitle" tabindex="-1">L'alternance aéronautique, partout en France</h1>
       <p>Grands groupes, équipementiers, sous-traitants et ateliers de maintenance, avec leurs offres d'alternance. Ton CV, ta lettre et ton suivi restent sur ton appareil.</p>
+      <button class="vg-go" id="vgHero" type="button" data-visite><svg aria-hidden="true"><use href="#i-plane"/></svg>Visite guidée</button>
     </div>
     <dl class="flight" aria-label="Tableau de bord">
       <div><dt>Établissements</dt><dd id="kEnt">–</dd></div>
@@ -5185,6 +5216,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <h1 tabindex="-1">Conseils</h1>
         <p class="lead">Des repères pour organiser ta recherche d'alternance.</p>
       </div>
+      <button class="btn start-again" type="button" id="vgConseils" data-visite>Faire la visite guidée du site</button>
       <button class="btn start-again" type="button" id="startShow">Revoir «&nbsp;Par où commencer&nbsp;»</button>
       <div class="card">
         <h2 class="sub">Quand chercher&nbsp;?</h2>
@@ -5347,7 +5379,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <p>Service pédagogique indépendant, sans affiliation ni partenariat avec les entreprises citées, le ministère des Armées, l'Armée de l'Air et de l'Espace, la Patrouille de France ou les unités dont l'insigne figure ici pour les identifier. Les noms, marques et logos appartiennent à leurs propriétaires.</p>
     <p class="credits" id="credits">Photos de la Patrouille de France, Wikimedia Commons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Patrouille_de_France_at_Paris_Air_Show_2019_(2).jpg" target="_blank" rel="noopener">Salon du Bourget 2019</a>, Ibex73, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:Dassault-Dornier_Alpha_Jets_-_Duxford_Air_Festival_2018_-_2.jpg" target="_blank" rel="noopener">Duxford 2018</a>, Colin, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:AirExpo_2014_-_PAF_09.jpg" target="_blank" rel="noopener">AirExpo 2014</a>, Don-vip, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:RIAS_2014_Patrouille_de_France_01.jpg" target="_blank" rel="noopener">RIAS 2014</a>, Oren Rozen, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Photo du Rafale Solo Display&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Dassault_Rafale_del_Rafale_Solo_Display_del_1-7_Escadron_de_Chasse_Provence_del_Arm%C3%A9e_de_l%E2%80%99Air_de_Francia_(14542229728).jpg" target="_blank" rel="noopener">La Corogne 2014</a>, Contando Estrelas, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 2.0</a>. Photos recadrées, réduites et assombries pour la page, diffusées sous la même licence que l'original.</p>
     <p class="credits" id="geoSrc">Communes (noms, codes postaux, coordonnées, population)&nbsp;: <a href="https://geo.api.gouv.fr/decoupage-administratif" target="_blank" rel="noopener">API Découpage administratif</a> (geo.api.gouv.fr), données de l'INSEE et de La Poste, coordonnées fournies par l'API, téléchargées le 29/11/2026. Contours des régions&nbsp;: <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>, d'après IGN Admin Express COG, édition 2018, téléchargés le 29/11/2026 puis simplifiés. Données sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence" target="_blank" rel="noopener">Licence Ouverte</a> (Etalab).</p>
-    <p class="ver" id="pageVer">Cap Alternance Aéro · version 70 du 28/12/2026 · la même page pour tous les apprenants</p>
+    <p class="ver" id="pageVer">Cap Alternance Aéro · version 71 du 29/12/2026 · la même page pour tous les apprenants</p>
   </footer>
 </main>
 
@@ -6708,6 +6740,7 @@ const KQ={
   plan:["« Mes candidatures », puis « Mon plan » : quatre semaines, quatre actions par semaine, du CV aux relances. Tu coches ce qui est fait. Commence par ton CV guidé. Même un long-courrier commence par rouler jusqu'à la piste."],
   blanc:["« Mon dossier », puis « Entretien » : l'entretien blanc tire six questions au hasard. Tu réponds à voix haute avec un chronomètre, puis tu as la liste des réponses à retravailler. Rien n'est enregistré. Personne n'écoute, sauf peut-être ton voisin."],
   quiz:["Le quiz est dans « Kéro », puis « Dictionnaire » : cinq mots d'atelier par jour, et tes mots ratés à revoir quand tu veux. Cinq mots, c'est moins long que la file à la machine à café."],
+  visite:["La visite guidée te montre les pages du site en dix étapes. Touche « Visite guidée », en haut de la page sur ordinateur, ou dans le menu sur téléphone. Ceinture facultative."],
   appli:["Le site s'installe comme une application, sur iPhone et sur Android. Ouvre « Conseils », puis « Voir comment l'installer » : les étapes changent selon ton téléphone. Pas de store, pas de compte, pas de bagage en soute."],
   bilan:["« Mes candidatures », puis « Mon bilan » : une page avec tes candidatures, les réponses et ce que tu dois faire. Imprime-la et apporte-la à ton rendez-vous. La page ne l'envoie à personne. Une page. Ton formateur aussi aime les vols courts."],
   docs:["La liste à cocher est dans « Mon dossier », puis « Papiers » : stage de BTS, PFMP, apprentissage ou contrat de professionnalisation. Pour un stage ou une PFMP, le papier indispensable est la convention, signée avant le premier jour. Pour une alternance, c'est le contrat signé. N'envoie jamais ton RIB, ta pièce d'identité ou ton numéro de sécurité sociale avec une candidature : ils viennent après l'accord. La paperasse ne vole pas, mais sans elle, toi non plus."],
@@ -6798,6 +6831,7 @@ const KQS={
   plan:"« Mes candidatures », puis « Mon plan » : quatre semaines, quatre actions par semaine, du CV aux relances. Tu coches ce qui est fait. Commence par ton CV guidé.",
   blanc:"« Mon dossier », puis « Entretien » : l'entretien blanc tire six questions au hasard. Tu réponds à voix haute avec un chronomètre, puis tu as la liste des réponses à retravailler. Rien n'est enregistré.",
   quiz:"Le quiz est dans « Kéro », puis « Dictionnaire » : cinq mots d'atelier par jour, et tes mots ratés à revoir quand tu veux.",
+  visite:"La visite guidée te montre les pages du site en dix étapes. Touche « Visite guidée », en haut de la page sur ordinateur, ou dans le menu sur téléphone.",
   appli:"Le site s'installe comme une application, sur iPhone et sur Android. Ouvre « Conseils », puis « Voir comment l'installer » : les étapes changent selon ton téléphone.",
   bilan:"« Mes candidatures », puis « Mon bilan » : une page avec tes candidatures, les réponses et ce que tu dois faire. Imprime-la et apporte-la à ton rendez-vous. La page ne l'envoie à personne.",
   docs:"La liste à cocher est dans « Mon dossier », puis « Papiers » : stage de BTS, PFMP, apprentissage ou contrat de professionnalisation. Pour un stage ou une PFMP, le papier indispensable est la convention, signée avant le premier jour. Pour une alternance, c'est le contrat signé. N'envoie jamais ton RIB, ta pièce d'identité ou ton numéro de sécurité sociale avec une candidature : ils viennent après l'accord.",
@@ -6868,6 +6902,7 @@ function kRoute(q){const s=norm(q),court=s.length<30;
   if(/\bpapiers?\b|\bconvention (de |du |d )?(stage|pfmp)|\b(quels?|liste|tous les|les) (des |de |d )?documents?\b(?! (technique|en anglais))|\bdocuments? (a |pour |obligatoire|necessaire|demande)/.test(s))return kP("docs");
   if(/entretiens? blancs?|(simul\w*|m.entrainer|entrainement|entraine.moi)\b.*(entretien|oral)/.test(s))return kP("blanc");
   if(/\bquiz+\b|(apprendre|reviser|retenir)\b.*(anglais|vocabulaire)/.test(s))return kP("quiz");
+  if(/\bvisite guidee\b|\b(visiter|decouvrir) (le|ce|cet|l) ?(site|outil)\b|\bcomment (marche|fonctionne|utiliser) (le|ce|cet|l) ?(site|outil)\b/.test(s))return kP("visite");
   if(/\b(installer?|telecharger?|avoir)\b.*\b(appli|application|app)\b|\becran d.accueil\b|\b(une|l.|votre|ton) ?(appli|app)\b/.test(s))return kP("appli");
   if(/\b(mon|un|le) bilan\b|^bilan\b/.test(s))return kP("bilan");
   if(/\b(mon|un|le) plan\b(?! de)|par ou (je |on |dois.je )?(commenc|debut)|par quoi (je )?commenc|semaine par semaine/.test(s))return kP("plan");
@@ -10111,7 +10146,7 @@ function insRender(){
   $("#insL").hidden=app||insFait;$("#ins-ordi").hidden=INS.tel;
   const L=$("#insL"),p=$(INS.ios?"#ins-ios":INS.and?"#ins-android":"#ins-ordi");if(L.firstElementChild!==p)L.prepend(p);
 }
-const insVue=()=>{const v=document.body.dataset.view;if(v==="installer")insRender();
+const insVue=()=>{if($("#vg"))return;const v=document.body.dataset.view;if(v==="installer")insRender();
   if(agSite()&&INS.tel&&(insApp()?v==="donnees":v==="installer")&&keep.get("cap.app")!=="vu"){keep.set("cap.app","vu");renderTodo();}};
 addEventListener("beforeinstallprompt",e=>{if(!agSite())return;e.preventDefault();insEv=e;insRender();});
 addEventListener("appinstalled",()=>{insFait=true;insEv=null;insRender();renderTodo();toast("Application installée");});
@@ -10124,6 +10159,80 @@ $("#v-installer").addEventListener("click",async e=>{
   insRender();if(!insFait){const h=$("#insL h2");h.tabIndex=-1;h.focus();}});
 /* Dans l'application, demander au téléphone de ne pas effacer les données quand il manque de place */
 if(agSite()&&insApp()&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+/* ---------- Visite guidée (version 71) ----------
+   Dix étapes, de page en page. Elle ne démarre jamais seule : bouton, menu, « Conseils » ou l'adresse #visite. Elle ne remplit rien.
+   Elle vit dans #layer : le clavier y reste et Échap la ferme, comme les autres fenêtres. Toute la visite tient sur une seule étape de l'historique :
+   Retour la quitte et ramène à la page de départ. s : ce qui est éclairé, le premier qui existe et se voit. */
+const VG=[
+  ["entreprises",["#eForm"],"Cherche une entreprise","Écris un métier ou un nom d'entreprise, puis ta ville. Les entreprises les plus proches passent en premier."],
+  ["entreprises",["#entList .card.co"],"Ouvre une fiche","Touche le nom de l'entreprise : tu lis son activité, ses métiers et comment postuler. Le cœur la garde pour plus tard."],
+  ["offres",["#offList .card.co","#oForm"],"Regarde les offres ouvertes","Ce sont des annonces publiques, relevées pour toi. Avant de postuler, vérifie sur le site de l'entreprise que l'offre est encore ouverte."],
+  ["stages",["#stgAsk","#v-stages .card"],"Demande un stage ou une PFMP","Dis quel diplôme tu prépares. La page s'adapte et t'aide à écrire ta demande."],
+  ["cv",["#cvg"],"Fais ton CV","Réponds aux questions. La page met ton CV en forme et n'invente rien. Tu peux t'arrêter et reprendre plus tard sur le même appareil."],
+  ["lettre",["#lmg"],"Écris ta lettre","Choisis l'entreprise, puis réponds avec tes mots. Fais une lettre par entreprise."],
+  ["entretien",["#ebBox","#enBox"],"Entraîne-toi à l'entretien","Réponds à voix haute à six questions, comme devant un recruteur. Rien n'est enregistré. Les papiers à préparer sont juste à côté, dans « Papiers »."],
+  ["candidatures",["#v-candidatures .view-head","#addCand"],"Suis tes candidatures","Note chaque envoi : la page te dit quand relancer. « Mon plan » t'aide à avancer semaine par semaine."],
+  ["copilote",["#kQuick"],"Demande à Kéro","Une question ? Choisis un sujet ou écris-la. Kéro répond avec les réponses préparées du site. Le lexique et le dictionnaire d'anglais sont à côté."],
+  ["donnees",["#donInfo"],"Garde ton travail","Ce que tu écris reste dans ce navigateur. Télécharge tes données de temps en temps, et avant de changer d'appareil."]
+];
+let vgI=0,vgN=0,vgT=0,vgSig="";
+const vgEl=()=>{for(const s of VG[vgI][1]){const e=$(s);if(e&&e.getClientRects().length)return e;}return null;};
+/* Où trouver la page : les mots de la barre visible à cet instant, puis le sous-onglet */
+function vgOu(v){const g=GROUP[v],d=$("#d-"+g),n=$("#n-"+g),m=x=>[...x.childNodes].filter(y=>y.nodeName!=="B"&&y.nodeName!=="svg").map(y=>y.textContent).join("").trim();
+  const a=m(d&&d.offsetParent!==null?d.querySelector("span"):getComputedStyle($("#dock")).display!=="none"?d.querySelector("span"):n),s=$('#subnav a[data-v="'+v+'"]');
+  return `<b>${esc(a)}</b>${s?` puis <b>${esc(m(s))}</b>`:""}`;}
+function vgVa(v){
+  if(document.body.dataset.view===v&&etat().n===vgN)return;
+  try{history.replaceState({n:vgN},"","#"+v);dispatchEvent(new Event("hashchange"));}catch(e){vgN=0;location.hash=v;}}
+function vgPlace(force){
+  const b=$("#vg");if(!b){clearInterval(vgT);return;}
+  const e=vgEl(),t=$("#vgTrou"),W=document.documentElement.clientWidth,H=innerHeight,ordi=matchMedia("(min-width:960px)").matches;
+  const r0=e?e.getBoundingClientRect():null,sig=[vgI,W,H,b.offsetHeight,r0?[r0.left,r0.top+scrollY,r0.width,r0.height].map(Math.round):"",Math.round(scrollY)].join();
+  if(!force&&sig===vgSig)return;
+  t.classList.toggle("vide",!e);
+  if(!e){t.style.cssText="top:50%;left:50%;width:0;height:0";b.style.top=ordi?"30%":"";b.style.left=ordi?(W-b.offsetWidth)/2+"px":"";vgSig=sig;return;}
+  /* Téléphone couché (cote) : la bulle est à droite, la partie éclairée à gauche.
+     Barres collées en haut : le menu sur ordinateur, les filtres au-dessus de la liste */
+  const nav=ordi?$(".navbar").offsetHeight:0,fi=$("#entFilters"),haut=14+nav+(e.closest("#entList")&&getComputedStyle(fi).position==="sticky"?fi.offsetHeight:0);
+  scrollTo({top:Math.max(0,r0.top+scrollY-haut),behavior:"instant"});
+  const r=e.getBoundingClientRect(),B=b.getBoundingClientRect(),cote=!ordi&&H<=480,bas=ordi?H-b.offsetHeight-28:cote?B.bottom:B.top-14,p=6;
+  const y=Math.max(r.top-p,4),h=Math.max(44,Math.min(r.bottom+p,bas)-y),x=Math.max(r.left-p,4),w=Math.min(r.right+p,cote?B.left-14:W-4)-x;
+  t.style.cssText=`top:${y}px;left:${x}px;width:${w}px;height:${h}px`;
+  b.style.top=ordi?y+h+14+"px":"";b.style.left=ordi?Math.max(12,Math.min(x,W-b.offsetWidth-12))+"px":"";
+  const r1=e.getBoundingClientRect();vgSig=[vgI,W,H,b.offsetHeight,[r1.left,r1.top+scrollY,r1.width,r1.height].map(Math.round),Math.round(scrollY)].join();
+}
+function vgMontre(i){
+  vgI=i;const [v,,t,x]=VG[i],fin=i===VG.length-1;vgVa(v);if(!$("#vg"))return;
+  $("#vg").innerHTML=`<div class="vg-tete"><p>Visite guidée, étape ${i+1} sur ${VG.length}</p><button class="x" id="vgX" type="button" aria-label="Quitter la visite">×</button></div>
+    <h2 id="vgH" tabindex="-1">${esc(t)}</h2><p class="vg-t" id="vgP">${esc(x).replace(/« /g,"«&nbsp;").replace(/ ([»?:])/g,"&nbsp;$1")}</p><p class="vg-ou" id="vgO">Tu le retrouves dans ${vgOu(v)}.</p>
+    <div class="vg-pied"><button class="btn" id="vgAv" type="button">${i?"Précédent":"Plus tard"}</button><button class="btn primary" id="vgAp" type="button">${fin?"Terminer":"Suivant"}</button></div>`;
+  vgPlace(true);$("#vgH").focus({preventScroll:true});}
+function vgOuvre(retour){
+  if($("#layer").firstChild)return;
+  const lien=location.hash==="#visite";HIS.pos[HIS.n]=scrollY;vgN=++HIS.max;
+  try{history[lien?"replaceState":"pushState"]({n:vgN},"");HIS.n=vgN;}catch(e){}
+  S.back=retour;$("#layer").innerHTML='<div id="vgFond"></div><div id="vgTrou"></div><div class="sheet vg" id="vg" role="dialog" aria-modal="true" aria-labelledby="vgH" aria-describedby="vgP vgO"></div>';
+  document.body.style.overflow="hidden";clearInterval(vgT);vgT=setInterval(vgPlace,250);vgSig="";vgMontre(0);}
+/* Quitter laisse sur la page montrée ; à la fin, retour à l'accueil, avec « À faire maintenant » */
+function vgFerme(fin){if(fin)vgVa("entreprises");closeForm();if(fin){scrollTo(0,0);focusVue();toast("Visite terminée. À toi de jouer");}}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-visite]");if(!b||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();vgOuvre(b.closest("#tabs")?"navBtn":b.id);});
+$("#layer").addEventListener("click",e=>{if(!$("#vg"))return;
+  if(e.target.closest("#vgX"))vgFerme();
+  else if(e.target.closest("#vgAv")){if(vgI)vgMontre(vgI-1);else vgFerme();}
+  else if(e.target.closest("#vgAp")){if(vgI<VG.length-1)vgMontre(vgI+1);else vgFerme(true);}});
+$("#layer").addEventListener("keydown",e=>{if(!$("#vg")||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.key==="ArrowRight"&&vgI<VG.length-1){e.preventDefault();vgMontre(vgI+1);}
+  else if(e.key==="ArrowLeft"&&vgI){e.preventDefault();vgMontre(vgI-1);}
+  else if(e.key==="Tab"&&e.shiftKey&&document.activeElement.id==="vgH"){e.preventDefault();e.stopPropagation();$("#vgAp").focus();}});
+/* Retour du téléphone, ou page changée autrement que par la visite */
+const vgPart=e=>{if(!$("#vg")||(vgN?etat().n===vgN:location.hash==="#"+VG[vgI][0]))return;S.back=null;closeForm(true);
+  /* Même page qu'au départ : aucun hashchange ne suivra, la position est remise ici */
+  if(e.type==="popstate"&&(location.hash.slice(1)||"entreprises")===document.body.dataset.view){marque();scrollTo(0,HIS.pos[HIS.n]||0);}
+  focusVue();};
+addEventListener("popstate",vgPart);
+addEventListener("hashchange",e=>{vgPart(e);if(location.hash==="#visite")vgOuvre(null);});
+addEventListener("resize",()=>vgPlace());
+if(location.hash==="#visite")vgOuvre(null);
 /* ---------- Stage et PFMP (version 17, ouverte au Bac pro en version 65) ---------- */
 const stgKitL=()=>[["dates","Dates et durée "+stgM().du+" vérifiées avec mon formateur"],["convention","Entreprise validée par mon formateur (la convention vient après l'accord de l'entreprise)"],["cv","CV en version "+stgM().mot+" (CV guidé, « "+stgM().un+" »)"],["mail","Adresse e-mail sérieuse, du type prénom.nom"],["suivi","Je sais où noter mes envois : « Mon suivi »"]];
 function stgKit(){const k=keep.get("cap.stage")||{},STG_KIT=stgKitL();
