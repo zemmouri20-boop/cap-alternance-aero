@@ -4109,7 +4109,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     </div>
     <dl class="flight" aria-label="Tableau de bord">
       <div><dt>Établissements</dt><dd id="kEnt">–</dd></div>
-      <div><dt>Alternance confirmée</dt><dd id="kConf">–</dd></div>
+      <div><dt>Alternance déjà vue</dt><dd id="kConf">–</dd></div>
       <div><dt>Offres<span class="lg"> ouvertes</span></dt><dd id="kOff">–</dd></div>
       <div><dt>Mise à jour</dt><dd id="kMaj">–</dd></div>
     </dl>
@@ -4149,7 +4149,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         </label>
         <button class="btn primary" id="eGo" type="submit"><svg aria-hidden="true"><use href="#i-search"/></svg><span class="lab">Rechercher</span></button>
         <p class="near-msg" id="nMsg" role="status"></p>
-        <div class="ofb" id="eVite" role="group" aria-label="Filtres rapides"><button class="btn" type="button" id="ev-conf" data-ev="fAlt" data-val="confirmee" aria-pressed="false">Alternance confirmée</button><button class="btn" type="button" id="ev-mro" data-ev="fAct" data-val="Maintenance (MRO)" aria-pressed="false">Maintenance</button><button class="btn" type="button" id="ev-prod" data-ev="fAct" data-val="Production / assemblage" aria-pressed="false">Production</button><button class="btn" type="button" id="ev-equip" data-ev="fAct" data-val="Équipementier" aria-pressed="false">Équipementiers</button></div>
+        <div class="ofb" id="eVite" role="group" aria-label="Filtres rapides"><button class="btn" type="button" id="ev-conf" data-ev="fAlt" data-val="confirmee" aria-pressed="false">Alternance déjà vue</button><button class="btn" type="button" id="ev-mro" data-ev="fAct" data-val="Maintenance (MRO)" aria-pressed="false">Maintenance</button><button class="btn" type="button" id="ev-prod" data-ev="fAct" data-val="Production / assemblage" aria-pressed="false">Production</button><button class="btn" type="button" id="ev-equip" data-ev="fAct" data-val="Équipementier" aria-pressed="false">Équipementiers</button></div>
       </form>
       <section class="todo" id="todo" aria-labelledby="todoT" hidden>
         <h2 id="todoT">À faire maintenant</h2>
@@ -4166,11 +4166,9 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
           <select id="fAct" aria-label="Activité"><option value="">Toutes les activités</option></select>
           <select id="fAlt" aria-label="Alternance">
             <option value="">Alternance&nbsp;: tout</option>
-            <option value="bacpro">Bac pro Aéro vu</option>
-            <option value="bts">BTS Aéro vu</option>
             <option value="btsmet">Métiers de niveau BTS</option>
             <option value="bpmet">Métiers de niveau Bac pro</option>
-            <option value="confirmee">Alternance confirmée</option>
+            <option value="confirmee">Alternance déjà vue</option>
             <option value="probable">Probable</option>
             <option value="inconnue">À vérifier</option>
           </select>
@@ -4221,7 +4219,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         </div>
         <p class="near-msg" id="eOrdre"></p>
         <p class="avert">Informations tirées de sources publiques, sans engagement des entreprises citées. Vérifie avant de postuler. <button class="linkbtn" type="button" data-plus="entInfo" id="entInfoBtn" aria-expanded="false" aria-controls="entInfo">Comprendre les étiquettes</button></p>
-        <p class="lead text-[13.5px]" id="entInfo" hidden>Les fiches viennent de sources publiques et toutes n'ont pas été revérifiées&nbsp;: lis «&nbsp;À savoir&nbsp;» quand il y en a un, et contrôle avant de postuler. La date de contrôle, dans la fiche sous «&nbsp;Pourquoi cette fiche&nbsp;», dit quand la source a été vue, pas que tout est exact. «&nbsp;Alternance confirmée&nbsp;» veut dire qu'on a vu une offre ou une page qui en parle, pas qu'un poste est ouvert&nbsp;; «&nbsp;Alternance probable&nbsp;», qu'on a un indice, sans preuve pour ce site&nbsp;; «&nbsp;Alternance à vérifier&nbsp;», qu'on n'a rien trouvé&nbsp;; «&nbsp;Bac pro Aéro vu&nbsp;» et «&nbsp;BTS Aéro vu&nbsp;» qu'une offre citait ce diplôme. «&nbsp;Nouveau&nbsp;»&nbsp;: fiche ajoutée depuis sept jours au plus.</p>
+        <p class="lead text-[13.5px]" id="entInfo" hidden>Les fiches viennent de sources publiques et toutes n'ont pas été revérifiées&nbsp;: lis «&nbsp;À savoir&nbsp;» quand il y en a un, et contrôle avant de postuler. La date de contrôle, dans la fiche sous «&nbsp;Pourquoi cette fiche&nbsp;», dit quand la source a été vue, pas que tout est exact. «&nbsp;Alternance déjà vue&nbsp;» veut dire que l'entreprise a déjà recruté des alternants, ou qu'une offre ou une page en parle. Cela ne dit pas si un poste est ouvert, ni si c'était dans un atelier&nbsp;; «&nbsp;Alternance probable&nbsp;», qu'on a un indice, sans preuve pour ce site&nbsp;; «&nbsp;Alternance à vérifier&nbsp;», qu'on n'a rien trouvé&nbsp;; «&nbsp;Bac pro Aéro vu&nbsp;» qu'une offre citait ce diplôme. «&nbsp;Nouveau&nbsp;»&nbsp;: fiche ajoutée depuis sept jours au plus.</p>
       </div>
       <div class="list" id="entList"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
       <div class="plus" id="entPlus" hidden><button class="btn" type="button" id="entPlusBtn"></button><span class="count" id="entPlusN"></span></div>
@@ -4261,6 +4259,12 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
       </div>
       <h2 class="sr">Liste des offres</h2>
       <div class="list" id="offList"><div class="skel"></div></div>
+      <div class="card" id="oDirect"><h2 class="sub">Chercher aussi en direct</h2>
+        <p class="m-0">Cette liste ne garde que les offres relevées pour l'aéronautique. Ces deux sites publics en publient tous les jours.</p>
+        <div class="flex flex-wrap gap-2"><a class="btn" id="oLba" href="https://labonnealternance.apprentissage.beta.gouv.fr/recherche?q=m%C3%A9canicien%20a%C3%A9ronautique&amp;radius=200" target="_blank" rel="noopener">La bonne alternance</a><a class="btn" id="oFt" href="https://candidat.francetravail.fr/offres/recherche?motsCles=a%C3%A9ronautique&amp;natureOffre=E2,FS&amp;offresPartenaires=true" target="_blank" rel="noopener">France Travail</a></div>
+        <p class="msg m-0" id="oLbaF" hidden>La bonne alternance est fermée pour maintenance jusqu'au 4 janvier 2027 à 8&nbsp;h.</p>
+        <p class="msg m-0">Beaucoup d'annonces «&nbsp;aéronautique&nbsp;» sont des formations courtes d'agences d'intérim (CQPM). Avant de postuler, demande si elles prennent un Bac pro ou un BTS en alternance.</p>
+      </div>
     </div>
   </section>
 
@@ -5227,7 +5231,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <div class="card"><h2 class="sub">Te faire connaître</h2><ul><li>Dis à ton formateur que tu es prêt&nbsp;: la page ne lui envoie rien, c'est toi qui lui parles</li><li>Montre-lui ton CV, ta lettre ou ton suivi quand tu veux un avis&nbsp;: ils restent sur ton appareil</li><li>Un mot inconnu dans une fiche&nbsp;? Cherche-le dans le <a class="lien" href="#lexique">Lexique</a></li></ul></div>
         <div class="card"><h2 class="sub">L'application sur ton téléphone</h2><p class="m-0">Le site s'installe comme une application, sur iPhone et sur Android. Il s'ouvre alors d'un geste, en plein écran.</p><p class="m-0"><a class="lien" href="#installer">Voir comment l'installer</a></p></div>
         <div class="card"><h2 class="sub">Préparer le dossier</h2><ul><li>CV d'une page, avec ton diplôme préparé (Bac pro ou BTS Aéronautique) et le rythme d'alternance</li><li>Lettre de motivation adaptée à chaque entreprise</li><li>Derniers bulletins et attestation d'inscription du CFA</li><li>Papiers à réunir pour un stage ou un contrat&nbsp;: la liste à cocher est dans <a class="lien" href="#documents">Papiers</a></li></ul></div>
-        <div class="card"><h2 class="sub">Cibler</h2><ul><li>Commence par les fiches «&nbsp;Bac pro Aéro vu&nbsp;» ou «&nbsp;BTS Aéro vu&nbsp;», puis «&nbsp;Alternance confirmée&nbsp;»</li><li>Filtre par région selon ta mobilité&nbsp;: le temps de trajet compte, et un logement loin de chez toi aussi</li><li>Note le métier visé&nbsp;: structure, systèmes, avionique, moteurs, méthodes</li></ul></div>
+        <div class="card"><h2 class="sub">Cibler</h2><ul><li>Dans les filtres de la page Entreprises, commence par «&nbsp;Métiers de niveau Bac pro&nbsp;» ou «&nbsp;Métiers de niveau BTS&nbsp;», puis regarde «&nbsp;Alternance déjà vue&nbsp;»</li><li>Filtre par région selon ta mobilité&nbsp;: le temps de trajet compte, et un logement loin de chez toi aussi</li><li>Note le métier visé&nbsp;: structure, systèmes, avionique, moteurs, méthodes</li></ul></div>
         <div class="card"><h2 class="sub">Postuler</h2><ul><li>Suis le lien «&nbsp;Pour candidater&nbsp;» de la fiche&nbsp;: page recrutement de l'entreprise ou candidature simplifiée sur La bonne alternance</li><li>Ajoute chaque envoi dans «&nbsp;Mes candidatures&nbsp;» le jour même</li><li>Garde la référence de l'offre dans les notes</li></ul></div>
         <div class="card"><h2 class="sub">Relancer</h2><ul><li>Sans réponse après 10 jours, relance une seule fois, poliment, par e-mail ou téléphone</li><li>Prépare l'entretien&nbsp;: l'entreprise, ses avions, ses sites</li><li>Préviens ton formateur dès qu'un entretien est fixé</li></ul></div>
       </div>
@@ -5240,6 +5244,14 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
           <h3>À l'examen et dans ton contrat</h3><ul><li>Temps en plus, aide humaine, matériel&nbsp;: tu peux demander des aménagements pour ton examen. Fais-le le plus tôt possible, et au plus tard à la date limite d'inscription. Si ton handicap est reconnu après cette date, tu peux encore faire la demande.</li><li>En apprentissage, avec une RQTH ou son équivalent, ton contrat peut durer un an de plus que la formation, 4 ans au maximum. Pour en profiter, ta reconnaissance doit être écrite dans le contrat&nbsp;: ton employeur le saura donc. Si elle arrive après la signature, le contrat peut être prolongé.</li></ul>
           <h3>Chercher une entreprise</h3><ul><li>Cap emploi et l'Agefiph aident les personnes handicapées à trouver un contrat. Pour Cap emploi, ton handicap doit être reconnu ou en cours de reconnaissance. Si tu es mineur, appelle d'abord pour savoir s'ils peuvent te suivre.</li><li>Dans l'aéronautique, l'association Hanvol accompagne des personnes au handicap reconnu vers l'alternance, puis les met en relation avec ses entreprises membres. Elle s'adresse aussi aux lycéens et aux étudiants. On candidate sur son site, avec un CV et une lettre. Avant, demande-lui si ta reconnaissance suffit et, si tu es mineur, si elle peut te suivre.</li></ul>
           <h3>Pour vérifier</h3><p class="cs-src"><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1650" target="_blank" rel="noopener">RQTH</a> <a href="https://code.travail.gouv.fr/code-du-travail/l5213-2" target="_blank" rel="noopener">Équivalence de 15 à 20 ans</a> <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F219" target="_blank" rel="noopener">Apprenti handicapé</a> <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F15112" target="_blank" rel="noopener">Aménagement des examens</a> <a href="https://www.monparcourshandicap.gouv.fr/alternance/quel-suivi-medical-pendant-votre-alternance" target="_blank" rel="noopener">Médecin du travail</a> <a href="https://www.monparcourshandicap.gouv.fr/principaux-interlocuteurs/cap-emploi" target="_blank" rel="noopener">Trouver un Cap emploi</a> <a href="https://hanvol-insertion.aero/vous-etes-candidat/" target="_blank" rel="noopener">Hanvol (association)</a> <a href="https://www.antidiscriminations.fr/" target="_blank" rel="noopener">Discrimination&nbsp;: 3928</a></p><p class="cs-d">Pages lues le 25/12/2026. Les règles changent&nbsp;: vérifie avant une démarche, ou demande à ton CFA.</p>
+        </div></details>
+        <details class="cs" id="cs-defense"><summary id="cs-defense-b"><span><b>Travailler pour la défense</b> <span class="cs-s">Enquête de sécurité, nationalité, casier&nbsp;: à savoir avant de postuler.</span></span></summary><div class="cs-in">
+          <h3>Pourquoi une enquête</h3><ul><li>Certaines entreprises du répertoire travaillent pour l'armée, ou dans la zone réservée d'un aéroport. L'État peut vérifier ton dossier avant ton embauche, ou avant de t'autoriser à entrer.</li><li>Pour lire des informations secrètes, il faut une habilitation. Tous les postes ne la demandent pas&nbsp;: regarde l'annonce, puis pose la question au recruteur.</li><li>L'entreprise te dit quel dossier remplir. Tu n'as rien à demander avant de postuler.</li></ul>
+          <h3>Le temps que ça prend</h3><ul><li>Pour une habilitation, l'enquête dure au moins 3 mois au niveau «&nbsp;Secret&nbsp;», et au moins 6 mois au niveau «&nbsp;Très Secret&nbsp;». Un dossier incomplet rallonge l'attente.</li><li>Postule tôt, et demande si tu peux commencer avant la réponse. Garde tes autres pistes en attendant.</li></ul>
+          <h3>Ta nationalité</h3><ul><li>Le dossier d'habilitation demande toutes tes nationalités. Certaines informations sont réservées aux Français, double nationalité comprise&nbsp;: elles portent la mention «&nbsp;Spécial France&nbsp;».</li><li>Tu n'as pas la nationalité française&nbsp;? Demande au recruteur si le poste t'est ouvert avant de préparer ta candidature.</li></ul>
+          <h3>Ton casier judiciaire</h3><ul><li>L'enquête peut consulter le bulletin n°&nbsp;2 de ton casier et des fichiers de police. Ce que tu as fait avant 18 ans et les contraventions ne sont pas sur ce bulletin, mais peuvent être dans un autre fichier.</li><li>Tu peux demander gratuitement ton bulletin n°&nbsp;3. Il contient moins de choses que le n°&nbsp;2&nbsp;: vide, il ne garantit pas la réponse.</li><li>Si quelque chose t'inquiète, parles-en à un adulte de confiance ou à ton CFA avant de signer.</li></ul>
+          <h3>Si c'est refusé</h3><ul><li>Tu peux contester la décision, en général dans les deux mois. Garde le courrier et montre-le vite à ton CFA.</li></ul>
+          <h3>Pour vérifier</h3><p class="cs-src"><a href="https://www.cnil.fr/fr/les-enquetes-administratives-de-securite" target="_blank" rel="noopener">Enquêtes de sécurité et recours</a> <a href="https://www.sgdsn.gouv.fr/nos-missions/proteger/proteger-le-secret-de-la-defense-nationale" target="_blank" rel="noopener">Habilitation au secret</a> <a href="https://www.sgdsn.gouv.fr/files/files/Nos_missions/Guide%20d%27aide%20au%20remplissage%20du%20dossier%20d%27habilitation_VF.pdf" target="_blank" rel="noopener">Remplir le dossier (PDF)</a> <a href="https://armement.defense.gouv.fr/securite-et-habilitation/habilitation-des-personnes-morales-et-physiques" target="_blank" rel="noopener">Mention «&nbsp;Spécial France&nbsp;»</a> <a href="https://www.stac.aviation-civile.gouv.fr/fr/surete/controle-dacces-aeroportuaire" target="_blank" rel="noopener">Badge d'aéroport</a> <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F14710" target="_blank" rel="noopener">Casier&nbsp;: les trois bulletins</a> <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1420" target="_blank" rel="noopener">Demander le bulletin n°&nbsp;3</a></p><p class="cs-d">Pages lues le 31/12/2026. Les règles changent&nbsp;: vérifie avant une démarche, ou demande à ton CFA.</p>
         </div></details>
         <details class="cs" id="cs-contrat"><summary id="cs-contrat-b"><span><b>L'entreprise a dit oui</b> <span class="cs-s">Signer, commencer, et tes droits au quotidien.</span></span></summary><div class="cs-in">
           <p class="m-0"><a class="lien" href="#documents" id="cs-docs">Voir tous les documents à réunir</a></p>
@@ -5326,7 +5338,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         </div>
       </div>
       <div class="card"><h2 class="sub">Ce qu'il faut savoir</h2>
-        <ul><li>C'est gratuit et sans compte. L'application ne vient ni de l'App Store ni de Google Play</li><li>Elle se met à jour seule quand tu l'ouvres avec du réseau</li><li>Sans réseau, tu retrouves les entreprises et ton dossier. Les liens vers les sites des entreprises demandent une connexion</li><li>Si tu supprimes l'application, tu peux perdre ce que tu y as écrit&nbsp;: télécharge d'abord <a class="lien" href="#donnees">tes données</a></li></ul>
+        <ul><li>C'est gratuit et sans compte. L'application ne vient ni de l'App Store ni de Google Play</li><li>Elle se met à jour seule quand tu l'ouvres avec du réseau</li><li>Sans réseau, tu retrouves les entreprises et ton dossier. Les liens vers les sites des entreprises demandent une connexion</li><li>Sur iPhone et iPad, un site ouvert dans le navigateur peut perdre ce que tu y as écrit après sept jours sans visite. L'application n'a pas cette limite (<a class="lien" href="https://webkit.org/tracking-prevention" target="_blank" rel="noopener">page de Safari</a>, en anglais, lue le 31/12/2026)</li><li>Si tu supprimes l'application, tu peux perdre ce que tu y as écrit&nbsp;: télécharge d'abord <a class="lien" href="#donnees">tes données</a></li></ul>
         <p class="msg m-0">Étapes lues le 28/12/2026 dans l'<a class="lien" href="https://support.apple.com/fr-fr/guide/iphone/iphea86e5236/ios" target="_blank" rel="noopener">aide d'Apple</a> et l'<a class="lien" href="https://support.google.com/chrome/answer/9658361?hl=fr" target="_blank" rel="noopener">aide de Chrome</a>.</p>
       </div>
     </div>
@@ -5342,6 +5354,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
       </div>
       <div class="legal">
         <div class="card" id="donInfo"><h2 class="sub">En trois lignes</h2><ul><li><b>Où elles sont</b>&nbsp;: dans ce navigateur, sur cet appareil seulement.</li><li><b>Qui les voit</b>&nbsp;: toi seul. Ton formateur et les autres apprenants n'y ont pas accès.</li><li><b>Garde ton fichier</b>&nbsp;: si tu changes d'appareil ou de navigateur, ou si ses données sont effacées, c'est ta seule copie.</li></ul></div>
+        <div class="card" id="donSaf" hidden><h2 class="sub">Ton travail peut être effacé</h2><p class="m-0">Si tu utilises Safari pendant sept jours sans revenir ici, il peut effacer ton CV, ta lettre et ton suivi. Sur iPhone et iPad, c'est pareil avec les autres navigateurs.</p><ul><li>Télécharge ton fichier chaque semaine, juste en dessous</li><li id="donSafIos">Ou <a class="lien" href="#installer">installe l'application</a>, qui n'a pas cette limite. Elle a sa propre mémoire&nbsp;: recharge ton fichier dedans</li></ul><p class="msg m-0" id="donSafD"></p></div>
         <div class="card" id="donTelCarte"><h2 class="sub">Télécharger mes données</h2><p class="msg m-0" id="donTelNote">Un seul fichier, avec ton CV guidé, ta lettre, ton fichier CV, ton suivi, tes notes d'entretien, tes textes LinkedIn, ta demande de stage, tes cases « Papiers », ton plan, ton quiz d'anglais, tes offres et tes entreprises gardées et ta commune.</p><div class="flex flex-wrap gap-2"><button class="btn primary" type="button" id="donTel">Télécharger mes données</button></div></div>
         <div class="card" id="donRecCarte"><h2 class="sub">Recharger mes données</h2><p class="msg m-0">Sur un autre appareil, choisis le fichier que tu as téléchargé. Un CV, une lettre ou des textes LinkedIn déjà remplis ici ne sont jamais remplacés&nbsp;: la page te le dit.</p><div class="flex flex-wrap gap-2"><button class="btn" type="button" id="importBtn">Recharger mes données</button><input type="file" id="importFile" accept="application/json,.json" hidden></div><p class="msg m-0">Pas de fichier&nbsp;? «&nbsp;Copier ma sauvegarde&nbsp;» et «&nbsp;Coller une sauvegarde&nbsp;» sont dans <a href="#candidatures">Mon suivi</a>.</p></div>
         <div class="card" id="effCarte"><h2 class="sub">Effacer</h2><p class="msg m-0">Sur un ordinateur du centre ou d'un ami, efface tout avant de partir&nbsp;: sinon la personne suivante voit ton dossier. Télécharge d'abord ton fichier, l'effacement ne se rattrape pas.</p><div class="flex flex-wrap gap-2"><button class="btn" type="button" id="effCopie">Copier ma sauvegarde d'abord</button><span class="flex flex-wrap gap-2" id="effZone"><button class="btn danger" type="button" id="eff1">Tout effacer sur cet appareil</button></span></div><p class="msg" id="effMsg" role="status" tabindex="-1"></p><textarea class="fld" id="effTxt" rows="5" readonly hidden aria-label="Sauvegarde à copier"></textarea></div>
@@ -5362,7 +5375,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <div class="card"><h2 class="sub">Qui s'en occupe</h2><ul><li>Ton formateur, pour ton centre de formation. C'est ton premier contact.</li><li>Ce site est hébergé par GitHub (GitHub Pages), qui reçoit comme tout hébergeur l'adresse IP de ta connexion internet. Aucun compte n'est demandé.</li><li>Cette page est un service pédagogique indépendant des entreprises citées.</li></ul></div>
         <div class="card" id="mentions"><h2 class="sub" id="mentionsT" tabindex="-1">Mentions légales</h2><ul><li>Éditeur de la page (nom, adresse, téléphone)&nbsp;: à compléter par le centre.</li><li>Directeur de la publication&nbsp;: à compléter par le centre.</li><li>Contact&nbsp;: à compléter par le centre. En attendant, passe par ton formateur.</li><li>Hébergeur de ce site&nbsp;: GitHub (GitHub Pages). GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis. En Europe&nbsp;: GitHub B.V., Prins Bernhardplein 200, Amsterdam 1097JB, Pays-Bas. Adresses lues le 20/12/2026 dans sa <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">déclaration de confidentialité</a>. Téléphone&nbsp;: à compléter.</li></ul></div>
         <div class="card"><h2 class="sub">Ce que la page enregistre</h2><ul><li>Rien de ce que tu écris n'est enregistré en ligne. Ton CV, ta lettre, tes textes LinkedIn, ta check-list et ton suivi restent dans le navigateur de cet appareil, et personne d'autre ne les voit, ton formateur compris.</li><li>La page n'a ni tableau public, ni liste d'apprenants, ni suivi lu par ton formateur.</li><li>Pour retrouver ton travail sur un autre appareil, télécharge ton fichier dans <a href="#donnees">Mes données</a>.</li></ul></div>
-        <div class="card" id="appCarte"><h2 class="sub">Sur cet appareil</h2><ul><li>Ce navigateur garde ta commune, tes offres et tes entreprises gardées, tes cartes d'entretien, tes textes LinkedIn, ta liste, ta demande de stage, tes cases «&nbsp;Papiers&nbsp;», ton plan, ton quiz d'anglais, ton CV guidé, ta lettre, ton fichier CV et ton suivi.</li><li>Ta commune, pour calculer les distances (cap.commune).</li><li>Les offres que tu gardes avec le cœur, et celles déjà affichées à ta dernière visite, pour signaler les nouvelles (cap.offres).</li><li>Les entreprises que tu gardes avec le cœur (cap.entreprises).</li><li>Tes cartes d'entretien&nbsp;: avancement, notes, liste de la veille et résultat du dernier entretien blanc, sans aucun son (cap.entretien).</li><li>Tes textes LinkedIn&nbsp;: «&nbsp;À propos&nbsp;», phrases par entreprise, diplôme, spécialité et date choisis, cases cochées (cap.linkedin).</li><li>Ta liste «&nbsp;Avant d'envoyer&nbsp;» et ta demande de stage (cap.stage).</li><li>Les papiers cochés dans «&nbsp;Papiers&nbsp;», sans aucun fichier (cap.docs).</li><li>Ton plan&nbsp;: jour de départ et cases cochées (cap.plan). Ton quiz d'anglais&nbsp;: réponses du jour et mots ratés (cap.quiz).</li><li>Des réglages d'affichage&nbsp;: encart «&nbsp;Par où commencer&nbsp;» fermé, notes déjà lues, étape en cours du CV guidé et de la lettre (cap.debut, cap.mode, cap.cvEtape, cap.lmEtape).</li><li>Si tu as déjà ouvert l'aide pour installer l'application (cap.app).</li><li>Ton CV guidé, tes lettres et les annonces que tu y colles, ton fichier CV et ton suivi sont dans la base du navigateur (IndexedDB «&nbsp;cap-alternance-aero&nbsp;»).</li><li>Une copie du répertoire public et des coordonnées des communes, pour afficher la liste sans attendre et sans réseau (cap.rep, cap.lieux). Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Un signal qui prévient tes autres onglets quand tu effaces tout (cap.efface.t, cap.efface).</li><li>Ce site garde une copie de la page, du répertoire et de l'outil PDF dans le cache du navigateur, pour marcher sans réseau. Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Sur un ordinateur du centre ou d'un ami, efface tout avant de partir&nbsp;: sinon la personne suivante les voit.</li><li>Pour télécharger tes données, les recharger ou tout effacer&nbsp;: <a href="#donnees">Mes données</a>.</li></ul></div>
+        <div class="card" id="appCarte"><h2 class="sub">Sur cet appareil</h2><ul><li>Ce navigateur garde ta commune, tes offres et tes entreprises gardées, tes cartes d'entretien, tes textes LinkedIn, ta liste, ta demande de stage, tes cases «&nbsp;Papiers&nbsp;», ton plan, ton quiz d'anglais, ton CV guidé, ta lettre, ton fichier CV et ton suivi.</li><li>Ta commune, pour calculer les distances (cap.commune).</li><li>Les offres que tu gardes avec le cœur, et celles déjà affichées à ta dernière visite, pour signaler les nouvelles (cap.offres).</li><li>Les entreprises que tu gardes avec le cœur (cap.entreprises).</li><li>Tes cartes d'entretien&nbsp;: avancement, notes, liste de la veille et résultat du dernier entretien blanc, sans aucun son (cap.entretien).</li><li>Tes textes LinkedIn&nbsp;: «&nbsp;À propos&nbsp;», phrases par entreprise, diplôme, spécialité et date choisis, cases cochées (cap.linkedin).</li><li>Ta liste «&nbsp;Avant d'envoyer&nbsp;» et ta demande de stage (cap.stage).</li><li>Les papiers cochés dans «&nbsp;Papiers&nbsp;», sans aucun fichier (cap.docs).</li><li>Ton plan&nbsp;: jour de départ et cases cochées (cap.plan). Ton quiz d'anglais&nbsp;: réponses du jour et mots ratés (cap.quiz).</li><li>Des réglages d'affichage&nbsp;: encart «&nbsp;Par où commencer&nbsp;» fermé, notes déjà lues, étape en cours du CV guidé et de la lettre (cap.debut, cap.mode, cap.cvEtape, cap.lmEtape).</li><li>Si tu as déjà ouvert l'aide pour installer l'application (cap.app).</li><li>Le jour de ta dernière sauvegarde, pour te la rappeler dans Safari (cap.sauv).</li><li>Ton CV guidé, tes lettres et les annonces que tu y colles, ton fichier CV et ton suivi sont dans la base du navigateur (IndexedDB «&nbsp;cap-alternance-aero&nbsp;»).</li><li>Une copie du répertoire public et des coordonnées des communes, pour afficher la liste sans attendre et sans réseau (cap.rep, cap.lieux). Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Un signal qui prévient tes autres onglets quand tu effaces tout (cap.efface.t, cap.efface).</li><li>Ce site garde une copie de la page, du répertoire et de l'outil PDF dans le cache du navigateur, pour marcher sans réseau. Elle ne contient rien sur toi et «&nbsp;Tout effacer&nbsp;» la laisse.</li><li>Sur un ordinateur du centre ou d'un ami, efface tout avant de partir&nbsp;: sinon la personne suivante les voit.</li><li>Pour télécharger tes données, les recharger ou tout effacer&nbsp;: <a href="#donnees">Mes données</a>.</li></ul></div>
         <div class="card"><h2 class="sub">Qui voit quoi</h2><ul><li>Ton CV, ta lettre, tes textes LinkedIn et ton suivi&nbsp;: toi seul, sur ton appareil.</li><li>Ton formateur ne voit rien de ce que tu écris ici&nbsp;: c'est toi qui lui montres ce que tu veux.</li><li>Les autres apprenants ne voient rien de toi&nbsp;: la page n'affiche ni nom, ni classement.</li></ul></div>
         <div class="card"><h2 class="sub">Intelligence artificielle</h2><ul><li>Sur ce site, Kéro répond seulement avec les réponses de la page, sans IA. Aucune de tes questions n'est envoyée à une IA.</li><li>Kéro ne lit pas le fichier PDF ou Word que tu déposes. Depuis ce site, ton CV guidé et ta lettre ne sont envoyés à aucune IA.</li><li>Kéro peut se tromper&nbsp;: vérifie avec ton formateur.</li><li>Rien n'est envoyé à une entreprise par l'IA ni par ton formateur&nbsp;: c'est toi qui envoies chaque candidature.</li></ul></div>
         <div class="card"><h2 class="sub">À qui tes données sont transmises</h2><ul><li>Aux entreprises&nbsp;: uniquement les pièces de la candidature que tu envoies toi-même, depuis ta propre messagerie.</li><li>À GitHub (GitHub, Inc., États-Unis)&nbsp;: il héberge ce site et reçoit comme tout hébergeur l'adresse IP de ta connexion internet, pas ton nom ni ton e-mail.</li><li>GitHub a des serveurs hors de l'Union européenne.</li><li>À LinkedIn et aux autres sites&nbsp;: seulement si tu ouvres un lien. Leurs propres règles s'appliquent alors.</li><li>La page ne contient ni publicité ni outil de mesure d'audience ajouté par le formateur.</li></ul></div>
@@ -5379,7 +5392,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <p>Service pédagogique indépendant, sans affiliation ni partenariat avec les entreprises citées, le ministère des Armées, l'Armée de l'Air et de l'Espace, la Patrouille de France ou les unités dont l'insigne figure ici pour les identifier. Les noms, marques et logos appartiennent à leurs propriétaires.</p>
     <p class="credits" id="credits">Photos de la Patrouille de France, Wikimedia Commons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Patrouille_de_France_at_Paris_Air_Show_2019_(2).jpg" target="_blank" rel="noopener">Salon du Bourget 2019</a>, Ibex73, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:Dassault-Dornier_Alpha_Jets_-_Duxford_Air_Festival_2018_-_2.jpg" target="_blank" rel="noopener">Duxford 2018</a>, Colin, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:AirExpo_2014_-_PAF_09.jpg" target="_blank" rel="noopener">AirExpo 2014</a>, Don-vip, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:RIAS_2014_Patrouille_de_France_01.jpg" target="_blank" rel="noopener">RIAS 2014</a>, Oren Rozen, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Photo du Rafale Solo Display&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Dassault_Rafale_del_Rafale_Solo_Display_del_1-7_Escadron_de_Chasse_Provence_del_Arm%C3%A9e_de_l%E2%80%99Air_de_Francia_(14542229728).jpg" target="_blank" rel="noopener">La Corogne 2014</a>, Contando Estrelas, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 2.0</a>. Photos recadrées, réduites et assombries pour la page, diffusées sous la même licence que l'original.</p>
     <p class="credits" id="geoSrc">Communes (noms, codes postaux, coordonnées, population)&nbsp;: <a href="https://geo.api.gouv.fr/decoupage-administratif" target="_blank" rel="noopener">API Découpage administratif</a> (geo.api.gouv.fr), données de l'INSEE et de La Poste, coordonnées fournies par l'API, téléchargées le 29/11/2026. Contours des régions&nbsp;: <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>, d'après IGN Admin Express COG, édition 2018, téléchargés le 29/11/2026 puis simplifiés. Données sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence" target="_blank" rel="noopener">Licence Ouverte</a> (Etalab).</p>
-    <p class="ver" id="pageVer">Cap Alternance Aéro · version 72 du 29/12/2026 · la même page pour tous les apprenants</p>
+    <p class="ver" id="pageVer">Cap Alternance Aéro · version 74 du 31/12/2026 · la même page pour tous les apprenants</p>
   </footer>
 </main>
 
@@ -5923,13 +5936,14 @@ function renderMode(){
   let H="";
   if(S.mode==="db")H=note(" calme","CV et suivi enregistrés dans ton compte.");
   else if(S.mode==="local"&&S.compteTard)H=note(" local","Ton compte Claude a répondu en retard. Ce que tu viens d'écrire est gardé <b>sur cet appareil</b>, pas dans ton compte. Pour l'y mettre : dans « Mon suivi », copie ta sauvegarde, recharge la page, puis colle-la au même endroit. <a href=\"#confidentialite\" id=\"modeEff\">Tout effacer sur cet appareil</a>.");
-  else if(S.mode==="local")H=`<div class="mode local calme"><svg aria-hidden="true"><use href="#i-device"/></svg><details id="modeD"${S.modeO?" open":""}><summary id="modeS">${S.db&&S.me?"Sur cet appareil, pas dans ton compte":"Seulement sur cet appareil"}</summary>${sans?repTxt:""}<p>Ton CV, ta lettre et ton suivi sont gardés <b>sur cet appareil uniquement</b>, dans ce navigateur : personne d'autre ne les voit. Reviens avec le même navigateur, hors navigation privée. Pour changer d'appareil, télécharge ton fichier dans « Mes données ». ${S.db&&S.me?"Ton compte ne permet pas d'enregistrer en ligne : demande à ton formateur l'accès « contributeur » pour retrouver ton suivi sur tous tes appareils. ":""}Ordinateur du centre ou d'un ami ? Efface tout avant de partir.</p></details><a href="#donnees" id="modeEff" aria-label="Tout effacer sur cet appareil">Tout effacer</a></div>`;
+  else if(S.mode==="local")H=`<div class="mode local calme"><svg aria-hidden="true"><use href="#i-device"/></svg><details id="modeD"${S.modeO?" open":""}><summary id="modeS">${S.db&&S.me?"Sur cet appareil, pas dans ton compte":"Seulement sur cet appareil"}${safRisque()?", qui peut l'effacer après 7 jours sans visite":""}</summary>${sans?repTxt:""}<p>Ton CV, ta lettre et ton suivi sont gardés <b>sur cet appareil uniquement</b>, dans ce navigateur : personne d'autre ne les voit. Reviens avec le même navigateur, hors navigation privée. ${safRisque()?`<b>${INS.ios?"Sur iPhone et iPad":"Avec Safari"}, tout peut être effacé si tu ne reviens pas ici pendant sept jours.</b> ${INS.ios?'<a href="#installer">Installe l\'application</a>, qui n\'a pas cette limite, ou télécharge':"Télécharge"} ton fichier chaque semaine. `:""}Pour changer d'appareil, télécharge ton fichier dans « Mes données ». ${S.db&&S.me?"Ton compte ne permet pas d'enregistrer en ligne : demande à ton formateur l'accès « contributeur » pour retrouver ton suivi sur tous tes appareils. ":""}Ordinateur du centre ou d'un ami ? Efface tout avant de partir.</p></details><a href="#donnees" id="modeEff" aria-label="Tout effacer sur cet appareil">Tout effacer</a></div>`;
   else if(S.mode==="none")H=note(" local",S.compteTard?"Ton compte Claude a répondu en retard et ce navigateur ne garde rien. Avant de recharger la page, copie ta sauvegarde dans « Mon suivi » : tu pourras la recoller au même endroit.":"Ce navigateur ne garde rien (navigation privée ?) : ton CV, ta lettre et ton suivi seront perdus à la fermeture. Tu peux consulter les entreprises et les offres, et "+(S.dl?"télécharger ton CV en PDF":"copier le texte de ton CV")+" avant de fermer.");
   if(sans&&!(S.mode==="local"&&!S.compteTard))H=`<div class="mode calme"><svg aria-hidden="true"><use href="#i-device"/></svg><div>${repTxt}</div></div>`+H;
   else if(copie&&!sans){
     const pourquoi=S.copieRaison==="appareil"?"Chargement en cours : tu vois la copie gardée sur cet appareil":S.copieRaison==="hors ligne"?"Pas de connexion pour l'instant : tu vois la copie gardée sur cet appareil":"La base ne répond pas pour l'instant : tu vois la copie publique du répertoire";
     H=`<div class="mode${S.copieRaison==="appareil"?" calme":""}" id="copieNote"><svg aria-hidden="true"><use href="#i-device"/></svg><div>${pourquoi}${esc(quand)}, mise à jour après chaque relevé.</div></div>`+H;
   }
+  if(S.mode!=="loading")donSaf();
   const avait=!!$("#quiBox");box.innerHTML=H;modeVu();S.quiH="";quiMaj(avait);
   if(foc){const b=document.getElementById(foc);if(b)b.focus({preventScroll:true});}
 }
@@ -6080,11 +6094,14 @@ function epSave(s){epMem=s;keep.set("cap.entreprises",s);}
 const NEUF_J=7;
 function epNeuf(e){const t=Date.parse(e.date_ajout||"");return t>0&&Date.now()-t<NEUF_J*864e5;}
 function epCoeur(e,p,g){return `<button class="coeur" type="button" id="${p}-${esc(e.id)}" data-gard-ent="${esc(e.id)}" aria-pressed="${g.includes(e.id)}" aria-label="Garder l'entreprise ${esc(e.nom)}, ${esc(e.ville||"")}">${ofIc("coeur")}</button>`;}
-function epBande(e,droite){const s=e.statut_alternance;return `<div class="emb"><svg class="eic" aria-hidden="true"><use href="#i-${s==="confirmee"?"check":"demande"}"/></svg><b>${s==="confirmee"?"Alternance confirmée":s==="probable"?"Alternance probable":"Alternance à vérifier"}</b>${droite||""}</div>`;}
+/* « confirmee » dans la base : des alternants déjà recrutés, ou seulement une offre ou une page qui en parle. La fiche dit lequel des deux. */
+const ALT_REC=/(\d+|une?|deux|trois|plusieurs|quelques) (alternante?s?|apprentie?s?)\b[^.]{0,40}recrut|\(\d+ en trois ans/i;
+const altRec=e=>ALT_REC.test(e.alternance||""),altVu=e=>altRec(e)?"A déjà recruté des alternants":"Alternance déjà vue";
+function epBande(e,droite){const s=e.statut_alternance;return `<div class="emb"><svg class="eic" aria-hidden="true"><use href="#i-${s==="confirmee"?"check":"demande"}"/></svg><b>${s==="confirmee"?altVu(e):s==="probable"?"Alternance probable":"Alternance à vérifier"}</b>${droite||""}</div>`;}
 function epTags(e,mine){const t=(epNeuf(e)?'<span class="tag act">Nouveau</span>':"")+(mine?`<span class="tag mine">Dans mon suivi : ${esc(STL[mine.statut]||"")}</span>`:"")+(e.bac_pro_aero?'<span class="tag bts">Bac pro Aéro vu</span>':"")+(e.bts_aero?'<span class="tag bts">BTS Aéro vu</span>':"");return t?`<div class="tags">${t}</div>`:"";}
 /* Mêmes règles que ofRaisons : une information absente devient une question, jamais de score */
 function epRaisons(e){const R=[],s=e.statut_alternance,f=String(cgF().dip||""),bts=f==="bts",bac=f.startsWith("bp"),c=canalDe(e);
-  R.push(s==="confirmee"?[1,"Alternance.","Une offre ou une page en a déjà parlé. Demande si un poste est ouvert en ce moment."]:[0,"Alternance.",s==="probable"?"Elle est probable, pas confirmée : pose la question.":"Rien ne le confirme pour l'instant : pose la question."]);
+  R.push(s==="confirmee"?[1,"Alternance.",!altRec(e)?"Une offre ou une page en a déjà parlé. Demande si un poste est ouvert en ce moment.":/tous métiers/i.test(e.alternance)?"Elle a déjà recruté des alternants, tous métiers confondus. Demande s'il y en a dans les ateliers, et si un poste est ouvert.":"Elle a déjà recruté des alternants. Demande si un poste est ouvert en ce moment."]:[0,"Alternance.",s==="probable"?"Elle est probable, sans preuve pour ce site : pose la question.":"Rien ne le confirme pour l'instant : pose la question."]);
   if(!bts&&!bac)R.push([0,"Niveau.","Choisis ton diplôme dans ton CV guidé pour comparer."]);
   else if(bts?e.bts_aero:e.bac_pro_aero)R.push(/titulaire|après le bac|réserv/i.test(e.alternance||"")?[0,"Niveau.",`Une offre y citait le ${bts?"BTS":"Bac pro"} Aéronautique, avec une condition : lis « À savoir ».`]:[1,"Niveau.",`Une offre y citait le ${bts?"BTS":"Bac pro"} Aéronautique.`]);
   else if(/\bCAP\b|\bbac pro\b|\bBTS\b|\bbac ?\+ ?\d/i.test(e.alternance||""))R.push([0,"Niveau.","« À savoir » en parle : lis-le, puis demande si ton diplôme convient."]);
@@ -6130,6 +6147,7 @@ function renderTodo(){
   if(S.cands.some(c=>c.statut==="envoyee"||c.statut==="relance")&&!rdv.length&&!Object.keys(enS().etats||{}).length)T.push(["entretien","Entraîne-toi avec les premières cartes d'entretien"]);
   {const p=planS(),w=planSem(p);if(w>=0&&w<4){const n=PL[w].a.filter(x=>!p.ok[x[0]]).length;if(n)T.push(["plan",`Ton plan, semaine ${w+1}&nbsp;: ${n} ${pl(n,"action","actions")} à faire`]);}}
   if(!GEO.me)T.push(["commune","Indique ta commune pour voir les entreprises les plus proches"]);
+  const saf=attente()?null:safTodo();if(saf)T.splice(Math.min(1,T.length),0,saf);
   const ins=attente()?null:insTodo();if(ins){if(insVide())T.unshift(ins);else T.push(ins);}
   box.hidden=!T.length;
   const autres=Math.min(T.length,3)-1,tp=$("#todoPlus");tp.hidden=autres<1;tp.setAttribute("aria-expanded",String(!!S.todoOuvert));tp.textContent=S.todoOuvert?"Réduire":autres>1?`Voir les ${autres} autres`:"Voir l'autre";
@@ -6156,15 +6174,65 @@ function listeEnt(html,vues,total){
   else if(id){const b=document.getElementById(id)||(id==="entRetry"?($("#entList h3 [data-detail]")||$("#q")):id.startsWith("egard-")?$("#ep-gard"):null);if(b)b.focus({preventScroll:true});}
 }
 $("#entPlusBtn").addEventListener("click",()=>{const n=S.nb;S.nb+=LOT;renderEnt();const b=$$("#entList h3 [data-detail]")[n];if(b)b.focus();});
+/* « Quoi ? » (version 74), le même pour les entreprises, les offres et la page Stage. Tous les mots doivent être trouvés.
+   Un mot de métier cherche aussi ses voisins, un numéro ou un code postal cherche le département, « BTS » et « bac pro » cherchent le niveau.
+   Les mots qui n'apprennent rien ici (« alternance », « de ») sont ignorés. La page dit ce qu'elle a compris. */
+const CH_VIDE=/^(a|au|aux|avec|chez|d|dans|de|des|du|en|et|l|la|le|les|ou|par|pour|sur|un|une|je|cherche|recherche|alternances?|alternante?s?|apprentie?s?|apprentissage|contrats?|emplois?|entreprises?|jobs?|offres?|postes?|metiers?|departement|niveau)$/;
+const CH_MET=[
+  [/^(electricien(ne)?s?|electrique?s?|electricite)$/,["electri","cabl","faisceau","harnais","avioni"],"électricité, câblage et avionique"],
+  [/^(cabl(eur|eurs|euse|euses|age|ages|ier|iere|es?)|harnais|faisceaux?)$/,["cabl","faisceau","harnais"],"câblage et faisceaux"],
+  [/^(electronicien(ne)?s?|electroniques?)$/,["electroni","avioni"],"électronique et avionique"],
+  [/^(mecanicien(ne)?s?|mecanos?|mecaniques?)$/,["mecani","(mro)"],"mécanique et maintenance"],
+  [/^(chaudronn(ier|iers|iere|ieres|erie)|tol(ier|iers|iere|ieres|erie))$/,["chaudron","toler","tolier"],"chaudronnerie et tôlerie"],
+  [/^(soud(eur|eurs|euse|euses|ure|ures|age))$/,["soud"],""],
+  [/^(ajust(eur|eurs|euse|euses|age))$/,["ajust"],""],
+  [/^(mont(eur|eurs|euse|euses|age)|assembl(eur|eurs|euse|euses|age|ages))$/,["monteur","montage","assembl"],"montage et assemblage"],
+  [/^(usin(eur|eurs|euse|euses|age)|tourn(eur|eurs|euse|euses|age)|frais(eur|eurs|euse|euses|age)|cnc)$/,["usinage","usineur","tourneur","tournage","fraiseur","fraisage"],"usinage, tournage et fraisage"],
+  [/^(peintres?|peintures?)$/,["peint"],""],
+  [/^(motoristes?|moteurs?|reacteurs?|turbines?|propulsion)$/,["moteur","motorist","reacteur","turbin","turbom","propuls"],"moteurs et turbines"],
+  [/^(helicos?|helicopteres?)$/,["helico"],""],
+  [/^(control(e|es|eur|eurs|euse|euses)|qualite|qualiticien(ne)?s?|inspect(eur|eurs|rice|rices|ion))$/,["control","qualit","inspect"],"contrôle et qualité"],
+  [/^(methodes?|methodistes?|preparat(eur|eurs|rice|rices))$/,["methode","preparat","industrialis"],"méthodes et industrialisation"],
+  [/^(logistici(en|ens|enne|ennes)|logistiques?|magasini(er|ers|ere|eres)|magasins?)$/,["logisti","magasin"],"logistique et magasin"],
+  [/^(composites?|stratifi(eur|eurs|euse|euses|cation))$/,["composit","stratif"],""],
+  [/^(technici(en|ens|enne|ennes))$/,["technici"],""],
+  [/^(spatiale?s?|spatiaux|fusees?|satellites?|lanceurs?)$/,["spatia","fusee","satellit","lanceur"],"spatial et lanceurs"]
+];
+const CH_REG=[[/\b(paris|75|75\d{3}|region parisienne|idf)\b/g,"Île-de-France"],[/\bpaca\b/g,"Provence-Alpes-Côte d'Azur"]];
+function chLit(q){
+  let t=norm(q).replace(/œ/g,"oe");const M=[],dit=[];
+  t=t.replace(/\bbac ?\+ ?2\b|\bbts\b/g,()=>{if(!M.some(m=>m.niv==="bts")){M.push({niv:"bts"});dit.push("niveau BTS noté dans la fiche");}return " ";})
+    .replace(/\bbac ?pro\b/g,()=>{if(!M.some(m=>m.niv==="bp")){M.push({niv:"bp"});dit.push("niveau bac pro noté dans la fiche");}return " ";});
+  for(const [re,reg] of CH_REG)t=t.replace(re,()=>{if(!M.some(m=>m.reg===reg)){M.push({reg});dit.push(reg);}return " ";});
+  const W=t.split(/[^a-z0-9+&]+/).filter(Boolean),U=W.filter(w=>!CH_VIDE.test(w));
+  for(const w of U){
+    const cp=/^\d{5}$/.test(w)?(/^97/.test(w)?w.slice(0,3):/^20/.test(w)?"20":w.slice(0,2)):"",d=(cp||w).toUpperCase();
+    if(d==="20"){M.push({dep:["2A","2B"]});dit.push("Corse");continue;}
+    if(DEPS[d]){M.push({dep:[d]});dit.push(`${DEPS[d]} (${d})`);continue;}
+    const m=CH_MET.find(x=>x[0].test(w));
+    if(m){M.push({alt:m[1]});if(m[2]&&!dit.includes(m[2]))dit.push(m[2]);continue;}
+    /* Trois lettres ou moins : seulement en début de mot, sinon « ain » trouve « maintenance ». */
+    M.push(w.length<4?{mot:w}:{alt:[w.replace(/([a-z]{3,})s$/,"$1")]});}
+  return {M,dit:dit.length?"Recherche faite sur : "+dit.join(" ; ")+".":"",lieu:M.some(m=>m.dep||m.reg)};}
+/* h : texte normalisé ; x : fiche ou offre */
+function chOk(M,h,x){return M.every(m=>m.dep?m.dep.includes(String(x.departement||"").toUpperCase()):m.reg?regionOf(x)===m.reg
+  :m.niv?(x.niveau!==undefined?x.niveau===(m.niv==="bts"?"bac+2":"bac"):m.niv==="bts"?!!(x.bts_aero||(x.metiers_bts||[]).length):!!(x.bac_pro_aero||(x.metiers_bac_pro||[]).length))
+  :m.mot?(" "+h.replace(/[^a-z0-9+&]+/g," ")).includes(" "+m.mot):m.alt.some(a=>h.includes(a)));}
+const chVide=c=>c.lieu?"Rien dans ce secteur pour cette recherche. Écris ta ville dans « Où ? » pour voir les plus proches.":"Pour un lieu, écris ta ville dans « Où ? ». Pour un métier, essaie un seul mot, comme « avionique » ou « usinage ».";
 /* Texte où cherchent « Quoi ? » de la liste des entreprises et celui de la page Stage */
-function entTexte(e,g=groupOf(e.nom)){return norm([e.nom,e.groupe,g?g.nom:"",e.etablissement,e.ville,e.site_proche,e.activite,sectorOf(e),regionOf(e),(e.metiers_bts||[]).join(" "),(e.metiers_bac_pro||[]).join(" "),metDe(e).site.join(" "),metDe(e).ent.join(" ")].join(" "));}
+function entTexte(e,g=groupOf(e.nom)){return norm([e.nom,e.groupe,g?g.nom:"",e.etablissement,e.ville,e.site_proche,DEPS[e.departement],e.activite,sectorOf(e),regionOf(e),(e.metiers_bts||[]).join(" "),(e.metiers_bac_pro||[]).join(" "),metDe(e).site.join(" "),metDe(e).ent.join(" ")].join(" "));}
+/* « Bac pro Aéro vu » et « BTS Aéro vu » n'entrent dans la liste que si une fiche y répond (Safari ignore hidden sur une option). */
+function optVu(){const s=$("#fAlt"),ap=s.querySelector('[value="btsmet"]');
+  for(const [v,t,k] of [["bacpro","Bac pro Aéro vu","bac_pro_aero"],["bts","BTS Aéro vu","bts_aero"]]){
+    const o=s.querySelector(`[value="${v}"]`),a=S.ent.some(e=>e[k]);
+    if(a&&!o)s.insertBefore(new Option(t,v),v==="bacpro"&&s.querySelector('[value="bts"]')||ap);else if(!a&&o)o.remove();}}
 function renderEnt(){
   renderTodo();
   renderHead();
   if(!S.db&&!S.copie)return;
   if(!S.entLoaded&&!S.ent.length)return;
-  syncMap();
-  const q=norm($("#q").value.trim()),mots=q.split(/\s+/).filter(Boolean),fr=$("#fReg").value,fd=$("#fDep").value,fa=$("#fAct").value,ft=$("#fAlt").value;
+  optVu();syncMap();
+  const q=norm($("#q").value.trim()),ch=chLit(q),mots=ch.M,fr=$("#fReg").value,fd=$("#fDep").value,fa=$("#fAct").value,ft=$("#fAlt").value;
   const st=epS(),nv7=S.ent.filter(epNeuf).length,ng=S.ent.filter(e=>st.g.includes(e.id)).length;
   $("#ep-neuf").textContent=`Nouvelles (${nv7})`;$("#ep-gard").textContent=`Gardées (${ng})`;
   $$("#eVue button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.env===ENV.vue)));
@@ -6181,7 +6249,7 @@ function renderEnt(){
     if(ft&&ft!=="bts"&&ft!=="btsmet"&&ft!=="bpmet"&&ft!=="bacpro"&&e.statut_alternance!==ft)return false;
     const g=groupOf(e.nom);
     if(S.grp&&(!g||g.id!==S.grp))return false;
-    if(mots.length){const h=entTexte(e,g);if(!mots.every(m=>h.includes(m)))return false;}
+    if(mots.length&&!chOk(mots,entTexte(e,g),e))return false;
     return true;
   }).sort((a,b)=>rank(a)-rank(b)||String(a.nom).localeCompare(String(b.nom),"fr"));
   L=nearFilter(L);
@@ -6193,10 +6261,11 @@ function renderEnt(){
   puces();{const n=L.length,t=n>1?`Voir ${n} entreprises`:n?"Voir l'entreprise":"Fermer, aucun résultat";if($("#panVoir").textContent!==t){$("#panVoir").textContent=t;$("#panN").textContent=panOuvert()?(n>1?n+" entreprises":n?"1 entreprise":"Aucune entreprise"):"";}}
   {const t=!S.ent.length?"":L.length===S.ent.length?`${L.length} établissements`:`${L.length} sur ${S.ent.length}`;if($("#entCount").textContent!==t)$("#entCount").textContent=t;}
   $("#eOrdre").textContent=!L.length?"":GEO.me&&geoOk()&&$("#nTri").value==="dist"?`Les plus proches de ${GEO.me.nom} d'abord.`:large.matches?"Celles où l'alternance est la mieux établie d'abord.":"";
+  if(ch.dit)$("#eOrdre").textContent=(ch.dit+" "+$("#eOrdre").textContent).trim();
   if(!S.ent.length){listeEnt(emptyHtml("Liste en préparation","Les premières entreprises arrivent bientôt. La liste se complète chaque semaine."),0,0);return;}
   if(!L.length&&ENV.vue==="gard"&&!ng){listeEnt(emptyHtml("Aucune entreprise gardée","Appuie sur le cœur d'une entreprise pour la retrouver ici. Elle reste sur cet appareil."),0,0);return;}
   if(!L.length&&ENV.vue==="neuf"&&!nv7){listeEnt(emptyHtml("Aucune entreprise ajoutée depuis sept jours","La liste est complétée le mardi et le jeudi."),0,0);return;}
-  if(!L.length){listeEnt(emptyHtml("Aucune entreprise ne correspond","Élargis la recherche ou retire un filtre."),0,0);return;}
+  if(!L.length){listeEnt(emptyHtml("Aucune entreprise ne correspond",(actifs||S.grp||ENV.vue?"Retire un filtre. ":"")+(q?chVide(ch):"Élargis la recherche.")),0,0);return;}
   const vues=L.slice(0,S.nb);
   listeEnt(vues.map(e=>{
     const mine=myCandFor(e.id),id=esc(e.id),reg=regionOf(e),v=verifEnt(e);
@@ -6448,25 +6517,26 @@ function ofRaisons(o){const R=[],f=cgF().dip,cv=f==="bts"?"bac+2":String(f||"").
   return R;}
 function ofDist(x){const d=distOf(x);return d!=null?[d<=50?1:0,"Distance.",`${fmtKm(d).replace(/^m/,"M")} de ${GEO.me.nom}, à vol d'oiseau${d<=50?".":" : pense au trajet ou au logement."}`]:[0,"Distance.",GEO.me?"Distance inconnue pour cette commune.":"Indique ta commune dans « Où ? » pour la connaître."];}
 function renderOff(){
+  $("#oLbaF").hidden=today()>"2027-01-03";
   renderHead();
   if(!S.db&&!S.copie)return;
   if(!S.offLoaded){return;}
   const all=openOffers(),st=ofVisite(all),neufs=st.vus?all.filter(o=>!st.vus.includes(o.id)).map(o=>o.id):[],gard=all.filter(o=>st.g.includes(o.id));
-  const mots=norm($("#oQ").value).split(/\s+/).filter(Boolean);
-  const L=nearSort(all.filter(o=>(!OFV.dip||o.niveau===OFV.dip)&&(!OFV.vue||(OFV.vue==="neuf"?neufs:st.g).includes(o.id))&&(!mots.length||(t=>mots.every(m=>t.includes(m)))(norm([o.titre,o.entreprise,o.ville,DEPS[o.departement],regionOf(o),o.diplome,o.contrat].filter(Boolean).join(" "))))));
+  const ch=chLit($("#oQ").value),mots=ch.M;
+  const L=nearSort(all.filter(o=>(!OFV.dip||o.niveau===OFV.dip)&&(!OFV.vue||(OFV.vue==="neuf"?neufs:st.g).includes(o.id))&&(!mots.length||chOk(mots,norm([o.titre,o.entreprise,o.ville,DEPS[o.departement],regionOf(o),o.diplome,o.contrat].filter(Boolean).join(" ")),o))));
   $$("#oDip button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ofd===OFV.dip)));
   $$("#oVue button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ofv===OFV.vue)));
   $("#ov-neuf").textContent=`Nouvelles (${neufs.length})`;$("#ov-gard").textContent=`Gardées (${gard.length})`;
   const ecrit=(s,t)=>{if($(s).textContent!==t)$(s).textContent=t;},perdu=st.g.length-gard.length;
   ecrit("#offCount",all.length?`${L.length} offre${L.length>1?"s":""}${L.length<all.length?" sur "+all.length:""}`:"");
-  ecrit("#oOrdre",!L.length?"":(GEO.me&&geoOk()&&$("#nTri").value==="dist"?`Les plus proches de ${GEO.me.nom} d'abord.`:"Les plus récentes d'abord.")+(OFV.vue==="gard"&&perdu>0?` ${perdu>1?perdu+" offres gardées ne sont":"Une offre gardée n'est"} plus en ligne.`:""));
+  ecrit("#oOrdre",!L.length?ch.dit:(ch.dit?ch.dit+" ":"")+(GEO.me&&geoOk()&&$("#nTri").value==="dist"?`Les plus proches de ${GEO.me.nom} d'abord.`:"Les plus récentes d'abord.")+(OFV.vue==="gard"&&perdu>0?` ${perdu>1?perdu+" offres gardées ne sont":"Une offre gardée n'est"} plus en ligne.`:""));
   const z=$("#offList"),foc=z.contains(document.activeElement)?document.activeElement.id:"";
   if(all.length&&!L.length){
     const [t,p]=OFV.vue==="gard"&&!gard.length?["Aucune offre gardée",perdu>0?"Les offres que tu avais gardées ne sont plus en ligne.":"Appuie sur le cœur d'une offre pour la retrouver ici. Elle reste sur cet appareil."]:OFV.vue==="neuf"&&!neufs.length?["Rien de nouveau depuis ta dernière visite","Les offres sont relevées le mardi et le jeudi."]:["Aucune offre ne correspond","Essaie un autre mot ou un autre diplôme."];
     z.innerHTML=emptyHtml(t,p,'<button class="btn" type="button" id="oVider">Voir toutes les offres</button>');if(foc)$("#oVider").focus();return;}
   if(!L.length){
     const note=(S.meta&&S.meta.note_offres)||"Aucune offre d'alternance Bac pro ou BTS Aéronautique encore ouverte n'a été relevée cette semaine. Chaque entreprise ouvre ses offres à son propre calendrier : reviens voir chaque semaine.";
-    z.innerHTML=emptyHtml("Pas d'offre ouverte cette semaine",esc(note)+" En attendant, envoie des candidatures spontanées aux entreprises « Alternance confirmée ».",`<a class="btn primary" href="#entreprises">Voir les entreprises</a><a class="btn" href="https://labonnealternance.apprentissage.beta.gouv.fr/" target="_blank" rel="noopener">Chercher sur La bonne alternance</a>`);
+    z.innerHTML=emptyHtml("Pas d'offre ouverte cette semaine",esc(note)+" En attendant, envoie des candidatures spontanées aux entreprises « Alternance déjà vue ».",`<a class="btn primary" href="#entreprises">Voir les entreprises</a><a class="btn" href="https://labonnealternance.apprentissage.beta.gouv.fr/" target="_blank" rel="noopener">Chercher sur La bonne alternance</a>`);
     return;
   }
   z.innerHTML=L.map(o=>{const n=verifOffre(o).note;
@@ -6696,7 +6766,7 @@ const KQ={
     "« Parlez-moi de vous » : compte deux minutes, pas huit épisodes.",
     "Si on te dit « nous sommes une grande famille », souris, puis demande qui sera ton tuteur."],
   entreprises:[
-    "Commence par les fiches « Alternance confirmée ».",
+    "Commence par les fiches « Alternance déjà vue ».",
     "Regarde aussi les PME : elles recrutent, et on les oublie souvent.",
     "« Esprit start-up » : il y a un baby-foot. Personne n'a le temps d'y jouer.",
     "« Entreprise à taille humaine » : le service RH et la comptabilité sont la même personne."],
@@ -6747,7 +6817,7 @@ const KQ={
     "Ton centre fixe ton rythme (semaines en entreprise et au CFA). Mets-le dans ton CV : le recruteur le regarde souvent en premier.",
     "Une entreprise te demande un autre rythme que celui du CFA ? Ne promets rien et renvoie-la vers ton formateur."],
   sans:[
-    "Pas encore d'entreprise ? C'est fréquent. Vois avec ton formateur ce que prévoit ton CFA pour commencer la formation en attendant. En parallèle : cinq candidatures par semaine, des relances à 10 jours, et les fiches « Alternance confirmée » d'abord.",
+    "Pas encore d'entreprise ? C'est fréquent. Vois avec ton formateur ce que prévoit ton CFA pour commencer la formation en attendant. En parallèle : cinq candidatures par semaine, des relances à 10 jours, et les fiches « Alternance déjà vue » d'abord.",
     "Personne ne répond ? Chaque entreprise ouvre ses offres à son propre calendrier : regarde les offres chaque semaine, et envoie aussi des candidatures spontanées. Un silence peut vouloir dire que ton mail n'a pas été lu : relance une fois, après 10 jours."],
   motivation:[
     "Donne une vraie raison, même simple : le recruteur a déjà lu trois rêves de rivetage depuis la maternelle ce matin. L'onglet « Ma lettre » t'aide à écrire une lettre par entreprise.",
@@ -6776,6 +6846,9 @@ const KQ={
     "Regarde le trajet avant de postuler : horaires d'atelier, transports, temps de route. Indique ta commune dans « Entreprises » : la distance s'affiche sur chaque fiche. Trop loin pour rentrer le soir ? Demande à ton CFA s'il a un internat ou un partenaire. Les aides sont dans « Conseils », partie « Logement et transport ». Un réveil à 4 h, ça se négocie mal, même avec un bon CV.",
     "Des aides existent pour le logement et le transport : la liste est dans « Conseils », partie « Logement et transport ». L'aide de l'État au permis des apprentis n'existe plus depuis février 2026. Les montants changent : vérifie-les sur les pages officielles."],
   handicap:["Tu n'es pas obligé de parler de ton handicap à un recruteur ou à ton employeur : c'est toi qui décides. En parler permet d'adapter ton poste. Ton CFA doit avoir un référent handicap : c'est la première personne à voir, aussi pour l'examen. La suite est dans « Conseils », partie « Handicap »."],
+  defense:["Dans la défense et dans les zones réservées des aéroports, l'État peut faire une enquête avant l'embauche ou avant l'accès au site. C'est l'entreprise qui te dit quel dossier remplir. Pour une habilitation au secret, compte au moins 3 mois : postule tôt et garde tes autres pistes. La suite est dans « Conseils », partie « Travailler pour la défense ». Même Kéro n'a pas le droit de savoir ce qu'il y a derrière la porte."],
+  nationalite:["Tous les postes ne demandent pas la nationalité française. Dans la défense, certaines informations sont réservées aux Français, et le dossier d'habilitation demande toutes tes nationalités. Regarde l'annonce, puis demande au recruteur si le poste t'est ouvert avant de préparer ta candidature. La suite est dans « Conseils », partie « Travailler pour la défense »."],
+  casier:["Pour un poste dans la défense ou en zone réservée d'aéroport, l'enquête peut consulter le bulletin n° 2 de ton casier et des fichiers de police. Je ne peux pas te dire à l'avance quelle sera la réponse. Tu peux demander gratuitement ton bulletin n° 3, et en parler à ton CFA ou à un adulte de confiance. Un refus peut se contester. La suite est dans « Conseils », partie « Travailler pour la défense »."],
   apres:["L'entreprise a dit oui : préviens ton centre aujourd'hui et demande une réponse écrite. Garde tes autres pistes tant que rien n'est signé. Un contrat d'apprentissage se signe avant ton premier jour de travail. Si tu es mineur, ton représentant légal signe aussi. Personne ne peut te demander d'argent pour ce contrat. Les étapes sont dans « Conseils », partie « L'entreprise a dit oui »."],
   rupture:["Si tu es en danger, n'attends pas : 112, à tout âge. Si tu es mineur, il y a aussi le 119. Un danger grave au travail te donne le droit d'arrêter la tâche, en prévenant tout de suite ton employeur. Sinon, parles-en à ton CFA avant de décider, et ne quitte pas ton poste du jour au lendemain. Un contrat d'apprentissage peut s'arrêter, mais par écrit et dans les règles. Le médiateur de l'apprentissage peut aider, gratuitement. Après une rupture en apprentissage, tu peux suivre les cours 6 mois, le temps de retrouver une entreprise. En contrat de professionnalisation, les règles sont différentes. Les étapes sont dans « Conseils », partie « Mon contrat se passe mal »."],
   age:[
@@ -6791,7 +6864,7 @@ const KQ={
     "Les offres d'alternance vérifiées sont dans « Trouver », puis « Offres d'alternance ». Peu d'offres cette semaine ? Chaque entreprise a son propre calendrier : reviens voir chaque semaine. En attendant, envoie des candidatures spontanées.",
     "Si tu as l'essentiel de ce que demande une annonce, postule, même s'il te manque un point. Vérifie quand même le diplôme demandé : certaines offres imposent leur propre formation."],
   spontanee:[
-    "Pour une candidature spontanée, vise les fiches « Alternance confirmée » qui acceptent ce type d'envoi (rubrique « Pour candidater » de chaque fiche). Un portail « offres seulement » ne prendra pas ton CV sans offre.",
+    "Pour une candidature spontanée, vise les fiches « Alternance déjà vue » qui acceptent ce type d'envoi (rubrique « Pour candidater » de chaque fiche). Un portail « offres seulement » ne prendra pas ton CV sans offre.",
     "Dis pourquoi cet atelier-là : un avion qu'il entretient, un métier de sa fiche. Une phrase vraie suffit."],
   moi:[
     "Je suis Kéro, le copilote de la page. Je réponds avec les données du répertoire et les conseils de ton formateur. Je n'ai jamais vu un hangar en vrai.",
@@ -6823,11 +6896,14 @@ const KQS={
   stress:"Le trac avant un entretien est normal. Prépare ta présentation de deux minutes à voix haute, plusieurs fois. Si le stress t'empêche de dormir ou d'avancer, parles-en à ton formateur.",
   mobilite:"Regarde le trajet avant de postuler : horaires d'atelier, transports, temps de route. Indique ta commune dans « Entreprises » : la distance s'affiche sur chaque fiche. Des aides existent pour le logement et le transport : elles sont dans « Conseils », partie « Logement et transport ». L'aide de l'État au permis des apprentis n'existe plus.",
   handicap:"Tu n'es pas obligé de parler de ton handicap à un recruteur ou à ton employeur : c'est toi qui décides. En parler permet d'adapter ton poste. Ton CFA doit avoir un référent handicap : c'est la première personne à voir, aussi pour l'examen. La suite est dans « Conseils », partie « Handicap ».",
+  defense:"Dans la défense et dans les zones réservées des aéroports, l'État peut faire une enquête avant l'embauche ou avant l'accès au site. C'est l'entreprise qui te dit quel dossier remplir. Pour une habilitation au secret, compte au moins 3 mois : postule tôt et garde tes autres pistes. La suite est dans « Conseils », partie « Travailler pour la défense ».",
+  nationalite:"Tous les postes ne demandent pas la nationalité française. Dans la défense, certaines informations sont réservées aux Français, et le dossier d'habilitation demande toutes tes nationalités. Regarde l'annonce, puis demande au recruteur si le poste t'est ouvert avant de préparer ta candidature. La suite est dans « Conseils », partie « Travailler pour la défense ».",
+  casier:"Pour un poste dans la défense ou en zone réservée d'aéroport, l'enquête peut consulter le bulletin n° 2 de ton casier et des fichiers de police. Je ne peux pas te dire à l'avance quelle sera la réponse. Tu peux demander gratuitement ton bulletin n° 3, et en parler à ton CFA ou à un adulte de confiance. Un refus peut se contester. La suite est dans « Conseils », partie « Travailler pour la défense ».",
   apres:"L'entreprise a dit oui : préviens ton centre aujourd'hui et demande une réponse écrite. Garde tes autres pistes tant que rien n'est signé. Un contrat d'apprentissage se signe avant ton premier jour de travail. Si tu es mineur, ton représentant légal signe aussi. Personne ne peut te demander d'argent pour ce contrat. Les étapes sont dans « Conseils », partie « L'entreprise a dit oui ».",
   rupture:"Si tu es en danger, n'attends pas : 112, à tout âge. Si tu es mineur, il y a aussi le 119. Un danger grave au travail te donne le droit d'arrêter la tâche, en prévenant tout de suite ton employeur. Sinon, parles-en à ton CFA avant de décider, et ne quitte pas ton poste du jour au lendemain. Un contrat d'apprentissage peut s'arrêter, mais par écrit et dans les règles. Le médiateur de l'apprentissage peut aider, gratuitement. Après une rupture en apprentissage, tu peux suivre les cours 6 mois, le temps de retrouver une entreprise. En contrat de professionnalisation, les règles sont différentes. Les étapes sont dans « Conseils », partie « Mon contrat se passe mal ».",
   carriere:"Après le Bac pro, le BTS Aéronautique est une suite classique ; après le BTS, une licence professionnelle ou l'emploi. En maintenance, la licence européenne Part-66 se prépare par modules et par expérience. Ton formateur te dira quel chemin convient à ton projet.",
   motivation:"Une lettre tient en trois parties : ce que tu prépares, ce que tu as déjà fait en atelier, pourquoi cette entreprise. L'onglet « Ma lettre » t'aide à l'écrire.",
-  spontanee:"Pour une candidature spontanée, vise les fiches « Alternance confirmée » qui acceptent ce type d'envoi : c'est écrit sous « Pour candidater » dans chaque fiche. Dis en une phrase pourquoi cet atelier.",
+  spontanee:"Pour une candidature spontanée, vise les fiches « Alternance déjà vue » qui acceptent ce type d'envoi : c'est écrit sous « Pour candidater » dans chaque fiche. Dis en une phrase pourquoi cet atelier.",
   retard:"Empêché ou en retard pour un entretien : préviens l'entreprise avant l'heure, par téléphone si possible, et propose un autre créneau. Prévois une demi-heure de marge pour le trajet.",
   combien:"Vise la régularité : quelques candidatures par semaine, chacune adaptée à l'entreprise, avec une relance à 10 jours. Une seule candidature par entreprise et par site.",
   age:"Tu peux être apprenti avant 18 ans. Certaines règles changent (horaires, travaux encadrés) et ton représentant légal signe aussi le contrat. Ton formateur t'explique.",
@@ -6863,16 +6939,19 @@ const KS={
     return "Écris-moi « candidater chez », le nom et la ville : je te donne le canal vérifié. Il est aussi sur chaque fiche, sous « Pour candidater ».";},
   offres(){if(!S.offLoaded)return "Les offres ne sont pas encore chargées. Réessaie dans un instant.";
     const L=openOffers();
-    if(!L.length)return (S.off.length?"Aucune offre du répertoire n'est encore ouverte : leur date limite est passée.":((S.meta&&S.meta.note_offres)||"Aucune offre ouverte relevée cette semaine."))+"\n\nTu peux envoyer des candidatures spontanées : commence par les fiches « Alternance confirmée ».";
+    if(!L.length)return (S.off.length?"Aucune offre du répertoire n'est encore ouverte : leur date limite est passée.":((S.meta&&S.meta.note_offres)||"Aucune offre ouverte relevée cette semaine."))+"\n\nTu peux envoyer des candidatures spontanées : commence par les fiches « Alternance déjà vue ».";
     return (L.length>6?"Offres ouvertes relevées : les 6 plus récentes sur "+L.length:"Offres ouvertes relevées ("+L.length+")")+" :\n"+L.slice(0,6).map(o=>`- ${o.titre}, ${o.entreprise}${o.ville?", "+o.ville:""} : diplôme demandé ${o.diplome||"non précisé"} (${verifOffre(o).court})${verifOffre(o).note?"\n  À savoir : "+verifOffre(o).note:""}`).join("\n")+"\n\nLe détail et le lien de chaque annonce sont dans « Trouver », puis « Offres d'alternance ». Vérifie toujours le diplôme demandé.";},
   entreprises(q){if(!S.ent.length)return "La liste des entreprises n'est pas encore chargée. Réessaie dans un instant.";
     const r=q?regList().find(x=>norm(q).includes(norm(x))):"";
     const L=S.ent.filter(e=>!r||regionOf(e)===r).sort((a,b)=>rank(a)-rank(b)).slice(0,6);
-    return (r?`Des entreprises en région ${r} :\n`:"Des entreprises dans toute la France (écris-moi une région pour réduire la liste) :\n")+L.map(e=>`- ${e.nom}, ${e.ville||""} : ${e.statut_alternance==="confirmee"?"alternance confirmée":e.statut_alternance==="probable"?"alternance probable":"alternance à vérifier"}${reserve(e)?". "+reserve(e):""}`).join("\n")+"\n\nToutes les fiches sont dans l'onglet Entreprises, avec les filtres."+kPique("entreprises");}
+    return (r?`Des entreprises en région ${r} :\n`:"Des entreprises dans toute la France (écris-moi une région pour réduire la liste) :\n")+L.map(e=>`- ${e.nom}, ${e.ville||""} : ${e.statut_alternance==="confirmee"?(altRec(e)?"a déjà recruté des alternants":"alternance déjà vue"):e.statut_alternance==="probable"?"alternance probable":"alternance à vérifier"}${reserve(e)?". "+reserve(e):""}`).join("\n")+"\n\nToutes les fiches sont dans l'onglet Entreprises, avec les filtres."+kPique("entreprises");}
 };
 function kRoute(q){const s=norm(q),court=s.length<30;
   if(kGrave(q))return kSerieux();
   if(/handicap|\brqth\b|\bmdph\b|\baeeh\b|\bpps\b|agefiph|cap emploi|dyslexi|dyspraxi|dysphasi|tiers temps/.test(s))return kP("handicap");
+  if(/\bcasier\b|\bcondamn(e|ee|ation|ations)\b/.test(s))return kP("casier");
+  if(/\bnationalite|\b(suis|est|etre) pas (de nationalite )?francaise?\b|\bdouble national/.test(s))return kP("nationalite");
+  if(/\bhabilit(ation|e|ee)s?\b(?!.*(electri|\bb[0-2]v?\b))|\bsecret (de la |de )?defense\b|\bsecret.defense\b|\benquetes? (administrative|de securite)|\b(travailler|alternance|stage|entreprises?|secteur|metiers?|postuler) (dans|pour|de) (la )?defense\b|\bconfidentiel.?defense\b/.test(s))return kP("defense");
   if(/\brompre\b|\brupture\b|\bdemission|mediateur|(quitter|arreter|casser) (mon |le |ce )?(contrat|apprentissage|alternance|entreprise|patron|poste)|\bviree?\b|\blicenci/.test(s))return kP("rupture");
   if(!K.grave){
     if(/\b(refus|refuse|refusee|recale|recalee|rateau|decourage|decouragee|marre)\b/.test(s))return kP("refus");
@@ -6922,7 +7001,8 @@ function kFaq(q){const F=S.faq&&Array.isArray(S.faq.items)?S.faq.items:[];if(!F.
   for(const it of F){if(!it||!it.r||!Array.isArray(it.mots))continue;const sc=it.mots.filter(m=>{const w=norm(m).replace(/[^a-z0-9+]+/g," ").trim();return w&&s.includes(" "+w);}).length;
     if(sc>=(it.min||2)&&sc>bs){bs=sc;best=it;}}
   return best?{it:best,score:bs,min:best.min||2}:null;}
-function kFaqTxt(f){return String(f.it.r)+(S.faq.maj?"\n\n(Réponse préparée par l'équipe le "+fmtDate(S.faq.maj)+".)":"");}
+/* Les réponses préparées avant la version 73 citent encore l'ancien nom du filtre. */
+function kFaqTxt(f){return String(f.it.r).replace(/« Alternance confirmée »/g,"« Alternance déjà vue »")+(S.faq.maj?"\n\n(Réponse préparée par l'équipe le "+fmtDate(S.faq.maj)+".)":"");}
 /* Messages qui ressemblent à un mal-être sans être reconnus par kGrave : jamais de réplique à blague, une réponse sobre avec les numéros (version 27) */
 const KFRAG="Je préfère ne pas répondre à côté. Si quelque chose ne va pas, à l'atelier, au centre ou chez toi, parles-en à ton formateur ou à un adulte de confiance : c'est leur rôle.\n\nSi c'est urgent : 112 (114 par SMS), 3114 pour les idées noires, 119 si tu es mineur et en danger, 3018 pour le harcèlement (tous les jours, de 9 h à 23 h).\n\nSi je me trompe de sujet, redis-le avec d'autres mots.";
 function kFragile(q){const s=norm(q).replace(/['’-]/g," ").replace(/\s+/g," ");
@@ -7393,17 +7473,17 @@ function sauvDit(){return "Sauvegarde copiée. Colle-la dans une note ou dans un
 /* Version 44 : dans « Mon suivi », la sauvegarde se copie toujours (solution de secours) ; le fichier est dans « Mes données » */
 $("#exportBtn").addEventListener("click",async()=>{
   if(pasPret()){$("#sauvMsg").textContent="Ton espace s'ouvre encore. Réessaie dans un instant.";return;}
-  await copieOuMontre(JSON.stringify(sauvegarde(false)),$("#sauvTxt"),$("#sauvMsg"),sauvDit());
+  if(await copieOuMontre(JSON.stringify(sauvegarde(false)),$("#sauvTxt"),$("#sauvMsg"),sauvDit()))sauvFaite();
 });
 /* ---------- Mes données (version 44) ---------- */
 /* Télécharger : un seul fichier, tout ce que l'apprenant a saisi, fichier CV compris. Sans téléchargement possible, le même contenu se copie (sans le fichier CV). */
 const donNom=()=>"cap-alternance-mes-donnees-"+today()+".json";
 $("#donTel").addEventListener("click",async()=>{const m=$("#donMsg");
   if(pasPret()){m.textContent="Ton espace s'ouvre encore. Réessaie dans un instant.";return;}
-  if(!S.dl){await copieOuMontre(JSON.stringify(sauvegarde(false)),$("#donTxt"),m,sauvDit());return;}
+  if(!S.dl){if(await copieOuMontre(JSON.stringify(sauvegarde(false)),$("#donTxt"),m,sauvDit()))sauvFaite();return;}
   const nom=donNom();
   try{const r=await S.dl.save({filename:nom,data:JSON.stringify(sauvegarde(true),null,1)});
-    if(r&&r.status==="saved"){toast("Fichier téléchargé");$("#donTxt").hidden=true;m.textContent="Fichier « "+nom+" » téléchargé. Il contient tes coordonnées, ton CV, ta lettre, tes textes LinkedIn et ton suivi : garde-le pour toi, et supprime-le d'un ordinateur partagé.";}}
+    if(r&&r.status==="saved"){sauvFaite();toast("Fichier téléchargé");$("#donTxt").hidden=true;m.textContent="Fichier « "+nom+" » téléchargé. Il contient tes coordonnées, ton CV, ta lettre, tes textes LinkedIn et ton suivi : garde-le pour toi, et supprime-le d'un ordinateur partagé.";}}
   catch(e){if(e&&e.code!=="declined")m.textContent="Le téléchargement n'a pas abouti. Réessaie, ou utilise « Copier ma sauvegarde » dans « Mon suivi ».";}
 });
 /* Recharger : même contrôle champ par champ que toute reprise (reprendre) ; un CV ou une lettre déjà remplis ne sont jamais remplacés */
@@ -10124,6 +10204,16 @@ function nvTout(){ebStop();EB=null;ebAvant=[];$("#ebMsg").textContent="";$("#ebT
 const INS=(()=>{const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),and=/Android/.test(u);
   return {ios,and,tel:ios||and,dans:/Instagram|FBA[NV]|FB_IAB|Snapchat|musical_ly|Bytedance|TikTok|LinkedInApp/i.test(u)||(and&&/; wv\)/.test(u))};})();
 let insEv=null,insFait=false;
+/* Safari efface ce qu'un site a gardé après sept jours d'utilisation sans visite ; l'application installée y échappe (https://webkit.org/tracking-prevention).
+   Sur iPhone et iPad, tous les navigateurs utilisent le même moteur.
+   cap.sauv = jour de la dernière sauvegarde téléchargée ou copiée. */
+const SAF=INS.ios||(!INS.and&&/Safari\//.test(navigator.userAgent)&&!/Chrome|Chromium|Edg|OPR|Firefox/.test(navigator.userAgent)),SAUV_J=5;
+const safRisque=()=>SAF&&agSite()&&S.mode==="local"&&!insApp();
+function sauvFaite(){keep.set("cap.sauv",today());donSaf();renderTodo();}
+/* Ligne de « À faire maintenant », ou null : du travail écrit ici, et pas de sauvegarde depuis plus de cinq jours */
+function safTodo(){if(!safRisque()||insVide())return null;
+  const d=keep.get("cap.sauv"),j=typeof d==="string"?planJ(d,today()):NaN;
+  return j>=0&&j<=SAUV_J?null:["donnees",`${INS.ios?"Ton iPhone ou ton iPad":"Safari"} peut effacer ton travail&nbsp;: télécharge une sauvegarde`];}
 /* Vrai quand la page tourne déjà comme une application */
 const insApp=()=>navigator.standalone===true||matchMedia("(display-mode: standalone)").matches;
 const insVide=()=>!S.cands.length&&!S.cv&&!cgPlein(S.cvForm)&&!lmPlein(S.lmForm);
@@ -10144,7 +10234,9 @@ function insRender(){
   $("#insL").hidden=app||insFait;$("#ins-ordi").hidden=INS.tel;
   const L=$("#insL"),p=$(INS.ios?"#ins-ios":INS.and?"#ins-android":"#ins-ordi");if(L.firstElementChild!==p)L.prepend(p);
 }
-const insVue=()=>{if($("#vg"))return;const v=document.body.dataset.view;if(v==="installer")insRender();
+function donSaf(){const c=$("#donSaf");c.hidden=!safRisque();if(c.hidden)return;$("#donSafIos").hidden=!INS.ios;
+  const d=keep.get("cap.sauv");$("#donSafD").textContent=typeof d==="string"?"Dernière sauvegarde : "+fmtDate(d)+".":"Aucune sauvegarde faite dans ce navigateur pour l'instant.";}
+const insVue=()=>{if($("#vg"))return;const v=document.body.dataset.view;if(v==="donnees")donSaf();if(v==="installer")insRender();
   if(agSite()&&INS.tel&&(insApp()?v==="donnees":v==="installer")&&keep.get("cap.app")!=="vu"){keep.set("cap.app","vu");renderTodo();}};
 addEventListener("beforeinstallprompt",e=>{if(!agSite())return;e.preventDefault();insEv=e;insRender();});
 addEventListener("appinstalled",()=>{insFait=true;insEv=null;insRender();renderTodo();toast("Application installée");});
@@ -10393,7 +10485,7 @@ function stgRaisons(e){const N=stgM().dip,R=[[0,liMaj(stgM().mot)+".","Aucune fi
   return R;}
 /* Liste : recherche, filtres, puis la distance quand une commune est choisie */
 function stgPres(){if($("#v-stages").hidden||stgHors())return;
-  const z=$("#stgPresL"),act=$("#stgAct").value,reg=$("#sReg").value,q=norm($("#sQ").value.trim()),mots=q.split(/\s+/).filter(Boolean),st=epS();
+  const z=$("#stgPresL"),act=$("#stgAct").value,reg=$("#sReg").value,q=norm($("#sQ").value.trim()),ch=chLit(q),mots=ch.M,st=epS();
   const ecrit=(s,t)=>{if($(s).textContent!==t)$(s).textContent=t;},presse=(s,x)=>$(s).setAttribute("aria-pressed",String(x));
   presse("#stgMro",act==="Maintenance (MRO)");presse("#stgBts",STV.bts);presse("#stgTel",STV.tel);
   $$("#sVue button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.stv===STV.vue)));
@@ -10406,7 +10498,7 @@ function stgPres(){if($("#v-stages").hidden||stgHors())return;
   const geo=moi&&geoOk();
   if(moi&&!geo){stgPresMsg("Chargement des distances…");loadLieux().then(()=>{if(geoOk())stgPres();}).catch(()=>stgPresMsg("Les distances n'ont pas pu se charger. Recharge la page pour réessayer.",true));}
   const bts=e=>stgMet(e).length>0,alpha=(a,b)=>String(a.e.nom).localeCompare(String(b.e.nom),"fr");
-  const L=S.ent.filter(e=>(!STV.vue||(STV.vue==="neuf"?epNeuf(e):st.g.includes(e.id)))&&(!act||e.activite===act)&&(!reg||regionOf(e)===reg)&&(!STV.bts||bts(e))&&(!STV.tel||stgTelDe(e))&&(!mots.length||(t=>mots.every(m=>t.includes(m)))(entTexte(e))))
+  const L=S.ent.filter(e=>(!STV.vue||(STV.vue==="neuf"?epNeuf(e):st.g.includes(e.id)))&&(!act||e.activite===act)&&(!reg||regionOf(e)===reg)&&(!STV.bts||bts(e))&&(!STV.tel||stgTelDe(e))&&(!mots.length||chOk(mots,entTexte(e),e)))
     .map(e=>({e,d:geo?distOf(e):null})).sort((a,b)=>(a.d==null)-(b.d==null)||Math.round(a.d||0)-Math.round(b.d||0)||bts(b.e)-bts(a.e)||stgTelDe(b.e)-stgTelDe(a.e)||alpha(a,b));
   if(!moi)stgPresMsg("Ta commune reste sur cet appareil.");
   else if(geo){const p=L.find(x=>x.d!=null);stgPresMsg((p&&p.d>500?`Aucune entreprise à moins de 500 km de <b>${esc(moi.nom)}</b> pour ce choix.`:`À vol d'oiseau depuis <b>${esc(moi.nom)}</b>&nbsp;: la route est souvent plus longue.`)+oublie);}
@@ -10416,7 +10508,7 @@ function stgPres(){if($("#v-stages").hidden||stgHors())return;
     if(STV.vue==="gard"&&!ng)return vide("Aucune entreprise gardée","Appuie sur le cœur d'une entreprise pour la retrouver ici. Elle reste sur cet appareil.",1);
     if(STV.vue==="neuf"&&!nn)return vide("Aucune entreprise ajoutée depuis sept jours","La liste est complétée le mardi et le jeudi.",1);
     return vide("Aucune entreprise ne correspond","Essaie un autre mot ou retire un filtre.",1);}
-  ecrit("#stgOrdre",geo?`Les plus proches de ${moi.nom} d'abord.`:"D'abord celles qui ont des métiers de "+stgM().dip+" relevés et un téléphone.");
+  ecrit("#stgOrdre",(ch.dit?ch.dit+" ":"")+(geo?`Les plus proches de ${moi.nom} d'abord.`:"D'abord celles qui ont des métiers de "+stgM().dip+" relevés et un téléphone."));
   const vus=L.slice(0,stgNb),reste=L.length-vus.length,n=Math.min(stgLot(),reste);
   $("#stgPlusZ").hidden=!reste;if(reste){ecrit("#stgPlus",n>1?`Afficher ${n} entreprises de plus`:"Afficher la dernière entreprise");ecrit("#stgPlusN",`${vus.length} affichées sur ${L.length}`);}
   met(vus.map(({e})=>{const id=esc(e.id),r=regionOf(e);
