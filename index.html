@@ -4259,6 +4259,12 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
       </div>
       <h2 class="sr">Liste des offres</h2>
       <div class="list" id="offList"><div class="skel"></div></div>
+      <div class="card" id="oDirect"><h2 class="sub">Chercher aussi en direct</h2>
+        <p class="m-0">Cette liste ne garde que les offres relevées pour l'aéronautique. Ces deux sites publics en publient tous les jours.</p>
+        <div class="flex flex-wrap gap-2"><a class="btn" id="oLba" href="https://labonnealternance.apprentissage.beta.gouv.fr/recherche?q=m%C3%A9canicien%20a%C3%A9ronautique&amp;radius=200" target="_blank" rel="noopener">La bonne alternance</a><a class="btn" id="oFt" href="https://candidat.francetravail.fr/offres/recherche?motsCles=a%C3%A9ronautique&amp;natureOffre=E2,FS&amp;offresPartenaires=true" target="_blank" rel="noopener">France Travail</a></div>
+        <p class="msg m-0" id="oLbaF" hidden>La bonne alternance est fermée pour maintenance jusqu'au 4 janvier 2027 à 8&nbsp;h.</p>
+        <p class="msg m-0">Beaucoup d'annonces «&nbsp;aéronautique&nbsp;» sont des formations courtes d'agences d'intérim (CQPM). Avant de postuler, demande si elles prennent un Bac pro ou un BTS en alternance.</p>
+      </div>
     </div>
   </section>
 
@@ -5386,7 +5392,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <p>Service pédagogique indépendant, sans affiliation ni partenariat avec les entreprises citées, le ministère des Armées, l'Armée de l'Air et de l'Espace, la Patrouille de France ou les unités dont l'insigne figure ici pour les identifier. Les noms, marques et logos appartiennent à leurs propriétaires.</p>
     <p class="credits" id="credits">Photos de la Patrouille de France, Wikimedia Commons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Patrouille_de_France_at_Paris_Air_Show_2019_(2).jpg" target="_blank" rel="noopener">Salon du Bourget 2019</a>, Ibex73, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:Dassault-Dornier_Alpha_Jets_-_Duxford_Air_Festival_2018_-_2.jpg" target="_blank" rel="noopener">Duxford 2018</a>, Colin, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:AirExpo_2014_-_PAF_09.jpg" target="_blank" rel="noopener">AirExpo 2014</a>, Don-vip, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:RIAS_2014_Patrouille_de_France_01.jpg" target="_blank" rel="noopener">RIAS 2014</a>, Oren Rozen, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Photo du Rafale Solo Display&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Dassault_Rafale_del_Rafale_Solo_Display_del_1-7_Escadron_de_Chasse_Provence_del_Arm%C3%A9e_de_l%E2%80%99Air_de_Francia_(14542229728).jpg" target="_blank" rel="noopener">La Corogne 2014</a>, Contando Estrelas, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 2.0</a>. Photos recadrées, réduites et assombries pour la page, diffusées sous la même licence que l'original.</p>
     <p class="credits" id="geoSrc">Communes (noms, codes postaux, coordonnées, population)&nbsp;: <a href="https://geo.api.gouv.fr/decoupage-administratif" target="_blank" rel="noopener">API Découpage administratif</a> (geo.api.gouv.fr), données de l'INSEE et de La Poste, coordonnées fournies par l'API, téléchargées le 29/11/2026. Contours des régions&nbsp;: <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>, d'après IGN Admin Express COG, édition 2018, téléchargés le 29/11/2026 puis simplifiés. Données sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence" target="_blank" rel="noopener">Licence Ouverte</a> (Etalab).</p>
-    <p class="ver" id="pageVer">Cap Alternance Aéro · version 73 du 31/12/2026 · la même page pour tous les apprenants</p>
+    <p class="ver" id="pageVer">Cap Alternance Aéro · version 74 du 31/12/2026 · la même page pour tous les apprenants</p>
   </footer>
 </main>
 
@@ -6168,8 +6174,53 @@ function listeEnt(html,vues,total){
   else if(id){const b=document.getElementById(id)||(id==="entRetry"?($("#entList h3 [data-detail]")||$("#q")):id.startsWith("egard-")?$("#ep-gard"):null);if(b)b.focus({preventScroll:true});}
 }
 $("#entPlusBtn").addEventListener("click",()=>{const n=S.nb;S.nb+=LOT;renderEnt();const b=$$("#entList h3 [data-detail]")[n];if(b)b.focus();});
+/* « Quoi ? » (version 74), le même pour les entreprises, les offres et la page Stage. Tous les mots doivent être trouvés.
+   Un mot de métier cherche aussi ses voisins, un numéro ou un code postal cherche le département, « BTS » et « bac pro » cherchent le niveau.
+   Les mots qui n'apprennent rien ici (« alternance », « de ») sont ignorés. La page dit ce qu'elle a compris. */
+const CH_VIDE=/^(a|au|aux|avec|chez|d|dans|de|des|du|en|et|l|la|le|les|ou|par|pour|sur|un|une|je|cherche|recherche|alternances?|alternante?s?|apprentie?s?|apprentissage|contrats?|emplois?|entreprises?|jobs?|offres?|postes?|metiers?|departement|niveau)$/;
+const CH_MET=[
+  [/^(electricien(ne)?s?|electrique?s?|electricite)$/,["electri","cabl","faisceau","harnais","avioni"],"électricité, câblage et avionique"],
+  [/^(cabl(eur|eurs|euse|euses|age|ages|ier|iere|es?)|harnais|faisceaux?)$/,["cabl","faisceau","harnais"],"câblage et faisceaux"],
+  [/^(electronicien(ne)?s?|electroniques?)$/,["electroni","avioni"],"électronique et avionique"],
+  [/^(mecanicien(ne)?s?|mecanos?|mecaniques?)$/,["mecani","(mro)"],"mécanique et maintenance"],
+  [/^(chaudronn(ier|iers|iere|ieres|erie)|tol(ier|iers|iere|ieres|erie))$/,["chaudron","toler","tolier"],"chaudronnerie et tôlerie"],
+  [/^(soud(eur|eurs|euse|euses|ure|ures|age))$/,["soud"],""],
+  [/^(ajust(eur|eurs|euse|euses|age))$/,["ajust"],""],
+  [/^(mont(eur|eurs|euse|euses|age)|assembl(eur|eurs|euse|euses|age|ages))$/,["monteur","montage","assembl"],"montage et assemblage"],
+  [/^(usin(eur|eurs|euse|euses|age)|tourn(eur|eurs|euse|euses|age)|frais(eur|eurs|euse|euses|age)|cnc)$/,["usinage","usineur","tourneur","tournage","fraiseur","fraisage"],"usinage, tournage et fraisage"],
+  [/^(peintres?|peintures?)$/,["peint"],""],
+  [/^(motoristes?|moteurs?|reacteurs?|turbines?|propulsion)$/,["moteur","motorist","reacteur","turbin","turbom","propuls"],"moteurs et turbines"],
+  [/^(helicos?|helicopteres?)$/,["helico"],""],
+  [/^(control(e|es|eur|eurs|euse|euses)|qualite|qualiticien(ne)?s?|inspect(eur|eurs|rice|rices|ion))$/,["control","qualit","inspect"],"contrôle et qualité"],
+  [/^(methodes?|methodistes?|preparat(eur|eurs|rice|rices))$/,["methode","preparat","industrialis"],"méthodes et industrialisation"],
+  [/^(logistici(en|ens|enne|ennes)|logistiques?|magasini(er|ers|ere|eres)|magasins?)$/,["logisti","magasin"],"logistique et magasin"],
+  [/^(composites?|stratifi(eur|eurs|euse|euses|cation))$/,["composit","stratif"],""],
+  [/^(technici(en|ens|enne|ennes))$/,["technici"],""],
+  [/^(spatiale?s?|spatiaux|fusees?|satellites?|lanceurs?)$/,["spatia","fusee","satellit","lanceur"],"spatial et lanceurs"]
+];
+const CH_REG=[[/\b(paris|75|75\d{3}|region parisienne|idf)\b/g,"Île-de-France"],[/\bpaca\b/g,"Provence-Alpes-Côte d'Azur"]];
+function chLit(q){
+  let t=norm(q).replace(/œ/g,"oe");const M=[],dit=[];
+  t=t.replace(/\bbac ?\+ ?2\b|\bbts\b/g,()=>{if(!M.some(m=>m.niv==="bts")){M.push({niv:"bts"});dit.push("niveau BTS noté dans la fiche");}return " ";})
+    .replace(/\bbac ?pro\b/g,()=>{if(!M.some(m=>m.niv==="bp")){M.push({niv:"bp"});dit.push("niveau bac pro noté dans la fiche");}return " ";});
+  for(const [re,reg] of CH_REG)t=t.replace(re,()=>{if(!M.some(m=>m.reg===reg)){M.push({reg});dit.push(reg);}return " ";});
+  const W=t.split(/[^a-z0-9+&]+/).filter(Boolean),U=W.filter(w=>!CH_VIDE.test(w));
+  for(const w of U){
+    const cp=/^\d{5}$/.test(w)?(/^97/.test(w)?w.slice(0,3):/^20/.test(w)?"20":w.slice(0,2)):"",d=(cp||w).toUpperCase();
+    if(d==="20"){M.push({dep:["2A","2B"]});dit.push("Corse");continue;}
+    if(DEPS[d]){M.push({dep:[d]});dit.push(`${DEPS[d]} (${d})`);continue;}
+    const m=CH_MET.find(x=>x[0].test(w));
+    if(m){M.push({alt:m[1]});if(m[2]&&!dit.includes(m[2]))dit.push(m[2]);continue;}
+    /* Trois lettres ou moins : seulement en début de mot, sinon « ain » trouve « maintenance ». */
+    M.push(w.length<4?{mot:w}:{alt:[w.replace(/([a-z]{3,})s$/,"$1")]});}
+  return {M,dit:dit.length?"Recherche faite sur : "+dit.join(" ; ")+".":"",lieu:M.some(m=>m.dep||m.reg)};}
+/* h : texte normalisé ; x : fiche ou offre */
+function chOk(M,h,x){return M.every(m=>m.dep?m.dep.includes(String(x.departement||"").toUpperCase()):m.reg?regionOf(x)===m.reg
+  :m.niv?(x.niveau!==undefined?x.niveau===(m.niv==="bts"?"bac+2":"bac"):m.niv==="bts"?!!(x.bts_aero||(x.metiers_bts||[]).length):!!(x.bac_pro_aero||(x.metiers_bac_pro||[]).length))
+  :m.mot?(" "+h.replace(/[^a-z0-9+&]+/g," ")).includes(" "+m.mot):m.alt.some(a=>h.includes(a)));}
+const chVide=c=>c.lieu?"Rien dans ce secteur pour cette recherche. Écris ta ville dans « Où ? » pour voir les plus proches.":"Pour un lieu, écris ta ville dans « Où ? ». Pour un métier, essaie un seul mot, comme « avionique » ou « usinage ».";
 /* Texte où cherchent « Quoi ? » de la liste des entreprises et celui de la page Stage */
-function entTexte(e,g=groupOf(e.nom)){return norm([e.nom,e.groupe,g?g.nom:"",e.etablissement,e.ville,e.site_proche,e.activite,sectorOf(e),regionOf(e),(e.metiers_bts||[]).join(" "),(e.metiers_bac_pro||[]).join(" "),metDe(e).site.join(" "),metDe(e).ent.join(" ")].join(" "));}
+function entTexte(e,g=groupOf(e.nom)){return norm([e.nom,e.groupe,g?g.nom:"",e.etablissement,e.ville,e.site_proche,DEPS[e.departement],e.activite,sectorOf(e),regionOf(e),(e.metiers_bts||[]).join(" "),(e.metiers_bac_pro||[]).join(" "),metDe(e).site.join(" "),metDe(e).ent.join(" ")].join(" "));}
 /* « Bac pro Aéro vu » et « BTS Aéro vu » n'entrent dans la liste que si une fiche y répond (Safari ignore hidden sur une option). */
 function optVu(){const s=$("#fAlt"),ap=s.querySelector('[value="btsmet"]');
   for(const [v,t,k] of [["bacpro","Bac pro Aéro vu","bac_pro_aero"],["bts","BTS Aéro vu","bts_aero"]]){
@@ -6181,7 +6232,7 @@ function renderEnt(){
   if(!S.db&&!S.copie)return;
   if(!S.entLoaded&&!S.ent.length)return;
   optVu();syncMap();
-  const q=norm($("#q").value.trim()),mots=q.split(/\s+/).filter(Boolean),fr=$("#fReg").value,fd=$("#fDep").value,fa=$("#fAct").value,ft=$("#fAlt").value;
+  const q=norm($("#q").value.trim()),ch=chLit(q),mots=ch.M,fr=$("#fReg").value,fd=$("#fDep").value,fa=$("#fAct").value,ft=$("#fAlt").value;
   const st=epS(),nv7=S.ent.filter(epNeuf).length,ng=S.ent.filter(e=>st.g.includes(e.id)).length;
   $("#ep-neuf").textContent=`Nouvelles (${nv7})`;$("#ep-gard").textContent=`Gardées (${ng})`;
   $$("#eVue button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.env===ENV.vue)));
@@ -6198,7 +6249,7 @@ function renderEnt(){
     if(ft&&ft!=="bts"&&ft!=="btsmet"&&ft!=="bpmet"&&ft!=="bacpro"&&e.statut_alternance!==ft)return false;
     const g=groupOf(e.nom);
     if(S.grp&&(!g||g.id!==S.grp))return false;
-    if(mots.length){const h=entTexte(e,g);if(!mots.every(m=>h.includes(m)))return false;}
+    if(mots.length&&!chOk(mots,entTexte(e,g),e))return false;
     return true;
   }).sort((a,b)=>rank(a)-rank(b)||String(a.nom).localeCompare(String(b.nom),"fr"));
   L=nearFilter(L);
@@ -6210,10 +6261,11 @@ function renderEnt(){
   puces();{const n=L.length,t=n>1?`Voir ${n} entreprises`:n?"Voir l'entreprise":"Fermer, aucun résultat";if($("#panVoir").textContent!==t){$("#panVoir").textContent=t;$("#panN").textContent=panOuvert()?(n>1?n+" entreprises":n?"1 entreprise":"Aucune entreprise"):"";}}
   {const t=!S.ent.length?"":L.length===S.ent.length?`${L.length} établissements`:`${L.length} sur ${S.ent.length}`;if($("#entCount").textContent!==t)$("#entCount").textContent=t;}
   $("#eOrdre").textContent=!L.length?"":GEO.me&&geoOk()&&$("#nTri").value==="dist"?`Les plus proches de ${GEO.me.nom} d'abord.`:large.matches?"Celles où l'alternance est la mieux établie d'abord.":"";
+  if(ch.dit)$("#eOrdre").textContent=(ch.dit+" "+$("#eOrdre").textContent).trim();
   if(!S.ent.length){listeEnt(emptyHtml("Liste en préparation","Les premières entreprises arrivent bientôt. La liste se complète chaque semaine."),0,0);return;}
   if(!L.length&&ENV.vue==="gard"&&!ng){listeEnt(emptyHtml("Aucune entreprise gardée","Appuie sur le cœur d'une entreprise pour la retrouver ici. Elle reste sur cet appareil."),0,0);return;}
   if(!L.length&&ENV.vue==="neuf"&&!nv7){listeEnt(emptyHtml("Aucune entreprise ajoutée depuis sept jours","La liste est complétée le mardi et le jeudi."),0,0);return;}
-  if(!L.length){listeEnt(emptyHtml("Aucune entreprise ne correspond","Élargis la recherche ou retire un filtre."),0,0);return;}
+  if(!L.length){listeEnt(emptyHtml("Aucune entreprise ne correspond",(actifs||S.grp||ENV.vue?"Retire un filtre. ":"")+(q?chVide(ch):"Élargis la recherche.")),0,0);return;}
   const vues=L.slice(0,S.nb);
   listeEnt(vues.map(e=>{
     const mine=myCandFor(e.id),id=esc(e.id),reg=regionOf(e),v=verifEnt(e);
@@ -6465,18 +6517,19 @@ function ofRaisons(o){const R=[],f=cgF().dip,cv=f==="bts"?"bac+2":String(f||"").
   return R;}
 function ofDist(x){const d=distOf(x);return d!=null?[d<=50?1:0,"Distance.",`${fmtKm(d).replace(/^m/,"M")} de ${GEO.me.nom}, à vol d'oiseau${d<=50?".":" : pense au trajet ou au logement."}`]:[0,"Distance.",GEO.me?"Distance inconnue pour cette commune.":"Indique ta commune dans « Où ? » pour la connaître."];}
 function renderOff(){
+  $("#oLbaF").hidden=today()>"2027-01-03";
   renderHead();
   if(!S.db&&!S.copie)return;
   if(!S.offLoaded){return;}
   const all=openOffers(),st=ofVisite(all),neufs=st.vus?all.filter(o=>!st.vus.includes(o.id)).map(o=>o.id):[],gard=all.filter(o=>st.g.includes(o.id));
-  const mots=norm($("#oQ").value).split(/\s+/).filter(Boolean);
-  const L=nearSort(all.filter(o=>(!OFV.dip||o.niveau===OFV.dip)&&(!OFV.vue||(OFV.vue==="neuf"?neufs:st.g).includes(o.id))&&(!mots.length||(t=>mots.every(m=>t.includes(m)))(norm([o.titre,o.entreprise,o.ville,DEPS[o.departement],regionOf(o),o.diplome,o.contrat].filter(Boolean).join(" "))))));
+  const ch=chLit($("#oQ").value),mots=ch.M;
+  const L=nearSort(all.filter(o=>(!OFV.dip||o.niveau===OFV.dip)&&(!OFV.vue||(OFV.vue==="neuf"?neufs:st.g).includes(o.id))&&(!mots.length||chOk(mots,norm([o.titre,o.entreprise,o.ville,DEPS[o.departement],regionOf(o),o.diplome,o.contrat].filter(Boolean).join(" ")),o))));
   $$("#oDip button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ofd===OFV.dip)));
   $$("#oVue button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.ofv===OFV.vue)));
   $("#ov-neuf").textContent=`Nouvelles (${neufs.length})`;$("#ov-gard").textContent=`Gardées (${gard.length})`;
   const ecrit=(s,t)=>{if($(s).textContent!==t)$(s).textContent=t;},perdu=st.g.length-gard.length;
   ecrit("#offCount",all.length?`${L.length} offre${L.length>1?"s":""}${L.length<all.length?" sur "+all.length:""}`:"");
-  ecrit("#oOrdre",!L.length?"":(GEO.me&&geoOk()&&$("#nTri").value==="dist"?`Les plus proches de ${GEO.me.nom} d'abord.`:"Les plus récentes d'abord.")+(OFV.vue==="gard"&&perdu>0?` ${perdu>1?perdu+" offres gardées ne sont":"Une offre gardée n'est"} plus en ligne.`:""));
+  ecrit("#oOrdre",!L.length?ch.dit:(ch.dit?ch.dit+" ":"")+(GEO.me&&geoOk()&&$("#nTri").value==="dist"?`Les plus proches de ${GEO.me.nom} d'abord.`:"Les plus récentes d'abord.")+(OFV.vue==="gard"&&perdu>0?` ${perdu>1?perdu+" offres gardées ne sont":"Une offre gardée n'est"} plus en ligne.`:""));
   const z=$("#offList"),foc=z.contains(document.activeElement)?document.activeElement.id:"";
   if(all.length&&!L.length){
     const [t,p]=OFV.vue==="gard"&&!gard.length?["Aucune offre gardée",perdu>0?"Les offres que tu avais gardées ne sont plus en ligne.":"Appuie sur le cœur d'une offre pour la retrouver ici. Elle reste sur cet appareil."]:OFV.vue==="neuf"&&!neufs.length?["Rien de nouveau depuis ta dernière visite","Les offres sont relevées le mardi et le jeudi."]:["Aucune offre ne correspond","Essaie un autre mot ou un autre diplôme."];
@@ -10432,7 +10485,7 @@ function stgRaisons(e){const N=stgM().dip,R=[[0,liMaj(stgM().mot)+".","Aucune fi
   return R;}
 /* Liste : recherche, filtres, puis la distance quand une commune est choisie */
 function stgPres(){if($("#v-stages").hidden||stgHors())return;
-  const z=$("#stgPresL"),act=$("#stgAct").value,reg=$("#sReg").value,q=norm($("#sQ").value.trim()),mots=q.split(/\s+/).filter(Boolean),st=epS();
+  const z=$("#stgPresL"),act=$("#stgAct").value,reg=$("#sReg").value,q=norm($("#sQ").value.trim()),ch=chLit(q),mots=ch.M,st=epS();
   const ecrit=(s,t)=>{if($(s).textContent!==t)$(s).textContent=t;},presse=(s,x)=>$(s).setAttribute("aria-pressed",String(x));
   presse("#stgMro",act==="Maintenance (MRO)");presse("#stgBts",STV.bts);presse("#stgTel",STV.tel);
   $$("#sVue button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.stv===STV.vue)));
@@ -10445,7 +10498,7 @@ function stgPres(){if($("#v-stages").hidden||stgHors())return;
   const geo=moi&&geoOk();
   if(moi&&!geo){stgPresMsg("Chargement des distances…");loadLieux().then(()=>{if(geoOk())stgPres();}).catch(()=>stgPresMsg("Les distances n'ont pas pu se charger. Recharge la page pour réessayer.",true));}
   const bts=e=>stgMet(e).length>0,alpha=(a,b)=>String(a.e.nom).localeCompare(String(b.e.nom),"fr");
-  const L=S.ent.filter(e=>(!STV.vue||(STV.vue==="neuf"?epNeuf(e):st.g.includes(e.id)))&&(!act||e.activite===act)&&(!reg||regionOf(e)===reg)&&(!STV.bts||bts(e))&&(!STV.tel||stgTelDe(e))&&(!mots.length||(t=>mots.every(m=>t.includes(m)))(entTexte(e))))
+  const L=S.ent.filter(e=>(!STV.vue||(STV.vue==="neuf"?epNeuf(e):st.g.includes(e.id)))&&(!act||e.activite===act)&&(!reg||regionOf(e)===reg)&&(!STV.bts||bts(e))&&(!STV.tel||stgTelDe(e))&&(!mots.length||chOk(mots,entTexte(e),e)))
     .map(e=>({e,d:geo?distOf(e):null})).sort((a,b)=>(a.d==null)-(b.d==null)||Math.round(a.d||0)-Math.round(b.d||0)||bts(b.e)-bts(a.e)||stgTelDe(b.e)-stgTelDe(a.e)||alpha(a,b));
   if(!moi)stgPresMsg("Ta commune reste sur cet appareil.");
   else if(geo){const p=L.find(x=>x.d!=null);stgPresMsg((p&&p.d>500?`Aucune entreprise à moins de 500 km de <b>${esc(moi.nom)}</b> pour ce choix.`:`À vol d'oiseau depuis <b>${esc(moi.nom)}</b>&nbsp;: la route est souvent plus longue.`)+oublie);}
@@ -10455,7 +10508,7 @@ function stgPres(){if($("#v-stages").hidden||stgHors())return;
     if(STV.vue==="gard"&&!ng)return vide("Aucune entreprise gardée","Appuie sur le cœur d'une entreprise pour la retrouver ici. Elle reste sur cet appareil.",1);
     if(STV.vue==="neuf"&&!nn)return vide("Aucune entreprise ajoutée depuis sept jours","La liste est complétée le mardi et le jeudi.",1);
     return vide("Aucune entreprise ne correspond","Essaie un autre mot ou retire un filtre.",1);}
-  ecrit("#stgOrdre",geo?`Les plus proches de ${moi.nom} d'abord.`:"D'abord celles qui ont des métiers de "+stgM().dip+" relevés et un téléphone.");
+  ecrit("#stgOrdre",(ch.dit?ch.dit+" ":"")+(geo?`Les plus proches de ${moi.nom} d'abord.`:"D'abord celles qui ont des métiers de "+stgM().dip+" relevés et un téléphone."));
   const vus=L.slice(0,stgNb),reste=L.length-vus.length,n=Math.min(stgLot(),reste);
   $("#stgPlusZ").hidden=!reste;if(reste){ecrit("#stgPlus",n>1?`Afficher ${n} entreprises de plus`:"Afficher la dernière entreprise");ecrit("#stgPlusN",`${vus.length} affichées sur ${L.length}`);}
   met(vus.map(({e})=>{const id=esc(e.id),r=regionOf(e);
