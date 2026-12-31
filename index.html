@@ -581,7 +581,7 @@ h3{
   .hero{background-image:linear-gradient(90deg,#061631 0%,#061631 max(50%,700px),rgba(6,22,49,.4) max(64%,860px),rgba(6,22,49,.05) 100%),url("images/rias2014.webp");
     background-size:100% 100%,max(54%,600px) auto; background-position:center,right 35%}
 }
-body:not([data-view="entreprises"]) .hero{display:none}
+body:not([data-view="entreprises"]) .hero,body:not([data-view="entreprises"]) #v-entreprises{display:none}
 
 /* ---------- Pages ---------- */
 main{
@@ -4073,6 +4073,15 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
 <a class="skip" id="skipLink" href="#main">Aller au contenu</a>
 <div class="sr" id="live" role="status" aria-live="polite"></div>
 
+<script>
+/* Version 75 : la rubrique demandée est connue avant le premier affichage, sinon la page saute quand le bandeau et le menu arrivent. */
+(function(){
+  var N=window.CAP_NAV={VIEWS:["entreprises","offres","stages","lot","copilote","equipage","candidatures","linkedin","entretien","cv","lettre","conseils","lexique","dico","documents","plan","bilan","installer","donnees","confidentialite","suivi"],
+    GROUP:{entreprises:"trouver",offres:"trouver",stages:"trouver",cv:"dossier",lettre:"dossier",linkedin:"dossier",entretien:"dossier",documents:"dossier",candidatures:"candidatures",plan:"candidatures",bilan:"candidatures",lot:"candidatures",copilote:"kero",conseils:"kero",lexique:"kero",dico:"kero",equipage:"equipage",suivi:"suivi",donnees:"donnees",installer:"installer",confidentialite:""}};
+  var v=location.hash.slice(1);if(N.VIEWS.indexOf(v)<0||v==="equipage"||v==="suivi")v="entreprises";if(v==="lot")v="candidatures";
+  document.body.dataset.view=N.vue=v;
+})();
+</script>
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#entreprises" id="homeLink"><span class="mark"><svg aria-hidden="true"><use href="#i-plane"/></svg></span><span class="min-w-0"><b>Cap Alternance Aéro</b><small>Service pédagogique indépendant</small></span></a>
@@ -4090,7 +4099,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <a href="#cv" id="n-dossier" data-g="dossier">Mon dossier</a>
     <a href="#candidatures" id="n-candidatures" data-g="candidatures">Mes candidatures <b id="tCand">0</b></a>
     <a href="#copilote" id="n-kero" data-g="kero">Kéro</a>
-    <a href="#equipage" id="n-equipage" data-g="equipage">Équipage <b id="tEq">0</b></a>
+    <a href="#equipage" id="n-equipage" data-g="equipage" hidden>Équipage <b id="tEq">0</b></a>
     <a href="#donnees" id="n-donnees" data-g="donnees">Mes données</a>
     <a class="vg-m" href="#visite" id="n-visite" data-visite>Visite guidée</a>
     <a class="ins-m" href="#installer" id="n-installer" data-g="installer" hidden>Installer l'application</a>
@@ -4136,6 +4145,10 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <a href="#lexique" data-v="lexique" data-in="kero">Lexique</a>
     <a href="#dico" data-v="dico" data-in="kero">Dictionnaire</a>
   </nav>
+  <script>
+  (function(){var N=window.CAP_NAV,g=N.GROUP[N.vue],s=document.getElementById("subnav"),n=0;
+    s.querySelectorAll("a").forEach(function(a){a.hidden=a.dataset.in!==g||a.dataset.v==="lot";if(!a.hidden)n++;});s.hidden=n<2;})();
+  </script>
 
   <!-- ENTREPRISES -->
   <section id="v-entreprises" data-view>
@@ -4151,10 +4164,10 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <p class="near-msg" id="nMsg" role="status"></p>
         <div class="ofb" id="eVite" role="group" aria-label="Filtres rapides"><button class="btn" type="button" id="ev-conf" data-ev="fAlt" data-val="confirmee" aria-pressed="false">Alternance déjà vue</button><button class="btn" type="button" id="ev-mro" data-ev="fAct" data-val="Maintenance (MRO)" aria-pressed="false">Maintenance</button><button class="btn" type="button" id="ev-prod" data-ev="fAct" data-val="Production / assemblage" aria-pressed="false">Production</button><button class="btn" type="button" id="ev-equip" data-ev="fAct" data-val="Équipementier" aria-pressed="false">Équipementiers</button></div>
       </form>
-      <section class="todo" id="todo" aria-labelledby="todoT" hidden>
+      <section class="todo" id="todo" aria-labelledby="todoT">
         <h2 id="todoT">À faire maintenant</h2>
-        <button class="linkbtn" type="button" id="todoPlus" aria-expanded="false" aria-controls="todoL" hidden></button>
-        <ul id="todoL"></ul>
+        <button class="linkbtn" type="button" id="todoPlus" aria-expanded="false" aria-controls="todoL">Voir les 2 autres</button>
+        <ul id="todoL"><li><a class="todo-a" href="#cv">Prépare ton CV avec le CV guidé</a></li></ul>
       </section>
       <div class="filters ent" id="entFilters" role="group" aria-label="Résultats et filtres">
         <p class="ofn" id="entCount" aria-live="polite"></p>
@@ -5392,7 +5405,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
     <p>Service pédagogique indépendant, sans affiliation ni partenariat avec les entreprises citées, le ministère des Armées, l'Armée de l'Air et de l'Espace, la Patrouille de France ou les unités dont l'insigne figure ici pour les identifier. Les noms, marques et logos appartiennent à leurs propriétaires.</p>
     <p class="credits" id="credits">Photos de la Patrouille de France, Wikimedia Commons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Patrouille_de_France_at_Paris_Air_Show_2019_(2).jpg" target="_blank" rel="noopener">Salon du Bourget 2019</a>, Ibex73, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:Dassault-Dornier_Alpha_Jets_-_Duxford_Air_Festival_2018_-_2.jpg" target="_blank" rel="noopener">Duxford 2018</a>, Colin, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:AirExpo_2014_-_PAF_09.jpg" target="_blank" rel="noopener">AirExpo 2014</a>, Don-vip, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:RIAS_2014_Patrouille_de_France_01.jpg" target="_blank" rel="noopener">RIAS 2014</a>, Oren Rozen, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Photo du Rafale Solo Display&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Dassault_Rafale_del_Rafale_Solo_Display_del_1-7_Escadron_de_Chasse_Provence_del_Arm%C3%A9e_de_l%E2%80%99Air_de_Francia_(14542229728).jpg" target="_blank" rel="noopener">La Corogne 2014</a>, Contando Estrelas, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 2.0</a>. Photos recadrées, réduites et assombries pour la page, diffusées sous la même licence que l'original.</p>
     <p class="credits" id="geoSrc">Communes (noms, codes postaux, coordonnées, population)&nbsp;: <a href="https://geo.api.gouv.fr/decoupage-administratif" target="_blank" rel="noopener">API Découpage administratif</a> (geo.api.gouv.fr), données de l'INSEE et de La Poste, coordonnées fournies par l'API, téléchargées le 29/11/2026. Contours des régions&nbsp;: <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>, d'après IGN Admin Express COG, édition 2018, téléchargés le 29/11/2026 puis simplifiés. Données sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence" target="_blank" rel="noopener">Licence Ouverte</a> (Etalab).</p>
-    <p class="ver" id="pageVer">Cap Alternance Aéro · version 74 du 31/12/2026 · la même page pour tous les apprenants</p>
+    <p class="ver" id="pageVer">Cap Alternance Aéro · version 75 du 31/12/2026 · la même page pour tous les apprenants</p>
   </footer>
 </main>
 
@@ -5401,7 +5414,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
   <a href="#cv" id="d-dossier" data-g="dossier"><svg aria-hidden="true"><use href="#i-doc"/></svg><span>Dossier</span></a>
   <a href="#candidatures" id="d-candidatures" data-g="candidatures"><svg aria-hidden="true"><use href="#i-lot"/></svg><span>Suivi</span><b id="dLot" hidden>0</b></a>
   <a href="#copilote" id="d-kero" data-g="kero"><svg aria-hidden="true"><use href="#i-chat"/></svg><span>Kéro</span></a>
-  <a href="#equipage" id="d-equipage" data-g="equipage"><svg aria-hidden="true"><use href="#i-plane"/></svg><span>Équipage</span></a>
+  <a href="#equipage" id="d-equipage" data-g="equipage" hidden><svg aria-hidden="true"><use href="#i-plane"/></svg><span>Équipage</span></a>
   <a href="#donnees" id="d-donnees" data-g="donnees"><svg aria-hidden="true"><use href="#i-device"/></svg><span>Données</span></a>
 </nav>
 
@@ -5488,8 +5501,8 @@ function fmtSize(n){return n>1048576?(n/1048576).toFixed(1).replace(".",",")+" M
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-plus]");if(!b)return;const p=document.getElementById(b.dataset.plus);p.hidden=!p.hidden;b.setAttribute("aria-expanded",String(!p.hidden));});
 
 /* ---------- Navigation ---------- */
-const VIEWS=["entreprises","offres","stages","lot","copilote","equipage","candidatures","linkedin","entretien","cv","lettre","conseils","lexique","dico","documents","plan","bilan","installer","donnees","confidentialite","suivi"];
-const GROUP={entreprises:"trouver",offres:"trouver",stages:"trouver",cv:"dossier",lettre:"dossier",linkedin:"dossier",entretien:"dossier",documents:"dossier",candidatures:"candidatures",plan:"candidatures",bilan:"candidatures",lot:"candidatures",copilote:"kero",conseils:"kero",lexique:"kero",dico:"kero",equipage:"equipage",suivi:"suivi",donnees:"donnees",installer:"installer",confidentialite:""};
+/* Listes et règle d'adresse écrites en haut de la page (version 75), pour que la bonne rubrique soit en place dès le premier affichage. */
+const {VIEWS,GROUP}=window.CAP_NAV;
 function route(){const h=location.hash.slice(1);let v=VIEWS.includes(h)&&(h!=="suivi"||S.owner)?h:"entreprises";
   /* Version 44 : les anciennes adresses du lot et de l'équipage mènent au suivi et à l'accueil */
   if(PRIVE&&v==="lot")v="candidatures";if(PRIVE&&(v==="equipage"||v==="suivi"))v="entreprises";
@@ -5503,7 +5516,7 @@ function route(){const h=location.hash.slice(1);let v=VIEWS.includes(h)&&(h!=="s
   quiMaj();
 }
 /* Version 44 : « Mes données » prend la place d'« Équipage » dans le menu et la barre du bas (cinq entrées) ; « Mon lot » sort des sous-rubriques */
-if(PRIVE){["n-equipage","d-equipage"].forEach(i=>{$("#"+i).hidden=true;});$('#subnav a[data-v="lot"]').dataset.off="1";}else $("#d-donnees").hidden=true;
+if(PRIVE){["n-equipage","d-equipage"].forEach(i=>{$("#"+i).hidden=true;});$('#subnav a[data-v="lot"]').dataset.off="1";}else{["n-equipage","d-equipage"].forEach(i=>{$("#"+i).hidden=false;});$("#d-donnees").hidden=true;}
 const navIsOpen=()=>$("#tabs").classList.contains("open");
 function openNav(){S.navBack=document.activeElement;$("#tabs").classList.add("open");$("#navScrim").hidden=false;document.body.style.overflow="hidden";
   $("#navBtn").setAttribute("aria-expanded","true");$("#navClose").focus();}
@@ -6124,7 +6137,9 @@ function myCandFor(entId,nom){return S.cands.find(c=>c.entreprise_id===entId&&!c
 /* Depuis le 22/11/2026, « alternance » est un texte rédigé pour les apprenants sur toutes les fiches. */
 /* Quand des métiers ont été lus à la source, seul le niveau reste à vérifier. */
 function reserve(e){const t=sansSite(e,e.alternance).trim();return metNb(e)?t.replace("Métiers et niveaux à vérifier","Niveaux à vérifier"):t;}
-function rank(e){return (e.bts_aero||e.bac_pro_aero?0:10)+(e.statut_alternance==="confirmee"?0:e.statut_alternance==="probable"?3:6);}
+/* Version 75 : une fiche sans aucun moyen de contact passe après les autres. */
+function sansContact(e){const c=canalDe(e);return !(safeUrl(e.page_carrieres)||e.email_rh||cgT(e.telephone)||(c&&(safeUrl(c.url)||c.standard)));}
+function rank(e){return (sansContact(e)?100:0)+(e.bts_aero||e.bac_pro_aero?0:10)+(e.statut_alternance==="confirmee"?0:e.statut_alternance==="probable"?3:6);}
 /* Version 23 : « À faire maintenant », trois actions au plus, calculées sur l'appareil à partir du lot,
    du suivi, du CV et de la commune. Rien n'est envoyé ailleurs. */
 function renderTodo(){
@@ -7024,8 +7039,98 @@ function kLex(q,strict){const n0=x=>norm(x).replace(/[^a-z0-9]+/g," ").trim();le
   const reste=s.replace(" "+ba+" "," ").trim().split(" ").filter(w=>w&&!LXVIDE.has(w));
   if(reste.length)return null;
   return best[0]+(best[1]?" ("+best[1]+")":"")+" : "+best[2]+"\n\nLes autres sigles sont dans « Kéro », puis « Lexique ».";}
-/* Réponse de la page, sans IA : lexique, réponses préparées, réponses intégrées. Après un sujet grave, les réponses préparées (qui peuvent porter une pique) ne servent plus. */
+/* ---------- Questions courantes (version 75) ----------
+   Une réponse sobre par sujet, et une pique facultative, jamais servie après un sujet grave.
+   Sources lues le 31/12/2026 : service-public.gouv.fr F2918 (apprentissage), F1688 (nuit), F1642 (discrimination), F20367 (religion), F16734 (stage),
+   Code du travail L6231-2 (aide du CFA), L1142-1, R4426-6 (vaccins), Onisep (bac pro et BTS Aéronautique), Safran (délai de réponse). */
+const KR={
+  impaye:["Ton travail doit être payé, au moins au minimum prévu pour un apprenti. Garde ton contrat et tes fiches de paie, et préviens ton CFA tout de suite. Le médiateur de l'apprentissage et l'inspection du travail peuvent t'aider gratuitement. Les étapes sont dans « Conseils », partie « Mon contrat se passe mal »."],
+  stagealt:["En alternance, tu signes un contrat de travail : tu es salarié, payé chaque mois, et tu partages ton temps entre l'entreprise et le CFA. En stage, tu restes élève ou étudiant : c'est une convention, pour quelques semaines, sans salaire. Une gratification est due à un étudiant au-delà de deux mois."],
+  bacbts:["Le bac pro t'apprend à faire le travail sur l'avion : monter, démonter, réparer, contrôler. Il dure trois ans après la 3e. Le BTS dure deux ans après le bac et ajoute la préparation du travail : organiser un chantier, écrire une procédure, analyser une panne. Beaucoup d'annonces précisent le diplôme demandé : vérifie-le avant de postuler."],
+  options:["Le mécanicien travaille sur les pièces et les systèmes : moteur, train d'atterrissage, hydraulique. L'avionique s'occupe de l'électricité, des câbles et des appareils électroniques de bord. En structure, on répare la tôle et les composites. Aucune option n'est meilleure : choisis selon ce que tu aimes faire de tes mains, et demande à passer une journée dans un atelier.","Moi, je n'ai pas de mains. Le choix a été rapide."],
+  metiers:["Avec un BTS Aéronautique, tu peux travailler en maintenance, en production, au bureau des méthodes, à la préparation du travail ou au contrôle qualité. Après un bac pro, on commence plus souvent sur l'avion : mécanicien, câbleur, ajusteur. Chaque fiche d'entreprise liste les métiers repérés. Pour continuer tes études, écris-moi « poursuite d'études »."],
+  bts:["Le BTS Aéronautique se prépare en deux ans après le bac. Tu y apprends à préparer, organiser et contrôler la fabrication ou l'entretien d'un avion ou d'un hélicoptère. Il y a aussi du français, de l'anglais, des maths et de la physique. Le programme est sur le site de l'Onisep."],
+  bacpro:["Le bac pro Aéronautique se prépare en trois ans après la 3e, avec trois options : avionique (l'électricité et l'électronique de bord), structure (la carcasse de l'avion et ses réparations) et systèmes (moteurs, trains, hydraulique, commandes). Tu y apprends les gestes de l'atelier. Le programme est sur le site de l'Onisep."],
+  fille:["Oui, tous ces métiers te sont ouverts. La loi interdit de choisir un candidat parce que c'est un garçon ou une fille, pour une embauche comme pour un stage. Si on te refuse pour ça, parles-en à ton formateur. Le Défenseur des droits peut aussi t'aider gratuitement."],
+  experience:["Pour une alternance, ton expérience, ce sont tes heures d'atelier, tes stages, tes PFMP et tes petits boulots. Mets-les dans ton CV avec ce que tu as fait précisément : un démontage, un câblage, un contrôle. Si l'annonce demande deux ans d'expérience, c'est souvent un emploi classique : demande à l'entreprise si elle prend aussi des alternants.","Un débutant expérimenté, je n'en ai toujours pas rencontré."],
+  vaccin:["Je n'ai pas de liste de vaccins à te donner : cela dépend du poste. C'est le médecin du travail qui peut en conseiller. Pose-lui la question à la visite médicale, ou demande à ton CFA avant."],
+  anglais:["Un peu, oui. Beaucoup de documents techniques sont en anglais, donc le plus utile est de savoir les lire. Commence par le dictionnaire et le quiz de cinq mots par jour, dans « Kéro », puis « Dictionnaire ». Sur ton CV, écris ton vrai niveau : on peut te le faire vérifier en entretien."],
+  deuxoffres:["Compare le diplôme préparé, les missions, le trajet, le rythme et la personne qui te formera, avant le salaire. Demande un délai court pour répondre si tu hésites, puis parles-en à ton formateur. Ne signe qu'un seul contrat, et préviens vite l'autre entreprise, poliment.","Deux offres : profite, c'est rarement le recruteur qui stresse."],
+  delai:["Il n'y a pas de délai fixe. Safran, par exemple, annonce trois à cinq semaines. Sans nouvelles au bout de 10 jours, relance une fois, poliment : le texte est dans « Mes candidatures », bouton « Message de relance ». En attendant, continue d'en envoyer.","« Nous reviendrons vers vous » n'a jamais été une date."],
+  cfaaide:["Ton CFA doit t'aider à chercher une entreprise : la loi le prévoit. Mais c'est toi qui envoies les candidatures et qui passes les entretiens. Tu peux en général commencer les cours sans contrat, et tu as alors trois mois pour en signer un. Demande à ton CFA comment il fait."],
+  vue:["Je ne peux pas te dire si ta vue convient : c'est le médecin du travail qui en décide, selon le poste. Ne renonce pas avant de lui avoir posé la question. Si tu distingues mal les couleurs, dis-le tôt à ton formateur, surtout pour l'avionique, où des fils se repèrent à leur couleur."],
+  maths:["Il faut être à l'aise avec les calculs de l'atelier : unités, cotes, tolérances, couples de serrage. Le BTS ajoute des maths et de la physique au programme. Si tu bloques, demande du soutien à ton CFA dès le début, sans attendre l'examen."],
+  nuit:["Avant 18 ans, un apprenti ne peut pas travailler entre 22 h et 6 h, sauf dérogation. Il a aussi deux jours de repos d'affilée par semaine, et pas de travail le dimanche, sauf dans certains secteurs. À partir de 18 ans, tu suis les horaires de l'entreprise, qui peut travailler la nuit ou le week-end. Pose la question en entretien.","Les avions, eux, ne connaissent pas le dimanche."],
+  conges:["En apprentissage, tu as cinq semaines de congés payés par an, et l'employeur fixe la période. Tu n'as plus les vacances scolaires. Tu as aussi cinq jours payés pour réviser, dans le mois avant l'examen. Si tu as moins de 21 ans, tu peux demander des congés en plus, sans salaire."],
+  heures:["La durée légale est de 35 heures par semaine, et les heures de cours au CFA comptent dedans. Avant 18 ans, c'est 8 heures par jour au maximum. Les horaires exacts dépendent de l'entreprise : demande-les en entretien et vérifie-les sur le contrat."],
+  gratuit:["En contrat d'apprentissage, la formation est gratuite pour toi et tu reçois un salaire. Personne ne peut te demander des frais de scolarité. Hors apprentissage, cela dépend de l'école : demande le prix par écrit avant de t'inscrire."],
+  tuteur:["C'est la personne de l'entreprise qui te forme. En apprentissage, on dit maître d'apprentissage : un salarié majeur et volontaire, qui suit ton travail avec le CFA. En stage ou en contrat de professionnalisation, on dit tuteur. Demande son nom avant ton premier jour."],
+  atelier:["À l'atelier, tu portes la tenue et les protections demandées par l'entreprise : chaussures de sécurité, lunettes, gants ou casque selon le poste. L'employeur fournit les protections gratuitement. Enlève bagues, montre et collier, et attache tes cheveux longs. Pour un entretien, écris-moi « tenue entretien »."],
+  religion:["Dans une entreprise privée, porter un signe religieux est en principe permis. L'employeur peut l'interdire pour la sécurité ou l'hygiène, par exemple près d'une machine ou avec un casque. Le règlement intérieur peut aussi l'interdire au contact des clients. Dans un service public, la règle est plus stricte. On n'a pas le droit de te demander ta religion en entretien."],
+  apparence:["La loi interdit de refuser quelqu'un pour son apparence physique, et un tatouage n'empêche pas de travailler sur un avion. Un piercing ou un bijou peut devoir être enlevé à l'atelier, pour la sécurité. L'armée et la gendarmerie ont leurs propres règles : demande-leur."],
+  classement:["Je n'ai pas de classement. Dans « Entreprises », filtre sur « Alternance déjà vue » : quand le nombre d'alternants déjà recrutés est connu, il est écrit sur la fiche. Un gros site reçoit aussi beaucoup de candidatures, alors garde quelques ateliers plus petits dans ta liste."],
+  manque:["Rappelle dans la journée. Dis ton prénom, ton nom, et que tu as reçu un appel de ce numéro. Garde de quoi noter, et vérifie que ton répondeur donne ton nom. Si personne ne répond, laisse un court message avec ton numéro.","Un numéro inconnu, pour une fois, ça vaut la peine de décrocher."],
+  annee1:["Tu peux chercher dès maintenant. Selon ton centre, l'alternance commence en première année ou plus tard : demande à ton formateur la date de début et le rythme. Prépare déjà ton CV guidé, et garde les entreprises qui t'intéressent avec le cœur."],
+  donnees:["Ouvre « Mes données », puis « Tout effacer sur cet appareil ». Télécharge ton fichier avant si tu veux garder une copie, car l'effacement ne se rattrape pas."],
+  prive:["Personne ne voit ce que tu écris ici, ni ton formateur, ni les autres élèves : tout reste sur ton appareil. Si tu veux montrer ton CV, télécharge-le et envoie-le toi-même. Sur un ordinateur partagé, efface tout avant de partir, dans « Mes données »."],
+  site:["Le site est gratuit pour toi et ne demande aucun compte. C'est un service pédagogique indépendant : il n'appartient à aucune des entreprises citées. Les informations sur l'éditeur sont dans « Confidentialité et accessibilité », en bas de la page."],
+  robot:["Non, je suis un programme : je n'ai ni bras, ni fiche de paie. Je peux me tromper, alors vérifie les points importants avec ton formateur."],
+  helico:["Dans « Entreprises », écris « hélicoptère » dans la recherche : tu verras les constructeurs, les motoristes et les ateliers concernés. Les diplômes sont les mêmes que pour l'avion. Dans ta lettre, dis pourquoi l'hélicoptère t'attire, avec un exemple précis."],
+  pilote:["Ce site prépare aux métiers de l'atelier, pas au pilotage. D'après l'Onisep, un BTS Aéronautique permet de se présenter au concours de pilote de ligne de l'ENAC. Demande à ton formateur ou à un centre d'information et d'orientation quel chemin te convient."],
+  armee:["L'armée de l'Air et de l'Espace, la Marine et l'armée de Terre recrutent des mécaniciens. C'est le plus souvent un engagement militaire, avec ses propres tests, et pas une alternance. Le centre de recrutement des armées (CIRFA) le plus proche te renseigne. Pour l'apprentissage dans un service public, regarde le site « Choisir le service public »."],
+  etranger:["Une partie du contrat d'apprentissage peut se faire à l'étranger : un an au maximum, et pas plus de la moitié du contrat. Il faut l'accord de ton employeur et de ton CFA, et une convention. Demande à ton CFA qui s'en occupe chez lui."],
+  age2:["Un apprenti a en général entre 16 et 29 ans au début du contrat. On peut commencer à 15 ans si la 3e est terminée. Après 29 ans, c'est possible dans certains cas, par exemple avec une reconnaissance de travailleur handicapé, ou pour enchaîner vers un diplôme plus élevé. Avant 18 ans, ton représentant légal signe aussi."]
+};
+/* L'ordre compte : la première règle trouvée répond. */
+const KRR=[
+  ["impaye",/(veut|veulent|m a|ont|suis|ai) (pas|jamais|toujours pas) (me |ete )?(paye|payer|payee)|\bpas recu (mon|ma|de) (salaire|paye|paie)/],
+  ["stagealt",/(difference|pareil|mieux|choisir).*(stage.*(alternance|apprentissage)|(alternance|apprentissage).*stage)|^stage ou alternance/],
+  ["bacbts",/(difference|mieux|choisir|plutot|entre).*(bac pro.*bts|bts.*bac pro)|^(bac pro ou bts|bts ou bac pro)/],
+  ["options",/(difference|mieux|choisir|entre|plutot|prefer|option|hesite).*(avionique|structure|systemes?|mecanicien)|(avionique|structure|systemes?|mecanicien|mecano) ou (en )?(avionique|structure|systemes?|mecanicien|mecano)|(mecanicien|mecano|structure|systemes?)\b.*\bpar rapport\b.*\bavionique|avionique\b.*\bpar rapport\b|quelles? options?/],
+  ["metiers",/(quels?|que|quoi|liste).*(metiers?|boulots?|jobs?|travail|faire|debouches?).*(apres|avec) (un |le |mon |ce )?(bts|bac|diplome)|\bdebouches?\b/],
+  ["bts",/(c est quoi|qu est ce qu|explique|en quoi consiste|dure|duree|combien d annees?|programme|on apprend quoi|on fait quoi).*\bbts\b|\bbts\b.*\b(dure|duree|combien d annees?|consiste|programme)\b/],
+  ["bacpro",/(c est quoi|qu est ce qu|explique|en quoi consiste|dure|duree|combien d annees?|programme|on apprend quoi|on fait quoi).*\bbac pro|\bbac pro\b.*\b(dure|duree|combien d annees?|consiste|programme)\b/],
+  ["fille",/\b(filles?|femmes?|meufs?|garcons?|mecs?|hommes?|feminin|mixte)\b/],
+  ["experience",/\bexperiences?\b|(jamais|rien|pas) (encore )?(travaille|bosse|fait)\b.*\b(cv|atelier|travail|entreprise)|\bcv\b.*\b(rien|jamais)\b.*\b(fait|travaille)|\bcv (est )?vide/],
+  ["vaccin",/\bvaccin/],
+  ["anglais",/\b(faut|obligatoire|oblige|parler?|parle|nul|nulle|mauvais|mauvaise|niveau|bon|bonne|besoin|important|comprends?|aime|deteste|bases?)\b.*\banglais\b|\banglais\b.*\b(obligatoire|important|necessaire|nul|nulle|faible|niveau|galere|faut)\b/],
+  ["deuxoffres",/\b(deux|2|plusieurs) (offres?|reponses? positives?|propositions?|entreprises? (me|m|qui|veulent|ont))|choisir entre (deux|2)/],
+  ["delai",/(combien de temps|quand|delai|longtemps|attend\w*).*(reponse|repond\w*|rappel\w*)|(ils?|elles?|on|entreprises?|personne|recruteurs?) (ne |me |m |n )*(ont |a )?(toujours |jamais )?(pas |jamais )?(repond\w*|donne de nouvelles)( pas| jamais| plus)?|\b(pas|aucune) (de |encore de |eu de )*(reponse|nouvelles)/],
+  ["cfaaide",/\b(cfa|ecole|centre|lycee|formateurs?)\b.*\b(trouv\w*|cherch\w*|aid\w*|plac\w*)\b.*\b(entreprises?|patron|employeur|alternance|contrat)|qui (trouve|cherche) l entreprise/],
+  ["vue",/\b(lunettes|lentilles|myop\w*|daltoni\w*|ma vue|bonne vue|mauvaise vue|vois mal|couleurs)\b/],
+  ["maths",/\b(maths?|mathematiques?|physique|calculs?)\b(?!.*distance)/],
+  ["nuit",/\b(nuits?|week ?ends?|samedis?|dimanches?|jours? feries?|3 8|trois huit)\b/],
+  ["conges",/\b(vacances|conges?)\b/],
+  ["heures",/\bheures?\b.*\b(semaine|jour|travail\w*|par)\b|\bhoraires?\b|\b35 ?h\b|a quelle heure/],
+  ["gratuit",/\b(ecole|formation|cfa|cours|apprentissage|alternance|scolarite)\b.*\b(payante?s?|gratuite?s?|coute\w*|prix|cher)\b|\b(payer|prix|cout|frais)\b.*\b(ecole|formation|cfa|scolarite)\b/],
+  ["tuteur",/\btuteurs?\b|\bmaitres? d ?apprentissage\b/],
+  ["atelier",/(habill\w*|tenue|vetements?|porter?|chaussures?|gants|casque|bijoux?|bague|cheveux|epi)\b.*\b(atelier|hangar|travail|boulot|piste|securite)\b|\bepi\b|\bcheveux\b|\bchaussures de secu/],
+  ["religion",/\b(voile|voilee|hijab|foulard|turban|kippa|religion|religieux|religieuse|priere|prier|ramadan|musulman\w*|juifs?|juive)\b/],
+  ["apparence",/\b(tatouages?|tatouee?|tattoo|piercings?|barbe|dreads?)\b/],
+  ["classement",/(quelles?|qui|lesquelles).*(recrute\w*|prend\w*|embauche\w*).*(le plus|plus d|beaucoup)|entreprises? qui (recrute\w*|prenn\w*|embauche\w*) le plus|\b(meilleures?|top|classement)\b.*\bentreprises?/],
+  ["manque",/(m a|m ont|ont|a|appel|appels) (appele|manque|telephone)s?\b(?!.*entretien)|\bpas decroche|\b(rate|loupe|manque) (un|l|leur|son|cet|votre) ?appel/],
+  ["annee1",/\b(premiere|1ere|1re|1er) annee\b|\ben (seconde|premiere|terminale)\b/],
+  ["donnees",/\b(supprim\w*|effac\w*|enlev\w*)\b.*\b(donnees|infos?|informations|compte|tout|cv|dossier)\b/],
+  ["prive",/\b(qui|on|profs?|formateurs?|autres|patron) (\w+ )?(voit|lit|voir|lire|regarde|regarder) (mes|mon|ma)\b/],
+  ["site",/\b(site|appli|page|outil)\b.*\b(gratuite?|payante?|coute|prix)\b|qui (a|t a|l a|vous a) (fait|cree|code|construit|developpe)|a qui (est|appartient)\b.*\bsite/],
+  ["robot",/\b(vraie? personne|humain|un robot|une ia|intelligence artificielle|un bot|chatgpt|programme informatique)\b/],
+  ["helico",/^(?!.*\b(entreprises?|offres?|region|definition|veut dire|c est quoi)\b).*\bhelico(ptere)?s?\b/],
+  ["pilote",/\b(devenir|etre|metier|formation|concours|veux|faire)\b.*\bpilotes?\b|\bpiloter\b/],
+  ["armee",/\barmees?\b|\bmilitaires?\b|\bengager?\b.*\b(marine|terre|air)\b|\bcirfa\b/],
+  ["etranger",/\betranger\b|\berasmus\b|\bautre pays\b/],
+  ["age2",/\bj ai (1[4-9]|[2-5]\d) ans\b|\b(trop (vieux|vieille|age|agee|tard|jeune))\b|\b(limite|quel) d? ?age\b|\bage (minimum|maximum|max|min|limite)\b/]
+];
+function kCourant(q){
+  const s=norm(q).replace(/[^a-z0-9+]+/g," ").trim();
+  /* Un sujet déjà traité ailleurs garde sa réponse : simulation, défense, stage en cours, contrat à rompre, nom d'entreprise pour un entretien. */
+  if(/\b(entretien blanc|habilitation|secret defense|entretien chez|candidater chez|rupture|rompre|demission|handicap|rqth|casier|nationalite)\b/.test(s))return null;
+  if(/\bchang\w* (d |de |mon |ma )?(entreprise|patron|boite|employeur|maitre d apprentissage)\b/.test(s))return kP("rupture");
+  const x=KRR.find(r=>r[1].test(s));if(!x)return null;
+  const [t,p]=KR[x[0]];return t+(p&&!K.grave?"\n\n"+p:"");}
+/* Réponse de la page, sans IA : questions courantes, lexique, réponses préparées, réponses intégrées. Après un sujet grave, les réponses préparées (qui peuvent porter une pique) ne servent plus. */
 function kLibre(q){if(kFragile(q))return KFRAG;
+  if(kGrave(q))return kSerieux();
+  const c=kCourant(q);if(c)return c;
   const l=kLex(q,true)||kDico(q,false);if(l)return l;
   const f=K.grave?null:kFaq(q);if(f&&f.score>=f.min)return kFaqTxt(f);
   return kRoute(q)||kLex(q,false)||kDico(q,true);}
