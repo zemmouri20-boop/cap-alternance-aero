@@ -2852,6 +2852,7 @@ textarea.fld{resize:vertical}
 .ins-ic{display:inline-block;width:20px;height:20px;vertical-align:-4px}
 .ins-nc{white-space:nowrap}
 #v-installer .card ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.verifline .verif{overflow-wrap:anywhere}
 .ins-url{overflow-wrap:anywhere;user-select:all}
 @media (min-width:960px){.tabs a.ins-m{display:none}}
 
@@ -2861,6 +2862,24 @@ textarea.fld{resize:vertical}
 .vg-go:focus-visible{outline-color:var(--navy-fg)}
 .vg-go svg{height:18px;width:18px;flex:none}
 .vg-haut{display:none}
+/* Version 76 : sur téléphone, les fiches et les formulaires commencent plus haut */
+@media (max-width:639px){
+  .hero .hero-panel{position:static}
+  .hero .vg-go{position:absolute;right:16px;top:12px;margin:0}
+  body[data-view="entreprises"] #v-entreprises>.grid{gap:10px}
+  #todo{flex-wrap:nowrap;align-items:flex-start}
+  #todo h2{display:none}
+  #todo ul{order:1;width:auto;flex:1 1 0%}
+  #todo li{flex-basis:100%}
+  #todo .linkbtn{flex:none;margin-block:0}
+  .avert .lg{display:none}
+  .choix{grid-template-columns:1fr 1fr}
+  .choix .btn{padding-inline:8px}
+  #quiBox{flex-wrap:nowrap;align-items:center;padding-block:4px}
+  #quiBox>div{flex:1 1 0%}
+  #quiBox .qc{display:none}
+  #quiBox~.calme:not(.saf):has(#modeD:not([open])){display:none}
+}
 .hero .vg-go{margin-top:12px;justify-self:start}
 @media (min-width:960px){.vg-haut{display:inline-flex}.hero .vg-go,.tabs a.vg-m{display:none}}
 .topbar-in .topnote{margin-left:auto}
@@ -2977,7 +2996,7 @@ select.fld,.filters select,.pan-b .more select{appearance:none;-webkit-appearanc
 .dom .btn[aria-pressed="true"] .dist{color:inherit}
 .bub.k .btn{border-color:var(--board-dim)}
 /* Messages au-dessus d'un formulaire : leur ligne reste réservée, rien ne saute pendant la saisie */
-#cvgSave:empty,#lmSave:empty,#cg-cleanMsg:empty,#lm-cleanMsg:empty{position:static;width:auto;height:auto;min-height:1.5em;overflow:visible;-webkit-clip-path:none;clip-path:none}
+#cvgSave:empty,#lmSave:empty{position:static;width:auto;height:auto;min-height:1.5em;overflow:visible;-webkit-clip-path:none;clip-path:none}
 @media (forced-colors:active){
   .seg button[aria-pressed="true"],.subnav a[aria-current="page"],.dom .btn[aria-pressed="true"],.mapside .btn[aria-pressed="true"],.en-etat .btn[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight}
   .subnav a[aria-current="page"] b{background:HighlightText;color:Highlight}
@@ -3562,7 +3581,9 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
 .tabs a:active,.dock a:active,.vh-plus:active,.burger:active,.navclose:active{background-color:rgba(255,255,255,.14)}
 .dock svg{box-sizing:content-box;padding:3px 13px;margin:-3px 0;border-radius:8px}
 .dock [aria-current="page"] svg{background:rgba(255,255,255,.16)}
-.toast a{
+.toast button{border:0;background:none;padding:0 4px;color:inherit;font:inherit;cursor:pointer}
+.toast button:focus-visible{outline-color:var(--board-fg)}
+.toast a,.toast button{
   margin-top:-0.5rem;
   margin-bottom:-0.5rem;
   display:inline-flex;
@@ -4231,7 +4252,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
           <button class="btn ghost" id="entReset" type="button" hidden>Effacer la recherche et les filtres</button>
         </div>
         <p class="near-msg" id="eOrdre"></p>
-        <p class="avert">Informations tirées de sources publiques, sans engagement des entreprises citées. Vérifie avant de postuler. <button class="linkbtn" type="button" data-plus="entInfo" id="entInfoBtn" aria-expanded="false" aria-controls="entInfo">Comprendre les étiquettes</button></p>
+        <p class="avert">Informations tirées de sources publiques<span class="lg">, sans engagement des entreprises citées</span>. Vérifie avant de postuler. <button class="linkbtn" type="button" data-plus="entInfo" id="entInfoBtn" aria-expanded="false" aria-controls="entInfo">Comprendre les étiquettes</button></p>
         <p class="lead text-[13.5px]" id="entInfo" hidden>Les fiches viennent de sources publiques et toutes n'ont pas été revérifiées&nbsp;: lis «&nbsp;À savoir&nbsp;» quand il y en a un, et contrôle avant de postuler. La date de contrôle, dans la fiche sous «&nbsp;Pourquoi cette fiche&nbsp;», dit quand la source a été vue, pas que tout est exact. «&nbsp;Alternance déjà vue&nbsp;» veut dire que l'entreprise a déjà recruté des alternants, ou qu'une offre ou une page en parle. Cela ne dit pas si un poste est ouvert, ni si c'était dans un atelier&nbsp;; «&nbsp;Alternance probable&nbsp;», qu'on a un indice, sans preuve pour ce site&nbsp;; «&nbsp;Alternance à vérifier&nbsp;», qu'on n'a rien trouvé&nbsp;; «&nbsp;Bac pro Aéro vu&nbsp;» qu'une offre citait ce diplôme. «&nbsp;Nouveau&nbsp;»&nbsp;: fiche ajoutée depuis sept jours au plus.</p>
       </div>
       <div class="list" id="entList"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>
@@ -4644,9 +4665,8 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
       </div>
       <div class="card" id="cvg">
         <h2 class="sub" id="cvgT" tabindex="-1">CV guidé</h2>
-        <p class="msg m-0">Remplis ce que tu as vraiment fait&nbsp;: la page le met en forme sur une page, dans un format que les logiciels de tri des recruteurs savent lire. Elle n'ajoute rien à ce que tu écris.</p>
+        <p class="msg m-0">Écris ce que tu as vraiment fait. La page le met en forme sur une page, lisible par les logiciels de tri des recruteurs, sans rien ajouter.</p>
         <p class="msg m-0" id="cvgSave" role="status"></p>
-        <p class="msg m-0" id="cg-cleanMsg" role="status"></p>
         <div class="cvg-grid">
           <form class="cvg-form" id="cvgForm" novalidate>
             <div class="cvg-steps" id="cg-steps" hidden>
@@ -4758,6 +4778,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
               <button class="btn primary" type="button" id="cg-stNext">Continuer</button>
             </div>
             <div class="flex flex-wrap gap-2" id="cg-clearZone"><button class="btn danger" type="button" id="cg-clear">Tout effacer</button></div>
+            <p class="msg m-0" id="cg-cleanMsg" role="status"></p>
           </form>
           <div class="cvg-side">
             <section class="cvg-box" id="cg-cibleBox" aria-labelledby="cg-cibT">
@@ -4819,7 +4840,6 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <h2 class="sub">Lettre guidée</h2>
         <p class="msg m-0">Tes coordonnées, ton diplôme, ton rythme et ta date de début viennent de ton <a href="#cv">CV guidé</a>&nbsp;: remplis-le d'abord.</p>
         <p class="msg m-0" id="lmSave" role="status"></p>
-        <p class="msg m-0" id="lm-cleanMsg" role="status"></p>
         <div class="cvg-grid">
           <form class="cvg-form" id="lmForm" novalidate>
             <div class="lm-lettres" id="lm-lettres" hidden>
@@ -4901,6 +4921,7 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
               <button class="btn primary" type="button" id="lm-stNext">Continuer</button>
             </div>
             <div class="flex flex-wrap gap-2" id="lm-clearZone"><button class="btn danger" type="button" id="lm-clear">Effacer cette lettre</button></div>
+            <p class="msg m-0" id="lm-cleanMsg" role="status"></p>
           </form>
           <div class="cvg-side">
             <section class="cvg-box" aria-labelledby="lm-revT">
@@ -5395,17 +5416,15 @@ body:not(:is([data-view="cv"],[data-view="lettre"],[data-view="linkedin"],[data-
         <div class="card"><h2 class="sub">Combien de temps</h2><ul><li>Tu peux supprimer ton CV, tes textes LinkedIn et chaque candidature depuis leurs onglets, à tout moment.</li><li>Tes données restent sur ton appareil tant que tu ne les effaces pas&nbsp;: «&nbsp;Tout effacer sur cet appareil&nbsp;» est dans <a href="#donnees">Mes données</a>.</li><li>La page n'envoie rien à ton formateur ni à un serveur&nbsp;: il n'y a rien à faire supprimer ailleurs.</li></ul></div>
         <div class="card"><h2 class="sub">Tes droits</h2><ul><li>Voir, corriger, récupérer ou effacer tes données, limiter leur usage ou t'y opposer.</li><li>Comme tout reste sur ton appareil, tu le fais toi-même dans <a href="#donnees">Mes données</a>&nbsp;: tout voir et tout récupérer avec «&nbsp;Télécharger mes données&nbsp;», tout effacer avec «&nbsp;Tout effacer sur cet appareil&nbsp;».</li><li>Si tu es mineur, ton représentant légal peut le faire avec toi.</li><li>Écris d'abord à ton formateur. Sans réponse satisfaisante, tu peux <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener">saisir la CNIL</a> (réclamation sur www.cnil.fr/fr/plaintes).</li><li>Le contact du centre pour ces demandes (accès, rectification, effacement)&nbsp;: à compléter par le centre.</li></ul></div>
         <div class="card"><h2 class="sub">Accessibilité</h2><ul><li>La page vise le RGAA&nbsp;: clavier, contrastes, zones tactiles, lecteurs d'écran, animations réduites.</li><li>Elle a passé des tests automatiques, pas d'audit RGAA&nbsp;: sa conformité n'est pas établie.</li><li>Un blocage&nbsp;? Signale-le, ton formateur te donnera l'information autrement.</li></ul><button class="btn" id="repAccess" type="button" data-report="acces">Signaler un blocage</button></div>
-        <div class="card" id="licences"><h2 class="sub">Sources et licences</h2><ul><li>Outil qui fabrique les PDF&nbsp;: jsPDF 2.5.1, <a href="https://opensource.org/license/mit" target="_blank" rel="noopener">licence MIT</a>.</li><li>Polices Inter et Space Grotesk&nbsp;: <a href="https://openfontlicense.org/" target="_blank" rel="noopener">SIL Open Font License</a>, publiées avec la page.</li><li>Styles de la page&nbsp;: fabriqués avec Tailwind CSS, licence MIT.</li><li>Communes et régions&nbsp;: Licence Ouverte, sources en bas de page.</li><li>Photos&nbsp;: liens et licences en bas de page. Titres des fichiers sur Wikimedia Commons&nbsp;: «&nbsp;Patrouille de France at Paris Air Show 2019 (2)&nbsp;», «&nbsp;Dassault-Dornier Alpha Jets - Duxford Air Festival 2018 - 2&nbsp;», «&nbsp;AirExpo 2014 - PAF 09&nbsp;», «&nbsp;RIAS 2014 Patrouille de France 01&nbsp;», «&nbsp;Dassault Rafale del Rafale Solo Display del 1-7 Escadron de Chasse Provence del Armée de l'Air de Francia (14542229728)&nbsp;».</li><li>Les noms, marques et logos appartiennent à leurs propriétaires.</li></ul></div>
+        <div class="card" id="licences"><h2 class="sub" id="licencesT" tabindex="-1">Sources et licences</h2><ul><li>Outil qui fabrique les PDF&nbsp;: jsPDF 2.5.1, <a href="https://opensource.org/license/mit" target="_blank" rel="noopener">licence MIT</a>.</li><li>Polices Inter et Space Grotesk&nbsp;: <a href="https://openfontlicense.org/" target="_blank" rel="noopener">SIL Open Font License</a>, publiées avec la page.</li><li>Styles de la page&nbsp;: fabriqués avec Tailwind CSS, licence MIT.</li><li id="geoSrc">Communes (noms, codes postaux, coordonnées, population)&nbsp;: <a href="https://geo.api.gouv.fr/decoupage-administratif" target="_blank" rel="noopener">API Découpage administratif</a> (geo.api.gouv.fr), données de l'INSEE et de La Poste, coordonnées fournies par l'API, téléchargées le 29/11/2026. Contours des régions&nbsp;: <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>, d'après IGN Admin Express COG, édition 2018, téléchargés le 29/11/2026 puis simplifiés. Données sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence" target="_blank" rel="noopener">Licence Ouverte</a> (Etalab).</li><li id="credits">Photos de la Patrouille de France, Wikimedia Commons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Patrouille_de_France_at_Paris_Air_Show_2019_(2).jpg" target="_blank" rel="noopener">Salon du Bourget 2019</a>, Ibex73, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:Dassault-Dornier_Alpha_Jets_-_Duxford_Air_Festival_2018_-_2.jpg" target="_blank" rel="noopener">Duxford 2018</a>, Colin, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:AirExpo_2014_-_PAF_09.jpg" target="_blank" rel="noopener">AirExpo 2014</a>, Don-vip, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:RIAS_2014_Patrouille_de_France_01.jpg" target="_blank" rel="noopener">RIAS 2014</a>, Oren Rozen, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Photo du Rafale Solo Display&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Dassault_Rafale_del_Rafale_Solo_Display_del_1-7_Escadron_de_Chasse_Provence_del_Arm%C3%A9e_de_l%E2%80%99Air_de_Francia_(14542229728).jpg" target="_blank" rel="noopener">La Corogne 2014</a>, Contando Estrelas, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 2.0</a>. Photos recadrées, réduites et assombries pour la page, diffusées sous la même licence que l'original.</li><li>Titres des fichiers sur Wikimedia Commons&nbsp;: «&nbsp;Patrouille de France at Paris Air Show 2019 (2)&nbsp;», «&nbsp;Dassault-Dornier Alpha Jets - Duxford Air Festival 2018 - 2&nbsp;», «&nbsp;AirExpo 2014 - PAF 09&nbsp;», «&nbsp;RIAS 2014 Patrouille de France 01&nbsp;», «&nbsp;Dassault Rafale del Rafale Solo Display del 1-7 Escadron de Chasse Provence del Armée de l'Air de Francia (14542229728)&nbsp;».</li><li>Les noms, marques et logos appartiennent à leurs propriétaires.</li></ul></div>
       </div>
     </div>
   </section>
 
   <footer class="footer">
-    <p class="footlinks"><a href="#donnees" id="f-donnees">Mes données</a><a href="#confidentialite" id="f-confidentialite">Confidentialité et accessibilité</a><a href="#confidentialite" id="f-mentions">Mentions légales</a><button class="linkbtn" id="repPage" type="button" data-report="page">Signaler une erreur</button></p>
+    <p class="footlinks"><a href="#donnees" id="f-donnees">Mes données</a><a href="#confidentialite" id="f-confidentialite">Confidentialité et accessibilité</a><a href="#confidentialite" id="f-mentions">Mentions légales</a><a href="#confidentialite" id="f-licences">Sources et crédits photo</a><button class="linkbtn" id="repPage" type="button" data-report="page">Signaler une erreur</button></p>
     <p>Service pédagogique indépendant, sans affiliation ni partenariat avec les entreprises citées, le ministère des Armées, l'Armée de l'Air et de l'Espace, la Patrouille de France ou les unités dont l'insigne figure ici pour les identifier. Les noms, marques et logos appartiennent à leurs propriétaires.</p>
-    <p class="credits" id="credits">Photos de la Patrouille de France, Wikimedia Commons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Patrouille_de_France_at_Paris_Air_Show_2019_(2).jpg" target="_blank" rel="noopener">Salon du Bourget 2019</a>, Ibex73, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:Dassault-Dornier_Alpha_Jets_-_Duxford_Air_Festival_2018_-_2.jpg" target="_blank" rel="noopener">Duxford 2018</a>, Colin, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:AirExpo_2014_-_PAF_09.jpg" target="_blank" rel="noopener">AirExpo 2014</a>, Don-vip, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>&nbsp;; <a href="https://commons.wikimedia.org/wiki/File:RIAS_2014_Patrouille_de_France_01.jpg" target="_blank" rel="noopener">RIAS 2014</a>, Oren Rozen, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Photo du Rafale Solo Display&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Dassault_Rafale_del_Rafale_Solo_Display_del_1-7_Escadron_de_Chasse_Provence_del_Arm%C3%A9e_de_l%E2%80%99Air_de_Francia_(14542229728).jpg" target="_blank" rel="noopener">La Corogne 2014</a>, Contando Estrelas, <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 2.0</a>. Photos recadrées, réduites et assombries pour la page, diffusées sous la même licence que l'original.</p>
-    <p class="credits" id="geoSrc">Communes (noms, codes postaux, coordonnées, population)&nbsp;: <a href="https://geo.api.gouv.fr/decoupage-administratif" target="_blank" rel="noopener">API Découpage administratif</a> (geo.api.gouv.fr), données de l'INSEE et de La Poste, coordonnées fournies par l'API, téléchargées le 29/11/2026. Contours des régions&nbsp;: <a href="https://github.com/gregoiredavid/france-geojson" target="_blank" rel="noopener">france-geojson</a>, d'après IGN Admin Express COG, édition 2018, téléchargés le 29/11/2026 puis simplifiés. Données sous <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence" target="_blank" rel="noopener">Licence Ouverte</a> (Etalab).</p>
-    <p class="ver" id="pageVer">Cap Alternance Aéro · version 75 du 31/12/2026 · la même page pour tous les apprenants</p>
+    <p class="ver" id="pageVer">Cap Alternance Aéro · version 76 du 01/01/2027 · la même page pour tous les apprenants</p>
   </footer>
 </main>
 
@@ -5486,11 +5505,12 @@ const S={ent:[],off:[],meta:null,cands:[],cv:null,kit:{},cvLink:"",cvForm:{},lmF
 const PRIVE=true;
 
 /* Un message à la fois, 5 s. Le texte est lu par #live : seul le lien est exposé aux lecteurs d'écran. */
-function toast(t,suivi){$$(".toast").forEach(x=>x.remove());
+function toast(t,suivi,reprendre){$$(".toast").forEach(x=>x.remove());
   const d=document.createElement("div"),s=document.createElement("span");d.className="toast";s.setAttribute("aria-hidden","true");s.textContent=t;d.appendChild(s);
   if(suivi){const a=document.createElement("a");a.href="#candidatures";a.id="toastLien";a.textContent="Voir mon suivi";a.addEventListener("click",()=>setTimeout(()=>d.remove(),0));d.appendChild(a);}
+  if(reprendre){const b=document.createElement("button");b.type="button";b.id="toastRepr";b.textContent="Reprendre";b.addEventListener("click",()=>{d.remove();reprendre();});d.appendChild(b);}
   const v=$("#live");v.textContent="";setTimeout(()=>{v.textContent=t;},50);document.body.appendChild(d);
-  const fin=()=>{if(d.isConnected&&(d.contains(document.activeElement)||(suivi&&matchMedia("(hover:hover)").matches&&d.matches(":hover"))))setTimeout(fin,1500);else d.remove();};setTimeout(fin,5000);}
+  const fin=()=>{if(d.isConnected&&(d.contains(document.activeElement)||((suivi||reprendre)&&matchMedia("(hover:hover)").matches&&d.matches(":hover"))))setTimeout(fin,1500);else d.remove();};setTimeout(fin,reprendre?9000:5000);}
 function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function fmtDate(s){if(!s)return "";const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s);return m?`${m[3]}/${m[2]}/${m[1]}`:s;}
 const dateOk=s=>{const m=/^(20[2-9]\d)-(\d{2})-(\d{2})$/.exec(s||"");if(!m)return false;const d=new Date(+m[1],m[2]-1,+m[3]);return d.getMonth()===m[2]-1&&d.getDate()===+m[3];};
@@ -5514,7 +5534,16 @@ function route(){const h=location.hash.slice(1);let v=VIEWS.includes(h)&&(h!=="s
   $("#subnav").hidden=n<2;
   if(S.modeO!==undefined)modeVu();
   quiMaj();
+  ficheLien();
 }
+/* Version 76 : chaque fiche a son adresse (#fiche-…), à envoyer à quelqu'un. L'adresse redevient « #entreprises » dès que la fiche est ouverte. */
+const FICHE=/^#fiche-([\w-]{1,80})$/;
+function ficheLien(){const m=FICHE.exec(location.hash);if(m){S.fiche=m[1];try{history.replaceState(history.state,"","#entreprises");}catch(e){}}
+  if(S.fiche)setTimeout(ficheOuvre,0);}
+function ficheOuvre(){if(!S.fiche||!S.entLoaded||$("#layer").firstChild)return;const e=S.ent.find(x=>x.id===S.fiche);
+  if(e){S.fiche="";openDetail(e);S.back="heroTitle";}
+  else if(S.copieRaison!=="appareil"){S.fiche="";toast("Cette fiche n'est plus dans le répertoire.");}}
+const ficheAdr=e=>/^https?:$/.test(location.protocol)&&!/claude/.test(location.hostname)?location.href.split("#")[0].split("?")[0]+"#fiche-"+e.id:"";
 /* Version 44 : « Mes données » prend la place d'« Équipage » dans le menu et la barre du bas (cinq entrées) ; « Mon lot » sort des sous-rubriques */
 if(PRIVE){["n-equipage","d-equipage"].forEach(i=>{$("#"+i).hidden=true;});$('#subnav a[data-v="lot"]').dataset.off="1";}else{["n-equipage","d-equipage"].forEach(i=>{$("#"+i).hidden=false;});$("#d-donnees").hidden=true;}
 const navIsOpen=()=>$("#tabs").classList.contains("open");
@@ -5949,7 +5978,7 @@ function renderMode(){
   let H="";
   if(S.mode==="db")H=note(" calme","CV et suivi enregistrés dans ton compte.");
   else if(S.mode==="local"&&S.compteTard)H=note(" local","Ton compte Claude a répondu en retard. Ce que tu viens d'écrire est gardé <b>sur cet appareil</b>, pas dans ton compte. Pour l'y mettre : dans « Mon suivi », copie ta sauvegarde, recharge la page, puis colle-la au même endroit. <a href=\"#confidentialite\" id=\"modeEff\">Tout effacer sur cet appareil</a>.");
-  else if(S.mode==="local")H=`<div class="mode local calme"><svg aria-hidden="true"><use href="#i-device"/></svg><details id="modeD"${S.modeO?" open":""}><summary id="modeS">${S.db&&S.me?"Sur cet appareil, pas dans ton compte":"Seulement sur cet appareil"}${safRisque()?", qui peut l'effacer après 7 jours sans visite":""}</summary>${sans?repTxt:""}<p>Ton CV, ta lettre et ton suivi sont gardés <b>sur cet appareil uniquement</b>, dans ce navigateur : personne d'autre ne les voit. Reviens avec le même navigateur, hors navigation privée. ${safRisque()?`<b>${INS.ios?"Sur iPhone et iPad":"Avec Safari"}, tout peut être effacé si tu ne reviens pas ici pendant sept jours.</b> ${INS.ios?'<a href="#installer">Installe l\'application</a>, qui n\'a pas cette limite, ou télécharge':"Télécharge"} ton fichier chaque semaine. `:""}Pour changer d'appareil, télécharge ton fichier dans « Mes données ». ${S.db&&S.me?"Ton compte ne permet pas d'enregistrer en ligne : demande à ton formateur l'accès « contributeur » pour retrouver ton suivi sur tous tes appareils. ":""}Ordinateur du centre ou d'un ami ? Efface tout avant de partir.</p></details><a href="#donnees" id="modeEff" aria-label="Tout effacer sur cet appareil">Tout effacer</a></div>`;
+  else if(S.mode==="local")H=`<div class="mode local calme${safRisque()?" saf":""}"><svg aria-hidden="true"><use href="#i-device"/></svg><details id="modeD"${S.modeO?" open":""}><summary id="modeS">${S.db&&S.me?"Sur cet appareil, pas dans ton compte":"Seulement sur cet appareil"}${safRisque()?", qui peut l'effacer après 7 jours sans visite":""}</summary>${sans?repTxt:""}<p>Ton CV, ta lettre et ton suivi sont gardés <b>sur cet appareil uniquement</b>, dans ce navigateur : personne d'autre ne les voit. Reviens avec le même navigateur, hors navigation privée. ${safRisque()?`<b>${INS.ios?"Sur iPhone et iPad":"Avec Safari"}, tout peut être effacé si tu ne reviens pas ici pendant sept jours.</b> ${INS.ios?'<a href="#installer">Installe l\'application</a>, qui n\'a pas cette limite, ou télécharge':"Télécharge"} ton fichier chaque semaine. `:""}Pour changer d'appareil, télécharge ton fichier dans « Mes données ». ${S.db&&S.me?"Ton compte ne permet pas d'enregistrer en ligne : demande à ton formateur l'accès « contributeur » pour retrouver ton suivi sur tous tes appareils. ":""}Ordinateur du centre ou d'un ami ? Efface tout avant de partir.</p></details><a href="#donnees" id="modeEff" aria-label="Tout effacer sur cet appareil">Tout effacer</a></div>`;
   else if(S.mode==="none")H=note(" local",S.compteTard?"Ton compte Claude a répondu en retard et ce navigateur ne garde rien. Avant de recharger la page, copie ta sauvegarde dans « Mon suivi » : tu pourras la recoller au même endroit.":"Ce navigateur ne garde rien (navigation privée ?) : ton CV, ta lettre et ton suivi seront perdus à la fermeture. Tu peux consulter les entreprises et les offres, et "+(S.dl?"télécharger ton CV en PDF":"copier le texte de ton CV")+" avant de fermer.");
   if(sans&&!(S.mode==="local"&&!S.compteTard))H=`<div class="mode calme"><svg aria-hidden="true"><use href="#i-device"/></svg><div>${repTxt}</div></div>`+H;
   else if(copie&&!sans){
@@ -5966,7 +5995,7 @@ function quiMaj(remet){const box=$("#modeBox"),f=S.cvForm||{},net=x=>String(x||"
   const act=document.activeElement;if(remet!==true&&act&&act.closest&&act.closest("#cvgForm,#lmForm,#liTools"))return;
   /* Sans prénom ni nom, un suivi, un fichier CV ou une lettre laissés ici suffisent à afficher la ligne. */
   let plein=false;try{plein=!!((S.cands||[]).length||S.cv||S.cvLink||cgPlein(S.cvForm)||lmPlein(S.lmForm)||liPlein(liS()));}catch(e){}
-  const H=S.mode==="local"&&(qui||plein)&&["dossier","candidatures"].includes(GROUP[document.body.dataset.view])?`<div class="mode local flex-wrap" id="quiBox"><svg aria-hidden="true"><use href="#i-device"/></svg><div class="min-w-0 flex-[1_1_240px]">${qui?`Dossier ${/^[aeiouàâäéèêëîïôöùûü]/i.test(qui)?"d'":"de "}<b>${esc(qui)}</b> sur cet appareil. Ce n'est pas toi ?`:"Un dossier est déjà ouvert sur cet appareil. Ce n'est pas le tien ?"}</div><button class="btn" type="button" id="quiEff">Tout effacer sur cet appareil</button></div>`:"";
+  const H=S.mode==="local"&&(qui||plein)&&["dossier","candidatures"].includes(GROUP[document.body.dataset.view])?`<div class="mode local flex-wrap" id="quiBox"><svg aria-hidden="true"><use href="#i-device"/></svg><div class="min-w-0 flex-[1_1_240px]">${qui?`Dossier ${/^[aeiouàâäéèêëîïôöùûü]/i.test(qui)?"d'":"de "}<b>${esc(qui)}</b> sur cet appareil. <span class="qc">Ce n'est pas toi ?</span>`:"Un dossier est déjà ouvert sur cet appareil. Ce n'est pas le tien ?"}</div><button class="btn" type="button" id="quiEff" aria-label="Tout effacer sur cet appareil">Tout effacer<span class="qc"> sur cet appareil</span></button></div>`:"";
   /* Une seule commande « Tout effacer » à la fois : le lien du bandeau replié s'efface quand la ligne est là. */
   const lien=$("#modeBox .calme>#modeEff");if(lien)lien.hidden=!!H;
   const old=$("#quiBox");if(H===S.quiH&&!!old===!!H)return;
@@ -5976,8 +6005,8 @@ $("#modeBox").addEventListener("click",e=>{if(!e.target.closest("#quiEff,#modeEf
   addEventListener("hashchange",()=>setTimeout(()=>{if(!$("#eff1"))effBtn();const b=$("#eff1");if(b)b.focus();},60),{once:true});
   versVue("donnees");});
 /* Mentions légales (version 42) : le lien du pied de page ouvre la vue Confidentialité sur la carte #mentions */
-$("#f-mentions").addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;const va=()=>setTimeout(()=>{const t=$("#mentionsT");if(t){t.scrollIntoView({block:"center"});t.focus({preventScroll:true});}},120);
-  if(location.hash==="#confidentialite")va();else addEventListener("hashchange",va,{once:true});});
+[["#f-mentions","#mentionsT"],["#f-licences","#licencesT"]].forEach(([l,c])=>$(l).addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;const va=()=>setTimeout(()=>{const t=$(c);if(t){t.scrollIntoView({block:"center"});t.focus({preventScroll:true});}},120);
+  if(location.hash==="#confidentialite")va();else addEventListener("hashchange",va,{once:true});}));
 /* Déplié à la première visite seulement ; ensuite le choix de l'apprenant vaut pour la visite. */
 const modeTel=()=>matchMedia("(max-width:767px)").matches;
 function modeVu(){if($("#modeD")&&keep.get("cap.mode")!=="ouvert"&&["dossier","candidatures"].includes(GROUP[document.body.dataset.view]))keep.set("cap.mode","vu");}
@@ -6211,16 +6240,46 @@ const CH_MET=[
   [/^(logistici(en|ens|enne|ennes)|logistiques?|magasini(er|ers|ere|eres)|magasins?)$/,["logisti","magasin"],"logistique et magasin"],
   [/^(composites?|stratifi(eur|eurs|euse|euses|cation))$/,["composit","stratif"],""],
   [/^(technici(en|ens|enne|ennes))$/,["technici"],""],
+  [/^(cnd|ndt|destructifs?|ressuage|magnetoscopie|ultrasons?)$/,["non destructif","cnd"],"contrôle non destructif (CND)"],
+  [/^(drones?|uas|uav)$/,["drone"," uas"],"drones"],
   [/^(spatiale?s?|spatiaux|fusees?|satellites?|lanceurs?)$/,["spatia","fusee","satellit","lanceur"],"spatial et lanceurs"]
 ];
 const CH_REG=[[/\b(paris|75|75\d{3}|region parisienne|idf)\b/g,"Île-de-France"],[/\bpaca\b/g,"Provence-Alpes-Côte d'Azur"]];
+/* Version 76 : un nom de grande ville cherche aussi 30 km autour (centres des communes, geo.api.gouv.fr), un avion cherche dans le texte des fiches,
+   et un mot absent de toutes les fiches est remplacé par le mot le plus proche. La page écrit toujours ce qu'elle a cherché. */
+const CH_KM=30,CH_VILLES=[["Lyon",45.76,4.83],["Lille",50.63,3.05],["Nantes",47.24,-1.56],["Strasbourg",48.57,7.76],["Rennes",48.12,-1.69],["Montpellier",43.61,3.87],["Nice",43.7,7.25],["Grenoble",45.18,5.72],["Rouen",49.44,1.09],["Toulon",43.14,5.93],["Metz",49.1,6.2],["Nancy",48.69,6.17],["Orléans",47.87,1.91],["Dijon",47.33,5.03],["Brest",48.41,-4.5],["Marseille",43.28,5.38],["Toulouse",43.6,1.43],["Bordeaux",44.86,-0.58],["Reims",49.25,4.05],["Angers",47.48,-0.56],["Caen",49.19,-0.37],["Amiens",49.9,2.29],["Limoges",45.86,1.23],["Perpignan",42.7,2.9],["Besançon",47.26,6.01],["Mulhouse",47.75,7.33],["Pau",43.32,-0.34],["Tarbes",43.24,0.07],["Bayonne",43.48,-1.46],["Poitiers",46.59,0.37],["Annecy",45.9,6.13],["Avignon",43.94,4.83],["Valence",44.92,4.92],["Nîmes",43.83,4.34],["Lorient",47.75,-3.38],["Blois",47.58,1.3],["Bourges",47.08,2.4],["Chartres",48.45,1.5],["Évreux",49.02,1.14],["Beauvais",49.44,2.09],["Melun",48.54,2.65],["Créteil",48.78,2.45],["Bobigny",48.91,2.44],["Versailles",48.8,2.12],["Nanterre",48.9,2.2],["Cergy",49.04,2.05],["Troyes",48.29,4.08],["Le Havre",49.5,0.13],["Le Mans",47.98,0.2],["Saint-Étienne",45.42,4.37],["Clermont-Ferrand",45.79,3.11],["La Rochelle",46.16,-1.18],["Saint-Nazaire",47.28,-2.24],["Aix-en-Provence",43.54,5.39],["Tours",47.39,0.69]].map(([nom,lat,lon])=>({nom,lat,lon,k:nv(nom)}));
+const CH_VRE=new RegExp("(^| )("+CH_VILLES.map(v=>v.k).sort((a,b)=>b.length-a.length).join("|")+")(?= |$)");
+const CH_AV=/^(rafales?|falcons?|mirages?|canadairs?|beluga|nh90|a220|a3[0-58]0|a400m?|atr)$/;
+const chAvTxt=x=>norm([x.nom,x.activite,x.titre,x.notes,x.preuve_alternance,x.nom&&descOf(x)].filter(Boolean).join(" ")).replace(/[^a-z0-9]+/g," ");
+const chAv=(x,a)=>(" "+chAvTxt(x)).includes(" "+a);
+const CH_JOB="electricien electronicien mecanicien maintenance chaudronnier chaudronnerie soudeur soudure ajusteur monteur assemblage usinage tourneur fraiseur peinture motoriste helicoptere controle qualite methodes logistique magasinier composites stratifieur technicien avionique cablage structure".split(" ");
+const CH_ACC={helicoptere:"hélicoptère"};
+let CH_VOC=null;
+function chVoc(){if(CH_VOC&&CH_VOC.e===S.ent&&CH_VOC.m===S.met)return CH_VOC;
+  const txt=S.ent.map(e=>entTexte(e)).concat(S.off.map(o=>norm([o.titre,o.diplome,o.contrat].join(" ")))).join(" "),n=new Map();
+  for(const w of txt.split(/[^a-z0-9]+/))if(w.length>4)n.set(w,(n.get(w)||0)+1);
+  CH_JOB.forEach(w=>n.set(w,(n.get(w)||0)+1000));
+  return CH_VOC={e:S.ent,m:S.met,txt,n,c:new Map()};}
+/* Lettres ajoutées, oubliées, changées ou inversées */
+function chEcart(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p2=null,p=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){const l=[i];for(let j=1;j<=b.length;j++){const x=a[i-1]===b[j-1]?0:1;l[j]=Math.min(p[j]+1,l[j-1]+1,p[j-1]+x);
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])l[j]=Math.min(l[j],p2[j-2]+1);}p2=p;p=l;}
+  return p[b.length];}
+function chProche(w){if(w.length<5||/\d/.test(w)||!S.ent.length)return "";const V=chVoc();
+  if(V.txt.includes(w.replace(/([a-z]{3,})s$/,"$1")))return "";if(V.c.has(w))return V.c.get(w);
+  let best="",bd=9,bn=0;for(const [x,n] of V.n){const d=chEcart(w,x);if(d>(w.length>8?2:1)||(w.length<8&&x[0]!==w[0]))continue;if(d<bd||(d===bd&&n>bn)){best=x;bd=d;bn=n;}}
+  V.c.set(w,best);return best;}
 function chLit(q){
   let t=norm(q).replace(/œ/g,"oe");const M=[],dit=[];
   t=t.replace(/\bbac ?\+ ?2\b|\bbts\b/g,()=>{if(!M.some(m=>m.niv==="bts")){M.push({niv:"bts"});dit.push("niveau BTS noté dans la fiche");}return " ";})
     .replace(/\bbac ?pro\b/g,()=>{if(!M.some(m=>m.niv==="bp")){M.push({niv:"bp"});dit.push("niveau bac pro noté dans la fiche");}return " ";});
   for(const [re,reg] of CH_REG)t=t.replace(re,()=>{if(!M.some(m=>m.reg===reg)){M.push({reg});dit.push(reg);}return " ";});
+  t=t.replace(/[-'’\s]+/g," ").replace(/\bst(e?) /g,"saint$1 ");
+  for(let m;(m=CH_VRE.exec(t));){const v=CH_VILLES.find(x=>x.k===m[2]);M.push({ville:v});dit.push(`${v.nom} et ${CH_KM} km autour`);t=t.replace(CH_VRE," ");}
   const W=t.split(/[^a-z0-9+&]+/).filter(Boolean),U=W.filter(w=>!CH_VIDE.test(w));
-  for(const w of U){
+  for(let w of U){
+    if(CH_AV.test(w)){const a=w.replace(/^(rafale|falcon|mirage|canadair)s$/,"$1");M.push({av:a});dit.push(`fiches qui citent « ${/\d|atr/.test(a)?a.toUpperCase():liMaj(a)} »`);continue;}
+    if(!CH_MET.some(x=>x[0].test(w))){const p=chProche(w);if(p){if(!CH_MET.some(x=>x[2]&&x[0].test(p)))dit.push(`« ${CH_ACC[p]||p} » (mot corrigé)`);w=p;}}
     const cp=/^\d{5}$/.test(w)?(/^97/.test(w)?w.slice(0,3):/^20/.test(w)?"20":w.slice(0,2)):"",d=(cp||w).toUpperCase();
     if(d==="20"){M.push({dep:["2A","2B"]});dit.push("Corse");continue;}
     if(DEPS[d]){M.push({dep:[d]});dit.push(`${DEPS[d]} (${d})`);continue;}
@@ -6228,9 +6287,10 @@ function chLit(q){
     if(m){M.push({alt:m[1]});if(m[2]&&!dit.includes(m[2]))dit.push(m[2]);continue;}
     /* Trois lettres ou moins : seulement en début de mot, sinon « ain » trouve « maintenance ». */
     M.push(w.length<4?{mot:w}:{alt:[w.replace(/([a-z]{3,})s$/,"$1")]});}
-  return {M,dit:dit.length?"Recherche faite sur : "+dit.join(" ; ")+".":"",lieu:M.some(m=>m.dep||m.reg)};}
+  return {M,dit:dit.length?"Recherche faite sur : "+dit.join(" ; ")+".":"",lieu:M.some(m=>m.dep||m.reg||m.ville)};}
 /* h : texte normalisé ; x : fiche ou offre */
-function chOk(M,h,x){return M.every(m=>m.dep?m.dep.includes(String(x.departement||"").toUpperCase()):m.reg?regionOf(x)===m.reg
+function chVille(v,h,x){if((" "+h.replace(/[^a-z0-9]+/g," ")+" ").includes(" "+v.k+" "))return true;const c=geoOk()&&locate(x);return !!c&&km(v,{lat:c[3],lon:c[4]})<=CH_KM;}
+function chOk(M,h,x){return M.every(m=>m.ville?chVille(m.ville,h,x):m.av?chAv(x,m.av):m.dep?m.dep.includes(String(x.departement||"").toUpperCase()):m.reg?regionOf(x)===m.reg
   :m.niv?(x.niveau!==undefined?x.niveau===(m.niv==="bts"?"bac+2":"bac"):m.niv==="bts"?!!(x.bts_aero||(x.metiers_bts||[]).length):!!(x.bac_pro_aero||(x.metiers_bac_pro||[]).length))
   :m.mot?(" "+h.replace(/[^a-z0-9+&]+/g," ")).includes(" "+m.mot):m.alt.some(a=>h.includes(a)));}
 const chVide=c=>c.lieu?"Rien dans ce secteur pour cette recherche. Écris ta ville dans « Où ? » pour voir les plus proches.":"Pour un lieu, écris ta ville dans « Où ? ». Pour un métier, essaie un seul mot, comme « avionique » ou « usinage ».";
@@ -6242,6 +6302,7 @@ function optVu(){const s=$("#fAlt"),ap=s.querySelector('[value="btsmet"]');
     const o=s.querySelector(`[value="${v}"]`),a=S.ent.some(e=>e[k]);
     if(a&&!o)s.insertBefore(new Option(t,v),v==="bacpro"&&s.querySelector('[value="bts"]')||ap);else if(!a&&o)o.remove();}}
 function renderEnt(){
+  if(S.fiche)setTimeout(ficheOuvre,0);
   renderTodo();
   renderHead();
   if(!S.db&&!S.copie)return;
@@ -6300,7 +6361,7 @@ function renderEnt(){
 
 /* ---------- Près de chez moi : commune, distances, carte (version 14) ----------
    Communes : public/data/communes.json et public/data/lieux.json (API Découpage administratif, geo.api.gouv.fr : INSEE et La Poste d'après le README de datagouv/decoupage-administratif relu le 20/12/2026, centres fournis par l'API sans source lue ; téléchargé le 29/11/2026).
-   Régions : public/data/regions.json (france-geojson, d'après IGN Admin Express COG édition 2018 ; téléchargé le 29/11/2026, simplifié). Licence Ouverte (Etalab), mention affichée en pied de page (#geoSrc).
+   Régions : public/data/regions.json (france-geojson, d'après IGN Admin Express COG édition 2018 ; téléchargé le 29/11/2026, simplifié). Licence Ouverte (Etalab), mention affichée dans « Sources et licences » (#geoSrc, vue Confidentialité).
    La commune choisie reste dans le navigateur (localStorage), jamais dans la base. Distances à vol d'oiseau. */
 function loadCommunes(){
   if(!GEO.load)GEO.load=fetch("data/communes.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(j=>{
@@ -6452,6 +6513,7 @@ $("#mapBox").addEventListener("keydown",e=>{const b=e.target.closest("path[data-
   $("#startHide").addEventListener("click",()=>{const s=box.nextElementSibling,q=s&&s.querySelector("h3 [data-detail]")||$("#ep-toutes");keep.set("cap.debut","vu");box.hidden=true;q.focus({preventScroll:true});});
   $("#startShow").addEventListener("click",()=>{keep.set("cap.debut",null);box.hidden=false;location.hash="entreprises";setTimeout(()=>{$("#startTitle").setAttribute("tabindex","-1");$("#startTitle").focus();},50);});
 })();
+loadLieux().then(()=>{if($("#q").value)renderEnt();}).catch(()=>{});
 (function initNear(){
   const m=keep.get("cap.commune");
   if(m&&m.nom&&isFinite(m.lat)&&isFinite(m.lon)){GEO.me=m;$("#nCom").value=$("#sCom").value=$("#oCom").value=`${m.nom} (${m.dep})`;nearState();$("#nTri").value="dist";loadLieux().then(()=>{renderEnt();renderOff();stgPres();}).catch(()=>nearMsg("La liste des communes n'a pas pu se charger. Recharge la page pour réessayer.",true));}
@@ -6486,6 +6548,7 @@ function openDetail(e){
       <div class="dbloc"><h3>Informations</h3><dl class="facts">${faits.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>
       <details class="proof"><summary id="why-${id}">Pourquoi cette fiche</summary>${e.preuve_alternance?`<p>${typo(e.preuve_alternance)}</p>`:""}${e.notes?`<p>${typo(sansSite(e,e.notes))}</p>`:""}${verifEnt(e).attente?"":`<p>${esc(verifEnt(e).court)}.</p>`}${e.siren?`<p>SIREN&nbsp;: ${esc(e.siren)}</p>`:""}${src?`<p><a class="lien" href="${esc(src)}" target="_blank" rel="noopener">Source de la fiche</a></p>`:""}</details>
       <div class="verifline"><p class="verif">Garder cette entreprise sur cet appareil</p>${epCoeur(e,"edgard",epS().g)}</div>
+      ${ficheAdr(e)?`<div class="verifline"><p class="verif">Envoyer cette fiche à quelqu'un</p><button class="btn" id="lien-${id}" type="button" data-copy="${esc(ficheAdr(e))}" data-copy-msg="Lien de la fiche copié">Copier le lien</button></div>`:""}
       <div><button class="btn ghost" id="rep-${id}" type="button" data-report="${id}">Signaler une erreur sur cette fiche</button></div>
     </div>
     <footer role="none">${mine?`<button class="btn" id="dEdit" type="button" data-edit="${esc(mine.id)}">Modifier le suivi</button>`:`<button class="btn" id="dApply" type="button" data-apply-ent="${id}" ${S.mode==="none"?"disabled":""}><svg aria-hidden="true"><use href="#i-plus"/></svg>Ajouter au suivi</button>`}<button class="btn primary" id="dGo" type="button">Candidater</button></footer>
@@ -6957,10 +7020,37 @@ const KS={
     if(!L.length)return (S.off.length?"Aucune offre du répertoire n'est encore ouverte : leur date limite est passée.":((S.meta&&S.meta.note_offres)||"Aucune offre ouverte relevée cette semaine."))+"\n\nTu peux envoyer des candidatures spontanées : commence par les fiches « Alternance déjà vue ».";
     return (L.length>6?"Offres ouvertes relevées : les 6 plus récentes sur "+L.length:"Offres ouvertes relevées ("+L.length+")")+" :\n"+L.slice(0,6).map(o=>`- ${o.titre}, ${o.entreprise}${o.ville?", "+o.ville:""} : diplôme demandé ${o.diplome||"non précisé"} (${verifOffre(o).court})${verifOffre(o).note?"\n  À savoir : "+verifOffre(o).note:""}`).join("\n")+"\n\nLe détail et le lien de chaque annonce sont dans « Trouver », puis « Offres d'alternance ». Vérifie toujours le diplôme demandé.";},
   entreprises(q){if(!S.ent.length)return "La liste des entreprises n'est pas encore chargée. Réessaie dans un instant.";
-    const r=q?regList().find(x=>norm(q).includes(norm(x))):"";
+    const fin="\n\nToutes les fiches sont dans l'onglet Entreprises, avec les filtres.";
+    const etat=e=>`${e.statut_alternance==="confirmee"?(altRec(e)?"a déjà recruté des alternants":"alternance déjà vue"):e.statut_alternance==="probable"?"alternance probable":"alternance à vérifier"}${reserve(e)?". "+reserve(e):""}`;
+    const v=q?kVille(q):null;
+    if(v&&v.inconnue)return `Je ne connais pas ${v.moi?"ta commune":"cette ville"}. Écris-la dans « Où ? », dans « Trouver », puis « Entreprises » : les plus proches s'affichent d'abord.`;
+    if(v){const P=S.ent.map(e=>{const c=locate(e);return [e,c?km(v,{lat:c[3],lon:c[4]}):null];}).filter(x=>x[1]!=null&&x[1]<=100).sort((a,b)=>a[1]-b[1]).slice(0,6);
+      if(!P.length)return `Aucune entreprise du répertoire à moins de 100 km de ${v.nom}. Écris ta commune dans « Où ? », dans « Trouver », puis « Entreprises » : les plus proches s'affichent d'abord.`;
+      return `Les plus proches de ${v.nom}, à vol d'oiseau :\n`+P.map(([e,d])=>`- ${e.nom}, ${e.ville||""} (${fmtKm(d)}) : ${etat(e)}`).join("\n")+fin;}
+    const dp=q?kDep(q):"";
+    const r=q&&!dp?regList().find(x=>norm(q).includes(norm(x))):"";
+    if(dp){const D=S.ent.filter(e=>e.departement===dp).sort((a,b)=>rank(a)-rank(b));
+      return D.length?`${D.length>6?"Six entreprises sur "+D.length:"Les entreprises"} du département ${DEPS[dp]} (${dp}) :\n`+D.slice(0,6).map(e=>`- ${e.nom}, ${e.ville||""} : ${etat(e)}`).join("\n")+fin:`Aucune entreprise du répertoire dans le département ${DEPS[dp]} (${dp}). Écris ta commune dans « Où ? » pour voir les plus proches.`;}
     const L=S.ent.filter(e=>!r||regionOf(e)===r).sort((a,b)=>rank(a)-rank(b)).slice(0,6);
-    return (r?`Des entreprises en région ${r} :\n`:"Des entreprises dans toute la France (écris-moi une région pour réduire la liste) :\n")+L.map(e=>`- ${e.nom}, ${e.ville||""} : ${e.statut_alternance==="confirmee"?(altRec(e)?"a déjà recruté des alternants":"alternance déjà vue"):e.statut_alternance==="probable"?"alternance probable":"alternance à vérifier"}${reserve(e)?". "+reserve(e):""}`).join("\n")+"\n\nToutes les fiches sont dans l'onglet Entreprises, avec les filtres."+kPique("entreprises");}
+    return (r?`Des entreprises en région ${r} :\n`:"Des entreprises dans toute la France (écris-moi une région pour réduire la liste) :\n")+L.map(e=>`- ${e.nom}, ${e.ville||""} : ${etat(e)}`).join("\n")+"\n\nToutes les fiches sont dans l'onglet Entreprises, avec les filtres."+kPique("entreprises");}
 };
+/* Version 76 : lieu cité dans une question. Ville connue, « chez moi » (commune déjà choisie), ou ville que la page ne connaît pas. */
+const kPlat=q=>norm(q).replace(/[^a-z0-9]+/g," ").replace(/\bst(e?) /g,"saint$1 ").trim();
+function kVille(q){const s=kPlat(q);if(!geoOk())return null;
+  const m=CH_VRE.exec(s);if(m)return CH_VILLES.find(v=>v.k===m[2]);
+  if(/\b(chez moi|de moi|ma ville|ma commune|mon domicile|la maison)\b/.test(s))return GEO.me||{inconnue:true,moi:true};
+  if(kDep(q)||CH_REG.some(([re])=>new RegExp(re.source).test(s))||regList().some(r=>norm(q).includes(norm(r))))return null;
+  const e=S.ent.find(x=>{const k=nv(x.ville||"");return k.length>3&&(" "+s+" ").includes(" "+k+" ")&&locate(x);});
+  if(e){const c=locate(e);return {nom:e.ville,lat:c[3],lon:c[4]};}
+  const p=/\b(?:a cote|pres|proches?|autour|environs|vers|a)(?: de| d| du)? ((?:la |le |les )?[a-z]{3,}.*)$/.exec(s);
+  if(p&&GEO.idx){const W=p[1].split(" ");for(let n=Math.min(W.length,5);n;n--){const L=GEO.idx.get(W.slice(0,n).join(" "));if(L){const c=L.slice().sort((a,b)=>(b[5]||0)-(a[5]||0))[0];return {nom:c[0],lat:c[3],lon:c[4]};}}}
+  return /\b(a cote|pres|proches?|autour|environs) (de|d|du) /.test(s)?{inconnue:true}:null;}
+function kDep(q){const s=" "+kPlat(q)+" ",n=/ (?:dans|en|du|de|departement) (?:le |la |l )?(\d\d|2a|2b|97\d) /.exec(s);
+  if(n&&DEPS[n[1].toUpperCase()])return n[1].toUpperCase();
+  return Object.keys(DEPS).find(d=>{const k=nv(DEPS[d]);return k.length>3&&k!=="paris"&&new RegExp(" (dans|en|departement) (le |la |les |l |de |du )*"+k+" ").test(s);})||"";}
+function kAvion(s){const a=s.split(" ").find(w=>CH_AV.test(w));if(!a)return null;const k=a.replace(/^(rafale|falcon|mirage|canadair)s$/,"$1"),nom=/\d|atr/.test(k)?k.toUpperCase():liMaj(k);
+  const L=S.ent.filter(e=>chAv(e,k)).sort((x,y)=>rank(x)-rank(y));
+  return (L.length?`${L.length>6?"Six fiches sur "+L.length+" citent":L.length>1?"Ces fiches citent":"Une fiche cite"} « ${nom} » :\n`+L.slice(0,6).map(e=>`- ${e.nom}, ${e.ville||""}`).join("\n"):`Aucune fiche ne cite « ${nom} ».`)+"\n\nD'autres entreprises peuvent y travailler sans que la fiche le dise. Demande-leur sur quels appareils travaillent leurs alternants.";}
 function kRoute(q){const s=norm(q),court=s.length<30;
   if(kGrave(q))return kSerieux();
   if(/handicap|\brqth\b|\bmdph\b|\baeeh\b|\bpps\b|agefiph|cap emploi|dyslexi|dyspraxi|dysphasi|tiers temps/.test(s))return kP("handicap");
@@ -7077,12 +7167,22 @@ const KR={
   robot:["Non, je suis un programme : je n'ai ni bras, ni fiche de paie. Je peux me tromper, alors vérifie les points importants avec ton formateur."],
   helico:["Dans « Entreprises », écris « hélicoptère » dans la recherche : tu verras les constructeurs, les motoristes et les ateliers concernés. Les diplômes sont les mêmes que pour l'avion. Dans ta lettre, dis pourquoi l'hélicoptère t'attire, avec un exemple précis."],
   pilote:["Ce site prépare aux métiers de l'atelier, pas au pilotage. D'après l'Onisep, un BTS Aéronautique permet de se présenter au concours de pilote de ligne de l'ENAC. Demande à ton formateur ou à un centre d'information et d'orientation quel chemin te convient."],
+  cerfanon:["Tant que le contrat n'est pas signé par l'entreprise et par toi, tu n'es pas apprenti, même si elle t'a dit oui. Demande-lui ce qui la bloque : souvent, c'est le formulaire ou le coût. Préviens ton CFA aujourd'hui, il peut l'appeler et l'aider à remplir le cerfa. Ne commence pas à travailler sans contrat signé. Garde les messages reçus, et continue tes autres candidatures en attendant."],
+  permis:["L'aide de 500 € de l'État pour le permis des apprentis n'existe plus depuis le 21 février 2026. Il reste le permis à 1 € par jour, et des aides de certaines communes, départements ou régions. Le simulateur « 1jeune1permis », sur le site 1jeune1solution, les cherche selon ton adresse et ta situation."],
+  b1b2:["Ce sont deux catégories de la licence de maintenance européenne Part-66. B1 : la mécanique, c'est-à-dire la structure, les moteurs et les systèmes mécaniques et électriques. B2 : l'avionique et les systèmes électriques. Les deux demandent des examens par modules et de l'expérience en maintenance. Si tu aimes démonter et régler, regarde B1. Si tu préfères mesurer et chercher une panne électrique, regarde B2."],
+  courrier:["Passe d'abord par le moyen indiqué dans la fiche, sous « Pour candidater » : souvent un site de recrutement. Si l'entreprise donne une adresse e-mail, envoie un mail avec ton CV et ta lettre en PDF. Le courrier papier sert surtout quand elle le demande. Pour un petit atelier près de chez toi, tu peux aussi déposer ton dossier sur place et demander le nom de la personne qui recrute."],
+  seconde:["Oui. En seconde professionnelle, tu as des périodes en entreprise (PFMP) : ton lycée fixe les dates et fait signer la convention. En seconde générale et technologique, le stage d'observation dure deux semaines, du 14 au 25 juin 2027. Dans les deux cas, attends la convention signée avant de commencer. La page « Stage et PFMP » t'aide à chercher."],
   armee:["L'armée de l'Air et de l'Espace, la Marine et l'armée de Terre recrutent des mécaniciens. C'est le plus souvent un engagement militaire, avec ses propres tests, et pas une alternance. Le centre de recrutement des armées (CIRFA) le plus proche te renseigne. Pour l'apprentissage dans un service public, regarde le site « Choisir le service public »."],
   etranger:["Une partie du contrat d'apprentissage peut se faire à l'étranger : un an au maximum, et pas plus de la moitié du contrat. Il faut l'accord de ton employeur et de ton CFA, et une convention. Demande à ton CFA qui s'en occupe chez lui."],
   age2:["Un apprenti a en général entre 16 et 29 ans au début du contrat. On peut commencer à 15 ans si la 3e est terminée. Après 29 ans, c'est possible dans certains cas, par exemple avec une reconnaissance de travailleur handicapé, ou pour enchaîner vers un diplôme plus élevé. Avant 18 ans, ton représentant légal signe aussi."]
 };
 /* L'ordre compte : la première règle trouvée répond. */
 const KRR=[
+  ["permis",/\bpermis\b.*\b(aides?|pay\w*|financ\w*|cher|prix|500|euros?)\b|\b(aides?|pay\w*|financ\w*|prix|500|argent)\b.*\bpermis\b/],
+  ["cerfanon",/\b(pas|plus|jamais|refus\w*|hesite\w*|traine\w*)\b.*\b(sign\w*|remplir|rempli\w*|envoy\w*|faire)\b.*\b(cerfa|contrat)\b|\b(cerfa|contrat)\b.*\b(refus\w*|(pas|jamais) (encore |toujours )?(sign\w*|rempli\w*))\b/],
+  ["b1b2",/\bb ?1\b.*\bb ?2\b|\bb ?2\b.*\bb ?1\b/],
+  ["courrier",/\b(mail|e mail|email)\b.*\b(ou|plutot|mieux)\b.*\b(courrier|lettre|poste|papier|main)\b|\b(courrier|poste|papier)\b.*\b(ou|plutot|mieux)\b.*\b(mail|e mail|email)\b|\bpar (courrier|la poste)\b/],
+  ["seconde",/\b(en|de|suis en|ma) (seconde|2nde|2de)\b.*\bstages?\b|\bstages?\b.*\b(en|de) (seconde|2nde|2de)\b/],
   ["impaye",/(veut|veulent|m a|ont|suis|ai) (pas|jamais|toujours pas) (me |ete )?(paye|payer|payee)|\bpas recu (mon|ma|de) (salaire|paye|paie)/],
   ["stagealt",/(difference|pareil|mieux|choisir).*(stage.*(alternance|apprentissage)|(alternance|apprentissage).*stage)|^stage ou alternance/],
   ["bacbts",/(difference|mieux|choisir|plutot|entre).*(bac pro.*bts|bts.*bac pro)|^(bac pro ou bts|bts ou bac pro)/],
@@ -7123,9 +7223,15 @@ const KRR=[
 function kCourant(q){
   const s=norm(q).replace(/[^a-z0-9+]+/g," ").trim();
   /* Un sujet déjà traité ailleurs garde sa réponse : simulation, défense, stage en cours, contrat à rompre, nom d'entreprise pour un entretien. */
-  if(/\b(entretien blanc|habilitation|secret defense|entretien chez|candidater chez|rupture|rompre|demission|handicap|rqth|casier|nationalite)\b/.test(s))return null;
+  if(/\bcandidater chez\b/.test(s))return KS.canal(q);if(/\bentretien chez\b/.test(s))return KS.entretien(q);
+  if(/\b(entretien blanc|habilitation|secret defense|rupture|rompre|demission|handicap|rqth|casier|nationalite)\b/.test(s))return null;
   if(/\bchang\w* (d |de |mon |ma )?(entreprise|patron|boite|employeur|maitre d apprentissage)\b/.test(s))return kP("rupture");
-  const x=KRR.find(r=>r[1].test(s));if(!x)return null;
+  if(/\b(m a|m ont|on m a|ont|a) (dit|repondu|ecrit) (que )?(c est )?non\b|\b(veut|veulent) (pas|plus) de moi\b/.test(s))return kP("refus");
+  const x=KRR.find(r=>r[1].test(s));
+  if(!x){const cherche=/\b(entreprises?|boites?|societes?|patrons?|employeurs?|alternances?|apprentissage|travail\w*|bosser|ateliers?|recrut\w*)\b/.test(s);
+    if(!cherche||/\b(stages?|pfmp|logement|loger|transport|bus|salaire|paye|gagne|lettre|cv|entretien|offres?|relanc\w*)\b/.test(s)||findEnts(q).length)return null;
+    if(s.split(" ").some(w=>CH_AV.test(w)))return kAvion(s);
+    return kVille(q)||kDep(q)?KS.entreprises(q):null;}
   const [t,p]=KR[x[0]];return t+(p&&!K.grave?"\n\n"+p:"");}
 /* Réponse de la page, sans IA : questions courantes, lexique, réponses préparées, réponses intégrées. Après un sujet grave, les réponses préparées (qui peuvent porter une pique) ne servent plus. */
 function kLibre(q){if(kFragile(q))return KFRAG;
@@ -7391,7 +7497,7 @@ document.addEventListener("visibilitychange",async()=>{if(document.visibilitySta
   const G=await IDB.get("cands");if(S.mode!=="local"||$("#layer").firstChild||!Array.isArray(G)||JSON.stringify(G)===JSON.stringify(S.cands))return;S.cands=G;renderCands();});
 /* Tout a été effacé dans un autre onglet : celui-ci oublie aussi, sans rien réécrire */
 addEventListener("storage",e=>{if(e.key!=="cap.efface.t"||!e.newValue||S.mode==="db")return;
-  S.mode="none";clearTimeout(cgTimer);clearTimeout(lmTimer);cgTimer=lmTimer=null;clearTimeout(linkT);linkT=null;S.cands=[];S.cv=null;S.kit={};S.cvLink="";S.cvForm={};S.lmForm={};oublieTape();try{location.reload();}catch(x){}});
+  S.mode="none";clearTimeout(cgTimer);clearTimeout(lmTimer);cgTimer=lmTimer=null;clearTimeout(linkT);linkT=null;S.cands=[];S.cv=null;S.kit={};S.cvLink="";S.cvForm={};S.lmForm={};SAISIE.vide();oublieTape();try{location.reload();}catch(x){}});
 const gesCours=new Set();
 const GES={
   envoyee:(c,t)=>({statut:"envoyee",date_envoi:c.date_envoi&&c.date_envoi<=t?c.date_envoi:t,date_relance:c.date_relance>t?c.date_relance:""}),
@@ -7444,13 +7550,14 @@ $("#lm-suivi").addEventListener("click",()=>{const f=lmF(),i=lmCible(f),m=$("#lm
 /* ---------- Formulaire candidature ---------- */
 function newId(){return "c"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
 function openForm(c){
-  const isNew=!c.id;c={id:c.id||newId(),statut:"a_envoyer",...c};
+  const appel={...c},isNew=!c.id;c={id:c.id||newId(),statut:"a_envoyer",...c};
   const entOpts=S.ent.slice().sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr")).map(e=>`<option value="${esc(e.id)}" ${e.id===c.entreprise_id?"selected":""}>${esc(e.nom)} · ${esc(e.ville||"")}</option>`).join("");
   if(!$("#layer").firstChild)S.back=document.activeElement&&document.activeElement.id;
   $("#layer").innerHTML=`<div class="scrim" data-close></div>
   <form class="sheet" id="cform" aria-labelledby="ftitle" novalidate>
     <header role="none"><h2 class="sub" id="ftitle">${isNew?"Nouvelle candidature":"Modifier la candidature"}</h2><button class="x" id="fClose" type="button" data-close aria-label="Fermer">×</button></header>
     <div class="body">
+      <p class="msg m-0" id="fRepr" role="status"></p>
       <label class="f" for="fEnt">Entreprise de la liste<select class="fld" id="fEnt"><option value="">Autre entreprise (saisie libre)</option>${entOpts}</select></label>
       <div class="two"><label class="f" for="fNom">Nom de l'entreprise<input class="fld" id="fNom" required maxlength="300" value="${esc(c.entreprise||"")}"></label><label class="f" for="fVille">Ville<input class="fld" id="fVille" maxlength="300" value="${esc(c.ville||"")}"></label></div>
       ${stgNiv()||c.objet==="stage"?`<label class="f" for="fObj">Tu demandes<select class="fld" id="fObj"><option value="alternance">Un contrat en alternance</option><option value="stage" ${candStage(c)?"selected":""}>${liMaj(stgM().un)}</option></select></label>`:""}
@@ -7477,12 +7584,26 @@ function openForm(c){
     const out={id:c.id,objet:$("#fObj")?$("#fObj").value:(c.objet||""),merci_le:$("#fEntr").value===(c.date_entretien||"")?(c.merci_le||""):"",entreprise_id:$("#fEnt").value||"",offre_id:c.offre_id||"",entreprise:nom,ville:$("#fVille").value.trim(),poste:$("#fPoste").value.trim(),lien_offre:lien,statut:$("#fStat").value,canal:$("#fCanal").value,date_envoi:$("#fEnv").value,date_relance:$("#fRel").value,date_entretien:$("#fEntr").value,notes:$("#fNotes").value.trim().slice(0,4000),...(c.li&&$("#fCanal").value==="LinkedIn"?{li:c.li,li_dem:c.li_dem||""}:{}),cree:c.cree||new Date().toISOString(),maj:new Date().toISOString()};
     if(out.statut==="envoyee"&&c.statut==="relance"&&out.date_relance<=today())out.date_relance="";
     if(out.statut==="relance"&&!out.date_relance)out.date_relance=today();
-    const ok=await guarded(()=>Store.saveCand(out),isNew?"Ajoutée à ton suivi":"Candidature enregistrée",document.body.dataset.view!=="candidatures");if(ok)closeForm();
+    const ok=await guarded(()=>Store.saveCand(out),isNew?"Ajoutée à ton suivi":"Candidature enregistrée",document.body.dataset.view!=="candidatures");if(ok){SAISIE.finie();closeForm();}
   });
-  const del=$("#fDel");if(del)del.addEventListener("click",()=>{$("#delZone").innerHTML=`<span class="flex flex-wrap items-center gap-1.5"><span class="text-[13.5px]">Supprimer pour de bon ?</span><button class="btn danger" type="button" id="fDel2">Oui, supprimer</button></span>`;$("#fDel2").addEventListener("click",async()=>{const ok=await guarded(()=>Store.delCand(c.id),"Candidature supprimée");if(ok)closeForm();});});
+  const del=$("#fDel");if(del)del.addEventListener("click",()=>{$("#delZone").innerHTML=`<span class="flex flex-wrap items-center gap-1.5"><span class="text-[13.5px]">Supprimer pour de bon ?</span><button class="btn danger" type="button" id="fDel2">Oui, supprimer</button></span>`;$("#fDel2").addEventListener("click",async()=>{const ok=await guarded(()=>Store.delCand(c.id),"Candidature supprimée");if(ok){SAISIE.finie();closeForm();}});});
+  SAISIE.ouvre(isNew?["n",c.objet||"",c.entreprise_id||"",c.offre_id||"",c.entreprise||""].join("|"):c.id,appel);
   setTimeout(()=>{const n=$("#fNom");if(n)n.focus();},30);
 }
-function closeForm(sansRetour){if($("#layer").firstChild){if(sansRetour===true)S.hist=HIS.rouvre=false;else histFerme();}
+/* Version 76 : fermer le formulaire sans enregistrer (croix, Annuler, Échap, retour du téléphone) ne perd plus la saisie.
+   Elle reste en mémoire jusqu'à la fermeture de la page, et revient quand on rouvre la même candidature. Rien n'est écrit sur l'appareil. */
+const SAISIE={cle:"",avant:"",appel:null,G:new Map(),
+  lit(){return Object.fromEntries($$("#cform input[id],#cform select[id],#cform textarea[id]").map(x=>[x.id,x.value]));},
+  ouvre(cle,appel){const t=$("#toastRepr");if(t)t.parentNode.remove();this.cle=cle;this.appel=appel;this.avant=JSON.stringify(this.lit());const g=this.G.get(cle);if(!g)return;
+    for(const k in g.v){const x=document.getElementById(k);if(x)x.value=g.v[k];}
+    const m=$("#fRepr");m.innerHTML=`Ta saisie non enregistrée est revenue. <button class="linkbtn" type="button" id="fVide">L'effacer</button>`;
+    $("#fVide").addEventListener("click",()=>{const a=JSON.parse(this.avant);for(const k in a){const x=document.getElementById(k);if(x)x.value=a[k];}this.G.delete(cle);m.textContent="Saisie effacée.";$("#fNom").focus();});},
+  finie(){this.G.delete(this.cle);this.cle="";},
+  ferme(){if(!$("#cform")||!this.cle)return;const v=this.lit(),cle=this.cle,c=this.appel;this.cle="";
+    if(JSON.stringify(v)===this.avant){this.G.delete(cle);return;}
+    this.G.set(cle,{v});setTimeout(()=>{if(!$("#layer").firstChild&&this.G.has(cle))toast("Pas enregistrée. Ta saisie est gardée tant que la page reste ouverte.",false,()=>{if(this.G.has(cle))openForm(c);});},80);},
+  vide(){this.G.clear();this.cle="";}};
+function closeForm(sansRetour){SAISIE.ferme();if($("#layer").firstChild){if(sansRetour===true)S.hist=HIS.rouvre=false;else histFerme();}
   $("#layer").innerHTML="";document.body.style.overflow="";if(!$("#v-stages").hidden)stgPres();
   const id=S.back,b=id&&document.getElementById(id);S.back=null;if(b)b.focus({preventScroll:true});
   if(id)setTimeout(()=>{if(document.activeElement===document.body||!document.activeElement)focusVue();},150);}
@@ -7502,7 +7623,7 @@ document.addEventListener("click",async e=>{
   const ae=e.target.closest("[data-apply-ent]");if(ae){const en=S.ent.find(x=>x.id===ae.dataset.applyEnt);if(en)openForm({entreprise_id:en.id,entreprise:en.nom,ville:en.ville||"",lien_offre:""});return;}
   const ao=e.target.closest("[data-apply-off]");if(ao){const o=S.off.find(x=>x.id===ao.dataset.applyOff);if(o){const en=S.ent.find(x=>x.nom===o.entreprise&&norm(x.ville)===norm(o.ville));openForm({offre_id:o.id,entreprise_id:en?en.id:"",entreprise:o.entreprise||"",ville:o.ville||"",poste:o.titre||"",lien_offre:o.url||""});}return;}
   const ed=e.target.closest("[data-edit]");if(ed){const c=S.cands.find(x=>x.id===ed.dataset.edit);if(c)openForm(c);return;}
-  const cp=e.target.closest("[data-copy]");if(cp){if(!(await copyText(cp.dataset.copy,cp.dataset.copyMsg||"Adresse copiée"))){const sp=cp.previousElementSibling;if(sp){const r=document.createRange();r.selectNodeContents(sp);const s=getSelection();s.removeAllRanges();s.addRange(r);}toast("Texte sélectionné : copie-le toi-même");}}
+  const cp=e.target.closest("[data-copy]");if(cp){if(!(await copyText(cp.dataset.copy,cp.dataset.copyMsg||"Adresse copiée"))){const sp=cp.previousElementSibling;if(sp){if(cp.id.startsWith("lien-"))sp.textContent=cp.dataset.copy;const r=document.createRange();r.selectNodeContents(sp);const s=getSelection();s.removeAllRanges();s.addRange(r);}toast("Texte sélectionné : copie-le toi-même");}}
 });
 $("#candBox").addEventListener("click",e=>{if(e.target.closest("#candDeja"))openForm({statut:"envoyee"});});
 $("#addCand").addEventListener("click",()=>{if(S.mode==="none")return toast("Ton espace n'est pas disponible dans ce navigateur.");openForm({});});
@@ -10992,7 +11113,7 @@ $("#effZone").addEventListener("click",async e=>{
     /* Toute clé cap.* part, sauf les copies publiques (cap.rep : répertoire, cap.lieux : coordonnées des communes) et le signal aux autres onglets (cap.efface.t) */
     try{const G=["cap.rep","cap.lieux","cap.efface.t"],C=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf("cap.")===0&&!G.includes(k))C.push(k);}C.forEach(k=>keep.set(k,null));}catch(x){}
     stgEdit=false;stgMem=null;stgAvant="";stgInit();docFini();docRender();nvTout();$("#stgMsg").textContent="";liMem=null;liCharge();epMem=ofMem=null;renderEnt();renderOff();
-    if(!enCompte){S.cvDeja=false;S.mode="none";S.cands=[];S.cv=null;S.kit={};S.cvLink="";S.cvForm={};S.lmForm={};oublieTape();remplir();renderCands();renderCV();}
+    if(!enCompte){S.cvDeja=false;S.mode="none";S.cands=[];S.cv=null;S.kit={};S.cvLink="";S.cvForm={};S.lmForm={};SAISIE.vide();oublieTape();remplir();renderCands();renderCV();}
     $("#effTxt").value="";$("#effTxt").hidden=true;$("#sauvTxt").value="";$("#sauvTxt").hidden=true;$("#sauvIn").value="";
     let fait=false;
     try{fait=(await borne((async()=>{if(!IDB.db)await IDB.open();return IDB.vide();})(),3000))===true;}catch(x){}
